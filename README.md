@@ -53,6 +53,8 @@ Server-side language: forms, login, and web apps that connect to a database.
 
 **Cheat Sheet**
 - PHP quick reference
+- Common mistakes
+- Glossary
 
 ---
 

@@ -57,6 +57,20 @@ pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d1
 .muted{color:var(--muted);font-weight:400}.small{font-size:13px}
 iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -398,11 +412,11 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <body data-lang="php" data-page="php"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
 <div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🐘</span><span class="gs-name">PHP</span><span class="tier t-intermediate">Intermediate</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item cur" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
-<div class="side-card"><span class="ic">🐘</span><div><b>PHP</b><small><span class="tier t-intermediate">Intermediate</span> 27 sections</small></div>
+<div class="side-card"><span class="ic">🐘</span><div><b>PHP</b><small><span class="tier t-intermediate">Intermediate</span> 29 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
 <div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
 <input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
-<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>3</em></summary><a href="#ano-ang-php-at-paano-mag-setup-offline"><b>01</b><span>What PHP is and how to set it up offline</span><i class="ck">✓</i></a><a href="#paano-basahin-ang-php-syntax"><b>02</b><span>How to read PHP syntax</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>03</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#variables-types-at-operators"><b>04</b><span>Variables, types and operators</span><i class="ck">✓</i></a><a href="#strings"><b>05</b><span>Strings</span><i class="ck">✓</i></a><a href="#conditions"><b>06</b><span>Conditions</span><i class="ck">✓</i></a><a href="#loops"><b>07</b><span>Loops</span><i class="ck">✓</i></a><a href="#arrays"><b>08</b><span>Arrays</span><i class="ck">✓</i></a><a href="#functions"><b>09</b><span>Functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#forms-get-at-post"><b>10</b><span>Forms: GET and POST</span><i class="ck">✓</i></a><a href="#sessions-at-cookies-login"><b>11</b><span>Sessions and cookies (login)</span><i class="ck">✓</i></a><a href="#database-gamit-ang-pdo-mysql"><b>12</b><span>Databases with PDO (MySQL)</span><i class="ck">✓</i></a><a href="#login-system-na-ligtas"><b>13</b><span>A secure login system</span><i class="ck">✓</i></a><a href="#file-uploads"><b>14</b><span>File uploads</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>5</em></summary><a href="#oop-sa-php"><b>15</b><span>OOP in PHP</span><i class="ck">✓</i></a><a href="#error-handling"><b>16</b><span>Error handling</span><i class="ck">✓</i></a><a href="#project-structure-at-mvc-idea"><b>17</b><span>Project structure and the MVC idea</span><i class="ck">✓</i></a><a href="#json-at-simpleng-api"><b>18</b><span>JSON and a simple API</span><i class="ck">✓</i></a><a href="#security-checklist"><b>19</b><span>Security checklist</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>6</em></summary><a href="#composer-package-manager-ng-php"><b>20</b><span>Composer: PHP&#x27;s package manager</span><i class="ck">✓</i></a><a href="#pagpapadala-ng-email-phpmailer"><b>21</b><span>Sending email (PHPMailer)</span><i class="ck">✓</i></a><a href="#laravel-intro-sa-php-framework"><b>22</b><span>Laravel: intro to a PHP framework</span><i class="ck">✓</i></a><a href="#testing-gamit-ang-phpunit"><b>23</b><span>Testing with PHPUnit</span><i class="ck">✓</i></a><a href="#deployment-paglalagay-ng-php-site-online"><b>24</b><span>Deployment: putting a PHP site online</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-mga-app-na-puwede-mong-gawin"><b>25</b><span>Next steps: apps you can build</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#php-quick-reference"><b>26</b><span>PHP quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="ano-ang-php-at-paano-mag-setup-offline" data-part="part-start-here"><h2><span class="secno">1.</span>What PHP is and how to set it up offline</h2><p><strong>PHP</strong> runs on the <strong>server</strong>, not in the browser. The server runs the PHP code and sends only the resulting <strong>HTML</strong> to the browser.</p>
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>3</em></summary><a href="#ano-ang-php-at-paano-mag-setup-offline"><b>01</b><span>What PHP is and how to set it up offline</span><i class="ck">✓</i></a><a href="#paano-basahin-ang-php-syntax"><b>02</b><span>How to read PHP syntax</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>03</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#variables-types-at-operators"><b>04</b><span>Variables, types and operators</span><i class="ck">✓</i></a><a href="#strings"><b>05</b><span>Strings</span><i class="ck">✓</i></a><a href="#conditions"><b>06</b><span>Conditions</span><i class="ck">✓</i></a><a href="#loops"><b>07</b><span>Loops</span><i class="ck">✓</i></a><a href="#arrays"><b>08</b><span>Arrays</span><i class="ck">✓</i></a><a href="#functions"><b>09</b><span>Functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#forms-get-at-post"><b>10</b><span>Forms: GET and POST</span><i class="ck">✓</i></a><a href="#sessions-at-cookies-login"><b>11</b><span>Sessions and cookies (login)</span><i class="ck">✓</i></a><a href="#database-gamit-ang-pdo-mysql"><b>12</b><span>Databases with PDO (MySQL)</span><i class="ck">✓</i></a><a href="#login-system-na-ligtas"><b>13</b><span>A secure login system</span><i class="ck">✓</i></a><a href="#file-uploads"><b>14</b><span>File uploads</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>5</em></summary><a href="#oop-sa-php"><b>15</b><span>OOP in PHP</span><i class="ck">✓</i></a><a href="#error-handling"><b>16</b><span>Error handling</span><i class="ck">✓</i></a><a href="#project-structure-at-mvc-idea"><b>17</b><span>Project structure and the MVC idea</span><i class="ck">✓</i></a><a href="#json-at-simpleng-api"><b>18</b><span>JSON and a simple API</span><i class="ck">✓</i></a><a href="#security-checklist"><b>19</b><span>Security checklist</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>6</em></summary><a href="#composer-package-manager-ng-php"><b>20</b><span>Composer: PHP&#x27;s package manager</span><i class="ck">✓</i></a><a href="#pagpapadala-ng-email-phpmailer"><b>21</b><span>Sending email (PHPMailer)</span><i class="ck">✓</i></a><a href="#laravel-intro-sa-php-framework"><b>22</b><span>Laravel: intro to a PHP framework</span><i class="ck">✓</i></a><a href="#testing-gamit-ang-phpunit"><b>23</b><span>Testing with PHPUnit</span><i class="ck">✓</i></a><a href="#deployment-paglalagay-ng-php-site-online"><b>24</b><span>Deployment: putting a PHP site online</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-mga-app-na-puwede-mong-gawin"><b>25</b><span>Next steps: apps you can build</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#php-quick-reference"><b>26</b><span>PHP quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>27</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>28</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="ano-ang-php-at-paano-mag-setup-offline" data-part="part-start-here"><h2><span class="secno">1.</span>What PHP is and how to set it up offline</h2><p><strong>PHP</strong> runs on the <strong>server</strong>, not in the browser. The server runs the PHP code and sends only the resulting <strong>HTML</strong> to the browser.</p>
 <div class="codecard plain"><pre><code class="language-text">Browser ──request──► Web server (Apache) ──► PHP ──► MySQL
    ▲                                            │
    └────────────── HTML na resulta ◄────────────┘
@@ -417,17 +431,17 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 </ol>
 <p><strong>No XAMPP?</strong> If PHP is installed:</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">php -v
-php -S localhost:8000        # built-in server sa kasalukuyang folder
-php script.php               # patakbuhin sa terminal
+php -S localhost:8000        # built-in server in the current folder
+php script.php               # run in the terminal
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <blockquote>
 <p>It <strong>won't work</strong> if you just double-click the <code>.php</code> file. It has to go through the server (<code>http://localhost/...</code>).</p>
 </blockquote><div class="pager"><span></span><a class="nx" href="#paano-basahin-ang-php-syntax"><small>Next →</small><span>2. How to read PHP syntax</span></a></div></section><section class="lesson" id="paano-basahin-ang-php-syntax" data-part="part-start-here"><h2><span class="secno">2.</span>How to read PHP syntax</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-// Nagsisimula ang PHP code sa &lt;?php
-$name = &quot;Juan&quot;;                // variables: laging may $
+// PHP code starts with &lt;?php
+$name = "Juan";                // variables: always start with $
 $age = 20;
-echo &quot;Hello, $name!&quot;;          // echo = i-output (magiging bahagi ng HTML)
-echo 'Single quotes: $name';   // hindi papalitan ang variable sa single quotes
+echo "Hello, $name!";          // echo = output (becomes part of the HTML)
+echo 'Single quotes: $name';   // variables are not replaced inside single quotes
 ?&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.php</code>, then in a terminal: <code>php index.php</code>. Or put it in XAMPP's <code>htdocs</code> and open <code>http://localhost/index.php</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">Hello, Juan!Single quotes: $name</pre></details></div></div>
 <p><strong>Mixing PHP and HTML:</strong></p>
@@ -537,14 +551,14 @@ echo $biggest;  // 23
 <blockquote>
 <p><strong>Golden rule:</strong> code every day, even for 30 minutes. Consistency beats one long session per week.</p>
 </blockquote><div class="pager"><a class="pv" href="#paano-basahin-ang-php-syntax"><small>← Previous</small><span>2. How to read PHP syntax</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#variables-types-at-operators"><b>04</b><span>Variables, types and operators</span></a><a class="rm-item" href="#strings"><b>05</b><span>Strings</span></a><a class="rm-item" href="#conditions"><b>06</b><span>Conditions</span></a><a class="rm-item" href="#loops"><b>07</b><span>Loops</span></a><a class="rm-item" href="#arrays"><b>08</b><span>Arrays</span></a><a class="rm-item" href="#functions"><b>09</b><span>Functions</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#forms-get-at-post"><b>10</b><span>Forms: GET and POST</span></a><a class="rm-item" href="#sessions-at-cookies-login"><b>11</b><span>Sessions and cookies (login)</span></a><a class="rm-item" href="#database-gamit-ang-pdo-mysql"><b>12</b><span>Databases with PDO (MySQL)</span></a><a class="rm-item" href="#login-system-na-ligtas"><b>13</b><span>A secure login system</span></a><a class="rm-item" href="#file-uploads"><b>14</b><span>File uploads</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#oop-sa-php"><b>15</b><span>OOP in PHP</span></a><a class="rm-item" href="#error-handling"><b>16</b><span>Error handling</span></a><a class="rm-item" href="#project-structure-at-mvc-idea"><b>17</b><span>Project structure and the MVC idea</span></a><a class="rm-item" href="#json-at-simpleng-api"><b>18</b><span>JSON and a simple API</span></a><a class="rm-item" href="#security-checklist"><b>19</b><span>Security checklist</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#composer-package-manager-ng-php"><b>20</b><span>Composer: PHP&#x27;s package manager</span></a><a class="rm-item" href="#pagpapadala-ng-email-phpmailer"><b>21</b><span>Sending email (PHPMailer)</span></a><a class="rm-item" href="#laravel-intro-sa-php-framework"><b>22</b><span>Laravel: intro to a PHP framework</span></a><a class="rm-item" href="#testing-gamit-ang-phpunit"><b>23</b><span>Testing with PHPUnit</span></a><a class="rm-item" href="#deployment-paglalagay-ng-php-site-online"><b>24</b><span>Deployment: putting a PHP site online</span></a><a class="rm-item" href="#susunod-na-hakbang-mga-app-na-puwede-mong-gawin"><b>25</b><span>Next steps: apps you can build</span></a></div></div><a class="rm-cheat" href="#php-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>← Previous</small><span>3. How to think when coding (problem-solving)</span></a><a class="nx" href="#variables-types-at-operators"><small>Next →</small><span>4. Variables, types and operators</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="variables-types-at-operators" data-part="part-easy"><h2><span class="secno">4.</span>Variables, types and operators</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-$name = &quot;Ana&quot;;          // string
+$name = "Ana";          // string
 $age = 20;              // int
 $gpa = 1.75;            // float
 $enrolled = true;       // bool
 $nothing = null;
-const SCHOOL = &quot;My School&quot;;   // constant (walang $)
+const SCHOOL = "My School";   // constant (no $)
 
-var_dump($gpa);         // float(1.75) — makikita ang type at value (pang-debug)
+var_dump($gpa);         // float(1.75) — shows the type and value (for debugging)
 echo gettype($age);     // integer
 
 // Operators
@@ -552,69 +566,69 @@ echo 7 / 2;             // 3.5
 echo intdiv(7, 2);      // 3
 echo 7 % 2;             // 1
 echo 2 ** 10;           // 1024
-echo &quot;Hi &quot; . $name;     // . = string concatenation (hindi +)
+echo "Hi " . $name;     // . = string concatenation (not +)
 $age++;
 $total = 0;
 $total += 5;
-$greeting = &quot;Hi&quot;;
-$greeting .= &quot; there&quot;;  // append
+$greeting = "Hi";
+$greeting .= " there";  // append
 
 // Comparison
-var_dump(&quot;5&quot; == 5);     // true  (loose: kino-convert ang type)
-var_dump(&quot;5&quot; === 5);    // false (strict: dapat parehong type) — ITO ang gamitin
-$user = $_GET[&quot;user&quot;] ?? &quot;guest&quot;;   // null coalescing: default kung wala
+var_dump("5" == 5);     // true  (loose: converts the type)
+var_dump("5" === 5);    // false (strict: types must match) — USE THIS one
+$user = $_GET["user"] ?? "guest";   // null coalescing: default if missing
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#strings"><small>Next →</small><span>5. Strings</span></a></div></section><section class="lesson" id="strings" data-part="part-easy"><h2><span class="secno">5.</span>Strings</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-$s = &quot;  Hello World  &quot;;
+$s = "  Hello World  ";
 echo strlen($s);
 echo trim($s);
-echo strtoupper($s), strtolower($s), ucfirst(&quot;ana&quot;), ucwords(&quot;ana santos&quot;);
-echo str_replace(&quot;World&quot;, &quot;PH&quot;, $s);
-echo substr(&quot;Hello&quot;, 0, 3);             // Hel
-echo strpos(&quot;Hello&quot;, &quot;l&quot;);              // 2 (false kapag wala)
-echo str_contains(&quot;Hello&quot;, &quot;ell&quot;);      // PHP 8
-$parts = explode(&quot;,&quot;, &quot;a,b,c&quot;);         // string -&gt; array
-echo implode(&quot;-&quot;, $parts);              // array -&gt; string
-echo strrev(&quot;abc&quot;);
+echo strtoupper($s), strtolower($s), ucfirst("ana"), ucwords("ana santos");
+echo str_replace("World", "PH", $s);
+echo substr("Hello", 0, 3);             // Hel
+echo strpos("Hello", "l");              // 2 (false if not found)
+echo str_contains("Hello", "ell");      // PHP 8
+$parts = explode(",", "a,b,c");         // string -&gt; array
+echo implode("-", $parts);              // array -&gt; string
+echo strrev("abc");
 echo number_format(1234567.891, 2);     // 1,234,567.89
-printf(&quot;%s is %d years old, GPA %.2f\n&quot;, &quot;Ana&quot;, 20, 1.5);
-$text = sprintf(&quot;%05d&quot;, 42);            // 00042
+printf("%s is %d years old, GPA %.2f\n", "Ana", 20, 1.5);
+$text = sprintf("%05d", 42);            // 00042
 
-// Heredoc: mahabang text na may variables
+// Heredoc: long text with variables
 $html = &lt;&lt;&lt;HTML
-&lt;div class=&quot;card&quot;&gt;
+&lt;div class="card"&gt;
     &lt;h2&gt;$name&lt;/h2&gt;
 &lt;/div&gt;
 HTML;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div><div class="pager"><a class="pv" href="#variables-types-at-operators"><small>← Previous</small><span>4. Variables, types and operators</span></a><a class="nx" href="#conditions"><small>Next →</small><span>6. Conditions</span></a></div></section><section class="lesson" id="conditions" data-part="part-easy"><h2><span class="secno">6.</span>Conditions</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 $grade = 82;
 if ($grade &gt;= 90) {
-    echo &quot;Excellent&quot;;
+    echo "Excellent";
 } elseif ($grade &gt;= 75) {
-    echo &quot;Passed&quot;;
+    echo "Passed";
 } else {
-    echo &quot;Failed&quot;;
+    echo "Failed";
 }
 
-$status = $grade &gt;= 75 ? &quot;Passed&quot; : &quot;Failed&quot;;   // ternary
+$status = $grade &gt;= 75 ? "Passed" : "Failed";   // ternary
 
 switch ($day) {
-    case &quot;Sat&quot;:
-    case &quot;Sun&quot;:
-        echo &quot;Weekend&quot;;
+    case "Sat":
+    case "Sun":
+        echo "Weekend";
         break;
     default:
-        echo &quot;Weekday&quot;;
+        echo "Weekday";
 }
 
-// match (PHP 8): mas maikli, strict comparison, nagbabalik ng value
+// match (PHP 8): shorter, strict comparison, returns a value
 $type = match ($day) {
-    &quot;Sat&quot;, &quot;Sun&quot; =&gt; &quot;Weekend&quot;,
-    default      =&gt; &quot;Weekday&quot;,
+    "Sat", "Sun" =&gt; "Weekend",
+    default      =&gt; "Weekday",
 };
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.php</code>, then in a terminal: <code>php index.php</code>. Or put it in XAMPP's <code>htdocs</code> and open <code>http://localhost/index.php</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">PassedWeekday</pre></details></div></div>
 <p>Logical: <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>. <strong>Falsy values:</strong> <code>false</code>, <code>0</code>, <code>0.0</code>, <code>""</code>, <code>"0"</code>, <code>[]</code>, <code>null</code>.</p><div class="pager"><a class="pv" href="#strings"><small>← Previous</small><span>5. Strings</span></a><a class="nx" href="#loops"><small>Next →</small><span>7. Loops</span></a></div></section><section class="lesson" id="loops" data-part="part-easy"><h2><span class="secno">7.</span>Loops</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 for ($i = 1; $i &lt;= 5; $i++) {
-    echo &quot;$i &quot;;
+    echo "$i ";
 }
 
 $n = 3;
@@ -623,19 +637,19 @@ while ($n &gt; 0) {
 }
 
 do {
-    echo &quot;isang beses man lang&quot;;
+    echo "isang beses man lang";
 } while (false);
 
-$fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;mango&quot;];
+$fruits = ["apple", "banana", "mango"];
 foreach ($fruits as $fruit) {
-    echo $fruit . &quot;&lt;br&gt;&quot;;
+    echo $fruit . "&lt;br&gt;";
 }
 foreach ($fruits as $index =&gt; $fruit) {
-    echo &quot;$index: $fruit&lt;br&gt;&quot;;
+    echo "$index: $fruit&lt;br&gt;";
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.php</code>, then in a terminal: <code>php index.php</code>. Or put it in XAMPP's <code>htdocs</code> and open <code>http://localhost/index.php</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">1 2 3 4 5 321isang beses man langapple&lt;br&gt;banana&lt;br&gt;mango&lt;br&gt;0: apple&lt;br&gt;1: banana&lt;br&gt;2: mango&lt;br&gt;</pre></details></div></div>
 <p>Example — build an HTML table from a loop:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;table border=&quot;1&quot;&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;table border="1"&gt;
 &lt;?php for ($i = 1; $i &lt;= 10; $i++): ?&gt;
     &lt;tr&gt;&lt;td&gt;7 x &lt;?= $i ?&gt;&lt;/td&gt;&lt;td&gt;&lt;?= 7 * $i ?&gt;&lt;/td&gt;&lt;/tr&gt;
 &lt;?php endfor; ?&gt;
@@ -644,31 +658,31 @@ foreach ($fruits as $index =&gt; $fruit) {
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 // Indexed
 $nums = [5, 3, 9];
-$nums[] = 1;                  // dagdag sa dulo
+$nums[] = 1;                  // add to the end
 echo count($nums);            // 4
 echo $nums[0];
 
 // Associative
 $student = [
-    &quot;name&quot;   =&gt; &quot;Ana&quot;,
-    &quot;age&quot;    =&gt; 20,
-    &quot;course&quot; =&gt; &quot;BSIT&quot;,
+    "name"   =&gt; "Ana",
+    "age"    =&gt; 20,
+    "course" =&gt; "BSIT",
 ];
-echo $student[&quot;name&quot;];
-$student[&quot;email&quot;] = &quot;ana@mail.com&quot;;
-unset($student[&quot;age&quot;]);
+echo $student["name"];
+$student["email"] = "ana@mail.com";
+unset($student["age"]);
 foreach ($student as $key =&gt; $value) {
-    echo &quot;$key: $value&lt;br&gt;&quot;;
+    echo "$key: $value&lt;br&gt;";
 }
 
-// Multi-dimensional: listahan ng records (parang rows ng database)
+// Multi-dimensional: a list of records (like database rows)
 $students = [
-    [&quot;name&quot; =&gt; &quot;Ana&quot;, &quot;gpa&quot; =&gt; 1.5],
-    [&quot;name&quot; =&gt; &quot;Ben&quot;, &quot;gpa&quot; =&gt; 2.25],
+    ["name" =&gt; "Ana", "gpa" =&gt; 1.5],
+    ["name" =&gt; "Ben", "gpa" =&gt; 2.25],
 ];
-echo $students[1][&quot;name&quot;];    // Ben
+echo $students[1]["name"];    // Ben
 
-print_r($students);           // pang-debug: ipakita ang buong array
+print_r($students);           // for debugging: show the whole array
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.php</code>, then in a terminal: <code>php index.php</code>. Or put it in XAMPP's <code>htdocs</code> and open <code>http://localhost/index.php</code>.</div><details class="outd" data-long="1"><summary>Output <span class="muted">· 15 lines — click to open</span></summary><pre class="out">45Ananame: Ana&lt;br&gt;course: BSIT&lt;br&gt;email: ana@mail.com&lt;br&gt;BenArray
 (
     [0] =&gt; Array
@@ -685,10 +699,10 @@ print_r($students);           // pang-debug: ipakita ang buong array
 
 )</pre></details></div></div>
 <p><strong>Important array functions:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">sort($nums); rsort($nums);                    // ayusin ang values
-asort($a); ksort($a);                         // associative: ayon sa value / key
-in_array(9, $nums);                           // may 9 ba?
-array_key_exists(&quot;name&quot;, $student);
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">sort($nums); rsort($nums);                    // sort the values
+asort($a); ksort($a);                         // associative: by value / by key
+in_array(9, $nums);                           // is there a 9?
+array_key_exists("name", $student);
 array_push($nums, 7); array_pop($nums);
 array_sum($nums); max($nums); min($nums);
 array_slice($nums, 0, 2);
@@ -696,10 +710,10 @@ array_merge($a, $b);
 array_keys($student); array_values($student);
 array_map(fn($x) =&gt; $x * 2, $nums);
 array_filter($nums, fn($x) =&gt; $x &gt; 3);
-usort($students, fn($a, $b) =&gt; $a[&quot;gpa&quot;] &lt;=&gt; $b[&quot;gpa&quot;]);   // &lt;=&gt; spaceship operator
+usort($students, fn($a, $b) =&gt; $a["gpa"] &lt;=&gt; $b["gpa"]);   // &lt;=&gt; spaceship operator
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Part of a bigger PHP program — put it in the file where you need it (e.g. <code>index.php</code>) and run it with <code>php index.php</code> or in XAMPP.</div></div></div><div class="pager"><a class="pv" href="#loops"><small>← Previous</small><span>7. Loops</span></a><a class="nx" href="#functions"><small>Next →</small><span>9. Functions</span></a></div></section><section class="lesson" id="functions" data-part="part-easy"><h2><span class="secno">9.</span>Functions</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-function greet(string $name = &quot;friend&quot;): string {
-    return &quot;Hi, $name!&quot;;
+function greet(string $name = "friend"): string {
+    return "Hi, $name!";
 }
 
 function add(int $a, int $b): int {
@@ -710,7 +724,7 @@ function average(array $values): float {
     return count($values) ? array_sum($values) / count($values) : 0;
 }
 
-function addTax(float &amp;$price): void {   // &amp; = by reference: binabago ang original
+function addTax(float &amp;$price): void {   // &amp; = by reference: changes the original
     $price *= 1.12;
 }
 
@@ -719,27 +733,27 @@ echo add(2, 3);
 $p = 100;
 addTax($p);       // $p = 112
 
-// Arrow function at anonymous function
+// Arrow functions and anonymous functions
 $double = fn($x) =&gt; $x * 2;
 $square = function ($x) { return $x * $x; };
 echo $double(4), $square(3);
 
 // Named arguments (PHP 8)
-echo greet(name: &quot;Ben&quot;);
+echo greet(name: "Ben");
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.php</code>, then in a terminal: <code>php index.php</code>. Or put it in XAMPP's <code>htdocs</code> and open <code>http://localhost/index.php</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">Hi, friend!589Hi, Ben!</pre></details></div></div>
 <p>Type hints (<code>string</code>, <code>int</code>, <code>: float</code>) are optional but help catch bugs. Put <code>declare(strict_types=1);</code> at the top of the file to make them stricter.</p>
 <p><strong>Splitting code into files:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">require_once &quot;includes/db.php&quot;;        // fatal error kung wala
-include &quot;partials/header.php&quot;;         // warning lang kung wala
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">require_once "includes/db.php";        // fatal error if missing
+include "partials/header.php";         // only a warning if missing
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Part of a bigger PHP program — put it in the file where you need it (e.g. <code>index.php</code>) and run it with <code>php index.php</code> or in XAMPP.</div></div></div><div class="pager"><a class="pv" href="#arrays"><small>← Previous</small><span>8. Arrays</span></a><a class="nx" href="#forms-get-at-post"><small>Next →</small><span>10. Forms: GET and POST</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="forms-get-at-post" data-part="part-intermediate"><h2><span class="secno">10.</span>Forms: GET and POST</h2><p><strong>form.html</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">form.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;form action=&quot;process.php&quot; method=&quot;post&quot;&gt;
-    &lt;input type=&quot;text&quot; name=&quot;name&quot; required&gt;
-    &lt;input type=&quot;email&quot; name=&quot;email&quot; required&gt;
-    &lt;select name=&quot;course&quot;&gt;
-        &lt;option value=&quot;BSIT&quot;&gt;BSIT&lt;/option&gt;
-        &lt;option value=&quot;BSCS&quot;&gt;BSCS&lt;/option&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">form.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;form action="process.php" method="post"&gt;
+    &lt;input type="text" name="name" required&gt;
+    &lt;input type="email" name="email" required&gt;
+    &lt;select name="course"&gt;
+        &lt;option value="BSIT"&gt;BSIT&lt;/option&gt;
+        &lt;option value="BSCS"&gt;BSCS&lt;/option&gt;
     &lt;/select&gt;
-    &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
+    &lt;button type="submit"&gt;Send&lt;/button&gt;
 &lt;/form&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>form.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form action=&quot;process.php&quot; method=&quot;post&quot;&gt;
     &lt;input type=&quot;text&quot; name=&quot;name&quot; required&gt;
@@ -753,24 +767,24 @@ include &quot;partials/header.php&quot;;         // warning lang kung wala
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div>
 <p><strong>process.php</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">process.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-if ($_SERVER[&quot;REQUEST_METHOD&quot;] !== &quot;POST&quot;) {
-    header(&quot;Location: form.html&quot;);
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: form.html");
     exit;
 }
 
-$name   = trim($_POST[&quot;name&quot;] ?? &quot;&quot;);
-$email  = trim($_POST[&quot;email&quot;] ?? &quot;&quot;);
-$course = $_POST[&quot;course&quot;] ?? &quot;&quot;;
+$name   = trim($_POST["name"] ?? "");
+$email  = trim($_POST["email"] ?? "");
+$course = $_POST["course"] ?? "";
 
 $errors = [];
-if ($name === &quot;&quot;) $errors[] = &quot;Name is required.&quot;;
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = &quot;Invalid email.&quot;;
-if (!in_array($course, [&quot;BSIT&quot;, &quot;BSCS&quot;], true)) $errors[] = &quot;Invalid course.&quot;;
+if ($name === "") $errors[] = "Name is required.";
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Invalid email.";
+if (!in_array($course, ["BSIT", "BSCS"], true)) $errors[] = "Invalid course.";
 
 if ($errors) {
-    foreach ($errors as $e) echo &quot;&lt;p style='color:red'&gt;&quot; . htmlspecialchars($e) . &quot;&lt;/p&gt;&quot;;
+    foreach ($errors as $e) echo "&lt;p style='color:red'&gt;" . htmlspecialchars($e) . "&lt;/p&gt;";
 } else {
-    echo &quot;&lt;p&gt;Salamat, &quot; . htmlspecialchars($name) . &quot;!&lt;/p&gt;&quot;;
+    echo "&lt;p&gt;Salamat, " . htmlspecialchars($name) . "!&lt;/p&gt;";
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>process.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/process.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/process.php</code>.)</div></div></div>
 <table>
@@ -815,76 +829,76 @@ if ($errors) {
 </ol>
 </blockquote><div class="pager"><a class="pv" href="#functions"><small>← Previous</small><span>9. Functions</span></a><a class="nx" href="#sessions-at-cookies-login"><small>Next →</small><span>11. Sessions and cookies (login)</span></a></div></section><section class="lesson" id="sessions-at-cookies-login" data-part="part-intermediate"><h2><span class="secno">11.</span>Sessions and cookies (login)</h2><p>HTTP has "no memory" — every request is separate. A <strong>session</strong> is how the server remembers the user.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-session_start();                       // dapat bago ang anumang output
+session_start();                       // must come before any output
 
-$_SESSION[&quot;user_id&quot;] = 5;              // i-save
-$_SESSION[&quot;name&quot;] = &quot;Ana&quot;;
+$_SESSION["user_id"] = 5;              // save
+$_SESSION["name"] = "Ana";
 
-echo $_SESSION[&quot;name&quot;] ?? &quot;Guest&quot;;     // basahin sa ibang page (may session_start din)
+echo $_SESSION["name"] ?? "Guest";     // read it on another page (also calls session_start)
 
-unset($_SESSION[&quot;name&quot;]);              // tanggalin ang isa
-session_destroy();                     // logout: tanggalin lahat
+unset($_SESSION["name"]);              // remove one
+session_destroy();                     // logout: remove everything
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <p><strong>Protecting a page (auth guard):</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-// includes/auth.php — i-require sa bawat page na kailangang naka-login
+// includes/auth.php — require it on every page that needs a login
 session_start();
-if (!isset($_SESSION[&quot;user_id&quot;])) {
-    header(&quot;Location: login.php&quot;);
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
     exit;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <p><strong>Cookies</strong> — small data saved in the browser:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">setcookie(&quot;theme&quot;, &quot;dark&quot;, time() + 86400 * 30, &quot;/&quot;);   // 30 araw
-echo $_COOKIE[&quot;theme&quot;] ?? &quot;light&quot;;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">setcookie("theme", "dark", time() + 86400 * 30, "/");   // 30 araw
+echo $_COOKIE["theme"] ?? "light";
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <blockquote>
 <p>Don't store sensitive data (password, role) in a cookie — the user can change it. Use the session.</p>
 </blockquote><div class="pager"><a class="pv" href="#forms-get-at-post"><small>← Previous</small><span>10. Forms: GET and POST</span></a><a class="nx" href="#database-gamit-ang-pdo-mysql"><small>Next →</small><span>12. Databases with PDO (MySQL)</span></a></div></section><section class="lesson" id="database-gamit-ang-pdo-mysql" data-part="part-intermediate"><h2><span class="secno">12.</span>Databases with PDO (MySQL)</h2><p><strong>includes/db.php</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">includes/db.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-$dsn = &quot;mysql:host=localhost;dbname=school;charset=utf8mb4&quot;;
+$dsn = "mysql:host=localhost;dbname=school;charset=utf8mb4";
 try {
-    $pdo = new PDO($dsn, &quot;root&quot;, &quot;&quot;, [                     // XAMPP default: root, walang password
+    $pdo = new PDO($dsn, "root", "", [                     // XAMPP default: root, no password
         PDO::ATTR_ERRMODE            =&gt; PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
     ]);
 } catch (PDOException $e) {
-    exit(&quot;Database connection failed.&quot;);
+    exit("Database connection failed.");
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>includes/db.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> and <b>MySQL</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/includes/db.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/includes/db.php</code>.)</div></div></div>
 <p><strong>CRUD with prepared statements:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-require_once &quot;includes/db.php&quot;;
+require_once "includes/db.php";
 
 // CREATE
-$stmt = $pdo-&gt;prepare(&quot;INSERT INTO students (name, email, course) VALUES (?, ?, ?)&quot;);
+$stmt = $pdo-&gt;prepare("INSERT INTO students (name, email, course) VALUES (?, ?, ?)");
 $stmt-&gt;execute([$name, $email, $course]);
 $newId = $pdo-&gt;lastInsertId();
 
 // READ (marami)
-$stmt = $pdo-&gt;prepare(&quot;SELECT id, name, course FROM students WHERE course = ? ORDER BY name&quot;);
-$stmt-&gt;execute([&quot;BSIT&quot;]);
+$stmt = $pdo-&gt;prepare("SELECT id, name, course FROM students WHERE course = ? ORDER BY name");
+$stmt-&gt;execute(["BSIT"]);
 $rows = $stmt-&gt;fetchAll();
 
-// READ (isa) gamit ang named parameter
-$stmt = $pdo-&gt;prepare(&quot;SELECT * FROM students WHERE id = :id&quot;);
-$stmt-&gt;execute([&quot;id&quot; =&gt; $id]);
-$student = $stmt-&gt;fetch();          // false kapag wala
+// READ (one) using a named parameter
+$stmt = $pdo-&gt;prepare("SELECT * FROM students WHERE id = :id");
+$stmt-&gt;execute(["id" =&gt; $id]);
+$student = $stmt-&gt;fetch();          // false if not found
 
 // UPDATE
-$pdo-&gt;prepare(&quot;UPDATE students SET course = ? WHERE id = ?&quot;)-&gt;execute([$course, $id]);
+$pdo-&gt;prepare("UPDATE students SET course = ? WHERE id = ?")-&gt;execute([$course, $id]);
 
 // DELETE
-$pdo-&gt;prepare(&quot;DELETE FROM students WHERE id = ?&quot;)-&gt;execute([$id]);
+$pdo-&gt;prepare("DELETE FROM students WHERE id = ?")-&gt;execute([$id]);
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> and <b>MySQL</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <p><strong>Displaying in HTML:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;table&gt;
     &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;
     &lt;?php foreach ($rows as $r): ?&gt;
     &lt;tr&gt;
-        &lt;td&gt;&lt;?= htmlspecialchars($r[&quot;name&quot;]) ?&gt;&lt;/td&gt;
-        &lt;td&gt;&lt;?= htmlspecialchars($r[&quot;course&quot;]) ?&gt;&lt;/td&gt;
-        &lt;td&gt;&lt;a href=&quot;edit.php?id=&lt;?= (int)$r[&quot;id&quot;] ?&gt;&quot;&gt;Edit&lt;/a&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;?= htmlspecialchars($r["name"]) ?&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;?= htmlspecialchars($r["course"]) ?&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;a href="edit.php?id=&lt;?= (int)$r["id"] ?&gt;"&gt;Edit&lt;/a&gt;&lt;/td&gt;
     &lt;/tr&gt;
     &lt;?php endforeach; ?&gt;
 &lt;/table&gt;
@@ -892,34 +906,34 @@ $pdo-&gt;prepare(&quot;DELETE FROM students WHERE id = ?&quot;)-&gt;execute([$id
 <blockquote>
 <p><strong>Never</strong> paste <code>$_POST</code>/<code>$_GET</code> directly into an SQL string (<code>"... WHERE id = $id"</code>). Always use <code>prepare</code> + <code>execute</code> — that's your defense against SQL injection.</p>
 </blockquote><div class="pager"><a class="pv" href="#sessions-at-cookies-login"><small>← Previous</small><span>11. Sessions and cookies (login)</span></a><a class="nx" href="#login-system-na-ligtas"><small>Next →</small><span>13. A secure login system</span></a></div></section><section class="lesson" id="login-system-na-ligtas" data-part="part-intermediate"><h2><span class="secno">13.</span>A secure login system</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-// register.php — pag-save ng user
-$hash = password_hash($_POST[&quot;password&quot;], PASSWORD_DEFAULT);   // huwag kailanman i-save ang plain password
-$stmt = $pdo-&gt;prepare(&quot;INSERT INTO users (username, password_hash) VALUES (?, ?)&quot;);
-$stmt-&gt;execute([$_POST[&quot;username&quot;], $hash]);
+// register.php — saving a user
+$hash = password_hash($_POST["password"], PASSWORD_DEFAULT);   // never save a plain password
+$stmt = $pdo-&gt;prepare("INSERT INTO users (username, password_hash) VALUES (?, ?)");
+$stmt-&gt;execute([$_POST["username"], $hash]);
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> and <b>MySQL</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 // login.php
 session_start();
-require_once &quot;includes/db.php&quot;;
+require_once "includes/db.php";
 
-$error = &quot;&quot;;
-if ($_SERVER[&quot;REQUEST_METHOD&quot;] === &quot;POST&quot;) {
-    $stmt = $pdo-&gt;prepare(&quot;SELECT id, password_hash FROM users WHERE username = ?&quot;);
-    $stmt-&gt;execute([$_POST[&quot;username&quot;] ?? &quot;&quot;]);
+$error = "";
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $stmt = $pdo-&gt;prepare("SELECT id, password_hash FROM users WHERE username = ?");
+    $stmt-&gt;execute([$_POST["username"] ?? ""]);
     $user = $stmt-&gt;fetch();
 
-    if ($user &amp;&amp; password_verify($_POST[&quot;password&quot;] ?? &quot;&quot;, $user[&quot;password_hash&quot;])) {
-        session_regenerate_id(true);           // iwas session fixation
-        $_SESSION[&quot;user_id&quot;] = $user[&quot;id&quot;];
-        header(&quot;Location: dashboard.php&quot;);
+    if ($user &amp;&amp; password_verify($_POST["password"] ?? "", $user["password_hash"])) {
+        session_regenerate_id(true);           // prevents session fixation
+        $_SESSION["user_id"] = $user["id"];
+        header("Location: dashboard.php");
         exit;
     }
-    $error = &quot;Mali ang username o password.&quot;;  // huwag sabihin kung alin ang mali
+    $error = "Mali ang username o password.";  // don't say which one is wrong
 }
 ?&gt;
-&lt;form method=&quot;post&quot;&gt;
-    &lt;input name=&quot;username&quot; required&gt;
-    &lt;input name=&quot;password&quot; type=&quot;password&quot; required&gt;
+&lt;form method="post"&gt;
+    &lt;input name="username" required&gt;
+    &lt;input name="password" type="password" required&gt;
     &lt;button&gt;Login&lt;/button&gt;
     &lt;p&gt;&lt;?= htmlspecialchars($error) ?&gt;&lt;/p&gt;
 &lt;/form&gt;
@@ -928,9 +942,9 @@ if ($_SERVER[&quot;REQUEST_METHOD&quot;] === &quot;POST&quot;) {
 // logout.php
 session_start();
 session_destroy();
-header(&quot;Location: login.php&quot;);
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div><div class="pager"><a class="pv" href="#database-gamit-ang-pdo-mysql"><small>← Previous</small><span>12. Databases with PDO (MySQL)</span></a><a class="nx" href="#file-uploads"><small>Next →</small><span>14. File uploads</span></a></div></section><section class="lesson" id="file-uploads" data-part="part-intermediate"><h2><span class="secno">14.</span>File uploads</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;form action=&quot;upload.php&quot; method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
-    &lt;input type=&quot;file&quot; name=&quot;photo&quot; accept=&quot;image/*&quot; required&gt;
+header("Location: login.php");
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div><div class="pager"><a class="pv" href="#database-gamit-ang-pdo-mysql"><small>← Previous</small><span>12. Databases with PDO (MySQL)</span></a><a class="nx" href="#file-uploads"><small>Next →</small><span>14. File uploads</span></a></div></section><section class="lesson" id="file-uploads" data-part="part-intermediate"><h2><span class="secno">14.</span>File uploads</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;form action="upload.php" method="post" enctype="multipart/form-data"&gt;
+    &lt;input type="file" name="photo" accept="image/*" required&gt;
     &lt;button&gt;Upload&lt;/button&gt;
 &lt;/form&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form action=&quot;upload.php&quot; method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
@@ -939,17 +953,17 @@ header(&quot;Location: login.php&quot;);
 &lt;/form&gt;
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-$file = $_FILES[&quot;photo&quot;] ?? null;
-if (!$file || $file[&quot;error&quot;] !== UPLOAD_ERR_OK) exit(&quot;Upload failed.&quot;);
-if ($file[&quot;size&quot;] &gt; 2 * 1024 * 1024) exit(&quot;Max 2MB.&quot;);
+$file = $_FILES["photo"] ?? null;
+if (!$file || $file["error"] !== UPLOAD_ERR_OK) exit("Upload failed.");
+if ($file["size"] &gt; 2 * 1024 * 1024) exit("Max 2MB.");
 
-$allowed = [&quot;image/jpeg&quot; =&gt; &quot;jpg&quot;, &quot;image/png&quot; =&gt; &quot;png&quot;];
-$mime = mime_content_type($file[&quot;tmp_name&quot;]);      // tingnan ang totoong type, hindi ang filename
-if (!isset($allowed[$mime])) exit(&quot;JPG/PNG lang.&quot;);
+$allowed = ["image/jpeg" =&gt; "jpg", "image/png" =&gt; "png"];
+$mime = mime_content_type($file["tmp_name"]);      // check the real type, not the filename
+if (!isset($allowed[$mime])) exit("JPG/PNG lang.");
 
-$newName = bin2hex(random_bytes(8)) . &quot;.&quot; . $allowed[$mime];   // random na pangalan
-move_uploaded_file($file[&quot;tmp_name&quot;], __DIR__ . &quot;/uploads/&quot; . $newName);
-echo &quot;Saved as $newName&quot;;
+$newName = bin2hex(random_bytes(8)) . "." . $allowed[$mime];   // random name
+move_uploaded_file($file["tmp_name"], __DIR__ . "/uploads/" . $newName);
+echo "Saved as $newName";
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div><div class="pager"><a class="pv" href="#login-system-na-ligtas"><small>← Previous</small><span>13. A secure login system</span></a><a class="nx" href="#oop-sa-php"><small>Next →</small><span>15. OOP in PHP</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="oop-sa-php" data-part="part-hard"><h2><span class="secno">15.</span>OOP in PHP</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 declare(strict_types=1);
 
@@ -964,17 +978,17 @@ class BankAccount {
     }
 
     public function deposit(float $amount): static {
-        if ($amount &lt;= 0) throw new InvalidArgumentException(&quot;Amount must be positive&quot;);
+        if ($amount &lt;= 0) throw new InvalidArgumentException("Amount must be positive");
         $this-&gt;balance += $amount;
-        return $this;                   // para ma-chain
+        return $this;                   // so it can be chained
     }
 
     public function getBalance(): float { return $this-&gt;balance; }
     public function getOwner(): string { return $this-&gt;owner; }
 }
 
-$acc = new BankAccount(&quot;Ana&quot;, 1000);
-$acc-&gt;deposit(500)-&gt;deposit(250);       // -&gt; para sa methods/properties
+$acc = new BankAccount("Ana", 1000);
+$acc-&gt;deposit(500)-&gt;deposit(250);       // -&gt; for methods/properties
 echo $acc-&gt;getBalance();
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.php</code>, then in a terminal: <code>php index.php</code>. Or put it in XAMPP's <code>htdocs</code> and open <code>http://localhost/index.php</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">1750</pre></details></div></div>
 <p><strong>Inheritance, abstract classes and interfaces:</strong></p>
@@ -1000,29 +1014,29 @@ class PartTime extends Employee {
     public function pay(): float { return $this-&gt;hours * $this-&gt;rate; }
 }
 
-$staff = [new FullTime(&quot;Ana&quot;, 25000), new PartTime(&quot;Ben&quot;, 40, 150)];
+$staff = [new FullTime("Ana", 25000), new PartTime("Ben", 40, 150)];
 $total = array_sum(array_map(fn(Payable $e) =&gt; $e-&gt;pay(), $staff));
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is only a setting/definition — put it at the top of your PHP file (e.g. <code>index.php</code>). It shows nothing on its own.</div></div></div>
 <p><code>static</code> members: <code>self::$count</code>, <code>ClassName::method()</code>. Constants: <code>const MAX = 10;</code> → <code>self::MAX</code>.</p><div class="pager"><a class="pv" href="#file-uploads"><small>← Previous</small><span>14. File uploads</span></a><a class="nx" href="#error-handling"><small>Next →</small><span>16. Error handling</span></a></div></section><section class="lesson" id="error-handling" data-part="part-hard"><h2><span class="secno">16.</span>Error handling</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 try {
     $result = divide(10, 0);
 } catch (DivisionByZeroError $e) {
-    echo &quot;Bawal mag-divide sa zero.&quot;;
+    echo "Bawal mag-divide sa zero.";
 } catch (InvalidArgumentException | TypeError $e) {
-    echo &quot;Mali ang input: &quot; . $e-&gt;getMessage();
+    echo "Mali ang input: " . $e-&gt;getMessage();
 } finally {
-    // laging tatakbo
+    // always runs
 }
 
 function divide(int $a, int $b): float {
-    if ($b === 0) throw new DivisionByZeroError(&quot;zero&quot;);
+    if ($b === 0) throw new DivisionByZeroError("zero");
     return $a / $b;
 }
 
 class InsufficientFundsException extends Exception {}
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.php</code>, then in a terminal: <code>php index.php</code>. Or put it in XAMPP's <code>htdocs</code> and open <code>http://localhost/index.php</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">Bawal mag-divide sa zero.</pre></details></div></div>
 <p><strong>Showing errors while developing</strong> (at the top of the file or in <code>php.ini</code>):</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">ini_set(&quot;display_errors&quot;, &quot;1&quot;);
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">ini_set("display_errors", "1");
 error_reporting(E_ALL);
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is only a setting/definition — put it at the top of your PHP file (e.g. <code>index.php</code>). It shows nothing on its own.</div></div></div>
 <blockquote>
@@ -1076,10 +1090,10 @@ error_reporting(E_ALL);
 class StudentRepository {
     public function __construct(private PDO $pdo) {}
     public function findAll(): array {
-        return $this-&gt;pdo-&gt;query(&quot;SELECT id, name, course FROM students ORDER BY name&quot;)-&gt;fetchAll();
+        return $this-&gt;pdo-&gt;query("SELECT id, name, course FROM students ORDER BY name")-&gt;fetchAll();
     }
     public function find(int $id): ?array {
-        $st = $this-&gt;pdo-&gt;prepare(&quot;SELECT * FROM students WHERE id = ?&quot;);
+        $st = $this-&gt;pdo-&gt;prepare("SELECT * FROM students WHERE id = ?");
         $st-&gt;execute([$id]);
         return $st-&gt;fetch() ?: null;
     }
@@ -1087,39 +1101,39 @@ class StudentRepository {
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> and <b>MySQL</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 // public/students.php (controller)
-require __DIR__ . &quot;/../includes/db.php&quot;;
-require __DIR__ . &quot;/../src/StudentRepository.php&quot;;
+require __DIR__ . "/../includes/db.php";
+require __DIR__ . "/../src/StudentRepository.php";
 $students = (new StudentRepository($pdo))-&gt;findAll();
-require __DIR__ . &quot;/../templates/students.php&quot;;   // view na gumagamit ng $students
+require __DIR__ . "/../templates/students.php";   // view that uses $students
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> and <b>MySQL</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <p>Frameworks like <strong>Laravel</strong> work the same way — you'll learn them faster once you understand this.</p><div class="pager"><a class="pv" href="#error-handling"><small>← Previous</small><span>16. Error handling</span></a><a class="nx" href="#json-at-simpleng-api"><small>Next →</small><span>18. JSON and a simple API</span></a></div></section><section class="lesson" id="json-at-simpleng-api" data-part="part-hard"><h2><span class="secno">18.</span>JSON and a simple API</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-// api/students.php — nagbabalik ng JSON para sa JavaScript (fetch)
-header(&quot;Content-Type: application/json&quot;);
-require_once __DIR__ . &quot;/../includes/db.php&quot;;
+// api/students.php — returns JSON for JavaScript (fetch)
+header("Content-Type: application/json");
+require_once __DIR__ . "/../includes/db.php";
 
-$method = $_SERVER[&quot;REQUEST_METHOD&quot;];
+$method = $_SERVER["REQUEST_METHOD"];
 
-if ($method === &quot;GET&quot;) {
-    $rows = $pdo-&gt;query(&quot;SELECT id, name, course FROM students&quot;)-&gt;fetchAll();
+if ($method === "GET") {
+    $rows = $pdo-&gt;query("SELECT id, name, course FROM students")-&gt;fetchAll();
     echo json_encode($rows);
-} elseif ($method === &quot;POST&quot;) {
-    $data = json_decode(file_get_contents(&quot;php://input&quot;), true);   // basahin ang JSON body
-    if (empty($data[&quot;name&quot;])) {
+} elseif ($method === "POST") {
+    $data = json_decode(file_get_contents("php://input"), true);   // read the JSON body
+    if (empty($data["name"])) {
         http_response_code(400);
-        echo json_encode([&quot;error&quot; =&gt; &quot;name is required&quot;]);
+        echo json_encode(["error" =&gt; "name is required"]);
         exit;
     }
-    $pdo-&gt;prepare(&quot;INSERT INTO students (name, course) VALUES (?, ?)&quot;)
-        -&gt;execute([$data[&quot;name&quot;], $data[&quot;course&quot;] ?? &quot;BSIT&quot;]);
+    $pdo-&gt;prepare("INSERT INTO students (name, course) VALUES (?, ?)")
+        -&gt;execute([$data["name"], $data["course"] ?? "BSIT"]);
     http_response_code(201);
-    echo json_encode([&quot;id&quot; =&gt; (int)$pdo-&gt;lastInsertId()]);
+    echo json_encode(["id" =&gt; (int)$pdo-&gt;lastInsertId()]);
 } else {
     http_response_code(405);
-    echo json_encode([&quot;error&quot; =&gt; &quot;Method not allowed&quot;]);
+    echo json_encode(["error" =&gt; "Method not allowed"]);
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> and <b>MySQL</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <p>In JavaScript:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const res = await fetch(&quot;api/students.php&quot;);
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const res = await fetch("api/students.php");
 const students = await res.json();
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Needs a running server/API (e.g. the PHP or Node API in the guide). Put it in a <code>&lt;script type=&quot;module&quot;&gt;</code> on a page served by that same server.</div></div></div><div class="pager"><a class="pv" href="#project-structure-at-mvc-idea"><small>← Previous</small><span>17. Project structure and the MVC idea</span></a><a class="nx" href="#security-checklist"><small>Next →</small><span>19. Security checklist</span></a></div></section><section class="lesson" id="security-checklist" data-part="part-hard"><h2><span class="secno">19.</span>Security checklist</h2><table>
 <thead>
@@ -1166,32 +1180,32 @@ const students = await res.json();
 <p><strong>CSRF token:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 session_start();
-$_SESSION[&quot;csrf&quot;] ??= bin2hex(random_bytes(32));
+$_SESSION["csrf"] ??= bin2hex(random_bytes(32));
 ?&gt;
-&lt;form method=&quot;post&quot;&gt;
-    &lt;input type=&quot;hidden&quot; name=&quot;csrf&quot; value=&quot;&lt;?= $_SESSION[&quot;csrf&quot;] ?&gt;&quot;&gt;
+&lt;form method="post"&gt;
+    &lt;input type="hidden" name="csrf" value="&lt;?= $_SESSION["csrf"] ?&gt;"&gt;
     ...
 &lt;/form&gt;
 &lt;?php
-// pag-process:
-if (!hash_equals($_SESSION[&quot;csrf&quot;], $_POST[&quot;csrf&quot;] ?? &quot;&quot;)) {
+// processing:
+if (!hash_equals($_SESSION["csrf"], $_POST["csrf"] ?? "")) {
     http_response_code(403);
-    exit(&quot;Invalid request.&quot;);
+    exit("Invalid request.");
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div><div class="pager"><a class="pv" href="#json-at-simpleng-api"><small>← Previous</small><span>18. JSON and a simple API</span></a><a class="nx" href="#composer-package-manager-ng-php"><small>Next →</small><span>20. Composer: PHP&amp;#x27;s package manager</span></a></div></section><div class="part-title" id="part-real-world">Part 4 · Real-world tools</div><section class="lesson" id="composer-package-manager-ng-php" data-part="part-real-world"><h2><span class="secno">20.</span>Composer: PHP&#x27;s package manager</h2><p><strong>Composer</strong> installs libraries (packages) and autoloads your classes.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">composer --version
-composer init                          # gumawa ng composer.json
-composer require phpmailer/phpmailer   # mag-install ng package (kailangan ng internet)
-composer install                       # i-install lahat ayon sa composer.lock
+composer init                          # create composer.json
+composer require phpmailer/phpmailer   # install a package (needs internet)
+composer install                       # install everything from composer.lock
 composer dump-autoload
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
-require __DIR__ . &quot;/vendor/autoload.php&quot;;   // isang linya lang para magamit lahat ng packages
+require __DIR__ . "/vendor/autoload.php";   // one line to use all packages
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <p><strong>PSR-4 autoloading of your own classes</strong> — in <code>composer.json</code>:</p>
 <div class="codecard plain"><pre><code class="language-text">{
-    &quot;autoload&quot;: {
-        &quot;psr-4&quot;: { &quot;App\\&quot;: &quot;src/&quot; }
+    "autoload": {
+        "psr-4": { "App\\": "src/" }
     }
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save it as <code>composer.json</code> in the root of the project.</div></div></div>
@@ -1211,27 +1225,27 @@ $s = new Student();
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
-require __DIR__ . &quot;/vendor/autoload.php&quot;;
+require __DIR__ . "/vendor/autoload.php";
 
 $mail = new PHPMailer(true);
 try {
     $mail-&gt;isSMTP();
-    $mail-&gt;Host       = &quot;smtp.gmail.com&quot;;
+    $mail-&gt;Host       = "smtp.gmail.com";
     $mail-&gt;SMTPAuth   = true;
-    $mail-&gt;Username   = getenv(&quot;SMTP_USER&quot;);      // huwag i-hardcode ang credentials
-    $mail-&gt;Password   = getenv(&quot;SMTP_PASS&quot;);      // Gmail: gumamit ng &quot;App Password&quot;
+    $mail-&gt;Username   = getenv("SMTP_USER");      // don't hardcode credentials
+    $mail-&gt;Password   = getenv("SMTP_PASS");      // Gmail: use an "App Password"
     $mail-&gt;SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail-&gt;Port       = 587;
 
-    $mail-&gt;setFrom(&quot;noreply@example.com&quot;, &quot;My App&quot;);
+    $mail-&gt;setFrom("noreply@example.com", "My App");
     $mail-&gt;addAddress($toEmail, $toName);
     $mail-&gt;isHTML(true);
-    $mail-&gt;Subject = &quot;Password reset&quot;;
-    $mail-&gt;Body    = &quot;&lt;p&gt;Click &lt;a href='$link'&gt;here&lt;/a&gt; to reset.&lt;/p&gt;&quot;;
-    $mail-&gt;AltBody = &quot;Open this link to reset: $link&quot;;
+    $mail-&gt;Subject = "Password reset";
+    $mail-&gt;Body    = "&lt;p&gt;Click &lt;a href='$link'&gt;here&lt;/a&gt; to reset.&lt;/p&gt;";
+    $mail-&gt;AltBody = "Open this link to reset: $link";
     $mail-&gt;send();
 } catch (Exception $e) {
-    error_log(&quot;Mail error: &quot; . $mail-&gt;ErrorInfo);
+    error_log("Mail error: " . $mail-&gt;ErrorInfo);
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <p>For testing without real email: use <em>Mailpit</em> or <em>MailHog</em> (a local fake SMTP server with a web inbox).</p><div class="pager"><a class="pv" href="#composer-package-manager-ng-php"><small>← Previous</small><span>20. Composer: PHP&amp;#x27;s package manager</span></a><a class="nx" href="#laravel-intro-sa-php-framework"><small>Next →</small><span>22. Laravel: intro to a PHP framework</span></a></div></section><section class="lesson" id="laravel-intro-sa-php-framework" data-part="part-real-world"><h2><span class="secno">22.</span>Laravel: intro to a PHP framework</h2><p><strong>Laravel</strong> is a framework with ready-made routing, database access (Eloquent ORM), authentication, validation and templating (Blade).</p>
@@ -1239,7 +1253,7 @@ try {
 cd school-app
 php artisan serve                     # http://127.0.0.1:8000
 php artisan make:model Student -mcr   # model + migration + controller (resource)
-php artisan migrate                   # gawin ang tables mula sa migrations
+php artisan migrate                   # create the tables from the migrations
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Route → Controller → Model → View:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
@@ -1263,7 +1277,7 @@ public function store(Request $request) {
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This code lives inside a Laravel project (see the comment at the top for the file path). Run the project with <code>php artisan serve</code>.</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">resources/views/students/index.blade.php</span><span class="cc-sp"></span></div><pre><code class="language-php">{{-- resources/views/students/index.blade.php --}}
 @foreach ($students as $s)
-    &lt;p&gt;{{ $s-&gt;name }}&lt;/p&gt;         {{-- awtomatikong naka-escape (iwas XSS) --}}
+    &lt;p&gt;{{ $s-&gt;name }}&lt;/p&gt;         {{-- escaped automatically (prevents XSS) --}}
 @endforeach
 {{ $students-&gt;links() }}
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This code lives inside a Laravel project (see the comment at the top for the file path). Run the project with <code>php artisan serve</code>.</div></div></div>
@@ -1274,8 +1288,8 @@ public function store(Request $request) {
 namespace App;
 class Grade {
     public static function remark(float $gpa): string {
-        if ($gpa &lt; 1.0 || $gpa &gt; 5.0) throw new \InvalidArgumentException(&quot;Invalid GPA&quot;);
-        return $gpa &lt;= 3.0 ? &quot;Passed&quot; : &quot;Failed&quot;;
+        if ($gpa &lt; 1.0 || $gpa &gt; 5.0) throw new \InvalidArgumentException("Invalid GPA");
+        return $gpa &lt;= 3.0 ? "Passed" : "Failed";
     }
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is only a setting/definition — put it at the top of your PHP file (e.g. <code>index.php</code>). It shows nothing on its own.</div></div></div>
@@ -1286,10 +1300,10 @@ use App\Grade;
 
 final class GradeTest extends TestCase {
     public function testPassing(): void {
-        $this-&gt;assertSame(&quot;Passed&quot;, Grade::remark(1.5));
+        $this-&gt;assertSame("Passed", Grade::remark(1.5));
     }
     public function testFailing(): void {
-        $this-&gt;assertSame(&quot;Failed&quot;, Grade::remark(5.0));
+        $this-&gt;assertSame("Failed", Grade::remark(5.0));
     }
     public function testInvalid(): void {
         $this-&gt;expectException(\InvalidArgumentException::class);
@@ -1434,7 +1448,11 @@ final class GradeTest extends TestCase {
 <td>errors</td>
 </tr>
 </tbody>
-</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-mga-app-na-puwede-mong-gawin"><small>← Previous</small><span>25. Next steps: apps you can build</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-mga-app-na-puwede-mong-gawin"><small>← Previous</small><span>25. Next steps: apps you can build</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>27. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">27.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span>Forgetting a semicolon</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>PHP Parse error: syntax error, unexpected ...</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Almost every statement ends with <code>;</code>. The error is usually on the line BEFORE the one reported.</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span>Output before <code>header()</code> or <code>session_start()</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>Warning: Cannot modify header information - headers already sent</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Nothing may be output before them (not even a space or blank line before <code>&lt;?php</code>). Put them at the very top.</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>A key that isn&#x27;t in the array</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>Warning: Undefined array key &quot;email&quot;</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>$_POST[&#x27;email&#x27;] ?? &#x27;&#x27;</code> or <code>isset()</code>.</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span>Single quotes around a variable</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The literal text <code>$name</code> is printed</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Variables are only replaced inside double quotes: <code>&quot;Hello $name&quot;</code>.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span>Gluing input into SQL</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>SQL injection</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use PDO prepared statements: <code>$stmt = $pdo-&gt;prepare(&quot;... WHERE id = ?&quot;); $stmt-&gt;execute([$id]);</code>.</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span>Echoing input without escaping</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>XSS</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Always <code>htmlspecialchars($value)</code> before showing it in HTML.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span>Storing a plain password</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Passwords are readable in the database</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>password_hash()</code> when saving, <code>password_verify()</code> when logging in.</div></div></div><div class="mist"><div class="mist-h"><b>8</b><span>Opening a <code>.php</code> file directly</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The browser shows the PHP source</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Run it through a server: <code>php -S localhost:8000</code>, then open <code>http://localhost:8000/file.php</code>.</div></div></div></div><div class="pager"><a class="pv" href="#php-quick-reference"><small>← Previous</small><span>26. PHP quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>28. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">28.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>Server-side</dt><dd>Runs on the server; the browser only receives HTML.</dd></div><div class="gl-row"><dt>Superglobal</dt><dd>Built-in arrays: <code>$_GET</code>, <code>$_POST</code>, <code>$_SESSION</code>, <code>$_FILES</code>, <code>$_SERVER</code>.</dd></div><div class="gl-row"><dt>Associative array</dt><dd>An array with named keys: <code>[&#x27;name&#x27; =&gt; &#x27;Juan&#x27;]</code>.</dd></div><div class="gl-row"><dt>Session</dt><dd>Data the server remembers for one user across pages.</dd></div><div class="gl-row"><dt>Cookie</dt><dd>Small data saved in the browser.</dd></div><div class="gl-row"><dt>PDO</dt><dd>A way to connect to databases, with prepared statements.</dd></div><div class="gl-row"><dt>Prepared statement</dt><dd>A query with <code>?</code> placeholders; safe from SQL injection.</dd></div><div class="gl-row"><dt>include / require</dt><dd>Pulls in another PHP file; <code>require</code> is a fatal error if it&#x27;s missing.</dd></div><div class="gl-row"><dt>Composer</dt><dd>PHP&#x27;s package manager.</dd></div><div class="gl-row"><dt>Namespace</dt><dd>A naming group so classes don&#x27;t clash.</dd></div><div class="gl-row"><dt>MVC</dt><dd>Model (data), View (HTML), Controller (logic) — a way to organize an app.</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>27. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
 <aside class="settings" id="settings" aria-label="Settings">
 <div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
 <div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>
