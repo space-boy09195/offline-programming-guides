@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en" data-pl="en" data-alt="linux.html" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>Linux Guide</title>
+<script>(function(){var s={};try{s=JSON.parse(localStorage.getItem('offlinelearn:settings')||'{}');
+var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){s.theme=old;localStorage.setItem('offlinelearn:settings',JSON.stringify(s));}}catch(e){}
+var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){location.replace(d.dataset.alt+location.hash);}
+var t=s.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+d.dataset.theme=t;d.dataset.fs=s.fs||'m';d.dataset.cs=s.cs||'m';d.dataset.fx=s.fx||'on';d.dataset.out=s.out||'auto';d.dataset.side=s.side||'show';})();</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d1f23;--muted:#5d6470;--line:#e3e1da;--accent:#2d6cdf;--accent-soft:#e6eefc;
+--code-bg:#1e2128;--code-ink:#e6e6e6;--easy:#2e8b57;--intermediate:#c7841f;--hard:#c0392b;--tip:#eaf6ee}
+[data-theme=dark]{--bg:#15171b;--panel:#1d2025;--ink:#e7e7e7;--muted:#9aa1ab;--line:#2c3038;--accent:#6ea0ff;--accent-soft:#22304a;--code-bg:#0f1115;--tip:#1b2a20}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px}
+header h1{font-size:18px;margin:0}header a.home{color:var(--muted);text-decoration:none;font-size:14px}
+.tier{font-size:12px;font-weight:600;color:#fff;padding:2px 10px;border-radius:20px}
+.t-easy{background:var(--easy)}.t-intermediate{background:var(--intermediate)}.t-hard{background:var(--hard)}
+.spacer{flex:1}.tool{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+.layout{display:grid;grid-template-columns:280px 1fr;max-width:1280px;margin:0 auto}
+nav{position:sticky;top:55px;align-self:start;height:calc(100vh - 55px);overflow:auto;padding:14px 10px 40px 16px;border-right:1px solid var(--line)}
+nav .part{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 8px 4px}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--accent-soft)}nav a.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:26px 36px 80px;min-width:0}
+.part-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.part-title:first-child{margin-top:0}
+section.lesson{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 22px;scroll-margin-top:70px}
+section.lesson h2{margin:0 0 10px;font-size:22px}section.lesson h3{margin:22px 0 8px;font-size:17px}
+p code,li code,td code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 6px;border-radius:4px;font-size:.92em}
+pre{position:relative;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow:auto;font:14px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace}
+pre .copy{position:absolute;top:6px;right:6px;background:#ffffff1a;color:#ddd;border:0;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;opacity:.7}
+pre .copy:hover{opacity:1}
+.k{color:#c792ea}.s{color:#c3e88d}.c{color:#7f8a99;font-style:italic}.n{color:#f78c6c}.f{color:#82aaff}.t{color:#f07178}.a{color:#ffcb6b}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--accent-soft)}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--easy);background:var(--tip);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}
+.cheat table td:first-child{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.roadmap ol{margin:6px 0}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:10}
+.filter{width:calc(100% - 8px);margin:2px 4px 6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+nav a.hide,nav .part.hide{display:none}
+#totop{position:fixed;right:18px;bottom:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#totop.on{opacity:1;pointer-events:auto}
+.secno{color:var(--muted);font-weight:500;margin-right:6px}
+.meta-line{color:var(--muted);font-size:14px;margin:-4px 0 16px}
+#menu{display:none}
+@media (max-width:860px){section.lesson table{display:block;overflow-x:auto}#menu{display:inline-block}.home .lbl{display:none}header{gap:8px;padding:8px 12px;z-index:20}header h1{font-size:16px}.layout{grid-template-columns:1fr}nav{display:none;position:fixed;top:48px;left:0;right:0;height:calc(100vh - 48px);overflow:auto;z-index:8;background:var(--panel);border-right:0}nav.open{display:block}main{padding:18px 14px}section.lesson{padding:16px}}
+@media print{header,nav,.copy{display:none}.layout{display:block}}
+
+.runbox{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;margin:-14px 0 16px;padding:12px 14px 10px;background:var(--bg);font-size:14.5px}
+.runbox .how{line-height:1.6}.runbox .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--easy);border-radius:6px;padding:1px 8px;margin-right:4px}
+.runbox code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.out-label{margin:10px 0 4px;font-weight:600;font-size:13.5px}
+pre.out{background:#0b0d10;color:#d7f7d7;margin:0 0 6px;padding:10px 14px;border-radius:8px;font-size:13.5px;white-space:pre;overflow:auto}
+pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d10;color:#ffd866;padding:0 4px;border-radius:4px}
+.muted{color:var(--muted);font-weight:400}.small{font-size:13px}
+iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+/* ===== palette ===== */
+:root{
+ --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
+ --line:rgba(30,50,110,.14);--accent:#0a7cff;--accent2:#b026ff;--accent-soft:rgba(10,124,255,.10);
+ --code-bg:rgba(9,14,30,.92);--tip:rgba(0,200,160,.10);--glow:rgba(10,124,255,.25);
+ --easy:#00b386;--intermediate:#e39400;--hard:#ff3b6b;
+ --bg-grad:radial-gradient(1200px 700px at 10% -10%,rgba(10,124,255,.22),transparent 60%),
+           radial-gradient(900px 600px at 110% 10%,rgba(176,38,255,.18),transparent 60%),
+           radial-gradient(800px 600px at 50% 120%,rgba(0,220,200,.16),transparent 60%),linear-gradient(180deg,#f4f7ff,#e8edf8);
+ --grid:rgba(30,60,140,.06);--shine:rgba(255,255,255,.9);
+}
+[data-theme=dark]{
+ --bg:#05070f;--panel:rgba(18,24,44,.55);--panel-strong:rgba(20,28,52,.78);--ink:#e8f1ff;--muted:#8fa0c3;
+ --line:rgba(120,170,255,.16);--accent:#38e1ff;--accent2:#c15bff;--accent-soft:rgba(56,225,255,.10);
+ --code-bg:rgba(3,6,16,.85);--tip:rgba(0,255,200,.07);--glow:rgba(56,225,255,.35);
+ --easy:#19f5b0;--intermediate:#ffbe3b;--hard:#ff4d7e;
+ --bg-grad:radial-gradient(1100px 700px at 8% -10%,rgba(56,225,255,.16),transparent 60%),
+           radial-gradient(900px 650px at 105% 5%,rgba(193,91,255,.18),transparent 60%),
+           radial-gradient(900px 650px at 50% 115%,rgba(0,255,190,.10),transparent 60%),linear-gradient(180deg,#05070f,#070b18);
+ --grid:rgba(120,170,255,.05);--shine:rgba(255,255,255,.14);
+}
+
+/* ===== background: gradient + tech grid + drifting orbs ===== */
+html{background:var(--bg)}
+body{background:var(--bg-grad);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
+body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:60%;top:55%;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(-45vw,-30vh)}100%{transform:translate(-10vw,-60vh)}}
+
+/* ===== glass surfaces ===== */
+header,section.lesson,.card,.wrap>.how,nav,.runbox{
+ background:var(--panel);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid var(--line)}
+header{background:var(--panel-strong);border-width:0 0 1px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.8}
+header h1{font-weight:700;letter-spacing:.02em}header h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-width:0 1px 0 0}
+section.lesson{position:relative;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);overflow:hidden}
+section.lesson::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.55}
+section.lesson h2{font-size:23px;letter-spacing:.01em}
+.secno{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--accent);text-shadow:0 0 12px var(--glow)}
+.part-title{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.22em;color:var(--accent);border-bottom:1px solid var(--line)}
+.part-title::before{content:"// "}
+
+/* ===== nav ===== */
+nav .part{font-family:ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--accent);opacity:.85}
+nav a{border:1px solid transparent;transition:background .15s,border-color .15s}
+nav a:hover{background:var(--accent-soft);border-color:var(--line)}
+nav a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.filter{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(10px)}
+.filter:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 18px var(--glow)}
+
+/* ===== chips, buttons ===== */
+.tier{border:1px solid currentColor;background:transparent!important;font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 12px currentColor inset,0 0 10px rgba(0,0,0,.0)}
+.t-easy{color:var(--easy)}.t-intermediate{color:var(--intermediate)}.t-hard{color:var(--hard)}
+.tool,#totop{background:var(--panel);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.tool:hover,#totop:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+#prog{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--glow)}
+
+/* ===== code ===== */
+pre{background:var(--code-bg);border:1px solid rgba(120,170,255,.18);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
+pre .copy{background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3)}
+pre .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5)}
+.k{color:#ff79f2}.s{color:#7dffb3}.c{color:#6b7fa8}.n{color:#ffb86b}.f{color:#5fd4ff}.t{color:#ff6b9a}.a{color:#ffd866}
+p code,li code,td code,.runbox code{background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+
+/* ===== run box ===== */
+.runbox{border-radius:0 0 14px 14px;border-top:0;background:var(--panel-strong)}
+.runbox .tag{background:linear-gradient(90deg,var(--easy),var(--accent));color:#001018;box-shadow:0 0 12px var(--glow)}
+pre.out{background:rgba(0,8,6,.88);color:#9dffcf;border:1px solid rgba(25,245,176,.25);font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+pre.out .typed{color:#ffd866;text-shadow:0 0 8px rgba(255,216,102,.5)}
+iframe.preview{border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+
+/* ===== tables, callouts ===== */
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{background:linear-gradient(90deg,var(--accent-soft),transparent);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+tbody tr:hover td{background:var(--accent-soft)}
+blockquote{background:var(--tip);border-left:3px solid var(--easy);border-radius:0 12px 12px 0;box-shadow:inset 0 0 0 1px var(--line)}
+a{color:var(--accent)}
+
+/* ===== index ===== */
+.hero h1{font-size:40px;letter-spacing:-.01em}.hero h1 .grad{background:linear-gradient(90deg,var(--ink) 20%,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .6s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 24px var(--glow)}
+.card:hover::after{left:130%}
+.card h3{letter-spacing:.01em}
+h2.grp{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.wrap>.how{border-radius:18px}
+
+/* ===== typography & rhythm ===== */
+main{padding:30px 40px 90px}
+section.lesson{padding:30px 34px 22px;margin:0 0 30px}
+section.lesson h2{font-size:25px;line-height:1.3;margin:0 0 16px}
+section.lesson>p,section.lesson>ul,section.lesson>ol,section.lesson>blockquote,.example>p,.ex-row p{max-width:78ch}
+section.lesson p{margin:0 0 14px}
+section.lesson ul,section.lesson ol{padding-left:1.3em;margin:0 0 16px}
+section.lesson li{margin:5px 0}
+section.lesson h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:30px 0 12px}
+section.lesson h3::before{content:"";flex:none;width:4px;height:1.05em;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+strong{font-weight:650}
+table{margin:14px 0 20px}
+th,td{padding:9px 12px}
+
+/* ===== code card ===== */
+.codecard{margin:16px 0 22px;border-radius:14px;border:1px solid rgba(120,170,255,.2);overflow:hidden;
+ box-shadow:0 12px 34px rgba(0,0,0,.22);background:var(--panel-strong)}
+.codecard>pre{background:var(--code-bg)}
+.codecard>pre{margin:0;border:0;border-radius:0;box-shadow:none}
+.codecard.plain>pre{border-radius:14px}
+.cc-head{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;background:linear-gradient(90deg,rgba(56,225,255,.10),rgba(193,91,255,.08)),#0a1020;
+ border-bottom:1px solid rgba(120,170,255,.16);font:12px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace}
+.cc-lang{letter-spacing:.12em;text-transform:uppercase;color:#7fe9ff;font-weight:700}
+.cc-lang::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;box-shadow:0 0 8px currentColor;vertical-align:1px}
+.l-python{color:#ffd43b}.l-javascript{color:#f7df1e}.l-php{color:#a8a6ff}.l-java{color:#ff9e5e}.l-c,.l-cpp{color:#6fb6ff}
+.l-html{color:#ff7a59}.l-css{color:#5fa8ff}.l-sql{color:#3ee6c4}.l-bash{color:#9dffcf}.l-xml{color:#ffb86b}
+.cc-file{color:#b9c6e4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:1px 8px;border-radius:6px}
+.cc-sp{flex:1}
+.cc-head .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5);background:rgba(56,225,255,.2)}
+.cc-head .copy{position:static;opacity:1;cursor:pointer;background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3);font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.06em;padding:4px 10px;border-radius:7px}
+.codecard>.runbox{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel-strong)}
+.runbox{padding:14px 16px 12px;font-size:14.5px}
+.runbox .how{line-height:1.7}
+.out-label{margin:14px 0 6px;font-size:12.5px;letter-spacing:.04em}
+pre.out{border-radius:10px;margin:0 0 4px}
+details.outd{margin:12px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft)}
+details.outd>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;list-style:none}
+details.outd>summary::-webkit-details-marker{display:none}
+details.outd>summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--accent);transition:transform .15s}
+details.outd[open]>summary::before{transform:rotate(90deg)}
+details.outd>pre.out,details.outd>.out-label{margin:0 10px 10px}
+details.outd>.out-label{margin-top:4px}
+
+/* ===== browser frame preview ===== */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.bbar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(120,140,180,.18);font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{margin-left:10px;background:var(--panel);border:1px solid var(--line);padding:1px 12px;border-radius:6px}
+.browser iframe.preview{border:0;border-radius:0;box-shadow:none;display:block;height:260px}
+
+/* ===== worked example card ===== */
+.example{margin:26px 0 8px;padding:18px 20px 6px;border:1px solid var(--line);border-radius:16px;
+ background:linear-gradient(135deg,var(--accent-soft),transparent 55%)}
+.ex-kicker{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
+.example h3{margin:4px 0 14px!important;font-size:19px!important}
+.example h3::before{display:none}
+.ex-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline;margin:0 0 10px}
+.ex-row p{margin:0}
+.ex-k{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+
+/* ===== prev / next ===== */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 4px;padding-top:18px;border-top:1px dashed var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.pager a:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+.pager .nx{text-align:right}
+.pager small{font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.pager span{font-size:14.5px;font-weight:600}
+
+/* ===== callouts ===== */
+blockquote{padding:12px 16px 12px 44px;position:relative;margin:16px 0 18px}
+blockquote::before{content:"i";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+ font:700 12px ui-monospace,Consolas,monospace;color:#001a12;background:var(--easy);box-shadow:0 0 10px var(--easy)}
+
+@media (max-width:860px){main{padding:16px 12px 70px}section.lesson{padding:20px 16px 14px}section.lesson h2{font-size:21px}
+ .ex-row{grid-template-columns:1fr;gap:2px}.example{padding:14px 14px 4px}.pager{grid-template-columns:1fr}.pager .nx{text-align:left}
+ .cc-file{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ===== top nav ===== */
+:root{--hh:104px}
+header{flex-wrap:wrap;row-gap:0;padding-bottom:0;max-width:100vw;box-sizing:border-box}
+header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav{flex-basis:100%;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px 0 9px;margin-top:8px;border-top:1px solid var(--line)}
+.tn-row{min-width:0;max-width:100%;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:30px}
+.tn-row::-webkit-scrollbar{display:none}
+.tn-guide{flex:none;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1px solid var(--line);
+ background:var(--panel);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;position:relative;transition:border-color .15s,box-shadow .15s}
+.tn-guide .ic{font-size:14px}
+.tn-guide::after{content:"";width:6px;height:6px;border-radius:50%;margin-left:2px;background:currentColor;opacity:.9}
+.t-dot-easy::after{background:var(--easy);box-shadow:0 0 6px var(--easy)}.t-dot-intermediate::after{background:var(--intermediate);box-shadow:0 0 6px var(--intermediate)}.t-dot-hard::after{background:var(--hard);box-shadow:0 0 6px var(--hard)}
+.tn-guide:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow)}
+.tn-guide.cur{border-color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent);color:var(--accent);box-shadow:0 0 14px var(--glow) inset}
+.tn-label{flex:none;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.tn-chip{flex:none;padding:3px 11px;border-radius:8px;font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--muted);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.tn-chip:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+.tn-chip.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 10px var(--glow)}
+nav{top:var(--hh)!important;height:calc(100vh - var(--hh))!important}
+section.lesson,.part-title{scroll-margin-top:calc(var(--hh) + 14px)}
+header.idx{position:sticky;top:0;z-index:20}
+header.idx h1{font-size:18px;margin:0}
+
+/* ===== roadmap ===== */
+.rm-part{margin:22px 0 6px}
+.rm-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.rm-title{font-weight:700;font-size:16px}
+.rm-title::before{content:"";display:inline-block;width:4px;height:.95em;margin-right:9px;vertical-align:-1px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.rm-count{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted);letter-spacing:.06em}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.rm-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+ color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35;transition:border-color .15s,box-shadow .15s,transform .15s}
+.rm-item b{flex:none;font:700 13px ui-monospace,Consolas,monospace;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.rm-item:hover{border-color:var(--accent);box-shadow:0 0 14px var(--glow);transform:translateY(-1px)}
+.rm-cheat{display:flex;align-items:center;gap:10px;margin:22px 0 6px;padding:12px 14px;border:1px dashed var(--accent);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--accent-soft)}
+.rm-cheat span{font-size:18px;color:var(--accent)}
+.rm-cheat:hover{box-shadow:0 0 14px var(--glow)}
+.roadmap ol{display:none}
+
+@media (max-width:860px){.topnav{margin-top:6px;padding:6px 0 7px}.tn-label{display:none}nav{top:var(--hh)!important}}
+
+@media (prefers-reduced-motion:reduce){body::after{animation:none}.card,.card::after{transition:none}}
+@media (max-width:860px){nav{background:var(--panel-strong);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}}
+@media print{body{background:#fff}body::before,body::after{display:none}section.lesson,header{backdrop-filter:none;background:#fff}}
+
+/* ================= header bar ================= */
+:root{--menu-bg:rgba(250,252,255,.97)}[data-theme=dark]{--menu-bg:rgba(10,15,32,.96)}
+header.bar{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:8px 14px;position:sticky;top:0;z-index:30}
+header.bar .topnav{display:none}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:15px;padding:5px 8px;border-radius:10px}
+.brand span{font-size:18px}.brand b{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand:hover{background:var(--accent-soft)}
+.gs-wrap{position:relative;flex:none}
+.gs{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+ font:600 14.5px/1 inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.gs:hover,.gs[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.gs .ic{font-size:17px}.gs .tier{font-size:10.5px;padding:1px 7px}.gs .caret{color:var(--muted);font-size:12px}
+.gmenu{position:absolute;top:calc(100% + 8px);left:0;width:min(560px,92vw);max-height:min(72vh,660px);overflow:auto;display:none;z-index:40;
+ padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--menu-bg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gmenu.open{display:block}
+.gm-grp+.gm-grp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gm-h{display:flex;align-items:center;gap:10px;margin:2px 4px 8px;font-size:12.5px;color:var(--muted)}
+.gm-grp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gm-h{grid-column:1/-1}
+.gm-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;border:1px solid transparent;color:var(--ink);text-decoration:none}
+.gm-item .ic{font-size:20px;line-height:1.2}
+.gm-t{display:flex;flex-direction:column;gap:2px;min-width:0}.gm-t b{font-size:14.5px}.gm-t small{font-size:12px;color:var(--muted);line-height:1.35}
+.gm-item:hover{border-color:var(--line);background:var(--accent-soft)}
+.gm-item.cur{border-color:var(--accent);background:var(--accent-soft)}
+.tn-parts{flex:1;min-width:0;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);padding-left:8px}
+.tn-parts::-webkit-scrollbar{display:none}
+.sbtn{flex:none;display:flex;align-items:center;gap:2px;font-size:15px;padding:6px 11px;border-radius:10px}
+.sbtn-l{font-size:13.5px;font-weight:600}
+header.bar #menu{display:none;flex:none}
+html[data-side=hide] header.bar #menu{display:inline-block}
+
+/* ================= settings panel ================= */
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(2,6,18,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.settings{position:fixed;top:10px;right:10px;bottom:10px;width:min(360px,calc(100vw - 20px));z-index:50;overflow:auto;
+ padding:16px 18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--menu-bg);
+ backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 30px 80px rgba(0,0,0,.45);
+ transform:translateX(calc(100% + 30px));transition:transform .25s ease;visibility:hidden}
+.settings.open{transform:none;visibility:visible}
+.set-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}
+.set-row{padding:12px 0 6px;border-top:1px solid var(--line)}
+.set-head+.set-row{border-top:0}
+.set-l{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.seg button{flex:1;padding:7px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 13px inherit;cursor:pointer}
+.seg button:hover{background:var(--accent-soft)}
+.seg button.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 14px var(--glow)}
+.set-note{font-size:12.5px;color:var(--muted);margin:6px 2px 2px;line-height:1.45}
+.set-reset{margin-top:16px;width:100%;padding:9px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;font:600 13px inherit}
+.set-reset:hover{border-color:var(--accent)}
+
+/* ================= sidebar ================= */
+.layout>nav{padding:14px 12px 40px 14px}
+.side-card{display:flex;align-items:center;gap:10px;padding:10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px}
+.side-card .ic{font-size:24px}.side-card b{display:block;font-size:15px}.side-card small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:2px}
+.side-card .tier{font-size:10px;padding:0 6px}
+.side-x{margin-left:auto;padding:3px 9px;font-size:14px}
+.side-prog{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted)}
+.side-prog .bar{flex:1;height:5px;border-radius:4px;background:var(--line);overflow:hidden}
+.side-prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--easy),var(--accent));box-shadow:0 0 8px var(--glow);transition:width .3s}
+.side-prog button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;padding:0 2px}
+.side-prog button:hover{color:var(--accent)}
+.layout>nav .filter{width:100%;margin:0 0 8px}
+details.grp{margin:4px 0;border-radius:12px}
+details.grp>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 8px;border-radius:10px;
+ font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"▸";transition:transform .15s;color:var(--muted)}
+details.grp[open]>summary::before{transform:rotate(90deg)}
+details.grp>summary em{margin-left:auto;font-style:normal;color:var(--muted);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;letter-spacing:0}
+details.grp>summary:hover{background:var(--accent-soft)}
+.layout>nav details.grp a{display:flex;align-items:flex-start;gap:9px;padding:6px 8px 6px 10px;margin:1px 0;border-radius:9px;font-size:13.8px;line-height:1.35;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.layout>nav details.grp a b{flex:none;font:600 11px/1.6 ui-monospace,Consolas,monospace;color:var(--muted);min-width:20px}
+.layout>nav details.grp a span{flex:1}
+.layout>nav details.grp a .ck{flex:none;font-style:normal;font-size:11px;color:transparent;line-height:1.6}
+.layout>nav details.grp a.seen .ck{color:var(--easy)}
+.layout>nav details.grp a.seen b{color:var(--easy)}
+.layout>nav details.grp a:hover{background:var(--accent-soft)}
+.layout>nav details.grp a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.layout>nav details.grp a.cur b{color:var(--accent)}
+.layout>nav .hide{display:none!important}
+html[data-side=hide] .layout{grid-template-columns:1fr;max-width:1100px}
+html[data-side=hide] .layout>nav{display:none}
+
+/* ================= settings effects ================= */
+html[data-fs=s] main{zoom:.92}html[data-fs=l] main{zoom:1.1}html[data-fs=xl] main{zoom:1.22}
+html[data-cs=s] pre{font-size:12.5px}html[data-cs=m] pre{font-size:14px}html[data-cs=l] pre{font-size:16px}
+html[data-fx=off] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+html[data-fx=off] body::after,html[data-fx=off] body::before{display:none}
+html[data-fx=off][data-theme=dark]{--panel:#11172a;--panel-strong:#141b31}
+html[data-fx=off][data-theme=light]{--panel:#ffffff;--panel-strong:#ffffff}
+html[data-fx=off] .card::after{display:none}
+
+/* ================= index ================= */
+.wrap{max-width:1100px;margin:0 auto;padding:36px 20px 60px}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:760px}
+h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px}
+.card{display:block;padding:18px;color:var(--ink);text-decoration:none}
+.card .ic{font-size:28px}.card h3{margin:6px 0 4px;font-size:19px}
+.card p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.5}.meta{font-size:13px;color:var(--muted)}
+.wrap>.how{padding:18px 22px;margin-top:34px}.wrap>.how h3{margin:14px 0 8px}.wrap>.how li{margin:5px 0}
+
+/* ================= mobile ================= */
+@media (max-width:860px){
+ header.bar{flex-wrap:wrap;gap:8px;padding:8px 10px}
+ header.bar #menu{display:inline-block}
+ .brand b,.sbtn-l{display:none}
+ .gs{max-width:56vw}.gs-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .gs-wrap{flex:1;min-width:0}.gs{width:100%}
+ .tn-parts{flex-basis:100%;order:5;padding-left:0}
+ .gmenu{position:fixed;left:8px;right:8px;width:auto;top:calc(var(--hh) + 4px)}
+ .gm-grp{grid-template-columns:1fr}
+ html[data-side=hide] .layout>nav.open{display:block}
+}
+</style></head>
+<body data-lang="bash" data-page="linux"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
+<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🐧</span><span class="gs-name">Linux</span><span class="tier t-intermediate">Intermediate</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item cur" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
+<div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
+<div class="side-card"><span class="ic">🐧</span><div><b>Linux</b><small><span class="tier t-intermediate">Intermediate</span> 28 sections</small></div>
+<button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
+<div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
+<input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-saan-magpa-practice"><b>01</b><span>Setup: where to practice</span><i class="ck">✓</i></a><a href="#paano-mag-isip-sa-terminal-at-paano-maghanap-ng-sa"><b>02</b><span>How to think in the terminal (and how to find answers offline)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#navigation-at-ang-file-system"><b>03</b><span>Navigation and the file system</span><i class="ck">✓</i></a><a href="#paggawa-pagkopya-paglipat-pagbura"><b>04</b><span>Creating, copying, moving, deleting</span><i class="ck">✓</i></a><a href="#pagbasa-ng-files"><b>05</b><span>Reading files</span><i class="ck">✓</i></a><a href="#permissions-basics"><b>06</b><span>Permissions basics</span><i class="ck">✓</i></a><a href="#sudo-at-package-management"><b>07</b><span>sudo and package management</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>6</em></summary><a href="#redirection-at-pipes"><b>08</b><span>Redirection and pipes</span><i class="ck">✓</i></a><a href="#text-processing-grep-cut-sort-uniq-sed-awk"><b>09</b><span>Text processing: grep, cut, sort, uniq, sed, awk</span><i class="ck">✓</i></a><a href="#paghahanap-ng-files"><b>10</b><span>Finding files</span><i class="ck">✓</i></a><a href="#processes-at-jobs"><b>11</b><span>Processes and jobs</span><i class="ck">✓</i></a><a href="#users-groups-at-ownership"><b>12</b><span>Users, groups and ownership</span><i class="ck">✓</i></a><a href="#archives-compression-at-environment"><b>13</b><span>Archives, compression and environment</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>6</em></summary><a href="#bash-scripting-basics"><b>14</b><span>Bash scripting: basics</span><i class="ck">✓</i></a><a href="#bash-scripting-loops-functions-arrays"><b>15</b><span>Bash scripting: loops, functions, arrays</span><i class="ck">✓</i></a><a href="#networking"><b>16</b><span>Networking</span><i class="ck">✓</i></a><a href="#services-scheduling-at-logs"><b>17</b><span>Services, scheduling and logs</span><i class="ck">✓</i></a><a href="#disks-at-storage"><b>18</b><span>Disks and storage</span><i class="ck">✓</i></a><a href="#security-hardening-basics"><b>19</b><span>Security hardening basics</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>7</em></summary><a href="#web-server-nginx-at-pag-host-ng-site"><b>20</b><span>Web server: Nginx and hosting a site</span><i class="ck">✓</i></a><a href="#paggawa-ng-sariling-systemd-service"><b>21</b><span>Creating your own systemd service</span><i class="ck">✓</i></a><a href="#docker-containers"><b>22</b><span>Docker: containers</span><i class="ck">✓</i></a><a href="#shell-scripting-advanced-na-techniques"><b>23</b><span>Shell scripting: advanced techniques</span><i class="ck">✓</i></a><a href="#performance-at-troubleshooting"><b>24</b><span>Performance and troubleshooting</span><i class="ck">✓</i></a><a href="#mga-karagdagang-security-tools"><b>25</b><span>More security tools</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>26</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#linux-quick-reference"><b>27</b><span>Linux quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-saan-magpa-practice" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: where to practice</h2><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Who it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WSL2</strong> (Windows Subsystem for Linux)</td>
+<td>Windows users — in PowerShell (admin): <code>wsl --install</code>, then restart. Ubuntu is the default.</td>
+</tr>
+<tr>
+<td><strong>VirtualBox + Ubuntu ISO</strong></td>
+<td>You want a full Linux desktop without touching Windows. Safe for experimenting.</td>
+</tr>
+<tr>
+<td><strong>Dual boot / Live USB</strong></td>
+<td>More advanced; uses Rufus/Ventoy.</td>
+</tr>
+</tbody>
+</table>
+<p>Download the installers while you have internet; after that, every lesson here works offline.</p>
+<blockquote>
+<p><strong>Safety rule:</strong> practice in a VM or WSL. Commands like <code>rm -rf</code> and <code>sudo</code> have no "undo".</p>
+</blockquote>
+<p><strong>How to read the prompt:</strong></p>
+<div class="codecard plain"><pre><code class="language-text">juan@laptop:~/projects$
+ |     |     |        └─ $ = normal user, # = root
+ |     |     └─ current directory (~ = home)
+ |     └─ hostname
+ └─ username
+</code></pre></div><div class="pager"><span></span><a class="nx" href="#paano-mag-isip-sa-terminal-at-paano-maghanap-ng-sa"><small>Next →</small><span>2. How to think in the terminal (and how to find answers offline)</span></a></div></section><section class="lesson" id="paano-mag-isip-sa-terminal-at-paano-maghanap-ng-sa" data-part="part-start-here"><h2><span class="secno">2.</span>How to think in the terminal (and how to find answers offline)</h2><p>Linux is <strong>small tools combined together</strong>. The question is always: <em>"Which small command does one step, and how do I chain them?"</em></p>
+<p><strong>Workflow when you want to do something:</strong></p>
+<ol>
+<li>Break the task down: e.g. "How many failed logins were there today?" → <em>read the log</em> → <em>filter "Failed"</em> → <em>count</em>.</li>
+<li>Find a tool for each step: <code>cat</code> → <code>grep</code> → <code>wc -l</code>.</li>
+<li>Chain them with a pipe <code>|</code>: <code>grep "Failed" /var/log/auth.log | wc -l</code>.</li>
+<li>Try it on small/safe data first. When deleting, <strong>run <code>ls</code> with the same pattern first</strong>.</li>
+</ol>
+<p><strong>Built-in documentation (offline!):</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">man ls          # buong manual (q para lumabas, /word para maghanap)
+ls --help       # maikling help
+whatis grep     # isang linyang description
+apropos copy    # hanapin ang command ayon sa keyword
+type cd         # builtin ba o program?
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Habits to build:</strong></p>
+<ul>
+<li><code>Tab</code> — auto-complete (press twice to see the options).</li>
+<li><code>↑</code> — previous command. <code>Ctrl+R</code> — search the history.</li>
+<li><code>Ctrl+C</code> — stop what's running. <code>Ctrl+L</code> / <code>clear</code> — clear the screen.</li>
+<li>Read the error. <code>Permission denied</code> = missing permission; <code>No such file or directory</code> = wrong path.</li>
+</ul><div class="pager"><a class="pv" href="#setup-saan-magpa-practice"><small>← Previous</small><span>1. Setup: where to practice</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#navigation-at-ang-file-system"><b>03</b><span>Navigation and the file system</span></a><a class="rm-item" href="#paggawa-pagkopya-paglipat-pagbura"><b>04</b><span>Creating, copying, moving, deleting</span></a><a class="rm-item" href="#pagbasa-ng-files"><b>05</b><span>Reading files</span></a><a class="rm-item" href="#permissions-basics"><b>06</b><span>Permissions basics</span></a><a class="rm-item" href="#sudo-at-package-management"><b>07</b><span>sudo and package management</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#redirection-at-pipes"><b>08</b><span>Redirection and pipes</span></a><a class="rm-item" href="#text-processing-grep-cut-sort-uniq-sed-awk"><b>09</b><span>Text processing: grep, cut, sort, uniq, sed, awk</span></a><a class="rm-item" href="#paghahanap-ng-files"><b>10</b><span>Finding files</span></a><a class="rm-item" href="#processes-at-jobs"><b>11</b><span>Processes and jobs</span></a><a class="rm-item" href="#users-groups-at-ownership"><b>12</b><span>Users, groups and ownership</span></a><a class="rm-item" href="#archives-compression-at-environment"><b>13</b><span>Archives, compression and environment</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#bash-scripting-basics"><b>14</b><span>Bash scripting: basics</span></a><a class="rm-item" href="#bash-scripting-loops-functions-arrays"><b>15</b><span>Bash scripting: loops, functions, arrays</span></a><a class="rm-item" href="#networking"><b>16</b><span>Networking</span></a><a class="rm-item" href="#services-scheduling-at-logs"><b>17</b><span>Services, scheduling and logs</span></a><a class="rm-item" href="#disks-at-storage"><b>18</b><span>Disks and storage</span></a><a class="rm-item" href="#security-hardening-basics"><b>19</b><span>Security hardening basics</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">7 sections</span></div><div class="rm-grid"><a class="rm-item" href="#web-server-nginx-at-pag-host-ng-site"><b>20</b><span>Web server: Nginx and hosting a site</span></a><a class="rm-item" href="#paggawa-ng-sariling-systemd-service"><b>21</b><span>Creating your own systemd service</span></a><a class="rm-item" href="#docker-containers"><b>22</b><span>Docker: containers</span></a><a class="rm-item" href="#shell-scripting-advanced-na-techniques"><b>23</b><span>Shell scripting: advanced techniques</span></a><a class="rm-item" href="#performance-at-troubleshooting"><b>24</b><span>Performance and troubleshooting</span></a><a class="rm-item" href="#mga-karagdagang-security-tools"><b>25</b><span>More security tools</span></a><a class="rm-item" href="#susunod-na-hakbang-project-ideas"><b>26</b><span>Next steps: project ideas</span></a></div></div><a class="rm-cheat" href="#linux-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-mag-isip-sa-terminal-at-paano-maghanap-ng-sa"><small>← Previous</small><span>2. How to think in the terminal (and how to find answers offline)</span></a><a class="nx" href="#navigation-at-ang-file-system"><small>Next →</small><span>3. Navigation and the file system</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="navigation-at-ang-file-system" data-part="part-easy"><h2><span class="secno">3.</span>Navigation and the file system</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">pwd                 # nasaan ako? (print working directory)
+ls                  # list files
+ls -l               # long format (permissions, size, date)
+ls -la              # kasama ang hidden files (nagsisimula sa .)
+ls -lh /var/log     # human-readable sizes
+cd Documents        # pumasok sa folder
+cd ..               # umakyat ng isa
+cd ~                # home directory (o &quot;cd&quot; lang)
+cd -                # bumalik sa dating directory
+cd /etc             # absolute path (mula sa root /)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Absolute vs relative path:</strong> <code>/home/juan/notes.txt</code> (from <code>/</code>) vs <code>notes.txt</code> or <code>../notes.txt</code> (from the current folder).</p>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>the root of everything</td>
+</tr>
+<tr>
+<td><code>/home/&lt;user&gt;</code></td>
+<td>your files</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>configuration files</td>
+</tr>
+<tr>
+<td><code>/var/log</code></td>
+<td>logs</td>
+</tr>
+<tr>
+<td><code>/bin</code>, <code>/usr/bin</code></td>
+<td>programs</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>temporary files</td>
+</tr>
+<tr>
+<td><code>/root</code></td>
+<td>root's (the admin's) home</td>
+</tr>
+<tr>
+<td><code>/dev</code>, <code>/proc</code></td>
+<td>devices and running processes (special)</td>
+</tr>
+</tbody>
+</table><div class="example"><div class="ex-kicker">Example program</div><h3>Explore</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Go to <code>/etc</code>, list all files with details and human-readable sizes, then go back home with the shortest command.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">cd /etc
+ls -lh
+cd
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#paggawa-pagkopya-paglipat-pagbura"><small>Next →</small><span>4. Creating, copying, moving, deleting</span></a></div></section><section class="lesson" id="paggawa-pagkopya-paglipat-pagbura" data-part="part-easy"><h2><span class="secno">4.</span>Creating, copying, moving, deleting</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">mkdir practice                 # gumawa ng folder
+mkdir -p a/b/c                 # gumawa pati ng parents
+touch notes.txt                # gumawa ng empty file (o i-update ang timestamp)
+cp notes.txt backup.txt        # copy
+cp -r folder1 folder2          # copy ng folder (recursive)
+mv backup.txt old.txt          # rename
+mv old.txt practice/           # ilipat
+rm old.txt                     # burahin ang file (WALANG recycle bin!)
+rm -r practice                 # burahin ang folder at laman
+rm -i *.txt                    # magtatanong bago burahin ang bawat isa
+rmdir emptyfolder              # burahin ang empty folder lang
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Wildcards (globbing):</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ls *.txt          # lahat ng .txt
+ls file?.log      # file1.log, fileA.log (isang character)
+ls img[0-9].png   # img0.png hanggang img9.png
+cp *.{jpg,png} pics/
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<blockquote>
+<p><strong>Before using <code>rm</code> with a wildcard, run <code>ls</code> with the same pattern</strong> to see what will be deleted.</p>
+</blockquote><div class="example"><div class="ex-kicker">Example program</div><h3>Project folders</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>In one command, create <code>school/math101</code>, <code>school/prog1</code>, and <code>school/notes</code>. Then create <code>todo.txt</code> inside <code>school/notes</code>, copy it into <code>math101</code>, and rename the copy to <code>tasks.txt</code>.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>mkdir -p</code> and brace expansion <code>{a,b,c}</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">mkdir -p school/{math101,prog1,notes}
+touch school/notes/todo.txt
+cp school/notes/todo.txt school/math101/tasks.txt
+ls -R school
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#navigation-at-ang-file-system"><small>← Previous</small><span>3. Navigation and the file system</span></a><a class="nx" href="#pagbasa-ng-files"><small>Next →</small><span>5. Reading files</span></a></div></section><section class="lesson" id="pagbasa-ng-files" data-part="part-easy"><h2><span class="secno">5.</span>Reading files</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">cat file.txt            # i-print ang buong file
+less bigfile.log        # page by page (Space=next, b=back, /word=search, q=quit)
+head -n 20 file.txt     # unang 20 lines
+tail -n 20 file.txt     # huling 20 lines
+tail -f app.log         # live na pagsunod sa file (Ctrl+C para tumigil)
+wc -l file.txt          # bilang ng lines (-w words, -c bytes)
+file mystery            # anong type ng file ito?
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Text editors in the terminal:</strong></p>
+<ul>
+<li><code>nano file.txt</code> — the easiest. <code>Ctrl+O</code> save, <code>Ctrl+X</code> exit.</li>
+<li><code>vim file.txt</code> — powerful but has a learning curve: <code>i</code> to type, <code>Esc</code> to stop, <code>:wq</code> save and exit, <code>:q!</code> exit without saving. (Practice: <code>vimtutor</code>)</li>
+</ul><div class="example"><div class="ex-kicker">Example program</div><h3>Log peek</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Show the last 5 lines of <code>/etc/passwd</code> and count how many lines it has in total.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">tail -n 5 /etc/passwd
+wc -l /etc/passwd
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#paggawa-pagkopya-paglipat-pagbura"><small>← Previous</small><span>4. Creating, copying, moving, deleting</span></a><a class="nx" href="#permissions-basics"><small>Next →</small><span>6. Permissions basics</span></a></div></section><section class="lesson" id="permissions-basics" data-part="part-easy"><h2><span class="secno">6.</span>Permissions basics</h2><div class="codecard plain"><pre><code class="language-text">-rwxr-xr--  1 juan staff  1024 Dec 1 10:00 script.sh
+│└┬┘└┬┘└┬┘     │    │
+│ │  │  │      │    └─ group
+│ │  │  │      └─ owner
+│ │  │  └─ others: r-- (read lang)
+│ │  └─ group:  r-x (read + execute)
+│ └─ owner:     rwx (read + write + execute)
+└─ type: - file, d directory, l link
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>File</th>
+<th>Directory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r (4)</td>
+<td>read</td>
+<td>list the contents</td>
+</tr>
+<tr>
+<td>w (2)</td>
+<td>modify</td>
+<td>create/delete inside</td>
+</tr>
+<tr>
+<td>x (1)</td>
+<td>run</td>
+<td>enter (<code>cd</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">chmod +x script.sh          # gawing executable
+chmod u+w,g-w,o-r file      # u=user g=group o=others a=all
+chmod 755 script.sh         # rwx r-x r-x   (7=4+2+1, 5=4+1)
+chmod 644 notes.txt         # rw- r-- r--
+chmod 600 secret.key        # rw- --- ---   (owner lang)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Numeric permissions</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>What is the numeric value of <code>rw-r-----</code>? Set it on <code>grades.txt</code>.</p></div></div><p>rw- = 4+2 = 6, r-- = 4, --- = 0 → <strong>640</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">chmod 640 grades.txt
+ls -l grades.txt
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#pagbasa-ng-files"><small>← Previous</small><span>5. Reading files</span></a><a class="nx" href="#sudo-at-package-management"><small>Next →</small><span>7. sudo and package management</span></a></div></section><section class="lesson" id="sudo-at-package-management" data-part="part-easy"><h2><span class="secno">7.</span>sudo and package management</h2><p><strong>root</strong> is the admin account. <code>sudo</code> runs a single command as root.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">whoami
+sudo apt update             # i-refresh ang listahan ng packages (Debian/Ubuntu)
+sudo apt upgrade            # i-update lahat
+sudo apt install htop tree  # mag-install
+sudo apt remove htop
+apt search nmap
+apt show git
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<table>
+<thead>
+<tr>
+<th>Distro</th>
+<th>Package manager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ubuntu / Debian / Mint</td>
+<td><code>apt</code></td>
+</tr>
+<tr>
+<td>Fedora / RHEL / Rocky</td>
+<td><code>dnf</code></td>
+</tr>
+<tr>
+<td>Arch</td>
+<td><code>pacman -S</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Offline tip:</strong> download the <code>.deb</code> while you have internet and install it with <code>sudo apt install ./package.deb</code>.</p>
+<blockquote>
+<p>Don't use <code>sudo</code> unless you need it. If you get "Permission denied", ask first: <em>should I really have access to this?</em></p>
+</blockquote><div class="pager"><a class="pv" href="#permissions-basics"><small>← Previous</small><span>6. Permissions basics</span></a><a class="nx" href="#redirection-at-pipes"><small>Next →</small><span>8. Redirection and pipes</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="redirection-at-pipes" data-part="part-intermediate"><h2><span class="secno">8.</span>Redirection and pipes</h2><p>Every command has 3 streams: <strong>stdin (0)</strong>, <strong>stdout (1)</strong>, <strong>stderr (2)</strong>.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ls &gt; files.txt              # stdout papunta sa file (overwrite)
+ls &gt;&gt; files.txt             # append
+ls /nope 2&gt; errors.txt      # stderr lang
+cmd &gt; out.txt 2&gt;&amp;1          # parehong stdout at stderr
+cmd &amp;&gt; all.txt              # pareho (bash shortcut)
+cmd &gt; /dev/null             # itapon ang output
+sort &lt; names.txt            # stdin mula sa file
+
+ls -l /etc | wc -l                  # pipe: output ng isa -&gt; input ng susunod
+cat /etc/passwd | cut -d: -f1 | sort
+echo &quot;hello&quot; | tee copy.txt         # ipakita AT i-save
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Combining commands:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">mkdir x &amp;&amp; cd x        # tatakbo lang ang pangalawa kung nag-succeed ang una
+cd x || echo &quot;failed&quot;  # tatakbo lang kung nag-fail
+cmd1 ; cmd2            # sunod-sunod kahit ano ang mangyari
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Top 5 biggest</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>List the 5 biggest files in <code>/var/log</code> (human-readable).</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>ls -lS</code> sorts by size. Or <code>du -ah | sort -rh</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ls -lhS /var/log | head -n 6
+# o mas tumpak (kasama ang subfolders):
+sudo du -ah /var/log 2&gt;/dev/null | sort -rh | head -n 5
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#sudo-at-package-management"><small>← Previous</small><span>7. sudo and package management</span></a><a class="nx" href="#text-processing-grep-cut-sort-uniq-sed-awk"><small>Next →</small><span>9. Text processing: grep, cut, sort, uniq, sed, awk</span></a></div></section><section class="lesson" id="text-processing-grep-cut-sort-uniq-sed-awk" data-part="part-intermediate"><h2><span class="secno">9.</span>Text processing: grep, cut, sort, uniq, sed, awk</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">grep &quot;error&quot; app.log            # lines na may &quot;error&quot;
+grep -i &quot;error&quot; app.log         # case-insensitive
+grep -n -r &quot;TODO&quot; ./src         # recursive, may line numbers
+grep -v &quot;^#&quot; config.conf        # lines na HINDI nagsisimula sa #
+grep -c &quot;Failed&quot; auth.log       # bilang lang
+grep -E &quot;[0-9]{3}-[0-9]{4}&quot; f   # extended regex
+
+cut -d, -f1,3 data.csv          # columns 1 at 3, comma-delimited
+sort names.txt                  # alphabetical; -n numeric, -r reverse, -k2 by column 2
+sort -u names.txt               # sort + unique
+uniq -c                         # bilangin ang magkakasunod na duplicate (i-sort muna!)
+tr 'a-z' 'A-Z' &lt; f.txt          # translate characters
+
+sed 's/old/new/g' file.txt      # palitan (ipinapakita lang)
+sed -i 's/old/new/g' file.txt   # palitan mismo sa file
+sed -n '10,20p' file.txt        # lines 10-20
+
+awk '{print $1, $3}' file       # columns 1 at 3 (space-delimited)
+awk -F, '$3 &gt; 80 {print $1}' grades.csv     # condition
+awk -F, '{sum += $3} END {print sum/NR}' grades.csv   # average
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Classic pattern — frequency count:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Grades CSV</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Given <code>grades.csv</code> in the format <code>name,course,grade</code>: (1) list the names of those with a grade ≥ 90, (2) the average grade, (3) how many students per course.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">awk -F, '$3 &gt;= 90 {print $1}' grades.csv
+awk -F, '{s += $3} END {print s / NR}' grades.csv
+cut -d, -f2 grades.csv | sort | uniq -c
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Users with bash</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>From <code>/etc/passwd</code>, list the usernames whose shell is <code>/bin/bash</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">grep &quot;/bin/bash$&quot; /etc/passwd | cut -d: -f1
+# o
+awk -F: '$7 == &quot;/bin/bash&quot; {print $1}' /etc/passwd
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#redirection-at-pipes"><small>← Previous</small><span>8. Redirection and pipes</span></a><a class="nx" href="#paghahanap-ng-files"><small>Next →</small><span>10. Finding files</span></a></div></section><section class="lesson" id="paghahanap-ng-files" data-part="part-intermediate"><h2><span class="secno">10.</span>Finding files</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">find . -name &quot;*.txt&quot;                    # sa current folder pababa
+find /home -iname &quot;report*&quot;             # case-insensitive
+find . -type d -name &quot;node_modules&quot;     # directories lang
+find . -size +100M                      # mas malaki sa 100MB
+find . -mtime -7                        # binago sa huling 7 araw
+find . -name &quot;*.tmp&quot; -delete            # hanapin at burahin (ingat!)
+find . -name &quot;*.sh&quot; -exec chmod +x {} \;   # gawin ang command sa bawat isa
+
+which python3                           # nasaan ang program
+locate nginx.conf                       # mabilis (gumagamit ng database; sudo updatedb)
+du -sh *                                # size ng bawat item dito
+df -h                                   # free space ng bawat disk
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Cleanup finder</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Find all <code>.log</code> files in your home that are larger than 10MB and older than 30 days. List them first (don't delete).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">find ~ -name &quot;*.log&quot; -size +10M -mtime +30 -exec ls -lh {} \;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#text-processing-grep-cut-sort-uniq-sed-awk"><small>← Previous</small><span>9. Text processing: grep, cut, sort, uniq, sed, awk</span></a><a class="nx" href="#processes-at-jobs"><small>Next →</small><span>11. Processes and jobs</span></a></div></section><section class="lesson" id="processes-at-jobs" data-part="part-intermediate"><h2><span class="secno">11.</span>Processes and jobs</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ps aux                      # lahat ng running processes
+ps aux | grep firefox
+top                         # live view (q para lumabas); mas maganda: htop
+pgrep -l ssh                # hanapin ang PID ayon sa pangalan
+kill 1234                   # magalang na pakiusap na tumigil (SIGTERM)
+kill -9 1234                # pilitin (SIGKILL) — last resort
+pkill firefox
+killall python3
+
+sleep 100 &amp;                 # patakbuhin sa background
+jobs                        # background jobs ng shell na ito
+fg %1                       # ibalik sa foreground
+# Ctrl+Z = i-pause ang foreground job, tapos `bg` para ituloy sa background
+nohup ./long_task.sh &amp;      # tuloy kahit i-close ang terminal
+
+free -h                     # memory usage
+uptime                      # gaano katagal nang bukas, load average
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Memory hog</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>List the top 5 processes by memory usage.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ps aux --sort=-%mem | head -n 6
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#paghahanap-ng-files"><small>← Previous</small><span>10. Finding files</span></a><a class="nx" href="#users-groups-at-ownership"><small>Next →</small><span>12. Users, groups and ownership</span></a></div></section><section class="lesson" id="users-groups-at-ownership" data-part="part-intermediate"><h2><span class="secno">12.</span>Users, groups and ownership</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">id                          # user ID, groups mo
+whoami; groups
+sudo adduser juan           # gumawa ng user (interactive)
+sudo passwd juan            # palitan ang password
+sudo usermod -aG sudo juan  # idagdag sa group (-a append! kung wala, mabubura ang ibang groups)
+sudo groupadd devs
+sudo deluser juan
+su - juan                   # lumipat ng user
+
+sudo chown juan file.txt            # palitan ang owner
+sudo chown juan:devs file.txt       # owner at group
+sudo chown -R juan:devs /srv/app    # recursive
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p>Important files: <code>/etc/passwd</code> (users), <code>/etc/group</code> (groups), <code>/etc/shadow</code> (hashed passwords, readable only by root), <code>/etc/sudoers</code> (edit it <strong>only</strong> with <code>sudo visudo</code>).</p><div class="example"><div class="ex-kicker">Example program</div><h3>Shared folder</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Create a group named <code>team</code> and a folder <code>/srv/team</code> owned by this group, where members can read and write but nobody else has access.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo groupadd team
+sudo usermod -aG team $USER
+sudo mkdir -p /srv/team
+sudo chown root:team /srv/team
+sudo chmod 770 /srv/team
+# (bonus) setgid para ang bagong files ay mag-inherit ng group:
+sudo chmod g+s /srv/team
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#processes-at-jobs"><small>← Previous</small><span>11. Processes and jobs</span></a><a class="nx" href="#archives-compression-at-environment"><small>Next →</small><span>13. Archives, compression and environment</span></a></div></section><section class="lesson" id="archives-compression-at-environment" data-part="part-intermediate"><h2><span class="secno">13.</span>Archives, compression and environment</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">tar -czvf backup.tar.gz folder/     # create (c), gzip (z), verbose (v), file (f)
+tar -tzvf backup.tar.gz             # list ang laman
+tar -xzvf backup.tar.gz             # extract
+tar -xzvf backup.tar.gz -C /tmp     # extract sa ibang lugar
+zip -r site.zip site/ ; unzip site.zip
+gzip big.log ; gunzip big.log.gz
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Environment variables and aliases:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">echo $HOME $USER $PATH
+export EDITOR=nano                  # para sa session na ito
+alias ll='ls -lah'
+# Para permanente: idagdag sa ~/.bashrc, tapos:
+source ~/.bashrc
+history | tail -20
+!!                                  # ulitin ang huling command (sudo !! = may sudo)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="pager"><a class="pv" href="#users-groups-at-ownership"><small>← Previous</small><span>12. Users, groups and ownership</span></a><a class="nx" href="#bash-scripting-basics"><small>Next →</small><span>14. Bash scripting: basics</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="bash-scripting-basics" data-part="part-hard"><h2><span class="secno">14.</span>Bash scripting: basics</h2><p><strong>hello.sh</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-file">hello.sh</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail        # tumigil sa error, sa undefined variable, at sa failed pipe
+
+name=&quot;${1:-World}&quot;       # unang argument, default &quot;World&quot;
+echo &quot;Hello, $name!&quot;
+echo &quot;Script: $0, args: $#, lahat: $@&quot;
+
+today=$(date +%F)        # command substitution
+count=$((5 + 3))         # arithmetic
+echo &quot;Today is $today, count=$count&quot;
+
+read -rp &quot;Edad mo? &quot; age
+if [[ &quot;$age&quot; -ge 18 ]]; then
+    echo &quot;Adult&quot;
+elif [[ &quot;$age&quot; -ge 13 ]]; then
+    echo &quot;Teen&quot;
+else
+    echo &quot;Kid&quot;
+fi
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">chmod +x hello.sh
+./hello.sh Juan
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Tests:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-eq -ne -lt -le -gt -ge</code></td>
+<td>number compare</td>
+</tr>
+<tr>
+<td><code>== !=</code> / <code>-z "$s"</code> / <code>-n "$s"</code></td>
+<td>string compare / empty / not empty</td>
+</tr>
+<tr>
+<td><code>-f file</code> / <code>-d dir</code> / <code>-e path</code></td>
+<td>file exists / dir exists / anything exists</td>
+</tr>
+<tr>
+<td><code>-r -w -x</code></td>
+<td>readable / writable / executable</td>
+</tr>
+<tr>
+<td><code>&amp;&amp; || !</code></td>
+<td>and / or / not</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Always quote variables:</strong> <code>"$file"</code>. If a filename has a space, an unquoted <code>$file</code> breaks.</p>
+</blockquote><div class="example"><div class="ex-kicker">Example program</div><h3>File checker</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>check.sh &lt;path&gt;</code> that says whether it's a file, a directory, or doesn't exist — and if it's a file, how many lines it has.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
+path=&quot;${1:?Usage: $0 &lt;path&gt;}&quot;
+if [[ -f &quot;$path&quot; ]]; then
+    echo &quot;File, $(wc -l &lt; &quot;$path&quot;) lines&quot;
+elif [[ -d &quot;$path&quot; ]]; then
+    echo &quot;Directory, $(ls -1 &quot;$path&quot; | wc -l) items&quot;
+else
+    echo &quot;Not found&quot;
+    exit 1
+fi
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div></div><div class="pager"><a class="pv" href="#archives-compression-at-environment"><small>← Previous</small><span>13. Archives, compression and environment</span></a><a class="nx" href="#bash-scripting-loops-functions-arrays"><small>Next →</small><span>15. Bash scripting: loops, functions, arrays</span></a></div></section><section class="lesson" id="bash-scripting-loops-functions-arrays" data-part="part-hard"><h2><span class="secno">15.</span>Bash scripting: loops, functions, arrays</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
+for i in {1..5}; do echo &quot;Item $i&quot;; done
+
+for f in *.txt; do
+    [[ -e &quot;$f&quot; ]] || continue
+    echo &quot;$f has $(wc -l &lt; &quot;$f&quot;) lines&quot;
+done
+
+count=0
+while [[ $count -lt 3 ]]; do
+    ((count++))
+done
+
+while IFS=, read -r name course grade; do     # basahin ang CSV line by line
+    echo &quot;$name -&gt; $grade&quot;
+done &lt; grades.csv
+
+fruits=(&quot;apple&quot; &quot;banana&quot; &quot;mango&quot;)
+echo &quot;${fruits[1]} ${#fruits[@]}&quot;
+for f in &quot;${fruits[@]}&quot;; do echo &quot;$f&quot;; done
+
+greet() {
+    local who=&quot;$1&quot;            # local variable
+    echo &quot;Hi $who&quot;
+    return 0                  # exit status lang (0 = success)
+}
+result=$(greet &quot;Ana&quot;)         # para &quot;makuha&quot; ang output, i-echo sa function
+
+case &quot;$1&quot; in
+    start)   echo &quot;Starting&quot; ;;
+    stop)    echo &quot;Stopping&quot; ;;
+    *)       echo &quot;Usage: $0 {start|stop}&quot; ;;
+esac
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div>
+<p><strong>Exit codes:</strong> <code>$?</code> = the status of the last command (0 = success). Use it with <code>if command; then ...</code>.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Backup script</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>backup.sh &lt;folder&gt;</code> that creates <code>~/backups/&lt;foldername&gt;-YYYY-MM-DD_HHMM.tar.gz</code>, and keeps only the 5 newest backups.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>date +%F_%H%M</code>, <code>basename</code>, and <code>ls -t ... | tail -n +6 | xargs rm</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+src=&quot;${1:?Usage: $0 &lt;folder&gt;}&quot;
+[[ -d &quot;$src&quot; ]] || { echo &quot;Not a directory: $src&quot;; exit 1; }
+dest=&quot;$HOME/backups&quot;
+mkdir -p &quot;$dest&quot;
+name=$(basename &quot;$src&quot;)
+file=&quot;$dest/${name}-$(date +%F_%H%M).tar.gz&quot;
+tar -czf &quot;$file&quot; -C &quot;$(dirname &quot;$src&quot;)&quot; &quot;$name&quot;
+echo &quot;Created $file&quot;
+# Keep the 5 newest
+ls -1t &quot;$dest/${name}-&quot;*.tar.gz | tail -n +6 | xargs -r rm --
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Bulk rename</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Rename every <code>*.jpeg</code> in a folder to <code>*.jpg</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">for f in *.jpeg; do
+    [[ -e &quot;$f&quot; ]] || continue
+    mv -- &quot;$f&quot; &quot;${f%.jpeg}.jpg&quot;     # ${var%pattern} = tanggalin ang dulo
+done
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#bash-scripting-basics"><small>← Previous</small><span>14. Bash scripting: basics</span></a><a class="nx" href="#networking"><small>Next →</small><span>16. Networking</span></a></div></section><section class="lesson" id="networking" data-part="part-hard"><h2><span class="secno">16.</span>Networking</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ip a                         # IP addresses ng interfaces (dating ifconfig)
+ip route                     # routing table / default gateway
+ping -c 4 8.8.8.8            # may connection ba?
+ping -c 4 google.com         # gumagana ba ang DNS?
+traceroute google.com        # dinadaanan ng packets
+dig google.com / nslookup    # DNS lookup
+cat /etc/resolv.conf         # DNS servers
+cat /etc/hosts               # local name overrides
+ss -tulpn                    # anong ports ang nakikinig at anong process (dating netstat)
+curl -I https://example.com  # HTTP headers
+wget URL                     # download
+
+ssh user@192.168.1.10        # remote login
+ssh-keygen -t ed25519        # gumawa ng key pair
+ssh-copy-id user@host        # i-copy ang public key (login na walang password)
+scp file.txt user@host:/tmp/ # copy papunta sa remote
+rsync -avz src/ user@host:dst/   # sync (mas efficient)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Troubleshooting order:</strong> is there an IP (<code>ip a</code>)? → can you reach the gateway (<code>ping &lt;gateway&gt;</code>)? → can you reach the internet (<code>ping 8.8.8.8</code>)? → does DNS work (<code>ping google.com</code>)? → is the port/service open (<code>ss -tulpn</code>)?</p><div class="example"><div class="ex-kicker">Example program</div><h3>Port check</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Find out which services are listening on TCP ports on your machine and which process uses port 22.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo ss -tlpn
+sudo ss -tlpn | grep ':22 '
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#bash-scripting-loops-functions-arrays"><small>← Previous</small><span>15. Bash scripting: loops, functions, arrays</span></a><a class="nx" href="#services-scheduling-at-logs"><small>Next →</small><span>17. Services, scheduling and logs</span></a></div></section><section class="lesson" id="services-scheduling-at-logs" data-part="part-hard"><h2><span class="secno">17.</span>Services, scheduling and logs</h2><p><strong>systemd services:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">systemctl status ssh
+sudo systemctl start nginx
+sudo systemctl stop nginx
+sudo systemctl restart nginx
+sudo systemctl enable nginx      # auto-start sa boot
+systemctl list-units --type=service --state=running
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Logs:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">journalctl -u ssh                # logs ng isang service
+journalctl -f                    # live
+journalctl --since &quot;1 hour ago&quot; -p err
+sudo tail -f /var/log/syslog     # Ubuntu
+sudo tail -f /var/log/auth.log   # logins, sudo usage
+dmesg | tail                     # kernel/hardware messages
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>cron (scheduled tasks):</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">crontab -e                       # i-edit ang schedule mo
+crontab -l                       # tingnan
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<div class="codecard plain"><pre><code class="language-text"># ┌ min (0-59)  ┌ hour (0-23)  ┌ day (1-31)  ┌ month  ┌ weekday (0=Sun)
+# │             │              │             │        │
+  30            2              *             *        *     /home/juan/backup.sh ~/school &gt;&gt; /home/juan/backup.log 2&gt;&amp;1
+  */15          *              *             *        1-5   /home/juan/check.sh
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run <code>crontab -e</code>, add the line (without the leading <code>#</code>) to the end of the file, then save and close.</div></div></div>
+<p>(First line: every day at 2:30 AM. Second: every 15 minutes, Monday–Friday.)</p><div class="example"><div class="ex-kicker">Example program</div><h3>Failed logins report</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write a one-liner that shows the top IP addresses with failed SSH login attempts.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo grep &quot;Failed password&quot; /var/log/auth.log | grep -oE &quot;from [0-9.]+&quot; | awk '{print $2}' | sort | uniq -c | sort -rn | head
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#networking"><small>← Previous</small><span>16. Networking</span></a><a class="nx" href="#disks-at-storage"><small>Next →</small><span>18. Disks and storage</span></a></div></section><section class="lesson" id="disks-at-storage" data-part="part-hard"><h2><span class="secno">18.</span>Disks and storage</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">lsblk                        # mga disk at partitions
+df -h                        # gamit na space
+du -sh /var/* | sort -rh     # alin ang malaki
+sudo fdisk -l                # partition details
+sudo mount /dev/sdb1 /mnt/usb
+sudo umount /mnt/usb
+cat /etc/fstab               # auto-mount sa boot
+ln -s /long/path/file shortcut   # symbolic link (shortcut)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<blockquote>
+<p>When the disk is full: <code>df -h</code> to see which partition, then <code>du -sh /* 2&gt;/dev/null | sort -rh | head</code> and keep drilling down until you find the culprit (usually logs or caches).</p>
+</blockquote><div class="pager"><a class="pv" href="#services-scheduling-at-logs"><small>← Previous</small><span>17. Services, scheduling and logs</span></a><a class="nx" href="#security-hardening-basics"><small>Next →</small><span>19. Security hardening basics</span></a></div></section><section class="lesson" id="security-hardening-basics" data-part="part-hard"><h2><span class="secno">19.</span>Security hardening basics</h2><p>Common checks when securing a Linux server:</p>
+<p><strong>1. Updates</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade
+sudo apt install unattended-upgrades    # automatic security updates
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>2. Firewall (ufw)</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow ssh                      # o: sudo ufw allow 22/tcp
+sudo ufw enable
+sudo ufw status verbose
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>3. SSH hardening</strong> — in <code>/etc/ssh/sshd_config</code>:</p>
+<div class="codecard plain"><pre><code class="language-text">PermitRootLogin no
+PasswordAuthentication no      # key-based login lang (siguraduhing gumagana ang key mo BAGO ito i-set!)
+MaxAuthTries 3
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Edit <code>/etc/ssh/sshd_config</code> (e.g. <code>sudo nano /etc/ssh/sshd_config</code>), find/replace these lines, save, then <code>sudo systemctl restart ssh</code>.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo systemctl restart ssh
+sudo apt install fail2ban              # auto-ban sa paulit-ulit na failed login
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>4. Users and permissions audit</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">awk -F: '$3 == 0 {print $1}' /etc/passwd     # sino ang may UID 0 (dapat root lang)
+getent group sudo                             # sino ang may sudo
+sudo find / -perm -4000 -type f 2&gt;/dev/null   # SUID files (i-review)
+find / -xdev -perm -o+w -type f 2&gt;/dev/null   # world-writable files
+last                                          # login history
+sudo lastb | head                             # failed logins
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>5. Services</strong> — turn off the ones you don't use:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo ss -tulpn
+sudo systemctl disable --now &lt;service&gt;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Checklist:</strong> updated • firewall on • no root SSH login • key-based SSH • least privilege (few people have sudo) • strong passwords • logs reviewed • backups tested.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Mini audit script</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>audit.sh</code> that prints: users with UID 0, members of the sudo group, listening ports, ufw status, and the last 5 failed logins.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
+echo &quot;== UID 0 accounts ==&quot;
+awk -F: '$3 == 0 {print $1}' /etc/passwd
+echo &quot;== sudo group ==&quot;
+getent group sudo | cut -d: -f4
+echo &quot;== Listening ports ==&quot;
+ss -tulpn 2&gt;/dev/null | awk 'NR == 1 || /LISTEN/'
+echo &quot;== Firewall ==&quot;
+sudo ufw status 2&gt;/dev/null | head -n 1
+echo &quot;== Last 5 failed logins ==&quot;
+sudo lastb 2&gt;/dev/null | head -n 5
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div>
+<p>Run it: <code>chmod +x audit.sh &amp;&amp; sudo ./audit.sh</code></p></div><div class="pager"><a class="pv" href="#disks-at-storage"><small>← Previous</small><span>18. Disks and storage</span></a><a class="nx" href="#web-server-nginx-at-pag-host-ng-site"><small>Next →</small><span>20. Web server: Nginx and hosting a site</span></a></div></section><div class="part-title" id="part-real-world">Part 4 · Real-world tools</div><section class="lesson" id="web-server-nginx-at-pag-host-ng-site" data-part="part-real-world"><h2><span class="secno">20.</span>Web server: Nginx and hosting a site</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo apt install nginx
+sudo systemctl enable --now nginx
+curl -I http://localhost           # dapat 200 OK
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Static site:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo mkdir -p /var/www/mysite
+sudo cp -r ~/my-site/* /var/www/mysite/
+sudo chown -R www-data:www-data /var/www/mysite
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<div class="codecard plain"><pre><code class="language-text"># /etc/nginx/sites-available/mysite
+server {
+    listen 80;
+    server_name mysite.local;          # o ang domain/IP mo
+    root /var/www/mysite;
+    index index.html index.php;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # PHP (kailangan ng: sudo apt install php-fpm php-mysql)
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php-fpm.sock;
+    }
+
+    # Reverse proxy papunta sa Node/Flask app sa port 3000
+    location /api/ {
+        proxy_pass http://127.0.0.1:3000/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a config file: save it at the path written in the comment at the top.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo ln -s /etc/nginx/sites-available/mysite /etc/nginx/sites-enabled/
+sudo nginx -t                      # i-check ang config bago i-reload!
+sudo systemctl reload nginx
+sudo tail -f /var/log/nginx/error.log
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>HTTPS (when you have a domain and internet):</strong> <code>sudo apt install certbot python3-certbot-nginx &amp;&amp; sudo certbot --nginx -d example.com</code>.</p>
+<p><strong>LAMP/LEMP stack:</strong> Linux + Apache/Nginx + MySQL/MariaDB (<code>sudo apt install mariadb-server &amp;&amp; sudo mysql_secure_installation</code>) + PHP.</p><div class="pager"><a class="pv" href="#security-hardening-basics"><small>← Previous</small><span>19. Security hardening basics</span></a><a class="nx" href="#paggawa-ng-sariling-systemd-service"><small>Next →</small><span>21. Creating your own systemd service</span></a></div></section><section class="lesson" id="paggawa-ng-sariling-systemd-service" data-part="part-real-world"><h2><span class="secno">21.</span>Creating your own systemd service</h2><p>To make your app (Flask, Node, Java, a script) start automatically at boot and restart when it crashes:</p>
+<div class="codecard plain"><pre><code class="language-text"># /etc/systemd/system/schoolapp.service
+[Unit]
+Description=School App
+After=network.target
+
+[Service]
+User=appuser
+WorkingDirectory=/opt/schoolapp
+ExecStart=/opt/schoolapp/.venv/bin/python app.py
+Environment=APP_ENV=production
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a config/file: save it as <code>/etc/systemd/system/schoolapp.service</code> (see the path on the first line).</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo systemctl daemon-reload
+sudo systemctl enable --now schoolapp
+systemctl status schoolapp
+journalctl -u schoolapp -f
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>systemd timers</strong> — a modern alternative to cron (with logs, easier to monitor): create a <code>backup.service</code> + <code>backup.timer</code> with <code>OnCalendar=daily</code>.</p><div class="pager"><a class="pv" href="#web-server-nginx-at-pag-host-ng-site"><small>← Previous</small><span>20. Web server: Nginx and hosting a site</span></a><a class="nx" href="#docker-containers"><small>Next →</small><span>22. Docker: containers</span></a></div></section><section class="lesson" id="docker-containers" data-part="part-real-world"><h2><span class="secno">22.</span>Docker: containers</h2><p>A <strong>container</strong> is an app packaged with everything it needs (runtime, libraries, config) — it runs the same anywhere. No more "it works on my laptop but not on the server".</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo apt install docker.io docker-compose-v2
+sudo usermod -aG docker $USER          # para hindi na kailangan ng sudo (mag-logout/login)
+
+docker run hello-world
+docker run -d -p 8080:80 --name web nginx      # Nginx sa http://localhost:8080
+docker ps                    # tumatakbong containers
+docker logs web
+docker exec -it web bash     # pumasok sa loob ng container
+docker stop web &amp;&amp; docker rm web
+docker images                # na-download na images (gagana offline pagkatapos)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Dockerfile</strong> — the recipe for your own image (example: a Flask app):</p>
+<div class="codecard plain"><pre><code class="language-text">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD [&quot;python&quot;, &quot;app.py&quot;]
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save it as <code>Dockerfile</code> in the root of the project.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">docker build -t schoolapp .
+docker run -d -p 5000:5000 schoolapp
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>docker-compose.yml</strong> — several containers at once (app + database):</p>
+<div class="codecard plain"><pre><code class="language-text">services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: secret
+      MARIADB_DATABASE: school
+    volumes:
+      - dbdata:/var/lib/mysql
+  web:
+    build: .
+    ports:
+      - &quot;5000:5000&quot;
+    depends_on:
+      - db
+volumes:
+  dbdata:
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save it as <code>docker-compose.yml</code> in the root of the project.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">docker compose up -d
+docker compose logs -f
+docker compose down
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image</td>
+<td>template / recipe (read-only)</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>a running instance of an image</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>data that survives even when the container is deleted</td>
+</tr>
+<tr>
+<td>Port mapping <code>-p host:container</code></td>
+<td>expose the container's port on your computer</td>
+</tr>
+</tbody>
+</table><div class="pager"><a class="pv" href="#paggawa-ng-sariling-systemd-service"><small>← Previous</small><span>21. Creating your own systemd service</span></a><a class="nx" href="#shell-scripting-advanced-na-techniques"><small>Next →</small><span>23. Shell scripting: advanced techniques</span></a></div></section><section class="lesson" id="shell-scripting-advanced-na-techniques" data-part="part-real-world"><h2><span class="secno">23.</span>Shell scripting: advanced techniques</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+# Error handling at cleanup
+tmp=$(mktemp -d)
+trap 'rm -rf &quot;$tmp&quot;' EXIT            # laging lilinisin, kahit mag-error
+trap 'echo &quot;Error sa line $LINENO&quot; &gt;&amp;2' ERR
+
+# Command-line options
+verbose=0; out=&quot;report.txt&quot;
+while getopts &quot;vo:h&quot; opt; do
+    case $opt in
+        v) verbose=1 ;;
+        o) out=&quot;$OPTARG&quot; ;;
+        h) echo &quot;Usage: $0 [-v] [-o file]&quot;; exit 0 ;;
+        *) exit 1 ;;
+    esac
+done
+
+log() { (( verbose )) &amp;&amp; echo &quot;[$(date +%T)] $*&quot; &gt;&amp;2 || true; }
+
+# String manipulation
+file=&quot;report.final.tar.gz&quot;
+echo &quot;${file%%.*}&quot;      # report          (tanggalin mula sa unang .)
+echo &quot;${file#*.}&quot;       # final.tar.gz    (tanggalin hanggang unang .)
+echo &quot;${file^^}&quot;        # UPPERCASE
+echo &quot;${#file}&quot;         # haba
+name=&quot;${USER:-unknown}&quot; # default value
+
+# Associative arrays
+declare -A stock=([pen]=10 [book]=3)
+for item in &quot;${!stock[@]}&quot;; do echo &quot;$item: ${stock[$item]}&quot;; done
+
+# xargs: patakbuhin ang command sa bawat item (parallel: -P)
+find . -name &quot;*.png&quot; -print0 | xargs -0 -P 4 -I{} echo &quot;processing {}&quot;
+
+log &quot;done&quot;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div>
+<p><strong>ShellCheck</strong> — a linter that catches bugs in Bash scripts: <code>sudo apt install shellcheck &amp;&amp; shellcheck script.sh</code>.</p><div class="pager"><a class="pv" href="#docker-containers"><small>← Previous</small><span>22. Docker: containers</span></a><a class="nx" href="#performance-at-troubleshooting"><small>Next →</small><span>24. Performance and troubleshooting</span></a></div></section><section class="lesson" id="performance-at-troubleshooting" data-part="part-real-world"><h2><span class="secno">24.</span>Performance and troubleshooting</h2><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The system is slow</td>
+<td><code>htop</code> (CPU/RAM per process), <code>uptime</code> (load average), <code>vmstat 1</code></td>
+</tr>
+<tr>
+<td>The disk is full</td>
+<td><code>df -h</code>, <code>du -sh /* 2&gt;/dev/null | sort -rh | head</code>, <code>ncdu</code></td>
+</tr>
+<tr>
+<td>Out of memory</td>
+<td><code>free -h</code>, <code>ps aux --sort=-%mem | head</code></td>
+</tr>
+<tr>
+<td>The disk is slow</td>
+<td><code>iostat -x 1</code> (package: sysstat), <code>iotop</code></td>
+</tr>
+<tr>
+<td>Network issue</td>
+<td><code>ip a</code>, <code>ping</code>, <code>ss -tulpn</code>, <code>traceroute</code>, <code>nload</code>/<code>iftop</code></td>
+</tr>
+<tr>
+<td>A service won't start</td>
+<td><code>systemctl status svc</code>, <code>journalctl -u svc -b --no-pager</code></td>
+</tr>
+<tr>
+<td>Which files a process has open</td>
+<td><code>lsof -p PID</code>, <code>lsof -i :80</code></td>
+</tr>
+<tr>
+<td>What a process is doing</td>
+<td><code>strace -p PID</code></td>
+</tr>
+<tr>
+<td>Hardware/kernel errors</td>
+<td><code>dmesg -T | tail -50</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to troubleshoot:</strong></p>
+<ol>
+<li>What exactly is the symptom and when did it start? What was changed last?</li>
+<li>Read the <strong>logs</strong> (<code>journalctl</code>, <code>/var/log/</code>).</li>
+<li>Check resources (CPU, memory, disk, network).</li>
+<li>Form a hypothesis, try <strong>one</strong> change, verify.</li>
+<li>Write down what you found and the fix.</li>
+</ol><div class="pager"><a class="pv" href="#shell-scripting-advanced-na-techniques"><small>← Previous</small><span>23. Shell scripting: advanced techniques</span></a><a class="nx" href="#mga-karagdagang-security-tools"><small>Next →</small><span>25. More security tools</span></a></div></section><section class="lesson" id="mga-karagdagang-security-tools" data-part="part-real-world"><h2><span class="secno">25.</span>More security tools</h2><p><strong>Scanning and auditing your own system (only on your own machine or with permission):</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo apt install nmap lynis
+nmap -sV localhost                 # anong ports/services ang bukas
+sudo lynis audit system            # security audit na may recommendations
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>File integrity and permissions:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sha256sum file.iso                 # i-verify ang download laban sa published checksum
+sudo find /etc -mmin -60           # anong config ang binago sa huling oras
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>AppArmor/SELinux</strong> — extra protection that limits what each program can do: <code>sudo aa-status</code>.</p>
+<p><strong>Encryption:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gpg -c secret.txt                  # i-encrypt gamit ang password -&gt; secret.txt.gpg
+gpg secret.txt.gpg                 # i-decrypt
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
+<p><strong>Backups (3-2-1 rule):</strong> 3 copies, on 2 different kinds of storage, 1 in another location. Tools: <code>rsync -a --delete src/ /mnt/backup/</code>, or <code>restic</code>/<code>borg</code> for encrypted, deduplicated backups.</p>
+<blockquote>
+<p>Only use scanning tools on systems you own or have written permission for — scanning other people's systems without permission is illegal.</p>
+</blockquote><div class="pager"><a class="pv" href="#performance-at-troubleshooting"><small>← Previous</small><span>24. Performance and troubleshooting</span></a><a class="nx" href="#susunod-na-hakbang-project-ideas"><small>Next →</small><span>26. Next steps: project ideas</span></a></div></section><section class="lesson" id="susunod-na-hakbang-project-ideas" data-part="part-real-world"><h2><span class="secno">26.</span>Next steps: project ideas</h2><ol>
+<li><strong>System info dashboard script</strong> — CPU, memory, disk, uptime, top processes, nicely formatted; run it every hour with cron and save to a log.</li>
+<li><strong>Automated backup system</strong> — rsync or tar, rotation (keep N), a log file, an email/notification when it fails.</li>
+<li><strong>Log analyzer</strong> — read <code>auth.log</code>/a web server log, report the top IPs, failed logins, busiest hours.</li>
+<li><strong>Server setup script</strong> — install packages, create users, configure ufw and SSH automatically (idempotent: safe to run again and again).</li>
+<li><strong>LAMP/LEMP stack in a VM</strong> — Linux + Nginx/Apache + MySQL + PHP/Python, then host your own project on your local network.</li>
+</ol><div class="pager"><a class="pv" href="#mga-karagdagang-security-tools"><small>← Previous</small><span>25. More security tools</span></a><a class="nx" href="#linux-quick-reference"><small>Next →</small><span>27. Linux quick reference</span></a></div></section><div class="part-title" id="part-cheat-sheet">Cheat Sheet</div><section class="lesson cheat" id="linux-quick-reference" data-part="part-cheat-sheet"><h2><span class="secno">27.</span>Linux quick reference</h2><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd ls -la cd</code></td>
+<td>navigation</td>
+</tr>
+<tr>
+<td><code>mkdir -p touch cp -r mv rm -r</code></td>
+<td>files</td>
+</tr>
+<tr>
+<td><code>cat less head tail -f wc -l</code></td>
+<td>view</td>
+</tr>
+<tr>
+<td><code>nano vim</code></td>
+<td>editors</td>
+</tr>
+<tr>
+<td><code>chmod 755 / chmod +x</code></td>
+<td>permissions</td>
+</tr>
+<tr>
+<td><code>chown user:group</code></td>
+<td>ownership</td>
+</tr>
+<tr>
+<td><code>sudo apt update/install/remove</code></td>
+<td>packages</td>
+</tr>
+<tr>
+<td><code>&gt; &gt;&gt; 2&gt; &amp;&gt; | tee</code></td>
+<td>redirect / pipe</td>
+</tr>
+<tr>
+<td><code>grep -rin "x" dir</code></td>
+<td>search text</td>
+</tr>
+<tr>
+<td><code>find . -name "*.txt"</code></td>
+<td>search files</td>
+</tr>
+<tr>
+<td><code>cut sort uniq -c tr sed awk</code></td>
+<td>text processing</td>
+</tr>
+<tr>
+<td><code>ps aux top htop kill pkill</code></td>
+<td>processes</td>
+</tr>
+<tr>
+<td><code>&amp; jobs fg bg nohup</code></td>
+<td>jobs</td>
+</tr>
+<tr>
+<td><code>df -h du -sh free -h lsblk</code></td>
+<td>disk / memory</td>
+</tr>
+<tr>
+<td><code>tar -czvf / -xzvf</code></td>
+<td>archives</td>
+</tr>
+<tr>
+<td><code>id adduser usermod -aG passwd</code></td>
+<td>users</td>
+</tr>
+<tr>
+<td><code>ip a ping ss -tulpn dig curl</code></td>
+<td>network</td>
+</tr>
+<tr>
+<td><code>ssh scp rsync ssh-keygen</code></td>
+<td>remote</td>
+</tr>
+<tr>
+<td><code>systemctl status/start/enable</code></td>
+<td>services</td>
+</tr>
+<tr>
+<td><code>journalctl -u svc -f</code></td>
+<td>logs</td>
+</tr>
+<tr>
+<td><code>crontab -e</code></td>
+<td>scheduling</td>
+</tr>
+<tr>
+<td><code>ufw allow/enable/status</code></td>
+<td>firewall</td>
+</tr>
+<tr>
+<td><code>man cmd / cmd --help</code></td>
+<td>help</td>
+</tr>
+<tr>
+<td><code>$1 $# $@ $? $(cmd) $((x+1))</code></td>
+<td>bash variables</td>
+</tr>
+<tr>
+<td><code>[[ -f f ]] [[ $a -gt $b ]]</code></td>
+<td>bash tests</td>
+</tr>
+</tbody>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>26. Next steps: project ideas</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><div class="scrim" id="scrim"></div>
+<aside class="settings" id="settings" aria-label="Settings">
+<div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
+<div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>
+<div class="set-row"><div class="set-l">Theme</div><div class="seg" data-k="theme" data-def="dark"><button type="button" data-v="dark">Dark</button><button type="button" data-v="light">Light</button><button type="button" data-v="auto">Auto</button></div></div>
+<div class="set-note">Auto = follows your computer's setting.</div>
+<div class="set-row"><div class="set-l">Text size</div><div class="seg" data-k="fs" data-def="m"><button type="button" data-v="s">A−</button><button type="button" data-v="m">A</button><button type="button" data-v="l">A+</button><button type="button" data-v="xl">A++</button></div></div>
+<div class="set-row"><div class="set-l">Code size</div><div class="seg" data-k="cs" data-def="m"><button type="button" data-v="s">S</button><button type="button" data-v="m">M</button><button type="button" data-v="l">L</button></div></div>
+<div class="set-row"><div class="set-l">Effects (glass and animation)</div><div class="seg" data-k="fx" data-def="on"><button type="button" data-v="on">On</button><button type="button" data-v="off">Off</button></div></div>
+<div class="set-note">Turn off if your computer feels slow.</div>
+<div class="set-row"><div class="set-l">Output boxes</div><div class="seg" data-k="out" data-def="auto"><button type="button" data-v="auto">Auto</button><button type="button" data-v="open">Always open</button><button type="button" data-v="folded">Always folded</button></div></div>
+<div class="set-row"><div class="set-l">Sidebar</div><div class="seg" data-k="side" data-def="show"><button type="button" data-v="show">Show</button><button type="button" data-v="hide">Hide</button></div></div>
+<button class="set-reset" id="sreset">Reset to defaults</button>
+<div class="set-note">Settings are saved in this browser and apply to every guide.</div>
+</aside><script>
+const KW={
+python:'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield print len range self',
+javascript:'async await break case catch class const continue default delete do else export extends finally for function if import in instanceof let new of return static super switch this throw try typeof var void while yield null undefined true false console document',
+php:'abstract and array as break case catch class const continue default do echo else elseif empty endforeach endif extends false final finally fn for foreach function if implements include interface isset match namespace new null or private protected public readonly require require_once return static switch throw true try unset use while print',
+java:'abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws try void while true false var record String System',
+c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
+cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
+bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
+sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hlMarkup(code){ // HTML
+  return code.replace(/(<!--[\s\S]*?-->)|(<\/?)([a-zA-Z0-9-]+)([^>]*)(>)|([^<]+)/g,(m,cm,o,tag,attrs,cl,txt)=>{
+    if(cm)return '<span class=c>'+esc(cm)+'</span>';
+    if(txt!==undefined)return esc(txt);
+    const a=attrs.replace(/([\w:@.-]+)(=)?("[^"]*"|'[^']*')?/g,(x,n,eq,v)=>'<span class=a>'+n+'</span>'+(eq||'')+(v?'<span class=s>'+esc(v)+'</span>':''));
+    return '&lt;'+(o.length>1?'/':'')+'<span class=t>'+tag+'</span>'+a+'&gt;';});
+}
+function hlCSS(code){
+  return code.replace(/(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|([a-z-]+)(\s*:)(?=[^{]*;)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms|fr|deg)?\b)|([^/"'a-z#\d]+|[\s\S])/gi,
+   (m,cm,str,prop,colon,num,other)=>cm?'<span class=c>'+esc(cm)+'</span>':str?'<span class=s>'+esc(str)+'</span>':prop?'<span class=f>'+prop+'</span>'+colon:num?'<span class=n>'+num+'</span>':esc(m));
+}
+function hl(code,lang){
+  if(lang==='html'||lang==='xml')return hlMarkup(code);
+  if(lang==='css')return hlCSS(code);
+  const ci=lang==='sql';
+  const kw=new Set((KW[lang]||KW.bash).split(' '));
+  const cm=lang==='python'||lang==='bash'?'#[^\\n]*':lang==='sql'?'--[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':lang==='php'?'\\/\\/[^\\n]*|#[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':'\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/';
+  const re=new RegExp('('+cm+')|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`[^`]*`)|(\\b\\d+(?:\\.\\d+)?\\b)|(\\$?[A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()|(\\$?[A-Za-z_][A-Za-z0-9_]*)','g');
+  let out='',last=0,m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));last=re.lastIndex;
+    if(m[1]){const pc=m.index>0?code[m.index-1]:'\n';
+      if(m[1][0]==='#'&&!/\s/.test(pc)){out+='#';re.lastIndex=m.index+1;} else out+='<span class=c>'+esc(m[1])+'</span>';}
+    else if(m[2])out+='<span class=s>'+esc(m[2])+'</span>';
+    else if(m[3])out+='<span class=n>'+m[3]+'</span>';
+    else{const w=m[4]||m[5];const isK=kw.has(ci?w.toLowerCase():w);
+      out+=isK?'<span class=k>'+w+'</span>':(m[4]?'<span class=f>'+w+'</span>':(w[0]==='$'&&lang==='php'?'<span class=a>'+w+'</span>':w));}
+  }
+  return out+esc(code.slice(last));
+}
+document.querySelectorAll('pre code').forEach(el=>{
+  const lang=(el.className.match(/language-(\w+)/)||[])[1]||document.body.dataset.lang;
+  if(lang!=='text')el.innerHTML=hl(el.textContent,lang);
+  const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=()=>{const t=el.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied!'},()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'});setTimeout(()=>b.textContent='Copy',1500)};
+  const sp=el.closest('.codecard')&&el.closest('.codecard').querySelector('.cc-sp');if(sp)sp.after(b);else el.parentNode.appendChild(b);
+});
+const KEY='offlinelearn:';
+const D=document.documentElement, PAGE=document.body.dataset.page||'index';
+function getS(){try{return JSON.parse(localStorage.getItem(KEY+'settings')||'{}')}catch(e){return {}}}
+function putS(s){try{localStorage.setItem(KEY+'settings',JSON.stringify(s))}catch(e){}}
+/* ---------- settings ---------- */
+function applyOutputs(mode){document.querySelectorAll('details.outd').forEach(d=>{
+  if(mode==='open')d.open=true;else if(mode==='folded')d.open=false;else d.open=!d.dataset.long;});}
+function applyS(){const s=getS();let t=s.theme||'dark';
+  if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  D.dataset.theme=t;D.dataset.fs=s.fs||'m';D.dataset.cs=s.cs||'m';D.dataset.fx=s.fx||'on';D.dataset.out=s.out||'auto';D.dataset.side=s.side||'show';
+  applyOutputs(s.out||'auto');
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.dataset.k;const v=(s[k]||b.parentNode.dataset.def);b.classList.toggle('on',b.dataset.v===v)});
+  setTimeout(setHH,0);}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentNode.dataset.k,v=b.dataset.v,s=getS();s[k]=v;putS(s);
+  if(k==='lang'&&v!==D.dataset.pl){location.href=D.dataset.alt+location.hash;return;}applyS();}));
+const sp=document.getElementById('settings'),sbtn=document.getElementById('sbtn'),scrim=document.getElementById('scrim');
+function openS(o){sp.classList.toggle('open',o);scrim.classList.toggle('on',o);sbtn.setAttribute('aria-expanded',o);if(o)sp.querySelector('button').focus();}
+sbtn.onclick=()=>openS(!sp.classList.contains('open'));
+scrim.onclick=()=>{openS(false);closeG();};
+document.getElementById('sclose').onclick=()=>openS(false);
+document.getElementById('sreset').onclick=()=>{const keep=getS().lang;putS(keep?{lang:keep}:{});applyS();};
+addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);closeG();}});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyS);
+/* ---------- guide switcher ---------- */
+const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
+function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
+gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
+document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+/* ---------- header height ---------- */
+function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
+setHH();addEventListener('resize',setHH);
+/* ---------- guide page features ---------- */
+const nav=document.querySelector('.layout>nav');
+if(nav){
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const VK=KEY+'visited:'+PAGE;let seen={};try{seen=JSON.parse(localStorage.getItem(VK)||'{}')}catch(e){}
+  const total=document.querySelectorAll('section.lesson').length;
+  function prog(){const n=Object.keys(seen).length;const b=document.querySelector('.side-prog i');if(b)b.style.width=Math.min(100,100*n/total)+'%';
+    const t=document.querySelector('.side-prog span');if(t)t.textContent=t.dataset.tpl.replace('{n}',n).replace('{t}',total);
+    links.forEach(a=>a.classList.toggle('seen',!!seen[a.getAttribute('href').slice(1)]));}
+  prog();
+  const chips=[...document.querySelectorAll('.tn-chip')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;
+    links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+    const cur=nav.querySelector('a.cur');
+    if(cur){const g=cur.closest('details');if(g&&!g.open)g.open=true;const r=cur.offsetTop;if(r<nav.scrollTop+60||r>nav.scrollTop+nav.clientHeight-60)nav.scrollTop=r-140;}
+    const p=id==='roadmap'?'roadmap':e.target.dataset.part;
+    chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
+    const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
+    if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+  })},{rootMargin:'-110px 0px -65% 0px'});
+  document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
+  document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};
+  /* search */
+  const fi=document.getElementById('filter');
+  fi.addEventListener('input',()=>{const q=fi.value.trim().toLowerCase();
+    nav.querySelectorAll('details.grp').forEach(g=>{let any=false;
+      g.querySelectorAll('a').forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));
+        const hit=!q||a.textContent.toLowerCase().includes(q)||(sec&&sec.textContent.toLowerCase().includes(q));a.classList.toggle('hide',!hit);any=any||hit;});
+      g.classList.toggle('hide',!any);if(q&&any)g.open=true;});});
+  /* sidebar toggle (mobile drawer / desktop collapse) */
+  const mb=document.getElementById('menu');
+  mb.onclick=()=>{if(innerWidth<=860)nav.classList.toggle('open');else{const s=getS();s.side=(s.side==='hide')?'show':'hide';putS(s);applyS();}};
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+  document.getElementById('sidehide').onclick=()=>{if(innerWidth<=860){nav.classList.remove('open');return;}const s=getS();s.side='hide';putS(s);applyS();};
+  /* progress bar + back to top */
+  const pb=document.getElementById('prog'),tt=document.getElementById('totop');
+  addEventListener('scroll',()=>{const h=document.documentElement;const r=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    pb.style.width=(r*100)+'%';tt.classList.toggle('on',h.scrollTop>800);},{passive:true});
+  tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+}
+applyS();
+</script></body></html>
