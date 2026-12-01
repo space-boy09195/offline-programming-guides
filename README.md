@@ -34,12 +34,14 @@ The most beginner-friendly language. A great first language for learning logic.
 - List comprehension, lambda and built-ins
 - Error handling (try/except)
 - Files and modules
+- Standard library toolbox: collections, itertools, math, random
 
 **Part 3 · Advanced**
 - Object-Oriented Programming (OOP)
 - Recursion
 - Algorithms: searching, sorting, Big-O
 - Advanced features: generators, decorators, dataclasses, typing
+- Structuring a bigger program
 
 **Part 4 · Real-world tools**
 - pip, virtual environments and requirements.txt
