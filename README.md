@@ -1,58 +1,58 @@
 # 🟨 JavaScript Guide
 
-Language ng web. Tumatakbo sa browser at sa server (Node.js).
+The language of the web. Runs in the browser and on the server (Node.js).
 
-Hirap: **🟠 Katamtaman** · **Created by R. Nabong**
+**Level:** 🟠 Intermediate · **Author:** R. Nabong
 
-### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/javascript.html) · [English](https://space-boy09195.github.io/offline-programming-guides/javascript.en.html)
+### Open the guide online: [English](https://space-boy09195.github.io/offline-programming-guides/javascript.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/javascript.html)
 
-## Paano gamitin kahit walang internet
+## Using the Guide Offline
 
-1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
-2. I-extract ang ZIP.
-3. Buksan ang **`javascript.html`** (Taglish) o **`javascript.en.html`** (English) sa browser.
+1. Click the green **Code** button and select **Download ZIP**.
+2. Extract the downloaded ZIP file.
+3. Open **`javascript.en.html`** (English) or **`javascript.html`** (Taglish) in any web browser.
 
-> Ito lang ang JavaScript guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
+> This branch contains only the JavaScript guide. The complete collection is available on the **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-## Mga lesson
+## Contents
 
-**Simula**
-- Setup: paano mag-run ng JavaScript offline
-- Paano mag-isip kapag nagco-code (Problem-solving)
+**Getting started**
+- Setup: how to run JavaScript offline
+- How to think when coding (problem-solving)
 
 **Part 1 · Basics**
-- Variables, types at console.log
+- Variables, types and console.log
 - Conditions
 - Loops
 - Arrays
 - Functions
 
-**Part 2 · Mas malalim**
-- Objects at JSON
+**Part 2 · Going deeper**
+- Objects and JSON
 - Array methods: map, filter, reduce, find
-- DOM at events (browser)
-- Error handling at input sa Node
-- Scope, closures at higher-order functions
+- DOM and events (browser)
+- Error handling and input in Node
+- Scope, closures and higher-order functions
 
 **Part 3 · Advanced**
 - Asynchronous JS: callbacks, Promises, async/await
-- Classes at OOP
-- Data structures at algorithms
-- Node.js: files, modules at simpleng server
+- Classes and OOP
+- Data structures and algorithms
+- Node.js: files, modules and a simple server
 
 **Part 4 · Real-world tools**
-- Modules, npm at project setup
+- Modules, npm and project setup
 - Regular expressions (regex)
-- Dates at numbers
-- TypeScript: JavaScript na may types
-- React: intro sa frontend framework
-- Testing at debugging
-- Deployment ng JS apps
-- Susunod na hakbang: project ideas
+- Dates and numbers
+- TypeScript: JavaScript with types
+- React: intro to a frontend framework
+- Testing and debugging
+- Deploying JS apps
+- Next steps: project ideas
 
 **Cheat Sheet**
 - JavaScript quick reference
 
 ---
 
-Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
+Created by **R. Nabong** to make learning the basics of programming easier.
