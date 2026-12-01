@@ -1,59 +1,59 @@
 # 🐘 PHP Guide
 
-Server-side language: forms, login, at web apps na kumokonekta sa database.
+Server-side language: forms, login, and web apps that connect to a database.
 
-Hirap: **🟠 Katamtaman** · **Created by R. Nabong**
+**Level:** 🟠 Intermediate · **Author:** R. Nabong
 
-### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/php.html) · [English](https://space-boy09195.github.io/offline-programming-guides/php.en.html)
+### Open the guide online: [English](https://space-boy09195.github.io/offline-programming-guides/php.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/php.html)
 
-## Paano gamitin kahit walang internet
+## Using the Guide Offline
 
-1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
-2. I-extract ang ZIP.
-3. Buksan ang **`php.html`** (Taglish) o **`php.en.html`** (English) sa browser.
+1. Click the green **Code** button and select **Download ZIP**.
+2. Extract the downloaded ZIP file.
+3. Open **`php.en.html`** (English) or **`php.html`** (Taglish) in any web browser.
 
-> Ito lang ang PHP guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
+> This branch contains only the PHP guide. The complete collection is available on the **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-## Mga lesson
+## Contents
 
-**Simula**
-- Ano ang PHP at paano mag-setup offline
-- Paano basahin ang PHP syntax
-- Paano mag-isip kapag nagco-code (Problem-solving)
+**Getting started**
+- What PHP is and how to set it up offline
+- How to read PHP syntax
+- How to think when coding (problem-solving)
 
 **Part 1 · Basics**
-- Variables, types at operators
+- Variables, types and operators
 - Strings
 - Conditions
 - Loops
 - Arrays
 - Functions
 
-**Part 2 · Mas malalim**
-- Forms: GET at POST
-- Sessions at cookies (login)
-- Database gamit ang PDO (MySQL)
-- Login system na ligtas
+**Part 2 · Going deeper**
+- Forms: GET and POST
+- Sessions and cookies (login)
+- Databases with PDO (MySQL)
+- A secure login system
 - File uploads
 
 **Part 3 · Advanced**
-- OOP sa PHP
+- OOP in PHP
 - Error handling
-- Project structure at MVC idea
-- JSON at simpleng API
+- Project structure and the MVC idea
+- JSON and a simple API
 - Security checklist
 
 **Part 4 · Real-world tools**
-- Composer: package manager ng PHP
-- Pagpapadala ng email (PHPMailer)
-- Laravel: intro sa PHP framework
-- Testing gamit ang PHPUnit
-- Deployment: paglalagay ng PHP site online
-- Susunod na hakbang: mga app na puwede mong gawin
+- Composer: PHP's package manager
+- Sending email (PHPMailer)
+- Laravel: intro to a PHP framework
+- Testing with PHPUnit
+- Deployment: putting a PHP site online
+- Next steps: apps you can build
 
 **Cheat Sheet**
 - PHP quick reference
 
 ---
 
-Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
+Created by **R. Nabong** to make learning the basics of programming easier.
