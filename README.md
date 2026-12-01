@@ -31,12 +31,14 @@ Version control: save your code's history, go back to earlier versions, and coll
 - Merge conflicts
 - GitHub: remote, push, pull
 - Group workflow: fork, pull request, code review
+- git stash: set work aside temporarily
 
 **Part 3 · Advanced**
 - Rebase, cherry-pick and a clean history
 - Tags, releases and semantic versioning
 - Debugging with Git: bisect
 - Common problems and solutions
+- Git config, aliases and good habits
 - Next steps
 
 **Cheat Sheet**
