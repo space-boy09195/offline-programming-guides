@@ -1,43 +1,41 @@
-# ⚙️ C++ Guide — 🔴 Hard
+# ⚙️ C++ Guide
 
 C na may OOP, STL at modern features. Gamit sa games, competitive programming, systems.
 
-*C with OOP, the STL and modern features. Used for games, competitive programming, and systems.*
+Hirap: **🔴 Mahirap** · **Created by R. Nabong**
 
-### 🌐 Buksan online / Open online: [Taglish](https://space-boy09195.github.io/offline-programming-guides/cpp.html) · [English](https://space-boy09195.github.io/offline-programming-guides/cpp.en.html)
+### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/cpp.html) · [English](https://space-boy09195.github.io/offline-programming-guides/cpp.en.html)
 
-Bahagi ito ng **[Offline Programming Guides](https://github.com/space-boy09195/offline-programming-guides)** — nasa `main` branch ang lahat ng guide.
-*This branch contains only the C++ guide. The `main` branch has every guide.*
+## Paano gamitin kahit walang internet
 
-## Paano buksan offline / Open offline
+1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
+2. I-extract ang ZIP.
+3. Buksan ang **`cpp.html`** (Taglish) o **`cpp.en.html`** (English) sa browser.
 
-1. **Code → Download ZIP** (habang naka-select ang branch na `cpp`), o `git clone -b cpp https://github.com/space-boy09195/offline-programming-guides.git`.
-2. Buksan ang **`cpp.html`** (Taglish) o **`cpp.en.html`** (English) sa browser.
+> Ito lang ang C++ guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-> Gumagana nang buo ang guide kahit mag-isa. Ang links papunta sa ibang guide sa top nav ay gagana lang sa `main` branch (kung saan kumpleto ang lahat ng files).
+## Mga lesson
 
-## Laman / Contents (25 sections)
-
-**Getting started**
-- Setup: the compiler and running code
-- How to think when coding (problem-solving)
+**Simula**
+- Setup: compiler at pag-run
+- Paano mag-isip kapag nagco-code (Problem-solving)
 
 **Part 1 · Basics**
-- Variables, cout and cin
-- Conditions and loops
+- Variables, cout at cin
+- Conditions at loops
 - std::string
 - vector (dynamic array)
-- Functions and references
+- Functions at references
 
-**Part 2 · Going deeper**
-- Classes and objects
+**Part 2 · Mas malalim**
+- Classes at objects
 - STL containers: map, set, unordered_map, pair
-- Lambdas and algorithms
-- File streams and stringstream
-- Inheritance and polymorphism
+- Lambdas at algorithms
+- File streams at stringstream
+- Inheritance at polymorphism
 
 **Part 3 · Advanced**
-- Memory, RAII and smart pointers
+- Memory, RAII at smart pointers
 - Templates (generic programming)
 - Operator overloading
 - Algorithms: recursion, sorting, graphs
@@ -45,13 +43,15 @@ Bahagi ito ng **[Offline Programming Guides](https://github.com/space-boy09195/o
 **Part 4 · Real-world tools**
 - Modern C++ utilities: optional, variant, chrono, filesystem
 - Concurrency: threads, mutex, async
-- CMake and package managers
-- Unit testing with GoogleTest or Catch2
-- GUIs and games: Qt and SFML
-- Competitive programming template and tips
-- Next steps: project ideas
+- CMake at package managers
+- Unit testing gamit ang GoogleTest o Catch2
+- GUI at games: Qt at SFML
+- Competitive programming template at tips
+- Susunod na hakbang: project ideas
 
 **Cheat Sheet**
 - C++ quick reference
 
-Bawat code example ay may **▶ How to run** at ang totoong output. May ⚙ Settings para sa language, theme at laki ng text.
+---
+
+Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
