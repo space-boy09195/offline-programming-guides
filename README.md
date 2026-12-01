@@ -27,6 +27,7 @@ The language of databases: storing, searching, and connecting data.
 - Getting data (SELECT, WHERE)
 - Sorting and limiting (ORDER BY, LIMIT)
 - Changing and deleting (UPDATE, DELETE)
+- Changing a table: ALTER TABLE and constraints
 
 **Part 2 · Going deeper**
 - Aggregate functions and GROUP BY
@@ -34,6 +35,7 @@ The language of databases: storing, searching, and connecting data.
 - JOINs: combining tables
 - Subqueries and CASE
 - Commonly used functions
+- Dates and times in SQL
 
 **Part 3 · Advanced**
 - Normalization: how to design a database
