@@ -54,6 +54,8 @@ Terminal commands → permissions and processes → Bash scripting, networking, 
 
 **Cheat Sheet**
 - Linux quick reference
+- Common mistakes
+- Glossary
 
 ---
 
