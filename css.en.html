@@ -57,6 +57,20 @@ pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d1
 .muted{color:var(--muted);font-weight:400}.small{font-size:13px}
 iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -398,31 +412,31 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <body data-lang="css" data-page="css"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
 <div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🎨</span><span class="gs-name">CSS</span><span class="tier t-easy">Easy</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item cur" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
-<div class="side-card"><span class="ic">🎨</span><div><b>CSS</b><small><span class="tier t-easy">Easy</span> 22 sections</small></div>
+<div class="side-card"><span class="ic">🎨</span><div><b>CSS</b><small><span class="tier t-easy">Easy</span> 24 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
 <div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
 <input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
-<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#ano-ang-css-at-paano-ito-ikinakabit"><b>01</b><span>What CSS is and how to attach it</span><i class="ck">✓</i></a><a href="#paano-basahin-ang-css-syntax"><b>02</b><span>How to read CSS syntax</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#selectors"><b>03</b><span>Selectors</span><i class="ck">✓</i></a><a href="#colors-units-at-text"><b>04</b><span>Colors, units and text</span><i class="ck">✓</i></a><a href="#ang-box-model"><b>05</b><span>The Box Model</span><i class="ck">✓</i></a><a href="#backgrounds-borders-at-shadows"><b>06</b><span>Backgrounds, borders and shadows</span><i class="ck">✓</i></a><a href="#display-block-inline-inline-block-none"><b>07</b><span>Display: block, inline, inline-block, none</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#flexbox-1-dimensional-layout"><b>08</b><span>Flexbox (1-dimensional layout)</span><i class="ck">✓</i></a><a href="#css-grid-2-dimensional-layout"><b>09</b><span>CSS Grid (2-dimensional layout)</span><i class="ck">✓</i></a><a href="#positioning-at-z-index"><b>10</b><span>Positioning and z-index</span><i class="ck">✓</i></a><a href="#cascade-specificity-at-inheritance"><b>11</b><span>Cascade, specificity and inheritance</span><i class="ck">✓</i></a><a href="#responsive-design-at-media-queries"><b>12</b><span>Responsive design and media queries</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#css-variables-custom-properties"><b>13</b><span>CSS variables (custom properties)</span><i class="ck">✓</i></a><a href="#transitions-transforms-at-animations"><b>14</b><span>Transitions, transforms and animations</span><i class="ck">✓</i></a><a href="#paano-mag-organize-ng-css-sa-totoong-project"><b>15</b><span>How to organize CSS in a real project</span><i class="ck">✓</i></a><a href="#paano-mag-debug-ng-layout"><b>16</b><span>How to debug layouts</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>4</em></summary><a href="#tailwind-css-utility-first-na-framework"><b>17</b><span>Tailwind CSS: a utility-first framework</span><i class="ck">✓</i></a><a href="#sass-scss-css-na-may-superpowers"><b>18</b><span>Sass/SCSS: CSS with superpowers</span><i class="ck">✓</i></a><a href="#accessibility-at-magandang-design-basics"><b>19</b><span>Accessibility and good design basics</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-mga-design-na-puwede-mong-gawin"><b>20</b><span>Next steps: designs you can build</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#css-quick-reference"><b>21</b><span>CSS quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="ano-ang-css-at-paano-ito-ikinakabit" data-part="part-start-here"><h2><span class="secno">1.</span>What CSS is and how to attach it</h2><p><strong>CSS (Cascading Style Sheets)</strong> tells the browser <em>how to display</em> HTML: colors, sizes, spacing, position, animation.</p>
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#ano-ang-css-at-paano-ito-ikinakabit"><b>01</b><span>What CSS is and how to attach it</span><i class="ck">✓</i></a><a href="#paano-basahin-ang-css-syntax"><b>02</b><span>How to read CSS syntax</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#selectors"><b>03</b><span>Selectors</span><i class="ck">✓</i></a><a href="#colors-units-at-text"><b>04</b><span>Colors, units and text</span><i class="ck">✓</i></a><a href="#ang-box-model"><b>05</b><span>The Box Model</span><i class="ck">✓</i></a><a href="#backgrounds-borders-at-shadows"><b>06</b><span>Backgrounds, borders and shadows</span><i class="ck">✓</i></a><a href="#display-block-inline-inline-block-none"><b>07</b><span>Display: block, inline, inline-block, none</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#flexbox-1-dimensional-layout"><b>08</b><span>Flexbox (1-dimensional layout)</span><i class="ck">✓</i></a><a href="#css-grid-2-dimensional-layout"><b>09</b><span>CSS Grid (2-dimensional layout)</span><i class="ck">✓</i></a><a href="#positioning-at-z-index"><b>10</b><span>Positioning and z-index</span><i class="ck">✓</i></a><a href="#cascade-specificity-at-inheritance"><b>11</b><span>Cascade, specificity and inheritance</span><i class="ck">✓</i></a><a href="#responsive-design-at-media-queries"><b>12</b><span>Responsive design and media queries</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#css-variables-custom-properties"><b>13</b><span>CSS variables (custom properties)</span><i class="ck">✓</i></a><a href="#transitions-transforms-at-animations"><b>14</b><span>Transitions, transforms and animations</span><i class="ck">✓</i></a><a href="#paano-mag-organize-ng-css-sa-totoong-project"><b>15</b><span>How to organize CSS in a real project</span><i class="ck">✓</i></a><a href="#paano-mag-debug-ng-layout"><b>16</b><span>How to debug layouts</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>4</em></summary><a href="#tailwind-css-utility-first-na-framework"><b>17</b><span>Tailwind CSS: a utility-first framework</span><i class="ck">✓</i></a><a href="#sass-scss-css-na-may-superpowers"><b>18</b><span>Sass/SCSS: CSS with superpowers</span><i class="ck">✓</i></a><a href="#accessibility-at-magandang-design-basics"><b>19</b><span>Accessibility and good design basics</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-mga-design-na-puwede-mong-gawin"><b>20</b><span>Next steps: designs you can build</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#css-quick-reference"><b>21</b><span>CSS quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>22</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>23</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="ano-ang-css-at-paano-ito-ikinakabit" data-part="part-start-here"><h2><span class="secno">1.</span>What CSS is and how to attach it</h2><p><strong>CSS (Cascading Style Sheets)</strong> tells the browser <em>how to display</em> HTML: colors, sizes, spacing, position, animation.</p>
 <p><strong>3 ways to add CSS:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;!-- 1. External file (PINAKAMAGANDA: isang CSS para sa maraming page) --&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;!-- 1. External file (BEST: one CSS file for many pages) --&gt;
+&lt;link rel="stylesheet" href="css/style.css"&gt;
 
-&lt;!-- 2. Internal, sa loob ng &lt;head&gt; --&gt;
+&lt;!-- 2. Internal, inside &lt;head&gt; --&gt;
 &lt;style&gt;
     p { color: navy; }
 &lt;/style&gt;
 
-&lt;!-- 3. Inline (iwasan; mahirap i-maintain) --&gt;
-&lt;p style=&quot;color: navy;&quot;&gt;Hello&lt;/p&gt;
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- 1. External file (PINAKAMAGANDA: isang CSS para sa maraming page) --&gt;
+&lt;!-- 3. Inline (avoid; hard to maintain) --&gt;
+&lt;p style="color: navy;"&gt;Hello&lt;/p&gt;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- 1. External file (BEST: one CSS file for many pages) --&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
 
-&lt;!-- 2. Internal, sa loob ng &lt;head&gt; --&gt;
+&lt;!-- 2. Internal, inside &lt;head&gt; --&gt;
 &lt;style&gt;
     p { color: navy; }
 &lt;/style&gt;
 
-&lt;!-- 3. Inline (iwasan; mahirap i-maintain) --&gt;
+&lt;!-- 3. Inline (avoid; hard to maintain) --&gt;
 &lt;p style=&quot;color: navy;&quot;&gt;Hello&lt;/p&gt;
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div>
 <p><strong>Setup:</strong> create <code>index.html</code> and <code>css/style.css</code>, link them with <code>&lt;link&gt;</code>, open in the browser. After every change: save → refresh.</p>
@@ -440,7 +454,7 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 │     └─ property
 └─ selector (sino ang lalagyan ng style)
 
-Ang  &quot;color: darkblue;&quot;  ay tinatawag na declaration.
+Ang  "color: darkblue;"  ay tinatawag na declaration.
 Ang buong  h1 { ... }    ay tinatawag na rule.
 </code></pre></div>
 <p><strong>Comments:</strong> <code>/* like this */</code></p>
@@ -452,39 +466,39 @@ Ang buong  h1 { ... }    ay tinatawag na rule.
 <li><strong>Layout</strong> — Flexbox and Grid.</li>
 <li><strong>Responsive</strong> — media queries.</li>
 </ol>
-<p>Once you understand these five, you can look up everything else in the cheat sheet.</p><div class="pager"><a class="pv" href="#ano-ang-css-at-paano-ito-ikinakabit"><small>← Previous</small><span>1. What CSS is and how to attach it</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#selectors"><b>03</b><span>Selectors</span></a><a class="rm-item" href="#colors-units-at-text"><b>04</b><span>Colors, units and text</span></a><a class="rm-item" href="#ang-box-model"><b>05</b><span>The Box Model</span></a><a class="rm-item" href="#backgrounds-borders-at-shadows"><b>06</b><span>Backgrounds, borders and shadows</span></a><a class="rm-item" href="#display-block-inline-inline-block-none"><b>07</b><span>Display: block, inline, inline-block, none</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#flexbox-1-dimensional-layout"><b>08</b><span>Flexbox (1-dimensional layout)</span></a><a class="rm-item" href="#css-grid-2-dimensional-layout"><b>09</b><span>CSS Grid (2-dimensional layout)</span></a><a class="rm-item" href="#positioning-at-z-index"><b>10</b><span>Positioning and z-index</span></a><a class="rm-item" href="#cascade-specificity-at-inheritance"><b>11</b><span>Cascade, specificity and inheritance</span></a><a class="rm-item" href="#responsive-design-at-media-queries"><b>12</b><span>Responsive design and media queries</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#css-variables-custom-properties"><b>13</b><span>CSS variables (custom properties)</span></a><a class="rm-item" href="#transitions-transforms-at-animations"><b>14</b><span>Transitions, transforms and animations</span></a><a class="rm-item" href="#paano-mag-organize-ng-css-sa-totoong-project"><b>15</b><span>How to organize CSS in a real project</span></a><a class="rm-item" href="#paano-mag-debug-ng-layout"><b>16</b><span>How to debug layouts</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#tailwind-css-utility-first-na-framework"><b>17</b><span>Tailwind CSS: a utility-first framework</span></a><a class="rm-item" href="#sass-scss-css-na-may-superpowers"><b>18</b><span>Sass/SCSS: CSS with superpowers</span></a><a class="rm-item" href="#accessibility-at-magandang-design-basics"><b>19</b><span>Accessibility and good design basics</span></a><a class="rm-item" href="#susunod-na-hakbang-mga-design-na-puwede-mong-gawin"><b>20</b><span>Next steps: designs you can build</span></a></div></div><a class="rm-cheat" href="#css-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-basahin-ang-css-syntax"><small>← Previous</small><span>2. How to read CSS syntax</span></a><a class="nx" href="#selectors"><small>Next →</small><span>3. Selectors</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="selectors" data-part="part-easy"><h2><span class="secno">3.</span>Selectors</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">p { }                  /* lahat ng &lt;p&gt; (type selector) */
-.card { }              /* lahat ng may class=&quot;card&quot; */
-#header { }            /* ang element na may id=&quot;header&quot; */
-* { }                  /* lahat */
+<p>Once you understand these five, you can look up everything else in the cheat sheet.</p><div class="pager"><a class="pv" href="#ano-ang-css-at-paano-ito-ikinakabit"><small>← Previous</small><span>1. What CSS is and how to attach it</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#selectors"><b>03</b><span>Selectors</span></a><a class="rm-item" href="#colors-units-at-text"><b>04</b><span>Colors, units and text</span></a><a class="rm-item" href="#ang-box-model"><b>05</b><span>The Box Model</span></a><a class="rm-item" href="#backgrounds-borders-at-shadows"><b>06</b><span>Backgrounds, borders and shadows</span></a><a class="rm-item" href="#display-block-inline-inline-block-none"><b>07</b><span>Display: block, inline, inline-block, none</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#flexbox-1-dimensional-layout"><b>08</b><span>Flexbox (1-dimensional layout)</span></a><a class="rm-item" href="#css-grid-2-dimensional-layout"><b>09</b><span>CSS Grid (2-dimensional layout)</span></a><a class="rm-item" href="#positioning-at-z-index"><b>10</b><span>Positioning and z-index</span></a><a class="rm-item" href="#cascade-specificity-at-inheritance"><b>11</b><span>Cascade, specificity and inheritance</span></a><a class="rm-item" href="#responsive-design-at-media-queries"><b>12</b><span>Responsive design and media queries</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#css-variables-custom-properties"><b>13</b><span>CSS variables (custom properties)</span></a><a class="rm-item" href="#transitions-transforms-at-animations"><b>14</b><span>Transitions, transforms and animations</span></a><a class="rm-item" href="#paano-mag-organize-ng-css-sa-totoong-project"><b>15</b><span>How to organize CSS in a real project</span></a><a class="rm-item" href="#paano-mag-debug-ng-layout"><b>16</b><span>How to debug layouts</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#tailwind-css-utility-first-na-framework"><b>17</b><span>Tailwind CSS: a utility-first framework</span></a><a class="rm-item" href="#sass-scss-css-na-may-superpowers"><b>18</b><span>Sass/SCSS: CSS with superpowers</span></a><a class="rm-item" href="#accessibility-at-magandang-design-basics"><b>19</b><span>Accessibility and good design basics</span></a><a class="rm-item" href="#susunod-na-hakbang-mga-design-na-puwede-mong-gawin"><b>20</b><span>Next steps: designs you can build</span></a></div></div><a class="rm-cheat" href="#css-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-basahin-ang-css-syntax"><small>← Previous</small><span>2. How to read CSS syntax</span></a><a class="nx" href="#selectors"><small>Next →</small><span>3. Selectors</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="selectors" data-part="part-easy"><h2><span class="secno">3.</span>Selectors</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">p { }                  /* every &lt;p&gt; (type selector) */
+.card { }              /* everything with class="card" */
+#header { }            /* the element with id="header" */
+* { }                  /* everything */
 
-h1, h2, h3 { }         /* grupo: parehong style sa tatlo */
-nav a { }              /* &lt;a&gt; na nasa LOOB ng &lt;nav&gt; (descendant) */
-ul &gt; li { }            /* &lt;li&gt; na DIREKTANG anak ng &lt;ul&gt; */
-h2 + p { }             /* &lt;p&gt; na kasunod agad ng &lt;h2&gt; */
-a.button { }           /* &lt;a&gt; na may class=&quot;button&quot; */
-.card.featured { }     /* may PAREHONG class na card at featured */
+h1, h2, h3 { }         /* group: same style for all three */
+nav a { }              /* &lt;a&gt; INSIDE a &lt;nav&gt; (descendant) */
+ul &gt; li { }            /* &lt;li&gt; that is a DIRECT child of &lt;ul&gt; */
+h2 + p { }             /* &lt;p&gt; right after an &lt;h2&gt; */
+a.button { }           /* &lt;a&gt; with class="button" */
+.card.featured { }     /* has BOTH the card and featured classes */
 
-input[type=&quot;email&quot;] { }    /* attribute selector */
-a[href^=&quot;https&quot;] { }       /* href na nagsisimula sa https */
+input[type="email"] { }    /* attribute selector */
+a[href^="https"] { }       /* href that starts with https */
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <p><strong>Pseudo-classes (state):</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">a:hover { }            /* kapag tinutukan ng mouse */
-input:focus { }        /* kapag naka-select ang input */
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">a:hover { }            /* when the mouse hovers over it */
+input:focus { }        /* when the input is selected */
 button:disabled { }
 li:first-child { }
 li:last-child { }
-li:nth-child(odd) { }  /* 1st, 3rd, 5th... (pang-zebra stripes) */
+li:nth-child(odd) { }  /* 1st, 3rd, 5th... (for zebra stripes) */
 p:not(.note) { }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <p><strong>Pseudo-elements:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">p::first-line { }
-.required::after { content: &quot; *&quot;; color: red; }
+.required::after { content: " *"; color: red; }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#colors-units-at-text"><small>Next →</small><span>4. Colors, units and text</span></a></div></section><section class="lesson" id="colors-units-at-text" data-part="part-easy"><h2><span class="secno">4.</span>Colors, units and text</h2><p><strong>Colors:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">color: red;                       /* pangalan */
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">color: red;                       /* name */
 color: #2d6cdf;                   /* hex */
 color: rgb(45, 108, 223);
-color: rgba(0, 0, 0, 0.5);        /* may transparency (0–1) */
-color: hsl(220, 70%, 52%);        /* hue, saturation, lightness: madaling i-adjust */
+color: rgba(0, 0, 0, 0.5);        /* with transparency (0–1) */
+color: hsl(220, 70%, 52%);        /* hue, saturation, lightness: easy to adjust */
 background-color: #f7f6f2;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <p><strong>Units:</strong></p>
@@ -531,9 +545,9 @@ background-color: #f7f6f2;
 </table>
 <p><strong>Text and fonts:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">body {
-    font-family: &quot;Segoe UI&quot;, Roboto, Arial, sans-serif;  /* fallbacks */
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;  /* fallbacks */
     font-size: 1rem;
-    line-height: 1.6;          /* spacing ng mga linya: walang unit = multiplier */
+    line-height: 1.6;          /* line spacing: no unit = multiplier */
     color: #222;
 }
 h1 {
@@ -544,7 +558,7 @@ h1 {
     text-transform: uppercase;
 }
 a { text-decoration: none; }
-p { max-width: 65ch; }         /* mga 65 characters kada linya: madaling basahin */
+p { max-width: 65ch; }         /* about 65 characters per line: easy to read */
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div><div class="pager"><a class="pv" href="#selectors"><small>← Previous</small><span>3. Selectors</span></a><a class="nx" href="#ang-box-model"><small>Next →</small><span>5. The Box Model</span></a></div></section><section class="lesson" id="ang-box-model" data-part="part-easy"><h2><span class="secno">5.</span>The Box Model</h2><p><strong>Every element is a box.</strong> This is the most important concept in CSS.</p>
 <div class="codecard plain"><pre><code class="language-text">┌─────────────── margin (labas, transparent) ───────────────┐
 │  ┌──────────── border ─────────────────────────────────┐  │
@@ -558,17 +572,17 @@ p { max-width: 65ch; }         /* mga 65 characters kada linya: madaling basahin
 </code></pre></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.card {
     width: 300px;
-    padding: 16px;                 /* lahat ng gilid */
+    padding: 16px;                 /* all sides */
     padding: 10px 20px;            /* taas/baba  kaliwa/kanan */
     padding: 5px 10px 15px 20px;   /* taas kanan baba kaliwa (clockwise) */
     border: 1px solid #ddd;
-    border-radius: 12px;           /* bilugan ang kanto */
-    margin: 20px auto;             /* auto sa kaliwa/kanan = naka-center */
+    border-radius: 12px;           /* round the corners */
+    margin: 20px auto;             /* auto on left/right = centered */
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <p><strong>Put this at the start of EVERY CSS file:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">*, *::before, *::after {
-    box-sizing: border-box;        /* kasama na ang padding at border sa width */
+    box-sizing: border-box;        /* padding and border are included in the width */
 }
 body { margin: 0; }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
@@ -577,8 +591,8 @@ body { margin: 0; }
 <p><strong>Debug trick:</strong> <code>* { outline: 1px solid red; }</code> — you'll see every box and which one overflows.</p>
 </blockquote><div class="pager"><a class="pv" href="#colors-units-at-text"><small>← Previous</small><span>4. Colors, units and text</span></a><a class="nx" href="#backgrounds-borders-at-shadows"><small>Next →</small><span>6. Backgrounds, borders and shadows</span></a></div></section><section class="lesson" id="backgrounds-borders-at-shadows" data-part="part-easy"><h2><span class="secno">6.</span>Backgrounds, borders and shadows</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.hero {
     background-color: #1e2128;
-    background-image: url(&quot;../images/bg.jpg&quot;);
-    background-size: cover;            /* punuin ang kahon */
+    background-image: url("../images/bg.jpg");
+    background-size: cover;            /* fill the box */
     background-position: center;
     background-repeat: no-repeat;
 }
@@ -588,18 +602,18 @@ body { margin: 0; }
 .box {
     border: 2px dashed #999;           /* solid, dashed, dotted */
     border-left: 4px solid green;
-    border-radius: 50%;                /* bilog (kung square ang kahon) */
+    border-radius: 50%;                /* circle (if the box is square) */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);   /* x y blur color */
     opacity: 0.9;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <blockquote>
 <p><code>url()</code> in CSS is relative to the <strong>CSS file</strong>, not the HTML. So use <code>../images/bg.jpg</code> if style.css is inside a <code>css/</code> folder.</p>
-</blockquote><div class="pager"><a class="pv" href="#ang-box-model"><small>← Previous</small><span>5. The Box Model</span></a><a class="nx" href="#display-block-inline-inline-block-none"><small>Next →</small><span>7. Display: block, inline, inline-block, none</span></a></div></section><section class="lesson" id="display-block-inline-inline-block-none" data-part="part-easy"><h2><span class="secno">7.</span>Display: block, inline, inline-block, none</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">div  { display: block; }          /* buong linya, puwedeng lagyan ng width/height */
-span { display: inline; }         /* sumasabay sa text, HINDI gumagana ang width/height */
-.badge { display: inline-block; } /* sumasabay sa text PERO gumagana ang width/height/padding */
-.hidden { display: none; }        /* tanggal sa page (walang space) */
-.ghost { visibility: hidden; }    /* hindi nakikita pero may space pa rin */
+</blockquote><div class="pager"><a class="pv" href="#ang-box-model"><small>← Previous</small><span>5. The Box Model</span></a><a class="nx" href="#display-block-inline-inline-block-none"><small>Next →</small><span>7. Display: block, inline, inline-block, none</span></a></div></section><section class="lesson" id="display-block-inline-inline-block-none" data-part="part-easy"><h2><span class="secno">7.</span>Display: block, inline, inline-block, none</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">div  { display: block; }          /* full line, can have width/height */
+span { display: inline; }         /* flows with text, width/height do NOT work */
+.badge { display: inline-block; } /* flows with text BUT width/height/padding work */
+.hidden { display: none; }        /* removed from the page (no space) */
+.ghost { visibility: hidden; }    /* invisible but still takes up space */
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <p>Example — make a <code>&lt;ul&gt;</code> menu horizontal:</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">nav ul { list-style: none; padding: 0; margin: 0; }
@@ -609,10 +623,10 @@ nav li { display: inline-block; margin-right: 16px; }
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.container {
     display: flex;
     flex-direction: row;          /* row (default) | column */
-    justify-content: space-between; /* ayos sa MAIN axis */
-    align-items: center;          /* ayos sa CROSS axis */
-    gap: 16px;                    /* space sa pagitan ng items */
-    flex-wrap: wrap;              /* bumaba sa susunod na linya kapag kulang ang space */
+    justify-content: space-between; /* alignment on the MAIN axis */
+    align-items: center;          /* alignment on the CROSS axis */
+    gap: 16px;                    /* space between items */
+    flex-wrap: wrap;              /* wrap to the next line when space runs out */
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <table>
@@ -643,25 +657,25 @@ nav li { display: inline-block; margin-right: 16px; }
 </table>
 <p><strong>Main axis vs cross axis:</strong> with <code>row</code>, the main axis is horizontal (←→) and the cross axis is vertical (↑↓). With <code>column</code>, it's the reverse.</p>
 <p><strong>On the children (items):</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.item { flex: 1; }              /* hatiin nang pantay ang natitirang space */
-.sidebar { flex: 0 0 250px; }   /* hindi lalaki, hindi liliit, 250px */
-.push-right { margin-left: auto; } /* itulak sa dulo */
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.item { flex: 1; }              /* split the remaining space equally */
+.sidebar { flex: 0 0 250px; }   /* won't grow, won't shrink, 250px */
+.push-right { margin-left: auto; } /* push to the end */
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <p><strong>Common uses:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">/* Perfect centering */
 .center { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
 
-/* Navbar: logo sa kaliwa, links sa kanan */
+/* Navbar: logo on the left, links on the right */
 .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; }
 .navbar ul { display: flex; gap: 20px; list-style: none; margin: 0; }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div><div class="pager"><a class="pv" href="#display-block-inline-inline-block-none"><small>← Previous</small><span>7. Display: block, inline, inline-block, none</span></a><a class="nx" href="#css-grid-2-dimensional-layout"><small>Next →</small><span>9. CSS Grid (2-dimensional layout)</span></a></div></section><section class="lesson" id="css-grid-2-dimensional-layout" data-part="part-intermediate"><h2><span class="secno">9.</span>CSS Grid (2-dimensional layout)</h2><p>Grid handles <strong>rows and columns at the same time</strong> — page layouts, galleries, dashboards.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.gallery {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);   /* 3 pantay na columns */
+    grid-template-columns: repeat(3, 1fr);   /* 3 equal columns */
     gap: 16px;
 }
 
-/* Responsive na walang media query: kasya-kasya ang cards na min 220px */
+/* Responsive without a media query: fit as many cards of min 220px as possible */
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -674,9 +688,9 @@ nav li { display: inline-block; margin-right: 16px; }
     grid-template-columns: 250px 1fr;
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
-        &quot;header header&quot;
-        &quot;sidebar main&quot;
-        &quot;footer footer&quot;;
+        "header header"
+        "sidebar main"
+        "footer footer";
     min-height: 100vh;
 }
 header { grid-area: header; }
@@ -686,7 +700,7 @@ footer { grid-area: footer; }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <p><strong>Spanning several cells:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.wide { grid-column: span 2; }
-.tall { grid-row: 1 / 3; }        /* mula line 1 hanggang line 3 */
+.tall { grid-row: 1 / 3; }        /* from line 1 to line 3 */
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <table>
 <thead>
@@ -710,12 +724,12 @@ footer { grid-area: footer; }
 </tr>
 </tbody>
 </table>
-<p>They're often used <strong>together</strong>: Grid for the page, Flexbox inside each card.</p><div class="pager"><a class="pv" href="#flexbox-1-dimensional-layout"><small>← Previous</small><span>8. Flexbox (1-dimensional layout)</span></a><a class="nx" href="#positioning-at-z-index"><small>Next →</small><span>10. Positioning and z-index</span></a></div></section><section class="lesson" id="positioning-at-z-index" data-part="part-intermediate"><h2><span class="secno">10.</span>Positioning and z-index</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.static   { position: static; }   /* default, sumusunod sa normal flow */
-.relative { position: relative; top: 10px; }  /* inuurong mula sa normal na puwesto */
+<p>They're often used <strong>together</strong>: Grid for the page, Flexbox inside each card.</p><div class="pager"><a class="pv" href="#flexbox-1-dimensional-layout"><small>← Previous</small><span>8. Flexbox (1-dimensional layout)</span></a><a class="nx" href="#positioning-at-z-index"><small>Next →</small><span>10. Positioning and z-index</span></a></div></section><section class="lesson" id="positioning-at-z-index" data-part="part-intermediate"><h2><span class="secno">10.</span>Positioning and z-index</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.static   { position: static; }   /* default, follows the normal flow */
+.relative { position: relative; top: 10px; }  /* shifted from its normal position */
 .absolute { position: absolute; top: 0; right: 0; }
-            /* inaalis sa flow; nakaposisyon relative sa pinakamalapit na ancestor na may position */
-.fixed    { position: fixed; bottom: 20px; right: 20px; }  /* nakadikit sa screen kahit mag-scroll */
-.sticky   { position: sticky; top: 0; }   /* normal hanggang maabot ang top: 0, tapos dumidikit */
+            /* taken out of the flow; positioned relative to the nearest positioned ancestor */
+.fixed    { position: fixed; bottom: 20px; right: 20px; }  /* stays on screen even when scrolling */
+.sticky   { position: sticky; top: 0; }   /* normal until it reaches top: 0, then it sticks */
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <p><strong>Common pattern — a badge in the corner of a card:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.card { position: relative; }
@@ -753,8 +767,8 @@ footer { grid-area: footer; }
 </tbody>
 </table>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">p { color: black; }              /* 0,0,1 */
-.note { color: blue; }           /* 0,1,0  -&gt; nananalo kay p */
-#main .note { color: green; }    /* 1,1,0  -&gt; nananalo sa lahat sa taas */
+.note { color: blue; }           /* 0,1,0  -&gt; beats p */
+#main .note { color: green; }    /* 1,1,0  -&gt; beats everything above */
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <p><strong>2. Order</strong> — with equal specificity, the <strong>last one written</strong> wins.</p>
 <p><strong>3. <code>!important</code></strong> — beats everything. <strong>Avoid it</strong>; it's a sign your CSS is messy.</p>
@@ -763,7 +777,7 @@ footer { grid-area: footer; }
 <p><strong>When your CSS "doesn't work":</strong> open DevTools → pick the element → check in Styles whether your rule is struck through and which rule beat it.</p>
 </blockquote><div class="pager"><a class="pv" href="#positioning-at-z-index"><small>← Previous</small><span>10. Positioning and z-index</span></a><a class="nx" href="#responsive-design-at-media-queries"><small>Next →</small><span>12. Responsive design and media queries</span></a></div></section><section class="lesson" id="responsive-design-at-media-queries" data-part="part-intermediate"><h2><span class="secno">12.</span>Responsive design and media queries</h2><p>A page should work well on phones, tablets and desktops.</p>
 <p><strong>1. Make sure the HTML has the viewport meta tag:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div>
 <p><strong>2. Mobile-first:</strong> write the styles for small screens first, then add more for bigger ones.</p>
@@ -797,8 +811,8 @@ h1 { font-size: clamp(1.8rem, 5vw, 3rem); }   /* min, ideal, max */
     border-radius: var(--radius);
     padding: calc(var(--space) / 2) var(--space);
 }
-/* Dark theme: palitan lang ang values */
-[data-theme=&quot;dark&quot;] {
+/* Dark theme: just change the values */
+[data-theme="dark"] {
     --text: #eeeeee;
     --bg: #15171b;
 }
@@ -836,7 +850,7 @@ body { background: var(--bg); color: var(--text); }
 <blockquote>
 <p>For smooth animation, animate only <code>transform</code> and <code>opacity</code> — animating <code>width</code>, <code>height</code>, <code>top</code>, <code>margin</code> is heavy for the browser.</p>
 </blockquote><div class="pager"><a class="pv" href="#css-variables-custom-properties"><small>← Previous</small><span>13. CSS variables (custom properties)</span></a><a class="nx" href="#paano-mag-organize-ng-css-sa-totoong-project"><small>Next →</small><span>15. How to organize CSS in a real project</span></a></div></section><section class="lesson" id="paano-mag-organize-ng-css-sa-totoong-project" data-part="part-hard"><h2><span class="secno">15.</span>How to organize CSS in a real project</h2><p><strong>Order inside <code>style.css</code>:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">/* 1. Reset at variables */
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">/* 1. Reset and variables */
 *, *::before, *::after { box-sizing: border-box; }
 :root { --primary: #2d6cdf; }
 
@@ -858,9 +872,9 @@ a { color: var(--primary); }
 .mt-2 { margin-top: 2rem; }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Put it in <code>style.css</code> and link it from the HTML (in the <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. Save and refresh the browser (F5).</div></div></div>
 <p><strong>BEM naming</strong> (Block__Element--Modifier) — makes it clear where each class belongs:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;div class=&quot;card card--featured&quot;&gt;
-    &lt;h3 class=&quot;card__title&quot;&gt;Title&lt;/h3&gt;
-    &lt;button class=&quot;card__btn&quot;&gt;Buy&lt;/button&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;div class="card card--featured"&gt;
+    &lt;h3 class="card__title"&gt;Title&lt;/h3&gt;
+    &lt;button class="card__btn"&gt;Buy&lt;/button&gt;
 &lt;/div&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;card card--featured&quot;&gt;
     &lt;h3 class=&quot;card__title&quot;&gt;Title&lt;/h3&gt;
@@ -912,11 +926,11 @@ a { color: var(--primary); }
 </tbody>
 </table>
 <p>DevTools has <strong>Flexbox and Grid overlays</strong> — click the small <code>flex</code>/<code>grid</code> badge in the Elements panel to see the lines and gaps.</p><div class="pager"><a class="pv" href="#paano-mag-organize-ng-css-sa-totoong-project"><small>← Previous</small><span>15. How to organize CSS in a real project</span></a><a class="nx" href="#tailwind-css-utility-first-na-framework"><small>Next →</small><span>17. Tailwind CSS: a utility-first framework</span></a></div></section><div class="part-title" id="part-real-world">Part 4 · Real-world tools</div><section class="lesson" id="tailwind-css-utility-first-na-framework" data-part="part-real-world"><h2><span class="secno">17.</span>Tailwind CSS: a utility-first framework</h2><p>With <strong>Tailwind</strong>, you write styles in your HTML using small utility classes:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;div class=&quot;max-w-sm mx-auto p-6 bg-white rounded-xl shadow-md flex items-center gap-4&quot;&gt;
-    &lt;img class=&quot;w-12 h-12 rounded-full&quot; src=&quot;avatar.png&quot; alt=&quot;&quot;&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;div class="max-w-sm mx-auto p-6 bg-white rounded-xl shadow-md flex items-center gap-4"&gt;
+    &lt;img class="w-12 h-12 rounded-full" src="avatar.png" alt=""&gt;
     &lt;div&gt;
-        &lt;p class=&quot;text-lg font-semibold text-gray-900&quot;&gt;Ana Santos&lt;/p&gt;
-        &lt;p class=&quot;text-sm text-gray-500 hover:text-blue-600&quot;&gt;BSIT&lt;/p&gt;
+        &lt;p class="text-lg font-semibold text-gray-900"&gt;Ana Santos&lt;/p&gt;
+        &lt;p class="text-sm text-gray-500 hover:text-blue-600"&gt;BSIT&lt;/p&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;max-w-sm mx-auto p-6 bg-white rounded-xl shadow-md flex items-center gap-4&quot;&gt;
@@ -1127,7 +1141,11 @@ npx sass styles.scss styles.css --watch
 <td>image fit</td>
 </tr>
 </tbody>
-</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-mga-design-na-puwede-mong-gawin"><small>← Previous</small><span>20. Next steps: designs you can build</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-mga-design-na-puwede-mong-gawin"><small>← Previous</small><span>20. Next steps: designs you can build</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>22. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">22.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span>A style doesn&#x27;t apply because of specificity</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The rule is crossed out in DevTools</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>#id</code> beats <code>.class</code>, and <code>.class</code> beats <code>p</code>. Make the selector more specific or fix the order; avoid <code>!important</code>.</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span>Forgetting a semicolon or a unit</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The property (and sometimes the next one) is ignored</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>End every declaration with <code>;</code>. <code>width: 200</code> is invalid; use <code>width: 200px</code>. (Only <code>0</code> can be unitless.)</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>The box grows because of padding</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Columns overflow or wrap to the next line</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Put this at the top of your CSS: <code>*, *::before, *::after { box-sizing: border-box; }</code>.</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span><code>position: absolute</code> ends up in the wrong place</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The element is positioned relative to the whole page</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Give the parent you want to anchor to <code>position: relative</code>.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span><code>justify-content</code> does nothing</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Nothing changes</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>It only works on a flex or grid container: put <code>display: flex</code> or <code>display: grid</code> on the parent, not the child.</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span>Wrong path in <code>url()</code> or <code>&lt;link&gt;</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>No styles or no background image</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Inside a CSS file, <code>url()</code> is relative to the CSS file, not the HTML. Check the Network tab in DevTools for a 404.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span>A desktop-only fixed <code>width</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>A horizontal scrollbar appears on phones</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>max-width</code> and percentages: <code>max-width: 960px; width: 100%;</code>. Test on a narrow screen.</div></div></div></div><div class="pager"><a class="pv" href="#css-quick-reference"><small>← Previous</small><span>21. CSS quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>23. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">23.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>Selector</dt><dd>Picks which elements get the style.</dd></div><div class="gl-row"><dt>Declaration</dt><dd>One <code>property: value;</code> pair.</dd></div><div class="gl-row"><dt>Specificity</dt><dd>A selector&#x27;s &quot;weight&quot;; it decides which rule wins in a conflict.</dd></div><div class="gl-row"><dt>Cascade</dt><dd>How the final style is chosen: importance, specificity, then order.</dd></div><div class="gl-row"><dt>Inheritance</dt><dd>Some properties (e.g. <code>color</code>, <code>font</code>) are passed down to children.</dd></div><div class="gl-row"><dt>Box model</dt><dd>Content + padding + border + margin.</dd></div><div class="gl-row"><dt>Flexbox</dt><dd>One-direction layout (row or column).</dd></div><div class="gl-row"><dt>Grid</dt><dd>Two-direction layout (rows and columns).</dd></div><div class="gl-row"><dt>Media query</dt><dd>CSS that applies only at certain screen sizes.</dd></div><div class="gl-row"><dt>Pseudo-class</dt><dd>An element state: <code>:hover</code>, <code>:focus</code>, <code>:nth-child()</code>.</dd></div><div class="gl-row"><dt>Custom property</dt><dd>A CSS variable: <code>--brand: #06f;</code> then <code>var(--brand)</code>.</dd></div><div class="gl-row"><dt>rem / em</dt><dd>Relative units: <code>rem</code> to the root font size, <code>em</code> to the parent&#x27;s font size.</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>22. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
 <aside class="settings" id="settings" aria-label="Settings">
 <div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
 <div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>

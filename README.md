@@ -48,6 +48,8 @@ The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, respons
 
 **Cheat Sheet**
 - CSS quick reference
+- Common mistakes
+- Glossary
 
 ---
 
