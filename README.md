@@ -1,41 +1,39 @@
-# 🐍 Python Guide — 🟢 Easy
+# 🐍 Python Guide
 
 Pinaka-beginner-friendly. Magandang unang language para matutunan ang logic.
 
-*The most beginner-friendly language. A great first language for learning logic.*
+Hirap: **🟢 Madali** · **Created by R. Nabong**
 
-### 🌐 Buksan online / Open online: [Taglish](https://space-boy09195.github.io/offline-programming-guides/python.html) · [English](https://space-boy09195.github.io/offline-programming-guides/python.en.html)
+### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/python.html) · [English](https://space-boy09195.github.io/offline-programming-guides/python.en.html)
 
-Bahagi ito ng **[Offline Programming Guides](https://github.com/space-boy09195/offline-programming-guides)** — nasa `main` branch ang lahat ng guide.
-*This branch contains only the Python guide. The `main` branch has every guide.*
+## Paano gamitin kahit walang internet
 
-## Paano buksan offline / Open offline
+1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
+2. I-extract ang ZIP.
+3. Buksan ang **`python.html`** (Taglish) o **`python.en.html`** (English) sa browser.
 
-1. **Code → Download ZIP** (habang naka-select ang branch na `python`), o `git clone -b python https://github.com/space-boy09195/offline-programming-guides.git`.
-2. Buksan ang **`python.html`** (Taglish) o **`python.en.html`** (English) sa browser.
+> Ito lang ang Python guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-> Gumagana nang buo ang guide kahit mag-isa. Ang links papunta sa ibang guide sa top nav ay gagana lang sa `main` branch (kung saan kumpleto ang lahat ng files).
+## Mga lesson
 
-## Laman / Contents (27 sections)
-
-**Getting started**
-- Setup: how to install and run
-- How to think when coding (problem-solving)
+**Simula**
+- Setup: paano mag-install at mag-run
+- Paano mag-isip kapag nagco-code (Problem-solving)
 
 **Part 1 · Basics**
-- Print, variables and data types
-- Input and type conversion
+- Print, variables at data types
+- Input at type conversion
 - Conditions: if / elif / else
-- Loops: for and while
+- Loops: for at while
 - Lists
 - Functions
 
-**Part 2 · Going deeper**
-- Strings in more depth
-- Dictionaries, tuples and sets
-- List comprehension, lambda and built-ins
+**Part 2 · Mas malalim**
+- Strings nang mas malalim
+- Dictionaries, tuples at sets
+- List comprehension, lambda at built-ins
 - Error handling (try/except)
-- Files and modules
+- Files at modules
 
 **Part 3 · Advanced**
 - Object-Oriented Programming (OOP)
@@ -44,16 +42,18 @@ Bahagi ito ng **[Offline Programming Guides](https://github.com/space-boy09195/o
 - Advanced features: generators, decorators, dataclasses, typing
 
 **Part 4 · Real-world tools**
-- pip, virtual environments and requirements.txt
-- Regex and datetime
-- GUI apps with Tkinter
-- Web apps with Flask
-- Data analysis: pandas and matplotlib
-- Testing with pytest, and debugging
-- Packaging and sharing a Python program
-- Next steps: project ideas
+- pip, virtual environments at requirements.txt
+- Regex at datetime
+- GUI apps gamit ang Tkinter
+- Web apps gamit ang Flask
+- Data analysis: pandas at matplotlib
+- Testing gamit ang pytest at debugging
+- Pag-package at pag-share ng Python program
+- Susunod na hakbang: project ideas
 
 **Cheat Sheet**
 - Python quick reference
 
-Bawat code example ay may **▶ How to run** at ang totoong output. May ⚙ Settings para sa language, theme at laki ng text.
+---
+
+Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
