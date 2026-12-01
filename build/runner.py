@@ -3,6 +3,7 @@
 Usage: python3 runner.py ../out
 """
 ARGV = []
+EN_MODE = False
 import ast, hashlib, html, io, json, os, re, shutil, sqlite3, subprocess, sys, tempfile, contextlib, glob
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "../out"
@@ -78,16 +79,30 @@ ARGS = [("import argparse", ["grades.csv", "--min", "80"]),
         ('usage: %s file', ["notes.txt"]),
         ("process.argv.slice(2)", ["add", "Bumili ng kape"])]
 
-def args_for(code):
+EN_INPUT = {"Mag-aral ng Python": "Study Python", "Gumawa ng project": "Build a project", "Bumili ng kape": "Buy coffee"}
+def _en_text(s):
+    for a, b in EN_INPUT.items():
+        s = s.replace(a, b)
+    return s
+
+def _en_code(c):
+    import runbox
+    return runbox.en_code(c)
+
+def args_for(code, en=False):
     for sub, a in ARGS:
-        if sub in code:
-            return a
+        if sub in code or (en and _en_code(sub) in code):
+            return [_en_text(x) for x in a] if en else a
     return []
 
-def stdin_for(code):
+def stdin_for(code, en=False):
     for sub, s in STDIN:
         if sub in code:
-            return s
+            return _en_text(s) if en else s
+    if en:
+        for sub, s in STDIN:
+            if _en_code(sub) in code:
+                return _en_text(s)
     return None
 
 INTERACTIVE = {"python": r"\binput\(", "c": r"(?<!f)scanf|fgets\([^)]*stdin", "cpp": r"\bcin\b",
@@ -320,7 +335,7 @@ SEC = re.compile(r'<section class="lesson[^"]*" id="([^"]+)"[^>]*>(.*?)</section
 
 def execute(lang, code, stdin, companions):
     global ARGV
-    ARGV = args_for(code)
+    ARGV = args_for(code, EN_MODE)
     d = seed_dir(companions)
     before = set(os.listdir(d))
     try:
@@ -343,7 +358,7 @@ def execute(lang, code, stdin, companions):
 
 def main():
     pages = []
-    for f in sorted(glob.glob(os.path.join(OUT, "*.html"))):
+    for f in sorted(glob.glob(os.path.join(OUT, "*.html")), key=lambda p: (p.endswith(".en.html"), p)):
         page = os.path.basename(f)[:-5]
         secs = []
         for sid, body in SEC.findall(open(f, encoding="utf-8").read()):
@@ -351,6 +366,8 @@ def main():
         pages.append((page, secs))
     res = {}
     for page, secs in pages:
+        global EN_MODE
+        EN = EN_MODE = page.endswith(".en")
         companions = {}
         for sec in secs:
             for lang, code in sec:
@@ -360,13 +377,15 @@ def main():
         for sec in secs:
             for idx, (lang, code) in enumerate(sec):
                 k = key(lang, code)
+                if EN and (stdin_for(code, True) != stdin_for(code, False) or args_for(code, True) != args_for(code, False)):
+                    k = key("en:" + lang, code)
                 if k in res:
                     continue
                 info = {"lang": lang, "file": first_filename(code)}
                 res[k] = info
                 info["nondet"] = bool(re.search(NONDET, code))
                 interactive = lang in INTERACTIVE and re.search(INTERACTIVE[lang], code)
-                stdin = stdin_for(code) if interactive else None
+                stdin = stdin_for(code, EN) if interactive else None
                 if re.search(SERVER_OR_GUI, code):
                     info["status"] = "server_gui"; continue
                 if lang == "sql":
@@ -414,7 +433,7 @@ def main():
                     out = err
                 if rc == 0 and (out.strip() or created):
                     info.update(status="ok", output=trim(out), stdin=stdin, created=created,
-                                used=[n for n in SAMPLE_FILES if n in code], args=args_for(code))
+                                used=[n for n in SAMPLE_FILES if n in code], args=args_for(code, EN))
                 elif rc == 0:
                     info["status"] = "nooutput"
                 else:

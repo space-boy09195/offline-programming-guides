@@ -26,6 +26,12 @@ def _load_cmt():
             en[int(n)] = t.rstrip("\n")
     xp = os.path.join(HERE, "tr", "comments_extra.txt")
     extra = [tuple(l.rstrip("\n").split("\t")) for l in open(xp) if "\t" in l] if os.path.exists(xp) else []
+    try:
+        import importlib.util as _u
+        sp = _u.spec_from_file_location("code_en", os.path.join(HERE, "tr", "code_en.py")); cm = _u.module_from_spec(sp); sp.loader.exec_module(cm)
+        extra = extra + list(cm.PAIRS)
+    except FileNotFoundError:
+        pass
     pairs = extra + [(tl[i], en[i]) for i in range(len(tl)) if i in en and en[i] != tl[i]]
     pairs.sort(key=lambda p: -len(p[0]))   # longest first
     return pairs
@@ -301,13 +307,17 @@ def add_runboxes(body_html, page):
     def repl(m):
         lang, raw = m.group(1), m.group(2)
         code = html.unescape(raw)
-        info = dict(RUNS.get(key(lang, code), {"status": "static", "file": None}))
+        _en = __import__("i18n").LANG == "en"
+        _r = (RUNS.get(key("en:" + lang, en_code(code))) or RUNS.get(key(lang, en_code(code)))) if _en else None
+        info = dict(_r or RUNS.get(key(lang, code), {"status": "static", "file": None}))
         before = body_html[max(0, m.start() - 160):m.start()]
         lab = re.search(r"<p><strong>([\w./-]+\.\w+)</strong>(?:\s*\([^)]*\))?</p>\s*$", before)
         if lab and not info.get("file"):
             info["file"] = lab.group(1)
         tip = how_to(lang, code, info, page)
         extra = output_html(lang, code, info) + preview_html(lang, en_code(code) if __import__("i18n").LANG == "en" else code)
+        if __import__("i18n").LANG == "en":
+            extra = extra.replace("(walang row)", "(no rows)").replace("... (may iba pang rows)", "... (more rows)")
         names = {"python": "Python", "javascript": "JavaScript", "php": "PHP", "c": "C", "cpp": "C++", "java": "Java", "html": "HTML", "css": "CSS", "bash": "Terminal", "sql": "SQL", "text": "", "xml": "XML"}
         label = names.get(lang, lang.upper())
         f = info.get("file") or ""

@@ -31,6 +31,7 @@ The guides are arranged by difficulty, from the easiest language to learn to the
 - **Getting Started** — the software you need to install and how to run your first program.
 - **Lessons** — clear explanations and examples, progressing from the basics to more advanced topics.
 - **How to Run** — every example includes instructions for running it, along with the expected output.
+- **Tips and Warnings** — short notes on good practices and common traps, placed where they matter.
 - **Cheat Sheet** — a quick reference of the most commonly used syntax.
 - **Common Mistakes** — the errors beginners encounter most often, what they look like, and how to fix them.
 - **Glossary** — short definitions of the key terms used in each guide.

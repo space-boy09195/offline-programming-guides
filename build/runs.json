@@ -233,6 +233,40 @@
   "used": [],
   "args": []
  },
+ "ba3dea4b6e6493ef": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "5! = 120\ndigits of 9875: 29\n3 2 1 Go!",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "2fa3725c2b71cda6": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "6678e07ef490b01a": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "1024\nracecar: yes\nlevel: yes\nhello: no",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
  "8008a4e2de23dd5f": {
   "lang": "c",
   "file": null,
@@ -401,6 +435,20 @@
   "nondet": false,
   "status": "static"
  },
+ "9d778d3ad5994cdb": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "total = 14, hidden = 5\nids: 3 2 1\narea = 12.57, MAX = 10\ninside = 0\ninside = 10",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
  "ac2e23ab04ebeb56": {
   "lang": "c",
   "file": null,
@@ -491,7 +539,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "4.00 1024.00 3.50\n2048 1024 A\nTue Dec  1 22:11:30 2026\n42 255 3.140000 2 7-abc 1 0",
+  "output": "4.00 1024.00 3.50\n2048 1024 A\nWed Dec  2 00:25:27 2026\n42 255 3.140000 3 7-abc 1 0",
   "stdin": null,
   "created": [],
   "used": [],
@@ -511,7 +559,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "thread 1 done\nthread 2 done\nthread 0 done\nthread 3 done\ncounter = 400000",
+  "output": "thread 0 done\nthread 1 done\nthread 2 done\nthread 3 done\ncounter = 400000",
   "stdin": null,
   "created": [],
   "used": [],
@@ -675,7 +723,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "Hula: 50\nToo low\nHula: 75\nToo high\nHula: 62\nToo high\nHula: 56\nToo high\nHula: 53\nTama! 5 tries",
+  "output": "Hula: 50\nToo low\nHula: 75\nToo low\nHula: 88\nToo low\nHula: 94\nToo high\nHula: 91\nTama! 5 tries",
   "stdin": "@guess",
   "created": [],
   "used": [],
@@ -858,6 +906,34 @@
   "file": null,
   "nondet": false,
   "status": "definitions"
+ },
+ "5d61a352eff218e2": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "2.5\nError: division by zero\nage = 20\nage = Bad input 'abc'\nage = Range error: age out of range: 200\nindex 5 doesn't exist",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "f113b67038296696": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Ana - 3rd year - 1.5\nBen - 1st year - 2.25\nCy - 1st year - 0\n4",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
  },
  "f3de5f52c7dc665e": {
   "lang": "cpp",
@@ -1241,6 +1317,30 @@
   "nondet": false,
   "status": "static"
  },
+ "9034d96c26518563": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "792cee7f818fcc19": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f7d71b95f692ceb4": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "bd66c93b7281451f": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
  "0e903ebc53d5409c": {
   "lang": "css",
   "file": null,
@@ -1261,6 +1361,30 @@
  },
  "b9b84a7035c5cb3d": {
   "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f1aa9f138fd69a05": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "b0e6dd86efc0f73f": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "86d6aec498532c84": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "05577f03f82c07be": {
+  "lang": "css",
   "file": null,
   "nondet": false,
   "status": "static"
@@ -1379,6 +1503,12 @@
   "nondet": false,
   "status": "static"
  },
+ "5353b1fce5814352": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
  "922b191aba36a33b": {
   "lang": "bash",
   "file": null,
@@ -1404,6 +1534,18 @@
   "status": "static"
  },
  "adf218d4aa208aad": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "00ba90b91e0a7beb": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "038906eb261e9fac": {
   "lang": "bash",
   "file": null,
   "nondet": false,
@@ -1463,6 +1605,12 @@
   "nondet": false,
   "status": "static"
  },
+ "7d4441fe7b3e41b1": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
  "6d4f0e1be3816b71": {
   "lang": "html",
   "file": null,
@@ -1476,6 +1624,24 @@
   "status": "static"
  },
  "a5ec4a73c508e80f": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "870201014d6073a6": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "4791defdf8fb5d28": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "6e9787cde2b56e56": {
   "lang": "html",
   "file": null,
   "nondet": false,
@@ -1689,7 +1855,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "Hula: 50\nToo high\nHula: 25\nToo low\nHula: 37\nToo low\nHula: 43\nToo low\nHula: 46\nToo low\nHula: 48\nTama! 6 tries",
+  "output": "Hula: 50\nToo low\nHula: 75\nToo high\nHula: 62\nToo high\nHula: 56\nToo high\nHula: 53\nToo low\nHula: 54\nToo low\nHula: 55\nTama! 7 tries",
   "stdin": "@guess",
   "created": [],
   "used": [],
@@ -1872,6 +2038,48 @@
   "file": null,
   "nondet": false,
   "status": "definitions"
+ },
+ "8768e7a5d96635ac": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "PAID 1\nPreparing order\nEASY = 1\nMEDIUM = 2\nHARD = 3\n3",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "7f47fab9ef37beae": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Student[name=Ana, course=BSIT, gpa=1.5]\nAna honors? true\ntrue\nStudent[name=Ana, course=BSIT, gpa=1.5]",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "378c53a89391bd9b": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "2026-06-15 -> 2026-08-15\nMONDAY, leap year? false\n193 days until Christmas\nAge: 21\nJune 15, 2026\ntrue\n09:00\n9h 30m",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
  },
  "0b4f589c8ea29490": {
   "lang": "java",
@@ -2341,7 +2549,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "Hula: 50\r\nToo high\nHula: 25\r\nToo high\nHula: 12\r\nToo high\nHula: 6\r\nToo high\nHula: 3\r\nToo high\nHula: 1\r\nTama! 6 tries",
+  "output": "Hula: 50\r\nToo low\nHula: 75\r\nTama! 2 tries",
   "stdin": "@guess",
   "created": [],
   "used": [],
@@ -2370,6 +2578,48 @@
   "mode": null,
   "status": "ok",
   "output": "init!\n42 42",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "a5014c692be042f1": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Ana 1.5\n10 20 [ 30, 40 ]\n1 BSIT\n{ name: 'Ana', course: 'BSIT', gpa: 1.5, year: 2 } [ 1, 2, 3, 4 ]\n4\nundefined\nwalang email\n2 1",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "3509ad1c582b300f": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "10\n0",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "babfb0025fc37a96": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "dark 16\n{ theme: 'dark', fontSize: 16, sidebar: true }",
   "stdin": null,
   "created": [],
   "used": [],
@@ -2425,7 +2675,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "sequential: 3004 ms\nparallel: 1000 ms",
+  "output": "sequential: 3004 ms\nparallel: 1002 ms",
   "stdin": null,
   "created": [],
   "used": [],
@@ -2580,6 +2830,62 @@
    "Bumili ng kape"
   ]
  },
+ "061ed21f1bc3ff79": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "3\ntrue\n[ 3, 1, 2 ]",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "6e9fb6f69266ca48": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "pen: 10\nnotebook: 5\nfalse 2",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "cfcdfb07395e2e5f": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Hello, World\n***ana 007\na/b/c\ntrue true\nhahaha\nJDC",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "621c8039ace05a74": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "the 3\ncat 1\nand 2\ndog 1\nbird 1",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
  "7493470f31cfd5ec": {
   "lang": "javascript",
   "file": "utils.js",
@@ -2662,7 +2968,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "┌─────────┬───────┬─────┐\n│ (index) │ name  │ gpa │\n├─────────┼───────┼─────┤\n│ 0       │ 'Ana' │ 1.5 │\n│ 1       │ 'Ben' │ 2   │\n└─────────┴───────┴─────┘\nloop: 0.005ms",
+  "output": "┌─────────┬───────┬─────┐\n│ (index) │ name  │ gpa │\n├─────────┼───────┼─────┤\n│ 0       │ 'Ana' │ 1.5 │\n│ 1       │ 'Ben' │ 2   │\n└─────────┴───────┴─────┘\nloop: 0.004ms",
   "stdin": null,
   "created": [],
   "used": [],
@@ -2770,6 +3076,18 @@
   "nondet": false,
   "status": "static"
  },
+ "afbc2351f0307789": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "08ff327a708aee57": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
  "0e19a3b9ac7c00e0": {
   "lang": "bash",
   "file": null,
@@ -2855,6 +3173,30 @@
   "status": "static"
  },
  "774ffd86a91e9cc6": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "bfb9e7cc040bec40": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "3e0576f3c794ed94": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "fae24743178a53ba": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "a0109e673e8e7935": {
   "lang": "bash",
   "file": null,
   "nondet": false,
@@ -3190,7 +3532,7 @@
   "prefix": false,
   "mode": null,
   "status": "fragment",
-  "error": "PHP Fatal error:  Uncaught TypeError: sort(): Argument #1 ($array) must be of type array, null given in /tmp/run_toa2avyh/index.php:2\nStack trace:\n#0 /tmp/run_toa2avyh/index.php(2): sort()\n#1 {main}\n  thrown in /tmp/run_toa2avyh/index.php on line 2\n"
+  "error": "PHP Fatal error:  Uncaught TypeError: sort(): Argument #1 ($array) must be of type array, null given in /tmp/run_h8fp7mvl/index.php:2\nStack trace:\n#0 /tmp/run_h8fp7mvl/index.php(2): sort()\n#1 {main}\n  thrown in /tmp/run_h8fp7mvl/index.php on line 2\n"
  },
  "2bfea693fdab0c6b": {
   "lang": "php",
@@ -3214,7 +3556,21 @@
   "prefix": false,
   "mode": null,
   "status": "fragment",
-  "error": " to open stream: No such file or directory in /tmp/run_fl9a8e8f/index.php on line 2\nPHP Fatal error:  Uncaught Error: Failed opening required 'includes/db.php' (include_path='.:/usr/share/php') in /tmp/run_fl9a8e8f/index.php:2\nStack trace:\n#0 {main}\n  thrown in /tmp/run_fl9a8e8f/index.php on line 2\n"
+  "error": " to open stream: No such file or directory in /tmp/run_n9jeoxno/index.php on line 2\nPHP Fatal error:  Uncaught Error: Failed opening required 'includes/db.php' (include_path='.:/usr/share/php') in /tmp/run_n9jeoxno/index.php:2\nStack trace:\n#0 {main}\n  thrown in /tmp/run_n9jeoxno/index.php on line 2\n"
+ },
+ "dae35f7c9aba99a5": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "June 15, 2026\nMonday\n2026-07-15\n165 days\n1,234,567.89\n2.68 7 8\n3 2\n9 2\n5 7 1024",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
  },
  "d7b109e89cb5a1c2": {
   "lang": "html",
@@ -3293,6 +3649,25 @@
   "file": null,
   "nondet": true,
   "status": "web"
+ },
+ "684e491b0b122a2f": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Started\nSaved a record\n1: Started\n2: Saved a record\n2 todos, first: Review notes\nAna (BSIT): 92\nBen (BSCS): 78\nCy (BSIT): 85\nDi (BSIS): 95\nEli (BSCS): 70",
+  "stdin": null,
+  "created": [
+   "log.txt",
+   "todos.json"
+  ],
+  "used": [
+   "grades.csv"
+  ],
+  "args": []
  },
  "41c2ae62dbf11e8e": {
   "lang": "php",
@@ -3450,7 +3825,7 @@
   "prefix": false,
   "mode": null,
   "status": "fragment",
-  "error": "PHP Fatal error:  Uncaught Error: Class \"PHPUnit\\Framework\\TestCase\" not found in /tmp/run_k10kh3d5/index.php:6\nStack trace:\n#0 {main}\n  thrown in /tmp/run_k10kh3d5/index.php on line 6\n"
+  "error": "PHP Fatal error:  Uncaught Error: Class \"PHPUnit\\Framework\\TestCase\" not found in /tmp/run_d3juuil_/index.php:6\nStack trace:\n#0 {main}\n  thrown in /tmp/run_d3juuil_/index.php on line 6\n"
  },
  "67981b1a363a1e0c": {
   "lang": "bash",
@@ -4005,6 +4380,48 @@
   "used": [],
   "args": []
  },
+ "12463c263aeab240": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "[('the', 3), ('and', 2)]\n{'t': ['the', 'the', 'the'], 'c': ['cat'], 'a': ['and', 'and'], 'd': ['dog'], 'b': ['bird']}\n0 [1, 2, 3, 4]",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "4521cab320b4b5ec": {
+  "lang": "python",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "[('A', 'B'), ('A', 'C'), ('B', 'C')]\n[(1, 2), (1, 3), (2, 1), (2, 3)]\n[5, 15, 30]\n4.0 3.141592653589793 5 6\nTrue\n2 Cy\n[4, 2, 5, 3, 1]",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "4a30ccaeef42536e": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "1 Di 95\n2 Ana 92\n3 Cy 85\nAverage: 84",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
  "7dcb24262e07da20": {
   "lang": "python",
   "file": null,
@@ -4167,7 +4584,7 @@
   "prefix": false,
   "mode": "script",
   "status": "ok",
-  "output": "slow_sum took 0.1468s",
+  "output": "slow_sum took 0.1469s",
   "stdin": null,
   "created": [],
   "used": [],
@@ -4200,6 +4617,20 @@
   "created": [
    "inventory.db"
   ],
+  "used": [],
+  "args": []
+ },
+ "08ba9664cea6ae33": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Ana    91.00  Passed\nBen    70.00  Failed\nCy      0.00  Failed",
+  "stdin": null,
+  "created": [],
   "used": [],
   "args": []
  },
@@ -4237,7 +4668,7 @@
   "prefix": false,
   "mode": "script",
   "status": "ok",
-  "output": "December 01, 2026 10:13 PM\n7\n1\n2026-12-01",
+  "output": "December 02, 2026 12:27 AM\n7\n1\n2026-12-01",
   "stdin": null,
   "created": [],
   "used": [],
@@ -4337,7 +4768,7 @@
   "prefix": false,
   "mode": "script",
   "status": "ok",
-  "output": "2026-12-01 22:13:05,936 INFO Loaded 42 students",
+  "output": "2026-12-02 00:27:03,184 INFO Loaded 42 students",
   "stdin": null,
   "created": [],
   "used": [],
@@ -4440,7 +4871,7 @@
   "tables": [
    [
     "SELECT * FROM students;",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 14:13:05 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 14:13:05 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 14:13:05 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 14:13:05 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 16:27:03 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:03 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 16:27:03 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT name, gpa FROM students;",
@@ -4465,47 +4896,47 @@
   "tables": [
    [
     "SELECT * FROM students WHERE course = 'BSIT';",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 14:13:05 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 14:13:05 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:03 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students WHERE gpa <= 1.75;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 14:13:05 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students WHERE course = 'BSIT' AND gpa <= 2.0;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 14:13:05 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students WHERE course = 'BSIT' OR course = 'BSCS';",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 14:13:05 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 14:13:05 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 14:13:05 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 16:27:03 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:03 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students WHERE course IN ('BSIT', 'BSCS');",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 14:13:05 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 14:13:05 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 14:13:05 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 16:27:03 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:03 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students WHERE gpa BETWEEN 1.0 AND 2.0;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 14:13:05 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 14:13:05 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:03 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students WHERE name LIKE 'A%';",
-    "| id | name       | email        | course | course_id | gpa | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|-----|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5 | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |"
+    "| id | name       | email        | course | course_id | gpa | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|-----|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5 | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students WHERE email LIKE '%@gmail.com';",
-    "| id | name     | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|----------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 5  | Eli Cruz | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 14:13:05 |"
+    "| id | name     | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|----------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 5  | Eli Cruz | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students WHERE name LIKE '_e%';",
-    "| id | name      | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|-----------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-01 14:13:05 |"
+    "| id | name      | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|-----------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students WHERE phone IS NULL;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-01 14:13:05 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL  | 2026-12-01 14:13:05 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-01 16:27:03 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL  | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students WHERE phone IS NOT NULL;",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 14:13:05 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 14:13:05 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:03 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:03 |"
    ]
   ],
   "db": "seed"
@@ -4526,11 +4957,11 @@
    ],
    [
     "SELECT * FROM students ORDER BY course, name;",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 14:13:05 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 14:13:05 |\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 14:13:05 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 14:13:05 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 16:27:03 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 16:27:03 |\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:03 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students ORDER BY gpa LIMIT 3;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 14:13:05 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 14:13:05 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:03 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:03 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 16:27:03 |"
    ],
    [
     "SELECT * FROM students ORDER BY id LIMIT 10 OFFSET 20;",
@@ -4555,10 +4986,30 @@
   "tables": [
    [
     "SELECT * FROM students WHERE course = 'BSIS';",
-    "| id | name       | email       | course | course_id | gpa | birthday   | phone | created_at          |\n|----|------------|-------------|--------|-----------|-----|------------|-------|---------------------|\n| 4  | Di Mendoza | di@mail.com | BSIS   | 3         | 2   | 2004-01-30 | NULL  | 2026-12-01 14:13:05 |"
+    "| id | name       | email       | course | course_id | gpa | birthday   | phone | created_at          |\n|----|------------|-------------|--------|-----------|-----|------------|-------|---------------------|\n| 4  | Di Mendoza | di@mail.com | BSIS   | 3         | 2   | 2004-01-30 | NULL  | 2026-12-01 16:27:03 |"
    ]
   ],
   "db": "seed"
+ },
+ "ba0808ec960b0244": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT * FROM products;",
+    "| id | name     | price | qty | category |\n|----|----------|-------|-----|----------|\n| 1  | Ballpen  | 12.5  | 0   | school   |\n| 2  | Notebook | 45.0  | 0   | school   |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "ebdb4038aaa2d6fa": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "fragment",
+  "error": "no such table: products"
  },
  "1e73cc817d2d6fc2": {
   "lang": "sql",
@@ -4697,6 +5148,40 @@
   "status": "mysql",
   "error": "near \"7\": syntax error"
  },
+ "45b53601c54cbaf6": {
+  "lang": "sql",
+  "file": null,
+  "nondet": true,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT name, birthday,",
+    "| name       | birthday   | year | month | turns_18   |\n|------------|------------|------|-------|------------|\n| Di Mendoza | 2004-01-30 | 2004 | 01    | 2022-01-30 |\n| Ben Reyes  | 2004-11-02 | 2004 | 11    | 2022-11-02 |\n| Ana Santos | 2005-03-14 | 2005 | 03    | 2023-03-14 |\n| Cy Garcia  | 2005-07-21 | 2005 | 07    | 2023-07-21 |\n| Eli Cruz   | 2005-09-09 | 2005 | 09    | 2023-09-09 |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "ed4548617faafabb": {
+  "lang": "sql",
+  "file": null,
+  "nondet": true,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT name,",
+    "| name       | age |\n|------------|-----|\n| Ana Santos | 21  |\n| Ben Reyes  | 22  |\n| Cy Garcia  | 21  |\n| Di Mendoza | 22  |\n| Eli Cruz   | 21  |"
+   ],
+   [
+    "SELECT name FROM students WHERE birthday BETWEEN '2004-01-01' AND '2004-12-31';",
+    "| name       |\n|------------|\n| Ben Reyes  |\n| Di Mendoza |"
+   ],
+   [
+    "SELECT strftime('%Y', birthday) AS year, COUNT(*) AS n",
+    "| year | n |\n|------|---|\n| 2004 | 2 |\n| 2005 | 3 |"
+   ]
+  ],
+  "db": "seed"
+ },
  "7ea421384f97c19f": {
   "lang": "text",
   "file": null,
@@ -4794,7 +5279,7 @@
   "prefix": false,
   "mode": "repl",
   "status": "fragment",
-  "error": "Traceback (most recent call last):\n  File \"/tmp/run_sl3q647j/_repl.py\", line 8, in <module>\n    val = eval(compile(ast.Expression(node.value), \"<repl>\", \"eval\"), g)\n  File \"<repl>\", line 1, in <module>\nNameError: name 'cur' is not defined. Did you mean: 'chr'?\n"
+  "error": "Traceback (most recent call last):\n  File \"/tmp/run_2nv3xy4a/_repl.py\", line 8, in <module>\n    val = eval(compile(ast.Expression(node.value), \"<repl>\", \"eval\"), g)\n  File \"<repl>\", line 1, in <module>\nNameError: name 'cur' is not defined. Did you mean: 'chr'?\n"
  },
  "858b8a8db6a3e450": {
   "lang": "php",
@@ -4853,6 +5338,2597 @@
  },
  "842b96d5df4f8410": {
   "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "96bfb18239e97e48": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "316770e5abf714ae": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "350486e451cb04e2": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Age: 20\nGPA: 1.75\nGrade: A\nMax: 100\nSize of int: 4 bytes",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "a28d292c662af96b": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Name: Juan\nAge: 20\nPrice: 15.50\nJuan, 20, 15.50",
+  "stdin": "Juan\n20\n15.50\n",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "2e7796528620e3c2": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "status": "definitions"
+ },
+ "c0cce7e382d83036": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": true,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "5 3 9 1 7 6",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "9fbed2c8c030d832": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": true,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "3\nsame",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "c9fdbcc682b83960": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "--------------------\n5 1 81.67",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "1f068e8894890dac": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "5! = 120\ndigits of 9875: 29\n3 2 1 Go!",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "e22224af8fe5f800": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": true,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "10\n20",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "1c21e7edb1dc155a": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "How many? 5",
+  "stdin": "5\n",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "d456b933af48e271": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "1 Ana        1.50 active\n2 Benjie     2.25 active\n3 Cy         1.75 inactive",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "f3d4f480d8b3bf7d": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "total = 14, hidden = 5\nids: 3 2 1\narea = 12.57, MAX = 10\ninside = 0\ninside = 10",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "90939ba2fc34f8af": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "1 -> 3 -> NULL",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "c54bcb3bda9fe273": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "2 4 6 10 18 ",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "775ed7bb7e81b7ad": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "a5cca8a0d8dfd5f8": {
+  "lang": "c",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "4.00 1024.00 3.50\n2048 1024 A\nWed Dec  2 00:27:05 2026\n42 255 3.140000 6 7-abc 1 0",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "f4272d2226c6994c": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "status": "definitions"
+ },
+ "0a4343ba55b7e2c4": {
+  "lang": "c",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "thread 2 done\nthread 1 done\nthread 0 done\nthread 3 done\ncounter = 400000",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "bf201b589d2f225a": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "status": "server_gui"
+ },
+ "60af531adc5907a9": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "e66aad4cc2bb9a38": {
+  "lang": "c",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "fragment",
+  "error": "main.c:3:10: fatal error: mystr.h: No such file or directory\n    3 | #include \"mystr.h\"\n      |          ^~~~~~~~~\ncompilation terminated.\n"
+ },
+ "9712224dcbe39022": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Name: Juan Dela Cruz\nAge: 20\nHi Juan Dela Cruz, 20 years old\nCity: Tanauan\nGPA: 1.75, enrolled: true",
+  "stdin": "Juan Dela Cruz\n20\n",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "9e9d0139f3e35bbb": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": true,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Passed\n0 1 2 3 4 3\n2\n1\nh-e-l-l-o-",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "d9d3ced0969b3e64": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Guess: 50\nToo high\nGuess: 25\nCorrect! 2 tries",
+  "stdin": "@guess",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "f9741e8aa06a6950": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "11\nHello\n6\nhello World!\n!dlroW olleh\n!DLROW OLLEH\n43 3.500000",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "08ab228f9f2b068c": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": true,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "3 5 9",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "6d1d03a9ada30093": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Hi friend",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "3d9b043173d02a04": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Error: Insufficient funds\nAna: 1500",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "6f2e529fba10e702": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": true,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "book: 3\npen: 10\nhas a pen\nAna 90",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "b3d2c61c4f8dfa45": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "status": "definitions"
+ },
+ "7279e6dc2e83af5b": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Circle: 12.5664\nRect: 12",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "8dd13569ebd53491": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "2.5\nError: division by zero\nage = 20\nage = Bad input 'abc'\nage = Range error: age out of range: 200\nindex 5 doesn't exist",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "e522a569666fdb8f": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Ana - 3rd year - 1.5\nBen - 1st year - 2.25\nCy - 1st year - 0\n4",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "14a02a95ef4c72ec": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "create 1\ncreate 2\n2\ndestroy 2\ndestroy 1",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "ae3923990bdb1c8f": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "found at 2\n-1\ntext\ntook 50 ms\ngrades.csv\nstudents.csv\nschool.db\nnotes.txt\nscores.csv\nprog\nmain.cpp\n0",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "d8818f2cc5b23c09": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "status": "definitions"
+ },
+ "761a5a5fb1ba2b39": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "400000\n1000000",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "6ec1d89ee5fdd4a8": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "affc1ca45a3dce89": {
+  "lang": "cpp",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "2\n3\n5 1 9\n4\n10 20 30 40\n8\n30",
+  "stdin": "2\n3\n5 1 9\n4\n10 20 30 40\n",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "697735edc6e68925": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "6f882a0b6aaef765": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "47c321e43ec7db14": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f9950f00559c6f55": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "3982e532de1b04d6": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "e50ebec8c07725cf": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "3e165f8c8a1c058d": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "2961f69f987dbe65": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "5697e76c565234f9": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "dbb704de2b5d0b8b": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "b21fd09c09a7fe92": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "ff2d28bd9687aee5": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "b340692cce852f9d": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "ba59ecf45d72f842": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "a58e7200a44db34e": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "0fc7bbc5dbb620f5": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "7fa2df024f74d851": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "feee7af169685463": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "cb4f1519a9e36b3d": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "dfd067a5c5d301d8": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "10f9f0ab130a91bc": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "285c56230681e362": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f64bfab3c86f9930": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "5efc9f09a76eda5b": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "d7fbd61ae89b98a7": {
+  "lang": "css",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "32e16167fd4b7cde": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "bfd05e6f7be04d0f": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "c39f5962ab49e64a": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "ad0bec78bf53c404": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "8a4c68bb616e774b": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "34a5116d198067bb": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "b4912aff15856164": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "bd2368ead711ad12": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "eb229bc4ce14facc": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "ad1d5bacf60737c9": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "aa389a4914405417": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "c3d294bb38d000b0": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "a4f46bf03e615644": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "aa49086d1d9e5851": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f9a7297f1e98ed61": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "10f708e3d72826e1": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "5a9bb76ce3b7912d": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "9399106e3588b56b": {
+  "lang": "text",
+  "file": ".github/workflows/test.yml",
+  "nondet": false,
+  "status": "static"
+ },
+ "0f78039b975d3330": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "7b4ede5c54443781": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "29fb3241107018c7": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "e799bf552666ad80": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "1b16291abf50ec46": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "841ae219f4127975": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f58a258e63a8758e": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "37cef6866e572836": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "895bdbdecd3ca63e": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "c4e8bf3191be8236": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "cf05a783716bdcb4": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "720ae9eac3d1526c": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "6fa4e449c8292a3c": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "5848a44cd613ae4f": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "cb761f9320bd8f0a": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "10bb4f7bd1627794": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "62b14d393d4bcbd0": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "269745b368b5eac7": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "d1efd8bbf710609f": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "8f47bf931a1a4e18": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Name: Juan, age 20\nGPA: 1.75\n3\n3.5\n1\n3.5",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "0b1e202c1a0d1411": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Name: Juan\nAge: 20\nPrice: 15.50\nJuan 20 15.5",
+  "stdin": "Juan\n20\n15.50\n",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "c8d2de9b2833f9e5": {
+  "lang": "java",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Guess: 50\nToo low\nGuess: 75\nToo high\nGuess: 62\nToo low\nGuess: 68\nToo low\nGuess: 71\nCorrect! 5 tries",
+  "stdin": "@guess",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "877a0edcb691bc5a": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "wrapped": true,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "4\n10\n3\n9\n1\n10\n3\n9\n1\n[1, 3, 9, 10]\n6",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "8fe69269260444d6": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "status": "definitions"
+ },
+ "452b3c6f22c7bae2": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "wrapped": true,
+  "prefix": false,
+  "mode": null,
+  "status": "fragment",
+  "error": "d symbol\nStudent s = new Student(\"Ana\", 1.5);\n                ^\n  symbol:   class Student\n  location: class Main\nMain.java:10: error: cannot find symbol\nSystem.out.println(Student.getCount());\n                   ^\n  symbol:   variable Student\n  location: class Main\n3 errors\nerror: compilation failed"
+ },
+ "42aa79601b8d84d4": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "wrapped": true,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "4,3,2,1,0",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "d9f0b9e5b4f42548": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Ana -> 90\nBen -> 85\nCy -> 88\nAna,90\nBen,85\nCy,88",
+  "stdin": null,
+  "created": [],
+  "used": [
+   "scores.csv"
+  ],
+  "args": []
+ },
+ "69f7cf8eaf9c8416": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "status": "definitions"
+ },
+ "64eaba42ad765b5f": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "status": "definitions"
+ },
+ "144f9f7573360056": {
+  "lang": "java",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Hello from thread\n42\n1000",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "c61e4f0e89a77a19": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "status": "definitions"
+ },
+ "a2ea32b9a21bd0c8": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "6230c02160678712": {
+  "lang": "java",
+  "file": null,
+  "nondet": false,
+  "status": "definitions"
+ },
+ "b13a417c5d5d39e3": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Hello Juan\nI'm Juan, 20 years old\nnumber",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "8c285f3a93a9aa92": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "3.5\n3\n1\n53\n2\n8",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "b686b83dbbfc99ca": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "0\n1\n2\n3\n4\napple\nmango\nname Ana\nage 20\n3\n2\n1",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "7057194ececd8545": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "3 5 9\ntrue 2\n[ 5, 3 ]\n5, 9",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "38e765575b48ec79": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "5 20 Hi, friend!\n{ count: 3, total: 6 }",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "d710320b6da51e4c": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Ana Hi, I'm Ana\n[ 'name', 'age', 'skills', 'greet' ] [\n  [ 'name', 'Ana' ],\n  [ 'age', 21 ],\n  [ 'skills', [ 'html', 'css' ] ],\n  [ 'greet', [Function: greet] ]\n]\nundefined",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "5634e0a20d20c27b": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Pen: ₱12\nNotebook: ₱45\nBag: ₱550",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "d5028d8146dd9d22": {
+  "lang": "html",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "a6c057b4a18f1355": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": true,
+  "status": "server_gui"
+ },
+ "9d033711971db6d1": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Guess: 50\r\nToo high\nGuess: 25\r\nToo high\nGuess: 12\r\nToo low\nGuess: 18\r\nToo low\nGuess: 21\r\nToo low\nGuess: 23\r\nCorrect! 6 tries",
+  "stdin": "@guess",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "68f14efda35037de": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "1 2 3\nRound 0\nRound 1\nRound 2",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "697cb5792276cf32": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "init!\n42 42",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "ce619e1692132be6": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Ana 1.5\n10 20 [ 30, 40 ]\n1 BSIT\n{ name: 'Ana', course: 'BSIT', gpa: 1.5, year: 2 } [ 1, 2, 3, 4 ]\n4\nundefined\nno email\n2 1",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "1213f98a329c997c": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "10\n0",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "9320575ff7f9f8da": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": true,
+  "mode": null,
+  "status": "ok",
+  "output": "User 1 User 2 User 3",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "53fa32e73856429c": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Ana: ₱1,575",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "c1968a2013d6274f": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "2\n1",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "1562591076961017": {
+  "lang": "javascript",
+  "file": "math.js",
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "fragment",
+  "error": ":internal/modules/esm/loader:640:36)\n    at #getJobFromResolveResult (node:internal/modules/esm/loader:353:34)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:321:41)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:25)\n\nNode.js v22.23.5\n"
+ },
+ "5c624380088b0aa0": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Saved.",
+  "stdin": null,
+  "created": [
+   "notes.json"
+  ],
+  "used": [],
+  "args": [
+   "add",
+   "Buy coffee"
+  ]
+ },
+ "9b31aa12e7704845": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "56a9f0fc887d10ee": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "b066475fdcc82ddc": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "true\n0042",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "3ffa05287bc8b224": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "2026 12 1 2\n2026-11-30T16:00:00.000Z\nDecember 1, 2026\n9:30:00 AM\nTue Dec 08 2026\n7\n1234.50\n₱1,234.50\n0.30000000000000004\n0.3",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "5b3057fc179947d5": {
+  "lang": "text",
+  "file": "student.ts",
+  "nondet": false,
+  "status": "static"
+ },
+ "5ff4cb0483b3bbd6": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "23c92a28e312f6fa": {
+  "lang": "javascript",
+  "file": "src/App.jsx",
+  "nondet": false,
+  "status": "browser"
+ },
+ "bc6bdc12c5ba7e70": {
+  "lang": "javascript",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "┌─────────┬───────┬─────┐\n│ (index) │ name  │ gpa │\n├─────────┼───────┼─────┤\n│ 0       │ 'Ana' │ 1.5 │\n│ 1       │ 'Ben' │ 2   │\n└─────────┴───────┴─────┘\nloop: 0.006ms",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "c2f4c2ef8f8131c7": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "a6f7cf74c7459336": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f64cdfc7dfc81c2c": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "9243f56f9cd291f2": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "3de97fc72cccc6aa": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "d08b6328ee8aa888": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "bf40a51a3a9830dc": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f7ce212b58799dea": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "4620de03be578bd5": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "6a05e3de5884fc4b": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "d0a74c3f4528a556": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "0961d7da45490e4e": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "564ea0593bf218f5": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "165cb4c3c72318d0": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f6e445fa53c47786": {
+  "lang": "bash",
+  "file": null,
+  "nondet": true,
+  "status": "static"
+ },
+ "66e951441c98bdc8": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "0c4a5e0ddf9bd6dd": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "461a8b759503700a": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "ee2d0c85c9b4bbc9": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "044c63a2f3445419": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "11d2b82786223457": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "771975b3dc52f7a6": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "921cf4702315bd69": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "1c0404872e7b693c": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "e63e0d3ed1a325f4": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "8c488d4662d591be": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "c2144be05cc32c99": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "116db670754e9cfd": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "203f17c713773065": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f9ce6b000f3efa6f": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "c90030324d67a750": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "7af8e24e0425bc01": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "9085648372ad239c": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "6ef18c3f5b58781f": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "d443ac021c18877b": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "95b3967413ba0636": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "69f520576b9bbe4f": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "0f15a4697d8c76bb": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "622e9738b367b34b": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "0f4e834411951c4a": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "5dd4e1621d94d7a0": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "650a1b933b84aa01": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "664804cd020a1655": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "1575cc51cc9e0513": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "server_gui"
+ },
+ "f84e722318d4c7b3": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Hello, Juan!Single quotes: $name",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "bdd1505f9c4d6d38": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "201bd8e156f8db35": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "493fe37163835120": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "1f59b3944c3e980d": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "PassedWeekday",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "425b11baa01f8f56": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "1 2 3 4 5 321at least onceapple<br>banana<br>mango<br>0: apple<br>1: banana<br>2: mango<br>",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "b93f60adbc66749d": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "45Ananame: Ana<br>course: BSIT<br>email: ana@mail.com<br>BenArray\n(\n    [0] => Array\n        (\n            [name] => Ana\n            [gpa] => 1.5\n        )\n\n    [1] => Array\n        (\n            [name] => Ben\n            [gpa] => 2.25\n        )\n\n)",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "8398a8a049fade0a": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "fragment",
+  "error": "PHP Fatal error:  Uncaught TypeError: sort(): Argument #1 ($array) must be of type array, null given in /tmp/run_3o91j6z8/index.php:2\nStack trace:\n#0 /tmp/run_3o91j6z8/index.php(2): sort()\n#1 {main}\n  thrown in /tmp/run_3o91j6z8/index.php on line 2\n"
+ },
+ "a545bd0912cd3bb5": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "Hi, friend!589Hi, Ben!",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "61fd8d5fe31c186d": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "fragment",
+  "error": " to open stream: No such file or directory in /tmp/run_55fcylsl/index.php on line 2\nPHP Fatal error:  Uncaught Error: Failed opening required 'includes/db.php' (include_path='.:/usr/share/php') in /tmp/run_55fcylsl/index.php:2\nStack trace:\n#0 {main}\n  thrown in /tmp/run_55fcylsl/index.php on line 2\n"
+ },
+ "0217733ae15aa3d7": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "June 15, 2026\nMonday\n2026-07-15\n165 days\n1,234,567.89\n2.68 7 8\n3 2\n9 2\n5 7 1024",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "a19fe8b299bfc958": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "6029c4e02e96af20": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "093d2a486624e4a4": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "1b41d34b13fd03ec": {
+  "lang": "php",
+  "file": null,
+  "nondet": true,
+  "status": "web"
+ },
+ "6dff5c9775dd8556": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "db77630d8b3051ed": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "214438049839626e": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "0854a1a6e3e03e4c": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "27441452a5f8ec92": {
+  "lang": "php",
+  "file": null,
+  "nondet": true,
+  "status": "web"
+ },
+ "a71028db1066efa9": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "1750",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "69b93d65e08b40a1": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "ok",
+  "output": "You can't divide by zero.",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "a9d995d1fdedfbd3": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "addb642f1901c2e8": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "1b1bd870990d0576": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "88be82810f4ab673": {
+  "lang": "php",
+  "file": null,
+  "nondet": true,
+  "status": "web"
+ },
+ "f0a68a99fe5b9cbd": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "30428ddb68ff322f": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "6185cbb4bf8c6873": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": null,
+  "status": "nooutput"
+ },
+ "98e39a26081b0cff": {
+  "lang": "php",
+  "file": null,
+  "nondet": false,
+  "status": "web"
+ },
+ "ab41b963e1c74d22": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "891157c953108f9d": {
+  "lang": "php",
+  "file": "resources/views/students/index.blade.php",
+  "nondet": false,
+  "status": "web"
+ },
+ "1aad84f0d24e9188": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Hello, Juan\nJuan is 20 years old\n<class 'float'>",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "387b1b55bc6c3608": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "3.5\n3\n1\n1024",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "bb9e22462c4a4f29": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "I'm Juan, 20 years old, BSIT.",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "59e34763881fd7e1": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Name: Juan\nAge: 20\nPrice: 15.50\nNext year you'll be 21, Juan.",
+  "stdin": "Juan\n20\n15.50\n",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "6db66aaa1cf5d2a2": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "You may enter",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "362d7903442c87d3": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "0\n1\n2\n3\n4\n1\n3\n5\n7\n9\nh\ne\nl\nl\no",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "e863a91632ca7f84": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Guess: 5\nToo low\nGuess: 9\nToo high\nGuess: 7\nCorrect! 3 tries",
+  "stdin": "5\n9\n7\n",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "495214ac8b5ad43d": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "apple\nmango\n3\n['apple', 'mango']\nAPPLE\nMANGO\nKIWI\n18 9 1 [1, 3, 5, 9]\nHas a 9",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "399fc3e2b4e78176": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Hi, Ana!\n15\n4",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "9dff4c93ba0c7a15": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Ana\nN/A\nname = Ana\nage = 21\ncourse = BSIT\nemail = ana@mail.com",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "5879985d38db4adc": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Number: 4\n25.0\nNo errors!\nThis always runs.",
+  "stdin": "4\n",
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "80709100b6708da3": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "nooutput"
+ },
+ "92d6e5a5b72cd1ea": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Line 1\nLine 2",
+  "stdin": null,
+  "created": [],
+  "used": [
+   "notes.txt"
+  ],
+  "args": []
+ },
+ "3e3452791270840a": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Ana 92\nBen 78\nCy 85\nDi 95\nEli 70\n['python', 'sql']",
+  "stdin": null,
+  "created": [
+   "data.json"
+  ],
+  "used": [
+   "grades.csv"
+  ],
+  "args": []
+ },
+ "17e9e16407238c54": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "[a]dd [l]ist [r]emove [q]uit: a\nTask: Study Python\n[a]dd [l]ist [r]emove [q]uit: a\nTask: Build a project\n[a]dd [l]ist [r]emove [q]uit: l\n1 Study Python\n2 Build a project\n[a]dd [l]ist [r]emove [q]uit: r\nNumber: 1\n[a]dd [l]ist [r]emove [q]uit: l\n1 Build a project\n[a]dd [l]ist [r]emove [q]uit: q",
+  "stdin": "a\nStudy Python\na\nBuild a project\nl\nr\n1\nl\nq\n",
+  "created": [
+   "todo.json"
+  ],
+  "used": [],
+  "args": []
+ },
+ "ba370fba46657f54": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "[('the', 3), ('and', 2)]\n{'t': ['the', 'the', 'the'], 'c': ['cat'], 'a': ['and', 'and'], 'd': ['dog'], 'b': ['bird']}\n0 [1, 2, 3, 4]",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "d92414fd210494b7": {
+  "lang": "python",
+  "file": null,
+  "nondet": true,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "[('A', 'B'), ('A', 'C'), ('B', 'C')]\n[(1, 2), (1, 3), (2, 1), (2, 3)]\n[5, 15, 30]\n4.0 3.141592653589793 5 6\nTrue\n2 Cy\n[4, 2, 5, 3, 1]",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "a826faf163357d40": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Circle 12.56636\nRect 12",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "c46383522c1ae657": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "120 12586269025 15",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "d95de03d6ed06b27": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "3 [1, 2, 3, 5, 9]",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "6c1c0dc963b68050": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "(0, 1)",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "43ebbf9e0abddfb6": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Ana    91.00  Passed\nBen    70.00  Failed\nCy      0.00  Failed",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "be872d8298f43e4e": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "68d484ee74672f33": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "9b47fd053795f7ef": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "True\n['0917-123-4567', '0918-765-4321']\n0042\nway too many spaces\n['a', 'b', 'c']",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "3098e6bb93165bae": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "status": "server_gui"
+ },
+ "ec90ed12505c3ab4": {
+  "lang": "html",
+  "file": "templates/index.html",
+  "nondet": false,
+  "status": "static"
+ },
+ "3ff38a8719f3a01d": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "  name course  grade\n0  Ana   BSIT     92\n1  Ben   BSCS     78\n2   Cy   BSIT     85\n3   Di   BSIS     95\n4  Eli   BSCS     70\n<class 'pandas.DataFrame'>\nRangeIndex: 5 entries, 0 to 4\nData columns (total 3 columns):\n #   Column  Non-Null Count  Dtype\n---  ------  --------------  -----\n 0   name    5 non-null      str  \n 1   course  5 non-null      str  \n 2   grade   5 non-null      int64\ndtypes: int64(1), str(2)\nmemory usage: 252.0 bytes\nNone\n           grade\ncount   5.000000\nmean   84.000000\nstd    10.222524\nmin    70.000000\n25%    78.000000\n50%    85.000000\n75%    92.000000\nmax    95.000000\n        count  mean  max\ncourse                  \nBSIS        1  95.0   95\nBSIT        2  88.5   92\nBSCS        2  74.0   78",
+  "stdin": null,
+  "created": [
+   "chart.png",
+   "report.csv",
+   "report.xlsx"
+  ],
+  "used": [
+   "grades.csv"
+  ],
+  "args": []
+ },
+ "4e6967c90e67b28a": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "c4e98ce2108559da": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "f7921d13ee74c705": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "bbd4b5546471d5b3": {
+  "lang": "bash",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "e77cb254a8444c6c": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT name, course        ",
+    "| name       | course |\n|------------|--------|\n| Ana Santos | BSIT   |\n| Cy Garcia  | BSIT   |\n| Eli Cruz   | BSIT   |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "ccbc67966d38f426": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [],
+  "db": "empty"
+ },
+ "6b5e45c8087ce0c7": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [],
+  "db": "seed"
+ },
+ "cc1ce0abb882d1e9": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [],
+  "db": "schema"
+ },
+ "f8105e5a489a7a48": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT * FROM students;",
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 16:27:44 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:44 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 16:27:44 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT name, gpa FROM students;",
+    "| name       | gpa  |\n|------------|------|\n| Ana Santos | 1.5  |\n| Ben Reyes  | 2.25 |\n| Cy Garcia  | 1.75 |\n| Di Mendoza | 2    |\n| Eli Cruz   | 3.25 |"
+   ],
+   [
+    "SELECT name AS student_name, gpa * 10 AS score  ",
+    "| student_name | score |\n|--------------|-------|\n| Ana Santos   | 15.0  |\n| Ben Reyes    | 22.5  |\n| Cy Garcia    | 17.5  |\n| Di Mendoza   | 20    |\n| Eli Cruz     | 32.5  |"
+   ],
+   [
+    "SELECT DISTINCT course FROM students;",
+    "| course |\n|--------|\n| BSIT   |\n| BSCS   |\n| BSIS   |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "9ffad471c351b7e3": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT * FROM students WHERE course = 'BSIT';",
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:44 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students WHERE gpa <= 1.75;",
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students WHERE course = 'BSIT' AND gpa <= 2.0;",
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students WHERE course = 'BSIT' OR course = 'BSCS';",
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 16:27:44 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:44 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students WHERE course IN ('BSIT', 'BSCS');",
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 16:27:44 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:44 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students WHERE gpa BETWEEN 1.0 AND 2.0;",
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:44 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students WHERE name LIKE 'A%';",
+    "| id | name       | email        | course | course_id | gpa | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|-----|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5 | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students WHERE email LIKE '%@gmail.com';",
+    "| id | name     | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|----------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 5  | Eli Cruz | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students WHERE name LIKE '_e%';",
+    "| id | name      | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|-----------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students WHERE phone IS NULL;",
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-01 16:27:44 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL  | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students WHERE phone IS NOT NULL;",
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:44 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:44 |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "d7411caf1f1a2165": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT name, gpa FROM students ORDER BY gpa;",
+    "| name       | gpa  |\n|------------|------|\n| Ana Santos | 1.5  |\n| Cy Garcia  | 1.75 |\n| Di Mendoza | 2    |\n| Ben Reyes  | 2.25 |\n| Eli Cruz   | 3.25 |"
+   ],
+   [
+    "SELECT name, gpa FROM students ORDER BY gpa DESC;",
+    "| name       | gpa  |\n|------------|------|\n| Eli Cruz   | 3.25 |\n| Ben Reyes  | 2.25 |\n| Di Mendoza | 2    |\n| Cy Garcia  | 1.75 |\n| Ana Santos | 1.5  |"
+   ],
+   [
+    "SELECT * FROM students ORDER BY course, name;",
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-01 16:27:44 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 16:27:44 |\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:44 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students ORDER BY gpa LIMIT 3;",
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 16:27:44 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-01 16:27:44 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-01 16:27:44 |"
+   ],
+   [
+    "SELECT * FROM students ORDER BY id LIMIT 10 OFFSET 20;",
+    "| id | name | email | course | course_id | gpa | birthday | phone | created_at |\n|----|------|-------|--------|-----------|-----|----------|-------|------------|\n(walang row)"
+   ]
+  ],
+  "db": "seed"
+ },
+ "ffc689e448108236": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [],
+  "db": "seed"
+ },
+ "6d44a7f30f78feb9": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT * FROM students WHERE course = 'BSIS';",
+    "| id | name       | email       | course | course_id | gpa | birthday   | phone | created_at          |\n|----|------------|-------------|--------|-----------|-----|------------|-------|---------------------|\n| 4  | Di Mendoza | di@mail.com | BSIS   | 3         | 2   | 2004-01-30 | NULL  | 2026-12-01 16:27:44 |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "bea94a57411be5ce": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT * FROM products;",
+    "| id | name     | price | qty | category |\n|----|----------|-------|-----|----------|\n| 1  | Ballpen  | 12.5  | 0   | school   |\n| 2  | Notebook | 45.0  | 0   | school   |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "940eb45841609ffe": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT COUNT(*) FROM students;",
+    "| COUNT(*) |\n|----------|\n| 5        |"
+   ],
+   [
+    "SELECT COUNT(phone) FROM students;",
+    "| COUNT(phone) |\n|--------------|\n| 3            |"
+   ],
+   [
+    "SELECT AVG(gpa), MIN(gpa), MAX(gpa), SUM(gpa) FROM students;",
+    "| AVG(gpa) | MIN(gpa) | MAX(gpa) | SUM(gpa) |\n|----------|----------|----------|----------|\n| 2.15     | 1.5      | 3.25     | 10.75    |"
+   ],
+   [
+    "SELECT ROUND(AVG(gpa), 2) AS avg_gpa FROM students;",
+    "| avg_gpa |\n|---------|\n| 2.15    |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "6a47123bd2150321": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT course, COUNT(*) AS total",
+    "| course | total |\n|--------|-------|\n| BSIT   | 3     |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "6607459ee70fc036": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [],
+  "db": "empty"
+ },
+ "0ed779fb892fd467": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT s.name, c.code",
+    "| name       | code |\n|------------|------|\n| Ana Santos | BSIT |\n| Ben Reyes  | BSCS |\n| Cy Garcia  | BSIT |\n| Di Mendoza | BSIS |"
+   ],
+   [
+    "SELECT s.name, c.code",
+    "| name       | code |\n|------------|------|\n| Ana Santos | BSIT |\n| Ben Reyes  | BSCS |\n| Cy Garcia  | BSIT |\n| Di Mendoza | BSIS |\n| Eli Cruz   | NULL |"
+   ],
+   [
+    "SELECT s.name",
+    "| name     |\n|----------|\n| Eli Cruz |"
+   ],
+   [
+    "SELECT s.name, sub.code, e.grade",
+    "| name       | code     | grade |\n|------------|----------|-------|\n| Ana Santos | Math 101 | 1.25  |\n| Ana Santos | Prog 1   | 1.5   |\n| Ben Reyes  | Math 101 | 2.5   |\n| Cy Garcia  | Prog 1   | 1.75  |\n| Cy Garcia  | Web Dev  | 2     |\n| Di Mendoza | Math 101 | 2     |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "e109133cdee74c02": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "8259ccee8d60a490": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT name, gpa FROM students",
+    "| name       | gpa  |\n|------------|------|\n| Ana Santos | 1.5  |\n| Cy Garcia  | 1.75 |\n| Di Mendoza | 2    |"
+   ],
+   [
+    "SELECT name FROM students",
+    "| name       |\n|------------|\n| Ana Santos |\n| Ben Reyes  |\n| Di Mendoza |"
+   ],
+   [
+    "SELECT name FROM students s",
+    "| name       |\n|------------|\n| Ana Santos |\n| Ben Reyes  |\n| Cy Garcia  |\n| Di Mendoza |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "8005a6097b0052d6": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "mysql",
+  "error": "near \"7\": syntax error"
+ },
+ "9e20dc5363eec670": {
+  "lang": "sql",
+  "file": null,
+  "nondet": true,
+  "status": "ok",
+  "tables": [
+   [
+    "SELECT name,",
+    "| name       | age |\n|------------|-----|\n| Ana Santos | 21  |\n| Ben Reyes  | 22  |\n| Cy Garcia  | 21  |\n| Di Mendoza | 22  |\n| Eli Cruz   | 21  |"
+   ],
+   [
+    "SELECT name FROM students WHERE birthday BETWEEN '2004-01-01' AND '2004-12-31';",
+    "| name       |\n|------------|\n| Ben Reyes  |\n| Di Mendoza |"
+   ],
+   [
+    "SELECT strftime('%Y', birthday) AS year, COUNT(*) AS n",
+    "| year | n |\n|------|---|\n| 2004 | 2 |\n| 2005 | 3 |"
+   ]
+  ],
+  "db": "seed"
+ },
+ "4d1577a77d8f88e6": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "8883e8ea02768c02": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "mysql",
+  "error": "cannot rollback - no transaction is active"
+ },
+ "8fc234794aa00bc6": {
+  "lang": "text",
+  "file": null,
+  "nondet": false,
+  "status": "static"
+ },
+ "4dbc6d1ed3ecfc49": {
+  "lang": "sql",
+  "file": null,
+  "nondet": false,
+  "status": "mysql",
+  "error": "near \"USER\": syntax error"
+ },
+ "5e57a24198090ccb": {
+  "lang": "python",
+  "file": null,
+  "nondet": false,
+  "wrapped": false,
+  "prefix": false,
+  "mode": "script",
+  "status": "ok",
+  "output": "Ana Santos 1.5\nCy Garcia 1.75\nEli Cruz 3.25",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
+ },
+ "5ccd115c188e534b": {
+  "lang": "bash",
   "file": null,
   "nondet": false,
   "status": "static"

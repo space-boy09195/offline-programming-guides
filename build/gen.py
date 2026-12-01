@@ -198,29 +198,53 @@ if(nav){
 applyS();
 """
 
-import x_web, x_sys, x_mg, runbox, theme
+import x_web, x_sys, x_mg, x_more, runbox, theme
 from i18n import L, T
 EXTRAS = {**x_web.EXTRA, **x_sys.EXTRA}
+
+def md_raw(text):
+    keep = i18n.LANG; i18n.LANG = "tl"
+    try:
+        return md(text)
+    finally:
+        i18n.LANG = keep
+
+def mdx(d, k):
+    if i18n.LANG == "en" and d.get(k + "_en"):
+        return md_raw(textwrap.dedent(d[k + "_en"]).strip())
+    return md(textwrap.dedent(d[k]).strip())
+
+def tips_html(file, les):
+    out = []
+    for kind, tl, en in x_more.TIPS.get(file, {}).get(les["title"], []):
+        lab = {"tip": L("💡 Tip", "💡 Tip"), "warn": L("⚠️ Ingat", "⚠️ Watch out"), "why": L("🧠 Bakit?", "🧠 Why?")}[kind]
+        out.append(f'<div class="callout {kind}"><div class="co-h">{lab}</div>{md_raw(en if i18n.LANG == "en" else tl)}</div>')
+    return "".join(out)
 
 def lt(les):
     return les["title_en"] if (i18n.LANG == "en" and les.get("title_en")) else T(les["title"])
 
 def with_extras(m):
     panes = [dict(p) for p in m.PANES]
+    extra = EXTRAS.get(m.FILE)
+    if extra:
+        nxt = None
+        hard = next(p for p in panes if p["tab"] == "Hard")
+        hard["lessons"] = list(hard["lessons"])
+        for l in list(hard["lessons"]):
+            if l["title"].startswith(("Susunod na hakbang", "Capstone")):
+                hard["lessons"].remove(l); nxt = l
+        tail = list(extra) + ([nxt] if nxt else [])
+        panes.insert(len(panes) - 1, dict(tab="Real World", lessons=tail))
+    for tab, les in x_more.NEW.get(m.FILE, []):
+        p = next(p for p in panes if p["tab"] == tab)
+        ls = list(p["lessons"])
+        pos = next((i for i, l in enumerate(ls) if l["title"].startswith(("Susunod na hakbang", "Capstone"))), len(ls))
+        ls.insert(pos, les)
+        p["lessons"] = ls
     cs = next((p for p in panes if p["tab"] == "Cheat Sheet"), None)
     if cs is not None:
         cs["lessons"] = list(cs["lessons"]) + x_mg.lessons(m.FILE)
-    extra = EXTRAS.get(m.FILE)
-    if not extra:
-        return panes
-    nxt = None
-    hard = next(p for p in panes if p["tab"] == "Hard")
-    hard["lessons"] = list(hard["lessons"])
-    for l in list(hard["lessons"]):
-        if l["title"].startswith(("Susunod na hakbang", "Capstone")):
-            hard["lessons"].remove(l); nxt = l
-    tail = list(extra) + ([nxt] if nxt else [])
-    panes.insert(len(panes) - 1, dict(tab="Real World", lessons=tail))
     return panes
 
 GUIDES = []   # (file, title, icon, tier, blurb)
@@ -257,7 +281,7 @@ var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){{s.theme=ol
 var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){{location.replace(d.dataset.alt+location.hash);}}
 var t=s.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
 d.dataset.theme=t;d.dataset.fs=s.fs||'m';d.dataset.cs=s.cs||'m';d.dataset.fx=s.fx||'on';d.dataset.out=s.out||'auto';d.dataset.side=s.side||'show';}})();</script>
-<style>{CSS}{runbox.CSS}{x_mg.CSS}{theme.THEME}{theme.NAV2}</style></head>
+<style>{CSS}{runbox.CSS}{x_mg.CSS}{x_more.CSS}{theme.THEME}{theme.NAV2}</style></head>
 <body data-page="{page}">"""
 
 def guide_menu(current):
@@ -343,12 +367,13 @@ def render_track(mod):
         body.append(f'<div class="part-title" id="{pid}">{html.escape(part)}</div>')
         for sid, les, no in secs:
             exs = "".join(
-                f'<div class="example"><div class="ex-kicker">{L("Halimbawang program", "Example program")}</div><h3>{html.escape(T(e["t"]))}</h3>'
-                + f'<div class="ex-row"><span class="ex-k">{L("Layunin", "Goal")}</span><div>' + md(textwrap.dedent(e["q"]).strip()) + '</div></div>'
-                + (f'<div class="ex-row"><span class="ex-k">{L("Paano isipin", "How to think")}</span><div>' + md(textwrap.dedent(e["hint"]).strip()) + '</div></div>' if e.get("hint") else "")
-                + md(e["sol"]) + '</div>' for e in les.get("ex", []))
+                f'<div class="example"><div class="ex-kicker">{L("Halimbawang program", "Example program")}</div><h3>{html.escape(e["t_en"] if (i18n.LANG == "en" and e.get("t_en")) else T(e["t"]))}</h3>'
+                + f'<div class="ex-row"><span class="ex-k">{L("Layunin", "Goal")}</span><div>' + mdx(e, "q") + '</div></div>'
+                + (f'<div class="ex-row"><span class="ex-k">{L("Paano isipin", "How to think")}</span><div>' + mdx(e, "hint") + '</div></div>' if e.get("hint") else "")
+                + mdx(e, "sol") + '</div>' for e in les.get("ex", []))
+            main_body = les["raw"](i18n.LANG == "en") if les.get("raw") else mdx(les, "body")
             body.append(f'<section class="lesson{" cheat" if les.get("cheat") else ""}" id="{sid}" data-part="{pid}">'
-                        f'<h2><span class="secno">{no}.</span>{html.escape(lt(les))}</h2>{les["raw"](i18n.LANG == "en") if les.get("raw") else md(les["body"])}{exs}</section>')
+                        f'<h2><span class="secno">{no}.</span>{html.escape(lt(les))}</h2>{main_body}{tips_html(m.FILE, les)}{exs}</section>')
     # roadmap
     parts = {}
     for tab, sid, title, no in all_secs:
