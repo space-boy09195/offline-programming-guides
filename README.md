@@ -1,60 +1,60 @@
 # 🐧 Linux Guide
 
-Terminal commands → permissions at processes → Bash scripting, networking, sysadmin at security.
+Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.
 
-Hirap: **🟠 Katamtaman** · **Created by R. Nabong**
+**Level:** 🟠 Intermediate · **Author:** R. Nabong
 
-### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/linux.html) · [English](https://space-boy09195.github.io/offline-programming-guides/linux.en.html)
+### Open the guide online: [English](https://space-boy09195.github.io/offline-programming-guides/linux.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/linux.html)
 
-## Paano gamitin kahit walang internet
+## Using the Guide Offline
 
-1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
-2. I-extract ang ZIP.
-3. Buksan ang **`linux.html`** (Taglish) o **`linux.en.html`** (English) sa browser.
+1. Click the green **Code** button and select **Download ZIP**.
+2. Extract the downloaded ZIP file.
+3. Open **`linux.en.html`** (English) or **`linux.html`** (Taglish) in any web browser.
 
-> Ito lang ang Linux guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
+> This branch contains only the Linux guide. The complete collection is available on the **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-## Mga lesson
+## Contents
 
-**Simula**
-- Setup: saan magpa-practice
-- Paano mag-isip sa terminal (at paano maghanap ng sagot offline)
+**Getting started**
+- Setup: where to practice
+- How to think in the terminal (and how to find answers offline)
 
 **Part 1 · Basics**
-- Navigation at ang file system
-- Paggawa, pagkopya, paglipat, pagbura
-- Pagbasa ng files
+- Navigation and the file system
+- Creating, copying, moving, deleting
+- Reading files
 - Permissions basics
-- sudo at package management
+- sudo and package management
 
-**Part 2 · Mas malalim**
-- Redirection at pipes
+**Part 2 · Going deeper**
+- Redirection and pipes
 - Text processing: grep, cut, sort, uniq, sed, awk
-- Paghahanap ng files
-- Processes at jobs
-- Users, groups at ownership
-- Archives, compression at environment
+- Finding files
+- Processes and jobs
+- Users, groups and ownership
+- Archives, compression and environment
 
 **Part 3 · Advanced**
 - Bash scripting: basics
 - Bash scripting: loops, functions, arrays
 - Networking
-- Services, scheduling at logs
-- Disks at storage
+- Services, scheduling and logs
+- Disks and storage
 - Security hardening basics
 
 **Part 4 · Real-world tools**
-- Web server: Nginx at pag-host ng site
-- Paggawa ng sariling systemd service
+- Web server: Nginx and hosting a site
+- Creating your own systemd service
 - Docker: containers
-- Shell scripting: advanced na techniques
-- Performance at troubleshooting
-- Mga karagdagang security tools
-- Susunod na hakbang: project ideas
+- Shell scripting: advanced techniques
+- Performance and troubleshooting
+- More security tools
+- Next steps: project ideas
 
 **Cheat Sheet**
 - Linux quick reference
 
 ---
 
-Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
+Created by **R. Nabong** to make learning the basics of programming easier.
