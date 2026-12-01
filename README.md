@@ -33,12 +33,14 @@ The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, respons
 - Positioning and z-index
 - Cascade, specificity and inheritance
 - Responsive design and media queries
+- Pseudo-elements and modern selectors
 
 **Part 3 · Advanced**
 - CSS variables (custom properties)
 - Transitions, transforms and animations
 - How to organize CSS in a real project
 - How to debug layouts
+- Modern sizing: clamp(), aspect-ratio and object-fit
 
 **Part 4 · Real-world tools**
 - Tailwind CSS: a utility-first framework
