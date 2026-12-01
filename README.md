@@ -1,60 +1,60 @@
-# 🐧 Linux Guide — 🟠 Intermediate
+# 🐧 Linux Guide
 
 Terminal commands → permissions at processes → Bash scripting, networking, sysadmin at security.
 
-*Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.*
+Hirap: **🟠 Katamtaman** · **Created by R. Nabong**
 
-### 🌐 Buksan online / Open online: [Taglish](https://space-boy09195.github.io/offline-programming-guides/linux.html) · [English](https://space-boy09195.github.io/offline-programming-guides/linux.en.html)
+### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/linux.html) · [English](https://space-boy09195.github.io/offline-programming-guides/linux.en.html)
 
-Bahagi ito ng **[Offline Programming Guides](https://github.com/space-boy09195/offline-programming-guides)** — nasa `main` branch ang lahat ng guide.
-*This branch contains only the Linux guide. The `main` branch has every guide.*
+## Paano gamitin kahit walang internet
 
-## Paano buksan offline / Open offline
+1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
+2. I-extract ang ZIP.
+3. Buksan ang **`linux.html`** (Taglish) o **`linux.en.html`** (English) sa browser.
 
-1. **Code → Download ZIP** (habang naka-select ang branch na `linux`), o `git clone -b linux https://github.com/space-boy09195/offline-programming-guides.git`.
-2. Buksan ang **`linux.html`** (Taglish) o **`linux.en.html`** (English) sa browser.
+> Ito lang ang Linux guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-> Gumagana nang buo ang guide kahit mag-isa. Ang links papunta sa ibang guide sa top nav ay gagana lang sa `main` branch (kung saan kumpleto ang lahat ng files).
+## Mga lesson
 
-## Laman / Contents (28 sections)
-
-**Getting started**
-- Setup: where to practice
-- How to think in the terminal (and how to find answers offline)
+**Simula**
+- Setup: saan magpa-practice
+- Paano mag-isip sa terminal (at paano maghanap ng sagot offline)
 
 **Part 1 · Basics**
-- Navigation and the file system
-- Creating, copying, moving, deleting
-- Reading files
+- Navigation at ang file system
+- Paggawa, pagkopya, paglipat, pagbura
+- Pagbasa ng files
 - Permissions basics
-- sudo and package management
+- sudo at package management
 
-**Part 2 · Going deeper**
-- Redirection and pipes
+**Part 2 · Mas malalim**
+- Redirection at pipes
 - Text processing: grep, cut, sort, uniq, sed, awk
-- Finding files
-- Processes and jobs
-- Users, groups and ownership
-- Archives, compression and environment
+- Paghahanap ng files
+- Processes at jobs
+- Users, groups at ownership
+- Archives, compression at environment
 
 **Part 3 · Advanced**
 - Bash scripting: basics
 - Bash scripting: loops, functions, arrays
 - Networking
-- Services, scheduling and logs
-- Disks and storage
+- Services, scheduling at logs
+- Disks at storage
 - Security hardening basics
 
 **Part 4 · Real-world tools**
-- Web server: Nginx and hosting a site
-- Creating your own systemd service
+- Web server: Nginx at pag-host ng site
+- Paggawa ng sariling systemd service
 - Docker: containers
-- Shell scripting: advanced techniques
-- Performance and troubleshooting
-- More security tools
-- Next steps: project ideas
+- Shell scripting: advanced na techniques
+- Performance at troubleshooting
+- Mga karagdagang security tools
+- Susunod na hakbang: project ideas
 
 **Cheat Sheet**
 - Linux quick reference
 
-Bawat code example ay may **▶ How to run** at ang totoong output. May ⚙ Settings para sa language, theme at laki ng text.
+---
+
+Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
