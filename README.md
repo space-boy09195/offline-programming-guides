@@ -27,6 +27,7 @@ Low-level: memory, pointers, and how the computer really works.
 - Loops
 - Arrays and strings
 - Functions
+- Recursion
 
 **Part 2 · Going deeper**
 - Pointers
@@ -34,6 +35,7 @@ Low-level: memory, pointers, and how the computer really works.
 - Structs, typedef and enum
 - File I/O
 - Multi-file programs and Makefiles
+- Scope, static and const
 
 **Part 3 · Advanced**
 - Linked list
