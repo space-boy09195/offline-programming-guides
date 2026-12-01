@@ -57,6 +57,20 @@ pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d1
 .muted{color:var(--muted);font-weight:400}.small{font-size:13px}
 iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -398,11 +412,11 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <body data-lang="python" data-page="python"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
 <div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🐍</span><span class="gs-name">Python</span><span class="tier t-easy">Easy</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item cur" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
-<div class="side-card"><span class="ic">🐍</span><div><b>Python</b><small><span class="tier t-easy">Easy</span> 27 sections</small></div>
+<div class="side-card"><span class="ic">🐍</span><div><b>Python</b><small><span class="tier t-easy">Easy</span> 29 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
 <div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
 <input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
-<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-paano-mag-install-at-mag-run"><b>01</b><span>Setup: how to install and run</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#print-variables-at-data-types"><b>03</b><span>Print, variables and data types</span><i class="ck">✓</i></a><a href="#input-at-type-conversion"><b>04</b><span>Input and type conversion</span><i class="ck">✓</i></a><a href="#conditions-if-elif-else"><b>05</b><span>Conditions: if / elif / else</span><i class="ck">✓</i></a><a href="#loops-for-at-while"><b>06</b><span>Loops: for and while</span><i class="ck">✓</i></a><a href="#lists"><b>07</b><span>Lists</span><i class="ck">✓</i></a><a href="#functions"><b>08</b><span>Functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#strings-nang-mas-malalim"><b>09</b><span>Strings in more depth</span><i class="ck">✓</i></a><a href="#dictionaries-tuples-at-sets"><b>10</b><span>Dictionaries, tuples and sets</span><i class="ck">✓</i></a><a href="#list-comprehension-lambda-at-built-ins"><b>11</b><span>List comprehension, lambda and built-ins</span><i class="ck">✓</i></a><a href="#error-handling-try-except"><b>12</b><span>Error handling (try/except)</span><i class="ck">✓</i></a><a href="#files-at-modules"><b>13</b><span>Files and modules</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#object-oriented-programming-oop"><b>14</b><span>Object-Oriented Programming (OOP)</span><i class="ck">✓</i></a><a href="#recursion"><b>15</b><span>Recursion</span><i class="ck">✓</i></a><a href="#algorithms-searching-sorting-big-o"><b>16</b><span>Algorithms: searching, sorting, Big-O</span><i class="ck">✓</i></a><a href="#advanced-features-generators-decorators-dataclasse"><b>17</b><span>Advanced features: generators, decorators, dataclasses, typing</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>8</em></summary><a href="#pip-virtual-environments-at-requirements-txt"><b>18</b><span>pip, virtual environments and requirements.txt</span><i class="ck">✓</i></a><a href="#regex-at-datetime"><b>19</b><span>Regex and datetime</span><i class="ck">✓</i></a><a href="#gui-apps-gamit-ang-tkinter"><b>20</b><span>GUI apps with Tkinter</span><i class="ck">✓</i></a><a href="#web-apps-gamit-ang-flask"><b>21</b><span>Web apps with Flask</span><i class="ck">✓</i></a><a href="#data-analysis-pandas-at-matplotlib"><b>22</b><span>Data analysis: pandas and matplotlib</span><i class="ck">✓</i></a><a href="#testing-gamit-ang-pytest-at-debugging"><b>23</b><span>Testing with pytest, and debugging</span><i class="ck">✓</i></a><a href="#pag-package-at-pag-share-ng-python-program"><b>24</b><span>Packaging and sharing a Python program</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>25</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#python-quick-reference"><b>26</b><span>Python quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-paano-mag-install-at-mag-run" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: how to install and run</h2><p><strong>Install (Windows):</strong> download the installer from python.org (do it while you have internet), then <strong>check "Add Python to PATH"</strong> before clicking Install.
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-paano-mag-install-at-mag-run"><b>01</b><span>Setup: how to install and run</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#print-variables-at-data-types"><b>03</b><span>Print, variables and data types</span><i class="ck">✓</i></a><a href="#input-at-type-conversion"><b>04</b><span>Input and type conversion</span><i class="ck">✓</i></a><a href="#conditions-if-elif-else"><b>05</b><span>Conditions: if / elif / else</span><i class="ck">✓</i></a><a href="#loops-for-at-while"><b>06</b><span>Loops: for and while</span><i class="ck">✓</i></a><a href="#lists"><b>07</b><span>Lists</span><i class="ck">✓</i></a><a href="#functions"><b>08</b><span>Functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#strings-nang-mas-malalim"><b>09</b><span>Strings in more depth</span><i class="ck">✓</i></a><a href="#dictionaries-tuples-at-sets"><b>10</b><span>Dictionaries, tuples and sets</span><i class="ck">✓</i></a><a href="#list-comprehension-lambda-at-built-ins"><b>11</b><span>List comprehension, lambda and built-ins</span><i class="ck">✓</i></a><a href="#error-handling-try-except"><b>12</b><span>Error handling (try/except)</span><i class="ck">✓</i></a><a href="#files-at-modules"><b>13</b><span>Files and modules</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#object-oriented-programming-oop"><b>14</b><span>Object-Oriented Programming (OOP)</span><i class="ck">✓</i></a><a href="#recursion"><b>15</b><span>Recursion</span><i class="ck">✓</i></a><a href="#algorithms-searching-sorting-big-o"><b>16</b><span>Algorithms: searching, sorting, Big-O</span><i class="ck">✓</i></a><a href="#advanced-features-generators-decorators-dataclasse"><b>17</b><span>Advanced features: generators, decorators, dataclasses, typing</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>8</em></summary><a href="#pip-virtual-environments-at-requirements-txt"><b>18</b><span>pip, virtual environments and requirements.txt</span><i class="ck">✓</i></a><a href="#regex-at-datetime"><b>19</b><span>Regex and datetime</span><i class="ck">✓</i></a><a href="#gui-apps-gamit-ang-tkinter"><b>20</b><span>GUI apps with Tkinter</span><i class="ck">✓</i></a><a href="#web-apps-gamit-ang-flask"><b>21</b><span>Web apps with Flask</span><i class="ck">✓</i></a><a href="#data-analysis-pandas-at-matplotlib"><b>22</b><span>Data analysis: pandas and matplotlib</span><i class="ck">✓</i></a><a href="#testing-gamit-ang-pytest-at-debugging"><b>23</b><span>Testing with pytest, and debugging</span><i class="ck">✓</i></a><a href="#pag-package-at-pag-share-ng-python-program"><b>24</b><span>Packaging and sharing a Python program</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>25</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#python-quick-reference"><b>26</b><span>Python quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>27</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>28</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-paano-mag-install-at-mag-run" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: how to install and run</h2><p><strong>Install (Windows):</strong> download the installer from python.org (do it while you have internet), then <strong>check "Add Python to PATH"</strong> before clicking Install.
 <strong>Linux:</strong> usually already installed. Check: <code>python3 --version</code>.</p>
 <p><strong>Editor:</strong> VS Code + the Python extension, or even IDLE (comes with Python).</p>
 <p><strong>Running a file:</strong></p>
@@ -503,13 +517,13 @@ print(biggest)  # 23
 <blockquote>
 <p><strong>Golden rule:</strong> code every day, even for 30 minutes. Consistency beats one long session per week.</p>
 </blockquote><div class="pager"><a class="pv" href="#setup-paano-mag-install-at-mag-run"><small>← Previous</small><span>1. Setup: how to install and run</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#print-variables-at-data-types"><b>03</b><span>Print, variables and data types</span></a><a class="rm-item" href="#input-at-type-conversion"><b>04</b><span>Input and type conversion</span></a><a class="rm-item" href="#conditions-if-elif-else"><b>05</b><span>Conditions: if / elif / else</span></a><a class="rm-item" href="#loops-for-at-while"><b>06</b><span>Loops: for and while</span></a><a class="rm-item" href="#lists"><b>07</b><span>Lists</span></a><a class="rm-item" href="#functions"><b>08</b><span>Functions</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#strings-nang-mas-malalim"><b>09</b><span>Strings in more depth</span></a><a class="rm-item" href="#dictionaries-tuples-at-sets"><b>10</b><span>Dictionaries, tuples and sets</span></a><a class="rm-item" href="#list-comprehension-lambda-at-built-ins"><b>11</b><span>List comprehension, lambda and built-ins</span></a><a class="rm-item" href="#error-handling-try-except"><b>12</b><span>Error handling (try/except)</span></a><a class="rm-item" href="#files-at-modules"><b>13</b><span>Files and modules</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#object-oriented-programming-oop"><b>14</b><span>Object-Oriented Programming (OOP)</span></a><a class="rm-item" href="#recursion"><b>15</b><span>Recursion</span></a><a class="rm-item" href="#algorithms-searching-sorting-big-o"><b>16</b><span>Algorithms: searching, sorting, Big-O</span></a><a class="rm-item" href="#advanced-features-generators-decorators-dataclasse"><b>17</b><span>Advanced features: generators, decorators, dataclasses, typing</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">8 sections</span></div><div class="rm-grid"><a class="rm-item" href="#pip-virtual-environments-at-requirements-txt"><b>18</b><span>pip, virtual environments and requirements.txt</span></a><a class="rm-item" href="#regex-at-datetime"><b>19</b><span>Regex and datetime</span></a><a class="rm-item" href="#gui-apps-gamit-ang-tkinter"><b>20</b><span>GUI apps with Tkinter</span></a><a class="rm-item" href="#web-apps-gamit-ang-flask"><b>21</b><span>Web apps with Flask</span></a><a class="rm-item" href="#data-analysis-pandas-at-matplotlib"><b>22</b><span>Data analysis: pandas and matplotlib</span></a><a class="rm-item" href="#testing-gamit-ang-pytest-at-debugging"><b>23</b><span>Testing with pytest, and debugging</span></a><a class="rm-item" href="#pag-package-at-pag-share-ng-python-program"><b>24</b><span>Packaging and sharing a Python program</span></a><a class="rm-item" href="#susunod-na-hakbang-project-ideas"><b>25</b><span>Next steps: project ideas</span></a></div></div><a class="rm-cheat" href="#python-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>← Previous</small><span>2. How to think when coding (problem-solving)</span></a><a class="nx" href="#print-variables-at-data-types"><small>Next →</small><span>3. Print, variables and data types</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="print-variables-at-data-types" data-part="part-easy"><h2><span class="secno">3.</span>Print, variables and data types</h2><p>A <strong>variable</strong> is a name that points to a value. You don't need to declare the type — Python figures it out.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">name = &quot;Juan&quot;        # str  (text)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">name = "Juan"        # str  (text)
 age = 20             # int  (whole number)
-gpa = 1.75           # float (may decimal)
+gpa = 1.75           # float (has a decimal)
 is_enrolled = True   # bool (True/False)
 
-print(&quot;Hello,&quot;, name)
-print(f&quot;{name} is {age} years old&quot;)   # f-string: pinakamadaling paraan mag-format
+print("Hello,", name)
+print(f"{name} is {age} years old")   # f-string: the easiest way to format
 print(type(gpa))                       # &lt;class 'float'&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Hello, Juan
 Juan is 20 years old
@@ -517,7 +531,7 @@ Juan is 20 years old
 <p><strong>Operators:</strong> <code>+ - * /</code> (division always gives a float), <code>//</code> (floor division), <code>%</code> (remainder/modulo), <code>**</code> (power).</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">print(7 / 2)   # 3.5
 print(7 // 2)  # 3
-print(7 % 2)   # 1  -&gt; gamit para malaman kung odd/even
+print(7 % 2)   # 1  -&gt; used to check odd/even
 print(2 ** 10) # 1024
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3.5
 3
@@ -525,39 +539,39 @@ print(2 ** 10) # 1024
 1024</pre></details></div></div>
 <blockquote>
 <p>Naming rule: use <code>snake_case</code> and clear names (<code>total_price</code>, not <code>tp</code>).</p>
-</blockquote><div class="example"><div class="ex-kicker">Example program</div><h3>Personal card</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Create variables for your name, age, and course, then print them on one line using an f-string.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">name = &quot;Juan&quot;
+</blockquote><div class="example"><div class="ex-kicker">Example program</div><h3>Personal card</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Create variables for your name, age, and course, then print them on one line using an f-string.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">name = "Juan"
 age = 20
-course = &quot;BSIT&quot;
-print(f&quot;Ako si {name}, {age} taong gulang, {course}.&quot;)
+course = "BSIT"
+print(f"Ako si {name}, {age} taong gulang, {course}.")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Ako si Juan, 20 taong gulang, BSIT.</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Seconds converter</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Given <code>total = 3725</code> seconds, print how many hours, minutes, and seconds that is. Expected: <code>1h 2m 5s</code>.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Use <code>//</code> and <code>%</code>. How many seconds are in 1 hour? What's left after taking out the hours?</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">total = 3725
 h = total // 3600
 m = (total % 3600) // 60
 s = total % 60
-print(f&quot;{h}h {m}m {s}s&quot;)
+print(f"{h}h {m}m {s}s")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">1h 2m 5s</pre></details></div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#input-at-type-conversion"><small>Next →</small><span>4. Input and type conversion</span></a></div></section><section class="lesson" id="input-at-type-conversion" data-part="part-easy"><h2><span class="secno">4.</span>Input and type conversion</h2><p><code>input()</code> <strong>always returns a string</strong>. You need to convert it when you need a number.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">name = input(&quot;Pangalan: &quot;)
-age = int(input(&quot;Edad: &quot;))          # str -&gt; int
-price = float(input(&quot;Presyo: &quot;))    # str -&gt; float
-print(f&quot;Next year, {age + 1} ka na, {name}.&quot;)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">name = input("Pangalan: ")
+age = int(input("Edad: "))          # str -&gt; int
+price = float(input("Presyo: "))    # str -&gt; float
+print(f"Next year, {age + 1} ka na, {name}.")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Pangalan: <b class="typed">Juan</b>
 Edad: <b class="typed">20</b>
 Presyo: <b class="typed">15.50</b>
 Next year, 21 ka na, Juan.</pre></details></div></div>
 <p>Common error: <code>"5" + 3</code> → <strong>TypeError</strong>. So use <code>int("5") + 3</code>.
-Conversions: <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Area of a rectangle</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for a length and width (decimals allowed), then print the area and perimeter.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">l = float(input(&quot;Length: &quot;))
-w = float(input(&quot;Width: &quot;))
-print(&quot;Area:&quot;, l * w)
-print(&quot;Perimeter:&quot;, 2 * (l + w))
+Conversions: <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Area of a rectangle</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for a length and width (decimals allowed), then print the area and perimeter.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">l = float(input("Length: "))
+w = float(input("Width: "))
+print("Area:", l * w)
+print("Perimeter:", 2 * (l + w))
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Length: <b class="typed">5</b>
 Width: <b class="typed">3.5</b>
 Area: 17.5
-Perimeter: 17.0</pre></details></div></div></div><div class="pager"><a class="pv" href="#print-variables-at-data-types"><small>← Previous</small><span>3. Print, variables and data types</span></a><a class="nx" href="#conditions-if-elif-else"><small>Next →</small><span>5. Conditions: if / elif / else</span></a></div></section><section class="lesson" id="conditions-if-elif-else" data-part="part-easy"><h2><span class="secno">5.</span>Conditions: if / elif / else</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">grade = int(input(&quot;Grade: &quot;))
+Perimeter: 17.0</pre></details></div></div></div><div class="pager"><a class="pv" href="#print-variables-at-data-types"><small>← Previous</small><span>3. Print, variables and data types</span></a><a class="nx" href="#conditions-if-elif-else"><small>Next →</small><span>5. Conditions: if / elif / else</span></a></div></section><section class="lesson" id="conditions-if-elif-else" data-part="part-easy"><h2><span class="secno">5.</span>Conditions: if / elif / else</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">grade = int(input("Grade: "))
 if grade &gt;= 90:
-    print(&quot;Excellent&quot;)
+    print("Excellent")
 elif grade &gt;= 75:
-    print(&quot;Passed&quot;)
+    print("Passed")
 else:
-    print(&quot;Failed&quot;)
+    print("Failed")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Grade: <b class="typed">82</b>
 Passed</pre></details></div></div>
 <ul>
@@ -568,22 +582,22 @@ Passed</pre></details></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">age = 19
 has_id = True
 if age &gt;= 18 and has_id:
-    print(&quot;Pwede pumasok&quot;)
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Pwede pumasok</pre></details></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Odd or even</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for a number and print whether it's <code>Even</code> or <code>Odd</code>.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>What is <code>n % 2</code> when n is even?</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">n = int(input(&quot;Number: &quot;))
-print(&quot;Even&quot; if n % 2 == 0 else &quot;Odd&quot;)   # ternary / one-line if
+    print("Pwede pumasok")
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Pwede pumasok</pre></details></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Odd or even</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for a number and print whether it's <code>Even</code> or <code>Odd</code>.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>What is <code>n % 2</code> when n is even?</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">n = int(input("Number: "))
+print("Even" if n % 2 == 0 else "Odd")   # ternary / one-line if
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Number: <b class="typed">7</b>
-Odd</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Leap year</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>A year is a leap year if it's divisible by 4, <strong>but not</strong> by 100, <strong>unless</strong> it's divisible by 400. (2000 = leap, 1900 = not, 2024 = leap)</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Write the condition in words first, then translate it to <code>and</code>/<code>or</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">y = int(input(&quot;Year: &quot;))
+Odd</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Leap year</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>A year is a leap year if it's divisible by 4, <strong>but not</strong> by 100, <strong>unless</strong> it's divisible by 400. (2000 = leap, 1900 = not, 2024 = leap)</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Write the condition in words first, then translate it to <code>and</code>/<code>or</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">y = int(input("Year: "))
 if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0:
-    print(&quot;Leap year&quot;)
+    print("Leap year")
 else:
-    print(&quot;Not leap year&quot;)
+    print("Not leap year")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Year: <b class="typed">2024</b>
 Leap year</pre></details></div></div></div><div class="pager"><a class="pv" href="#input-at-type-conversion"><small>← Previous</small><span>4. Input and type conversion</span></a><a class="nx" href="#loops-for-at-while"><small>Next →</small><span>6. Loops: for and while</span></a></div></section><section class="lesson" id="loops-for-at-while" data-part="part-easy"><h2><span class="secno">6.</span>Loops: for and while</h2><p><strong>for</strong> — when you know how many times, or you have a list to go through.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">for i in range(5):        # 0,1,2,3,4
     print(i)
-for i in range(1, 11, 2): # start, stop (hindi kasama), step -&gt; 1,3,5,7,9
+for i in range(1, 11, 2): # start, stop (not included), step -&gt; 1,3,5,7,9
     print(i)
-for ch in &quot;hello&quot;:
+for ch in "hello":
     print(ch)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" data-long="1"><summary>Output <span class="muted">· 15 lines — click to open</span></summary><pre class="out">0
 1
@@ -601,25 +615,25 @@ l
 l
 o</pre></details></div></div>
 <p><strong>while</strong> — repeats <em>while</em> the condition is true (when you don't know how many times).</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">pin = &quot;&quot;
-while pin != &quot;1234&quot;:
-    pin = input(&quot;PIN: &quot;)
-print(&quot;Welcome!&quot;)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">pin = ""
+while pin != "1234":
+    pin = input("PIN: ")
+print("Welcome!")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">PIN: <b class="typed">0000</b>
 PIN: <b class="typed">1234</b>
 Welcome!</pre></details></div></div>
 <p><code>break</code> — exit the loop immediately. <code>continue</code> — skip the rest and go to the next round.</p>
 <blockquote>
 <p>Watch out for <strong>infinite loops</strong>: make sure the variable in the condition changes. Press <code>Ctrl+C</code> to stop.</p>
-</blockquote><div class="example"><div class="ex-kicker">Example program</div><h3>Sum 1 to N</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for N and print 1 + 2 + ... + N using a loop.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Accumulator pattern: <code>total = 0</code> before the loop.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">n = int(input(&quot;N: &quot;))
+</blockquote><div class="example"><div class="ex-kicker">Example program</div><h3>Sum 1 to N</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for N and print 1 + 2 + ... + N using a loop.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Accumulator pattern: <code>total = 0</code> before the loop.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">n = int(input("N: "))
 total = 0
 for i in range(1, n + 1):
     total += i
 print(total)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">N: <b class="typed">10</b>
-55</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Multiplication table</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Print the 1–10 multiplication table of a number (e.g. <code>7 x 3 = 21</code>).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">n = int(input(&quot;Number: &quot;))
+55</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Multiplication table</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Print the 1–10 multiplication table of a number (e.g. <code>7 x 3 = 21</code>).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">n = int(input("Number: "))
 for i in range(1, 11):
-    print(f&quot;{n} x {i} = {n * i}&quot;)
+    print(f"{n} x {i} = {n * i}")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Number: <b class="typed">7</b>
 7 x 1 = 7
 7 x 2 = 14
@@ -633,14 +647,14 @@ for i in range(1, 11):
 7 x 10 = 70</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Number guessing</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>The secret number is 7. Keep asking for a guess until it's right. Say <code>Too high</code> or <code>Too low</code>. At the end, print how many tries it took.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">secret = 7
 tries = 0
 while True:
-    guess = int(input(&quot;Hula: &quot;))
+    guess = int(input("Hula: "))
     tries += 1
     if guess &gt; secret:
-        print(&quot;Too high&quot;)
+        print("Too high")
     elif guess &lt; secret:
-        print(&quot;Too low&quot;)
+        print("Too low")
     else:
-        print(f&quot;Tama! {tries} tries&quot;)
+        print(f"Tama! {tries} tries")
         break
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Hula: <b class="typed">5</b>
 Too low
@@ -648,11 +662,11 @@ Hula: <b class="typed">9</b>
 Too high
 Hula: <b class="typed">7</b>
 Tama! 3 tries</pre></details></div></div></div><div class="pager"><a class="pv" href="#conditions-if-elif-else"><small>← Previous</small><span>5. Conditions: if / elif / else</span></a><a class="nx" href="#lists"><small>Next →</small><span>7. Lists</span></a></div></section><section class="lesson" id="lists" data-part="part-easy"><h2><span class="secno">7.</span>Lists</h2><p>A <strong>list</strong> is an ordered collection you can change.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;mango&quot;]
-print(fruits[0])     # apple  (index nagsisimula sa 0)
-print(fruits[-1])    # mango  (negative = mula sa dulo)
-fruits.append(&quot;kiwi&quot;)
-fruits.remove(&quot;banana&quot;)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">fruits = ["apple", "banana", "mango"]
+print(fruits[0])     # apple  (indexes start at 0)
+print(fruits[-1])    # mango  (negative = from the end)
+fruits.append("kiwi")
+fruits.remove("banana")
 print(len(fruits))   # 3
 print(fruits[0:2])   # slicing: ['apple', 'mango']
 
@@ -662,7 +676,7 @@ for f in fruits:
 nums = [5, 3, 9, 1]
 print(sum(nums), max(nums), min(nums), sorted(nums))
 if 9 in nums:
-    print(&quot;May 9&quot;)
+    print("May 9")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">apple
 mango
 3
@@ -679,9 +693,9 @@ May 9</pre></details></div></div>
 1 mango
 2 kiwi</pre></details></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Average of grades</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Input 5 grades in a loop, store them in a list, then print the average, highest, and lowest.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">grades = []
 for i in range(5):
-    grades.append(float(input(f&quot;Grade {i+1}: &quot;)))
-print(&quot;Average:&quot;, sum(grades) / len(grades))
-print(&quot;Highest:&quot;, max(grades), &quot;Lowest:&quot;, min(grades))
+    grades.append(float(input(f"Grade {i+1}: ")))
+print("Average:", sum(grades) / len(grades))
+print("Highest:", max(grades), "Lowest:", min(grades))
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Grade 1: <b class="typed">88</b>
 Grade 2: <b class="typed">92</b>
 Grade 3: <b class="typed">75</b>
@@ -696,12 +710,12 @@ for n in nums:
 print(count)  # 3
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3</pre></details></div></div></div><div class="pager"><a class="pv" href="#loops-for-at-while"><small>← Previous</small><span>6. Loops: for and while</span></a><a class="nx" href="#functions"><small>Next →</small><span>8. Functions</span></a></div></section><section class="lesson" id="functions" data-part="part-easy"><h2><span class="secno">8.</span>Functions</h2><p>A <strong>function</strong> is a named group of steps you can use again and again.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def greet(name):
-    print(f&quot;Hi, {name}!&quot;)
+    print(f"Hi, {name}!")
 
 def area(length, width=1):     # default parameter
-    return length * width      # return = ibabalik ang value
+    return length * width      # return = give back the value
 
-greet(&quot;Ana&quot;)
+greet("Ana")
 a = area(5, 3)
 print(a)          # 15
 print(area(4))    # 4
@@ -731,17 +745,17 @@ print([x for x in range(1, 51) if is_prime(x)])
 def f_to_c(f):
     return (f - 32) * 5 / 9
 print(c_to_f(100), f_to_c(98.6))
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">212.0 37.0</pre></details></div></div></div><div class="pager"><a class="pv" href="#lists"><small>← Previous</small><span>7. Lists</span></a><a class="nx" href="#strings-nang-mas-malalim"><small>Next →</small><span>9. Strings in more depth</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="strings-nang-mas-malalim" data-part="part-intermediate"><h2><span class="secno">9.</span>Strings in more depth</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">s = &quot;  Hello, World  &quot;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">212.0 37.0</pre></details></div></div></div><div class="pager"><a class="pv" href="#lists"><small>← Previous</small><span>7. Lists</span></a><a class="nx" href="#strings-nang-mas-malalim"><small>Next →</small><span>9. Strings in more depth</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="strings-nang-mas-malalim" data-part="part-intermediate"><h2><span class="secno">9.</span>Strings in more depth</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">s = "  Hello, World  "
 s.strip()            # 'Hello, World'
 s.lower(), s.upper()
-s.replace(&quot;World&quot;, &quot;PH&quot;)
-&quot;a,b,c&quot;.split(&quot;,&quot;)   # ['a', 'b', 'c']
-&quot;-&quot;.join([&quot;a&quot;, &quot;b&quot;]) # 'a-b'
-&quot;hello&quot;[::-1]        # 'olleh'  (reverse)
-&quot;py&quot; in &quot;python&quot;     # True
-&quot;abc&quot;.isalpha(), &quot;123&quot;.isdigit()
-f&quot;{3.14159:.2f}&quot;     # '3.14'
-f&quot;{42:&gt;5}&quot;           # '   42' (right-align, width 5)
+s.replace("World", "PH")
+"a,b,c".split(",")   # ['a', 'b', 'c']
+"-".join(["a", "b"]) # 'a-b'
+"hello"[::-1]        # 'olleh'  (reverse)
+"py" in "python"     # True
+"abc".isalpha(), "123".isdigit()
+f"{3.14159:.2f}"     # '3.14'
+f"{42:&gt;5}"           # '   42' (right-align, width 5)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Easiest to try in the <b>Python REPL</b>: type <code>python3</code> (Windows: <code>python</code>) in a terminal, then type each line. Lines that produce a value show it right away. (In a saved file, wrap what you want to see in <code>print()</code>.)</div><details class="outd" data-long="1"><summary>What the Python REPL shows <span class="muted">· 20 lines — click to open</span></summary><pre class="out">&gt;&gt;&gt; s.strip()
 &#x27;Hello, World&#x27;
 &gt;&gt;&gt; s.lower(), s.upper()
@@ -763,20 +777,20 @@ True
 &gt;&gt;&gt; f&quot;{42:&gt;5}&quot;
 &#x27;   42&#x27;</pre></details></div></div>
 <p>Strings are <strong>immutable</strong> — you can't change a single character; you create a new string.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Palindrome</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>is_palindrome(s)</code> that ignores spaces and capitalization. <code>"Race car"</code> → True.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def is_palindrome(s):
-    clean = s.replace(&quot; &quot;, &quot;&quot;).lower()
+    clean = s.replace(" ", "").lower()
     return clean == clean[::-1]
-print(is_palindrome(&quot;Race car&quot;))
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">True</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Vowel counter</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Count the vowels in a sentence.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">text = input(&quot;Text: &quot;).lower()
-print(sum(1 for ch in text if ch in &quot;aeiou&quot;))
+print(is_palindrome("Race car"))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">True</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Vowel counter</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Count the vowels in a sentence.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">text = input("Text: ").lower()
+print(sum(1 for ch in text if ch in "aeiou"))
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Text: <b class="typed">Programming is fun</b>
 5</pre></details></div></div></div><div class="pager"><a class="pv" href="#functions"><small>← Previous</small><span>8. Functions</span></a><a class="nx" href="#dictionaries-tuples-at-sets"><small>Next →</small><span>10. Dictionaries, tuples and sets</span></a></div></section><section class="lesson" id="dictionaries-tuples-at-sets" data-part="part-intermediate"><h2><span class="secno">10.</span>Dictionaries, tuples and sets</h2><p><strong>Dictionary</strong> — key → value. The fastest way to look something up by name/ID.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">student = {&quot;name&quot;: &quot;Ana&quot;, &quot;age&quot;: 20, &quot;course&quot;: &quot;BSIT&quot;}
-print(student[&quot;name&quot;])
-student[&quot;age&quot;] = 21                  # update
-student[&quot;email&quot;] = &quot;ana@mail.com&quot;    # add
-print(student.get(&quot;phone&quot;, &quot;N/A&quot;))   # safe get, may default
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">student = {"name": "Ana", "age": 20, "course": "BSIT"}
+print(student["name"])
+student["age"] = 21                  # update
+student["email"] = "ana@mail.com"    # add
+print(student.get("phone", "N/A"))   # safe get, with a default
 for key, value in student.items():
-    print(key, &quot;=&quot;, value)
+    print(key, "=", value)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Ana
 N/A
 name = Ana
@@ -821,7 +835,7 @@ a - b   # {1}
 <td>set</td>
 </tr>
 </tbody>
-</table><div class="example"><div class="ex-kicker">Example program</div><h3>Word frequency</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Given a sentence, count how many times each word appears (dict). Print from most to least frequent.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Frequency map pattern: <code>counts[w] = counts.get(w, 0) + 1</code>. To sort: <code>sorted(counts.items(), key=lambda kv: kv[1], reverse=True)</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">text = &quot;the cat and the dog and the bird&quot;
+</table><div class="example"><div class="ex-kicker">Example program</div><h3>Word frequency</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Given a sentence, count how many times each word appears (dict). Print from most to least frequent.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Frequency map pattern: <code>counts[w] = counts.get(w, 0) + 1</code>. To sort: <code>sorted(counts.items(), key=lambda kv: kv[1], reverse=True)</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">text = "the cat and the dog and the bird"
 counts = {}
 for w in text.split():
     counts[w] = counts.get(w, 0) + 1
@@ -833,16 +847,16 @@ cat 1
 dog 1
 bird 1</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Phonebook</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Make a simple menu: [1] Add contact [2] Search [3] List all [4] Exit, using a dict.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">book = {}
 while True:
-    choice = input(&quot;[1]Add [2]Search [3]List [4]Exit: &quot;)
-    if choice == &quot;1&quot;:
-        name = input(&quot;Name: &quot;)
-        book[name] = input(&quot;Number: &quot;)
-    elif choice == &quot;2&quot;:
-        print(book.get(input(&quot;Name: &quot;), &quot;Not found&quot;))
-    elif choice == &quot;3&quot;:
+    choice = input("[1]Add [2]Search [3]List [4]Exit: ")
+    if choice == "1":
+        name = input("Name: ")
+        book[name] = input("Number: ")
+    elif choice == "2":
+        print(book.get(input("Name: "), "Not found"))
+    elif choice == "3":
         for n, num in book.items():
-            print(f&quot;{n}: {num}&quot;)
-    elif choice == &quot;4&quot;:
+            print(f"{n}: {num}")
+    elif choice == "4":
         break
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">[<b class="typed">1</b>]Add [2]Search [3]List [4]Exit: 1
 Name: <b class="typed">Ana</b>
@@ -858,15 +872,15 @@ Name: <b class="typed">Ana</b>
 0917123<b class="typed">4</b>567
 [1]Add [2]Search [3]List [4]Exit: 4</pre></details></div></div></div><div class="pager"><a class="pv" href="#strings-nang-mas-malalim"><small>← Previous</small><span>9. Strings in more depth</span></a><a class="nx" href="#list-comprehension-lambda-at-built-ins"><small>Next →</small><span>11. List comprehension, lambda and built-ins</span></a></div></section><section class="lesson" id="list-comprehension-lambda-at-built-ins" data-part="part-intermediate"><h2><span class="secno">11.</span>List comprehension, lambda and built-ins</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">squares = [x * x for x in range(10)]
 evens   = [x for x in range(20) if x % 2 == 0]
-names   = [&quot;ana&quot;, &quot;ben&quot;]
+names   = ["ana", "ben"]
 caps    = [n.title() for n in names]
 lookup  = {n: len(n) for n in names}       # dict comprehension
 
-people = [(&quot;Ana&quot;, 22), (&quot;Ben&quot;, 19), (&quot;Cy&quot;, 25)]
+people = [("Ana", 22), ("Ben", 19), ("Cy", 25)]
 people.sort(key=lambda p: p[1])            # sort by age
 print(list(map(str.upper, names)))
 print(list(filter(lambda x: x &gt; 2, [1, 2, 3, 4])))
-print(list(zip([&quot;a&quot;, &quot;b&quot;], [1, 2])))       # [('a', 1), ('b', 2)]
+print(list(zip(["a", "b"], [1, 2])))       # [('a', 1), ('b', 2)]
 print(any(x &gt; 3 for x in [1, 5]), all(x &gt; 0 for x in [1, 5]))
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[&#x27;ANA&#x27;, &#x27;BEN&#x27;]
 [3, 4]
@@ -876,16 +890,16 @@ True True</pre></details></div></div>
 <p>Don't make comprehensions too long. If it's hard to read, use a normal loop.</p>
 </blockquote><div class="example"><div class="ex-kicker">Example program</div><h3>Filter and transform</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>From <code>[1..30]</code>, build a list of the squares of the numbers divisible by 3, using <strong>one</strong> comprehension.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">print([x * x for x in range(1, 31) if x % 3 == 0])
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[9, 36, 81, 144, 225, 324, 441, 576, 729, 900]</pre></details></div></div></div><div class="pager"><a class="pv" href="#dictionaries-tuples-at-sets"><small>← Previous</small><span>10. Dictionaries, tuples and sets</span></a><a class="nx" href="#error-handling-try-except"><small>Next →</small><span>12. Error handling (try/except)</span></a></div></section><section class="lesson" id="error-handling-try-except" data-part="part-intermediate"><h2><span class="secno">12.</span>Error handling (try/except)</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">try:
-    n = int(input(&quot;Number: &quot;))
+    n = int(input("Number: "))
     print(100 / n)
 except ValueError:
-    print(&quot;Hindi number iyan.&quot;)
+    print("Hindi number iyan.")
 except ZeroDivisionError:
-    print(&quot;Bawal ang zero.&quot;)
+    print("Bawal ang zero.")
 else:
-    print(&quot;Walang error!&quot;)
+    print("Walang error!")
 finally:
-    print(&quot;Laging tatakbo ito.&quot;)
+    print("Laging tatakbo ito.")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Number: <b class="typed">4</b>
 25.0
 Walang error!
@@ -897,33 +911,33 @@ Laging tatakbo ito.</pre></details></div></div>
         try:
             return int(input(prompt))
         except ValueError:
-            print(&quot;Number lang, please.&quot;)
+            print("Number lang, please.")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>). This code prints nothing on its own: it only defines a function/class. Call it (e.g. at the bottom of the file) to see a result.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Safe calculator</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Build a calculator (+ - * /) that never crashes, even with bad input or division by zero.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">try:
-    a = float(input(&quot;a: &quot;))
-    op = input(&quot;op (+ - * /): &quot;)
-    b = float(input(&quot;b: &quot;))
-    ops = {&quot;+&quot;: a + b, &quot;-&quot;: a - b, &quot;*&quot;: a * b}
-    if op == &quot;/&quot;:
+    a = float(input("a: "))
+    op = input("op (+ - * /): ")
+    b = float(input("b: "))
+    ops = {"+": a + b, "-": a - b, "*": a * b}
+    if op == "/":
         print(a / b)
     elif op in ops:
         print(ops[op])
     else:
-        print(&quot;Unknown operator&quot;)
+        print("Unknown operator")
 except ValueError:
-    print(&quot;Invalid number&quot;)
+    print("Invalid number")
 except ZeroDivisionError:
-    print(&quot;Cannot divide by zero&quot;)
+    print("Cannot divide by zero")
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">a: <b class="typed">10</b>
 op (+ - * <b class="typed">/</b>): /
 b: <b class="typed">0</b>
-Cannot divide by zero</pre></details></div></div></div><div class="pager"><a class="pv" href="#list-comprehension-lambda-at-built-ins"><small>← Previous</small><span>11. List comprehension, lambda and built-ins</span></a><a class="nx" href="#files-at-modules"><small>Next →</small><span>13. Files and modules</span></a></div></section><section class="lesson" id="files-at-modules" data-part="part-intermediate"><h2><span class="secno">13.</span>Files and modules</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># Write (overwrite) at append
-with open(&quot;notes.txt&quot;, &quot;w&quot;) as f:
-    f.write(&quot;Line 1\n&quot;)
-with open(&quot;notes.txt&quot;, &quot;a&quot;) as f:
-    f.write(&quot;Line 2\n&quot;)
+Cannot divide by zero</pre></details></div></div></div><div class="pager"><a class="pv" href="#list-comprehension-lambda-at-built-ins"><small>← Previous</small><span>11. List comprehension, lambda and built-ins</span></a><a class="nx" href="#files-at-modules"><small>Next →</small><span>13. Files and modules</span></a></div></section><section class="lesson" id="files-at-modules" data-part="part-intermediate"><h2><span class="secno">13.</span>Files and modules</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># Write (overwrite) and append
+with open("notes.txt", "w") as f:
+    f.write("Line 1\n")
+with open("notes.txt", "a") as f:
+    f.write("Line 2\n")
 
 # Read
-with open(&quot;notes.txt&quot;) as f:
+with open("notes.txt") as f:
     for line in f:
         print(line.strip())
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><div class="out-label">Contents of the sample file <code>notes.txt</code> that it reads:</div><pre class="out">Line 1
@@ -932,15 +946,15 @@ Line 2</pre></details></div></div>
 <p><code>with</code> closes the file automatically.</p>
 <p><strong>CSV and JSON:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import csv, json
-with open(&quot;grades.csv&quot;, newline=&quot;&quot;) as f:
-    for row in csv.DictReader(f):      # bawat row ay dict
-        print(row[&quot;name&quot;], row[&quot;grade&quot;])
+with open("grades.csv", newline="") as f:
+    for row in csv.DictReader(f):      # every row is a dict
+        print(row["name"], row["grade"])
 
-data = {&quot;name&quot;: &quot;Ana&quot;, &quot;skills&quot;: [&quot;python&quot;, &quot;sql&quot;]}
-with open(&quot;data.json&quot;, &quot;w&quot;) as f:
+data = {"name": "Ana", "skills": ["python", "sql"]}
+with open("data.json", "w") as f:
     json.dump(data, f, indent=2)
-with open(&quot;data.json&quot;) as f:
-    print(json.load(f)[&quot;skills&quot;])
+with open("data.json") as f:
+    print(json.load(f)["skills"])
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><div class="out-label">Contents of the sample file <code>grades.csv</code> that it reads:</div><pre class="out">name,course,grade
 Ana,BSIT,92
 Ben,BSCS,78
@@ -953,7 +967,7 @@ Di 95
 Eli 70
 [&#x27;python&#x27;, &#x27;sql&#x27;]</pre></details><div class="out-label">It also created: <code>data.json</code></div></div></div>
 <p><strong>Modules:</strong> <code>import math</code>, <code>import random</code>, <code>from datetime import date</code>. Your own file <code>utils.py</code> can be used with <code>import utils</code>.</p><div class="example"><div class="ex-kicker">Example program</div><h3>A to-do app that saves</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Build a to-do list (add, list, remove) saved to <code>todo.json</code> so nothing is lost when the program closes.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>At the start, load the file if it exists (<code>try/except FileNotFoundError</code>). After every change, save.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import json
-FILE = &quot;todo.json&quot;
+FILE = "todo.json"
 try:
     with open(FILE) as f:
         todos = json.load(f)
@@ -961,21 +975,21 @@ except FileNotFoundError:
     todos = []
 
 def save():
-    with open(FILE, &quot;w&quot;) as f:
+    with open(FILE, "w") as f:
         json.dump(todos, f, indent=2)
 
 while True:
-    c = input(&quot;[a]dd [l]ist [r]emove [q]uit: &quot;)
-    if c == &quot;a&quot;:
-        todos.append(input(&quot;Task: &quot;)); save()
-    elif c == &quot;l&quot;:
+    c = input("[a]dd [l]ist [r]emove [q]uit: ")
+    if c == "a":
+        todos.append(input("Task: ")); save()
+    elif c == "l":
         for i, t in enumerate(todos, 1):
             print(i, t)
-    elif c == &quot;r&quot;:
-        i = int(input(&quot;Number: &quot;)) - 1
+    elif c == "r":
+        i = int(input("Number: ")) - 1
         if 0 &lt;= i &lt; len(todos):
             todos.pop(i); save()
-    elif c == &quot;q&quot;:
+    elif c == "q":
         break
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">[<b class="typed">a</b>]dd [l]ist [r]emove [q]uit: a
 Task: <b class="typed">Mag-aral ng Python</b>
@@ -990,20 +1004,20 @@ Number: 1
 1 Gumawa ng project
 [a]dd [l]ist [r]emove [q]uit: q</pre></details><div class="out-label">It also created: <code>todo.json</code></div></div></div></div><div class="pager"><a class="pv" href="#error-handling-try-except"><small>← Previous</small><span>12. Error handling (try/except)</span></a><a class="nx" href="#object-oriented-programming-oop"><small>Next →</small><span>14. Object-Oriented Programming (OOP)</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="object-oriented-programming-oop" data-part="part-hard"><h2><span class="secno">14.</span>Object-Oriented Programming (OOP)</h2><p>A <strong>class</strong> is a blueprint; an <strong>object</strong> is built from it.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">class BankAccount:
-    bank_name = &quot;PyBank&quot;                 # class attribute (shared)
+    bank_name = "PyBank"                 # class attribute (shared)
 
     def __init__(self, owner, balance=0):  # constructor
         self.owner = owner
-        self._balance = balance            # _ = &quot;private&quot; by convention
+        self._balance = balance            # _ = "private" by convention
 
     def deposit(self, amount):
         if amount &lt;= 0:
-            raise ValueError(&quot;Amount must be positive&quot;)
+            raise ValueError("Amount must be positive")
         self._balance += amount
 
     def withdraw(self, amount):
         if amount &gt; self._balance:
-            raise ValueError(&quot;Insufficient funds&quot;)
+            raise ValueError("Insufficient funds")
         self._balance -= amount
 
     @property
@@ -1011,9 +1025,9 @@ Number: 1
         return self._balance
 
     def __str__(self):
-        return f&quot;{self.owner}: ₱{self._balance:,.2f}&quot;
+        return f"{self.owner}: ₱{self._balance:,.2f}"
 
-acct = BankAccount(&quot;Ana&quot;, 1000)
+acct = BankAccount("Ana", 1000)
 acct.deposit(500)
 print(acct)            # Ana: ₱1,500.00
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Ana: ₱1,500.00</pre></details></div></div>
@@ -1061,8 +1075,8 @@ class Library:
         return [b.title for b in self.books if not b.is_borrowed]
 
 lib = Library()
-lib.add_book(Book(&quot;Noli&quot;, &quot;Rizal&quot;)); lib.add_book(Book(&quot;Fili&quot;, &quot;Rizal&quot;))
-lib.borrow(&quot;noli&quot;)
+lib.add_book(Book("Noli", "Rizal")); lib.add_book(Book("Fili", "Rizal"))
+lib.borrow("noli")
 print(lib.available())  # ['Fili']
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[&#x27;Fili&#x27;]</pre></details></div></div></div><div class="pager"><a class="pv" href="#files-at-modules"><small>← Previous</small><span>13. Files and modules</span></a><a class="nx" href="#recursion"><small>Next →</small><span>15. Recursion</span></a></div></section><section class="lesson" id="recursion" data-part="part-hard"><h2><span class="secno">15.</span>Recursion</h2><p>A <strong>recursive function</strong> calls itself. It needs two things:</p>
 <ol>
@@ -1074,14 +1088,14 @@ print(lib.available())  # ['Fili']
         return 1
     return n * factorial(n - 1)
 
-def fib(n, memo={}):      # memoization: i-save ang nakalkula na
+def fib(n, memo={}):      # memoization: save what was already computed
     if n &lt; 2:
         return n
     if n not in memo:
         memo[n] = fib(n - 1) + fib(n - 2)
     return memo[n]
 
-def sum_nested(items):    # recursion para sa nested data
+def sum_nested(items):    # recursion for nested data
     total = 0
     for x in items:
         total += sum_nested(x) if isinstance(x, list) else x
@@ -1095,7 +1109,7 @@ print(factorial(5), fib(50), sum_nested([1, [2, [3, 4]], 5]))
     return 1 if e == 0 else b * power(b, e - 1)
 def reverse(s):
     return s if len(s) &lt;= 1 else reverse(s[1:]) + s[0]
-print(power(2, 10), reverse(&quot;python&quot;))
+print(power(2, 10), reverse("python"))
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">1024 nohtyp</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Permutations</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Print all permutations of <code>"abc"</code> without <code>itertools</code>.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>For each character: take it as the first letter, then permute the rest.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def perms(s):
     if len(s) &lt;= 1:
         return [s]
@@ -1104,7 +1118,7 @@ print(power(2, 10), reverse(&quot;python&quot;))
         for p in perms(s[:i] + s[i+1:]):
             out.append(ch + p)
     return out
-print(perms(&quot;abc&quot;))
+print(perms("abc"))
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[&#x27;abc&#x27;, &#x27;acb&#x27;, &#x27;bac&#x27;, &#x27;bca&#x27;, &#x27;cab&#x27;, &#x27;cba&#x27;]</pre></details></div></div></div><div class="pager"><a class="pv" href="#object-oriented-programming-oop"><small>← Previous</small><span>14. Object-Oriented Programming (OOP)</span></a><a class="nx" href="#algorithms-searching-sorting-big-o"><small>Next →</small><span>16. Algorithms: searching, sorting, Big-O</span></a></div></section><section class="lesson" id="algorithms-searching-sorting-big-o" data-part="part-hard"><h2><span class="secno">16.</span>Algorithms: searching, sorting, Big-O</h2><p><strong>Big-O</strong> — how much slower an algorithm gets as the input (n) grows.</p>
 <table>
 <thead>
@@ -1142,7 +1156,7 @@ print(perms(&quot;abc&quot;))
 </tr>
 </tbody>
 </table>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def binary_search(arr, target):      # arr ay dapat sorted
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def binary_search(arr, target):      # arr must be sorted
     lo, hi = 0, len(arr) - 1
     while lo &lt;= hi:
         mid = (lo + hi) // 2
@@ -1170,8 +1184,8 @@ def merge_sort(a):
 print(binary_search([1, 3, 5, 7, 9], 7), merge_sort([5, 2, 9, 1, 3]))
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3 [1, 2, 3, 5, 9]</pre></details></div></div>
 <p><strong>Optimization trick:</strong> replace a nested loop with a <code>set</code>/<code>dict</code> lookup.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># May dalawang number ba na ang sum ay target?
-# Nested loop = O(n^2). Gamit ang dict = O(n):
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># Are there two numbers whose sum is the target?
+# Nested loop = O(n^2). Using a dict = O(n):
 def two_sum(nums, target):
     seen = {}
     for i, n in enumerate(nums):        # O(n)
@@ -1196,9 +1210,9 @@ print(bubble_sort([5, 1, 4, 2, 8]))
 def group_anagrams(words):
     groups = defaultdict(list)
     for w in words:
-        groups[&quot;&quot;.join(sorted(w))].append(w)
+        groups["".join(sorted(w))].append(w)
     return list(groups.values())
-print(group_anagrams([&quot;eat&quot;,&quot;tea&quot;,&quot;tan&quot;,&quot;ate&quot;,&quot;nat&quot;,&quot;bat&quot;]))
+print(group_anagrams(["eat","tea","tan","ate","nat","bat"]))
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[[&#x27;eat&#x27;, &#x27;tea&#x27;, &#x27;ate&#x27;], [&#x27;tan&#x27;, &#x27;nat&#x27;], [&#x27;bat&#x27;]]</pre></details></div></div></div><div class="pager"><a class="pv" href="#recursion"><small>← Previous</small><span>15. Recursion</span></a><a class="nx" href="#advanced-features-generators-decorators-dataclasse"><small>Next →</small><span>17. Advanced features: generators, decorators, dataclasses, typing</span></a></div></section><section class="lesson" id="advanced-features-generators-decorators-dataclasse" data-part="part-hard"><h2><span class="secno">17.</span>Advanced features: generators, decorators, dataclasses, typing</h2><p><strong>Generator</strong> — produces values one at a time (saves memory).</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def countdown(n):
     while n &gt; 0:
@@ -1215,7 +1229,7 @@ def timer(func):
     def wrapper(*args, **kwargs):
         start = time.time()
         result = func(*args, **kwargs)
-        print(f&quot;{func.__name__} took {time.time() - start:.4f}s&quot;)
+        print(f"{func.__name__} took {time.time() - start:.4f}s")
         return result
     return wrapper
 
@@ -1236,62 +1250,62 @@ class Item:
 def total(items: list[Item]) -&gt; float:
     return sum(i.price for i in items)
 
-print(total([Item(&quot;pen&quot;, 12.5), Item(&quot;book&quot;, 150)]))
+print(total([Item("pen", 12.5), Item("book", 150)]))
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">162.5</pre></details></div></div>
 <p><strong>Useful standard library:</strong> <code>collections</code> (Counter, defaultdict, deque), <code>itertools</code>, <code>pathlib</code>, <code>datetime</code>, <code>re</code> (regex), <code>sqlite3</code> (a built-in database!).</p><div class="example"><div class="ex-kicker">Example program</div><h3>Mini project: Inventory with SQLite</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Build an inventory program with <code>sqlite3</code>: table <code>items(id, name, qty, price)</code>, with add, list, update qty, and total value.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import sqlite3
-db = sqlite3.connect(&quot;inventory.db&quot;)
-db.execute(&quot;CREATE TABLE IF NOT EXISTS items(id INTEGER PRIMARY KEY, name TEXT, qty INTEGER, price REAL)&quot;)
+db = sqlite3.connect("inventory.db")
+db.execute("CREATE TABLE IF NOT EXISTS items(id INTEGER PRIMARY KEY, name TEXT, qty INTEGER, price REAL)")
 
 def add(name, qty, price):
-    db.execute(&quot;INSERT INTO items(name, qty, price) VALUES (?, ?, ?)&quot;, (name, qty, price))
+    db.execute("INSERT INTO items(name, qty, price) VALUES (?, ?, ?)", (name, qty, price))
     db.commit()
 
 def list_items():
-    for row in db.execute(&quot;SELECT id, name, qty, price FROM items&quot;):
+    for row in db.execute("SELECT id, name, qty, price FROM items"):
         print(row)
 
 def update_qty(item_id, qty):
-    db.execute(&quot;UPDATE items SET qty = ? WHERE id = ?&quot;, (qty, item_id))
+    db.execute("UPDATE items SET qty = ? WHERE id = ?", (qty, item_id))
     db.commit()
 
 def total_value():
-    return db.execute(&quot;SELECT COALESCE(SUM(qty * price), 0) FROM items&quot;).fetchone()[0]
+    return db.execute("SELECT COALESCE(SUM(qty * price), 0) FROM items").fetchone()[0]
 
-add(&quot;Ballpen&quot;, 50, 12.0)
-add(&quot;Notebook&quot;, 20, 45.0)
+add("Ballpen", 50, 12.0)
+add("Notebook", 20, 45.0)
 list_items()
-print(&quot;Total:&quot;, total_value())
+print("Total:", total_value())
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">(1, &#x27;Ballpen&#x27;, 50, 12.0)
 (2, &#x27;Notebook&#x27;, 20, 45.0)
 Total: 1500.0</pre></details><div class="out-label">It also created: <code>inventory.db</code></div></div></div>
 <p>Notice the <code>?</code> placeholders — <strong>always use them</strong> to prevent SQL injection.</p></div><div class="pager"><a class="pv" href="#algorithms-searching-sorting-big-o"><small>← Previous</small><span>16. Algorithms: searching, sorting, Big-O</span></a><a class="nx" href="#pip-virtual-environments-at-requirements-txt"><small>Next →</small><span>18. pip, virtual environments and requirements.txt</span></a></div></section><div class="part-title" id="part-real-world">Part 4 · Real-world tools</div><section class="lesson" id="pip-virtual-environments-at-requirements-txt" data-part="part-real-world"><h2><span class="secno">18.</span>pip, virtual environments and requirements.txt</h2><p><strong>pip</strong> installs packages from PyPI. A <strong>virtual environment (venv)</strong> is a separate package folder per project so versions don't clash.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">python3 -m venv .venv                    # gumawa (isang beses kada project)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">python3 -m venv .venv                    # create (once per project)
 source .venv/bin/activate                # Linux/Mac
 .venv\Scripts\activate                   # Windows (PowerShell/cmd)
-pip install requests flask               # (kailangan ng internet)
+pip install requests flask               # (needs internet)
 pip list
-pip freeze &gt; requirements.txt            # i-save ang listahan ng packages
-pip install -r requirements.txt          # i-install sa ibang computer
+pip freeze &gt; requirements.txt            # save the list of packages
+pip install -r requirements.txt          # install on another computer
 deactivate
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Offline install:</strong> while you have internet, download the packages:</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">pip download -r requirements.txt -d wheels/
-# sa offline na computer:
+# on the offline computer:
 pip install --no-index --find-links wheels/ -r requirements.txt
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <blockquote>
 <p>Add <code>.venv/</code> to <code>.gitignore</code>; commit <code>requirements.txt</code> instead.</p>
 </blockquote><div class="pager"><a class="pv" href="#advanced-features-generators-decorators-dataclasse"><small>← Previous</small><span>17. Advanced features: generators, decorators, dataclasses, typing</span></a><a class="nx" href="#regex-at-datetime"><small>Next →</small><span>19. Regex and datetime</span></a></div></section><section class="lesson" id="regex-at-datetime" data-part="part-real-world"><h2><span class="secno">19.</span>Regex and datetime</h2><p><strong>Regular expressions (<code>re</code>):</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import re
-phone = re.compile(r&quot;^09\d{9}$&quot;)
-print(bool(phone.match(&quot;09171234567&quot;)))                 # True
+phone = re.compile(r"^09\d{9}$")
+print(bool(phone.match("09171234567")))                 # True
 
-text = &quot;Ana: 0917-123-4567, Ben: 0918-765-4321&quot;
-print(re.findall(r&quot;\d{4}-\d{3}-\d{4}&quot;, text))         # lahat ng tugma
-m = re.search(r&quot;STU-(\d+)&quot;, &quot;ID: STU-0042&quot;)
+text = "Ana: 0917-123-4567, Ben: 0918-765-4321"
+print(re.findall(r"\d{4}-\d{3}-\d{4}", text))         # all matches
+m = re.search(r"STU-(\d+)", "ID: STU-0042")
 print(m.group(1))                                       # 0042
-print(re.sub(r&quot;\s+&quot;, &quot; &quot;, &quot;sobrang   daming    space&quot;)) # palitan
-print(re.split(r&quot;[,;]\s*&quot;, &quot;a, b;c&quot;))                   # ['a', 'b', 'c']
+print(re.sub(r"\s+", " ", "sobrang   daming    space")) # replace
+print(re.split(r"[,;]\s*", "a, b;c"))                   # ['a', 'b', 'c']
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">True
 [&#x27;0917-123-4567&#x27;, &#x27;0918-765-4321&#x27;]
 0042
@@ -1302,10 +1316,10 @@ sobrang daming space
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">from datetime import datetime, date, timedelta
 now = datetime.now()
 d = date(2026, 12, 1)
-print(now.strftime(&quot;%B %d, %Y %I:%M %p&quot;))     # December 01, 2026 09:30 PM
+print(now.strftime("%B %d, %Y %I:%M %p"))     # December 01, 2026 09:30 PM
 deadline = d + timedelta(days=7)
 print((deadline - d).days)                    # 7
-parsed = datetime.strptime(&quot;2026-12-01 14:30&quot;, &quot;%Y-%m-%d %H:%M&quot;)
+parsed = datetime.strptime("2026-12-01 14:30", "%Y-%m-%d %H:%M")
 print(d.weekday())                            # 0 = Monday
 print(d.isoformat())                          # '2026-12-01'
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">December 01, 2026 10:13 PM
@@ -1344,7 +1358,7 @@ from tkinter import ttk, messagebox
 def add_item():
     name = entry.get().strip()
     if not name:
-        messagebox.showwarning(&quot;Oops&quot;, &quot;Walang laman&quot;)
+        messagebox.showwarning("Oops", "Walang laman")
         return
     listbox.insert(tk.END, name)
     entry.delete(0, tk.END)
@@ -1354,20 +1368,20 @@ def delete_item():
         listbox.delete(i)
 
 root = tk.Tk()
-root.title(&quot;To-do&quot;)
-root.geometry(&quot;320x360&quot;)
+root.title("To-do")
+root.geometry("320x360")
 
 frame = ttk.Frame(root, padding=12)
-frame.pack(fill=&quot;both&quot;, expand=True)
+frame.pack(fill="both", expand=True)
 
 entry = ttk.Entry(frame)
-entry.grid(row=0, column=0, sticky=&quot;ew&quot;, padx=(0, 6))
-entry.bind(&quot;&lt;Return&gt;&quot;, lambda e: add_item())
-ttk.Button(frame, text=&quot;Add&quot;, command=add_item).grid(row=0, column=1)
+entry.grid(row=0, column=0, sticky="ew", padx=(0, 6))
+entry.bind("&lt;Return&gt;", lambda e: add_item())
+ttk.Button(frame, text="Add", command=add_item).grid(row=0, column=1)
 
 listbox = tk.Listbox(frame, height=12)
-listbox.grid(row=1, column=0, columnspan=2, sticky=&quot;nsew&quot;, pady=8)
-ttk.Button(frame, text=&quot;Delete selected&quot;, command=delete_item).grid(row=2, column=0, columnspan=2, sticky=&quot;ew&quot;)
+listbox.grid(row=1, column=0, columnspan=2, sticky="nsew", pady=8)
+ttk.Button(frame, text="Delete selected", command=delete_item).grid(row=2, column=0, columnspan=2, sticky="ew")
 
 frame.columnconfigure(0, weight=1)
 frame.rowconfigure(1, weight=1)
@@ -1383,38 +1397,38 @@ import sqlite3
 app = Flask(__name__)
 
 def db():
-    con = sqlite3.connect(&quot;school.db&quot;)
+    con = sqlite3.connect("school.db")
     con.row_factory = sqlite3.Row
     return con
 
-@app.route(&quot;/&quot;)
+@app.route("/")
 def index():
     with db() as con:
-        students = con.execute(&quot;SELECT * FROM students ORDER BY name&quot;).fetchall()
-    return render_template(&quot;index.html&quot;, students=students)
+        students = con.execute("SELECT * FROM students ORDER BY name").fetchall()
+    return render_template("index.html", students=students)
 
-@app.route(&quot;/add&quot;, methods=[&quot;POST&quot;])
+@app.route("/add", methods=["POST"])
 def add():
-    name = request.form.get(&quot;name&quot;, &quot;&quot;).strip()
+    name = request.form.get("name", "").strip()
     if name:
         with db() as con:
-            con.execute(&quot;INSERT INTO students (name) VALUES (?)&quot;, (name,))
-    return redirect(url_for(&quot;index&quot;))
+            con.execute("INSERT INTO students (name) VALUES (?)", (name,))
+    return redirect(url_for("index"))
 
-@app.route(&quot;/api/students&quot;)
+@app.route("/api/students")
 def api_students():
     with db() as con:
-        return jsonify([dict(r) for r in con.execute(&quot;SELECT id, name FROM students&quot;)])
+        return jsonify([dict(r) for r in con.execute("SELECT id, name FROM students")])
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     with db() as con:
-        con.execute(&quot;CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, name TEXT NOT NULL)&quot;)
+        con.execute("CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, name TEXT NOT NULL)")
     app.run(debug=True)          # http://127.0.0.1:5000
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Install Flask first (<code>pip install flask</code>), save as <code>app.py</code>, then <code>python3 app.py</code>. Open <code>http://127.0.0.1:5000</code> in a browser. It keeps running until you press Ctrl+C.</div></div></div>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">templates/index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;!-- templates/index.html (Jinja2 template; awtomatikong naka-escape ang {{ }}) --&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">templates/index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;!-- templates/index.html (Jinja2 template; {{ }} is escaped automatically) --&gt;
 &lt;h1&gt;Students&lt;/h1&gt;
-&lt;form method=&quot;post&quot; action=&quot;/add&quot;&gt;
-    &lt;input name=&quot;name&quot; required&gt; &lt;button&gt;Add&lt;/button&gt;
+&lt;form method="post" action="/add"&gt;
+    &lt;input name="name" required&gt; &lt;button&gt;Add&lt;/button&gt;
 &lt;/form&gt;
 &lt;ul&gt;
     {% for s in students %}
@@ -1429,23 +1443,23 @@ if __name__ == &quot;__main__&quot;:
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv(&quot;grades.csv&quot;)           # o pd.read_excel(&quot;grades.xlsx&quot;)
-print(df.head())                         # unang 5 rows
-print(df.info())                         # columns at types
+df = pd.read_csv("grades.csv")           # or pd.read_excel("grades.xlsx")
+print(df.head())                         # first 5 rows
+print(df.info())                         # columns and types
 print(df.describe())                     # mean, min, max, atbp.
 
-passed = df[df[&quot;grade&quot;] &gt;= 75]                             # filter
-df[&quot;remark&quot;] = df[&quot;grade&quot;].apply(lambda g: &quot;Passed&quot; if g &gt;= 75 else &quot;Failed&quot;)
-by_course = df.groupby(&quot;course&quot;)[&quot;grade&quot;].agg([&quot;count&quot;, &quot;mean&quot;, &quot;max&quot;])
-print(by_course.sort_values(&quot;mean&quot;, ascending=False))
+passed = df[df["grade"] &gt;= 75]                             # filter
+df["remark"] = df["grade"].apply(lambda g: "Passed" if g &gt;= 75 else "Failed")
+by_course = df.groupby("course")["grade"].agg(["count", "mean", "max"])
+print(by_course.sort_values("mean", ascending=False))
 
-df.to_csv(&quot;report.csv&quot;, index=False)
-df.to_excel(&quot;report.xlsx&quot;, index=False)
+df.to_csv("report.csv", index=False)
+df.to_excel("report.xlsx", index=False)
 
-by_course[&quot;mean&quot;].plot(kind=&quot;bar&quot;, title=&quot;Average grade per course&quot;)
-plt.ylabel(&quot;Grade&quot;)
+by_course["mean"].plot(kind="bar", title="Average grade per course")
+plt.ylabel("Grade")
 plt.tight_layout()
-plt.savefig(&quot;chart.png&quot;)                # o plt.show()
+plt.savefig("chart.png")                # or plt.show()
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Install first (<code>pip install matplotlib pandas</code>), then save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><div class="out-label">Contents of the sample file <code>grades.csv</code> that it reads:</div><pre class="out">name,course,grade
 Ana,BSIT,92
 Ben,BSCS,78
@@ -1487,20 +1501,20 @@ BSCS        2  74.0   78</pre></details><div class="out-label">It also created: 
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">grades.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># grades.py
 def remark(gpa: float) -&gt; str:
     if not 1.0 &lt;= gpa &lt;= 5.0:
-        raise ValueError(&quot;invalid gpa&quot;)
-    return &quot;Passed&quot; if gpa &lt;= 3.0 else &quot;Failed&quot;
+        raise ValueError("invalid gpa")
+    return "Passed" if gpa &lt;= 3.0 else "Failed"
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>grades.py</code>, then in a terminal: <code>python3 grades.py</code> (Windows: <code>python grades.py</code>). This code prints nothing on its own: it only defines a function/class. Call it (e.g. at the bottom of the file) to see a result.</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">test_grades.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># test_grades.py
 import pytest
 from grades import remark
 
 def test_passed():
-    assert remark(1.5) == &quot;Passed&quot;
+    assert remark(1.5) == "Passed"
 
 def test_failed():
-    assert remark(5.0) == &quot;Failed&quot;
+    assert remark(5.0) == "Failed"
 
-@pytest.mark.parametrize(&quot;gpa&quot;, [0.5, 6, -1])
+@pytest.mark.parametrize("gpa", [0.5, 6, -1])
 def test_invalid(gpa):
     with pytest.raises(ValueError):
         remark(gpa)
@@ -1515,13 +1529,13 @@ def test_invalid(gpa):
 <li>Use <code>logging</code> instead of <code>print</code> in bigger programs:</li>
 </ul>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import logging
-logging.basicConfig(level=logging.INFO, format=&quot;%(asctime)s %(levelname)s %(message)s&quot;)
-logging.info(&quot;Loaded %d students&quot;, 42)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.info("Loaded %d students", 42)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">2026-12-01 22:13:05,936 INFO Loaded 42 students</pre></details></div></div><div class="pager"><a class="pv" href="#data-analysis-pandas-at-matplotlib"><small>← Previous</small><span>22. Data analysis: pandas and matplotlib</span></a><a class="nx" href="#pag-package-at-pag-share-ng-python-program"><small>Next →</small><span>24. Packaging and sharing a Python program</span></a></div></section><section class="lesson" id="pag-package-at-pag-share-ng-python-program" data-part="part-real-world"><h2><span class="secno">24.</span>Packaging and sharing a Python program</h2><p><strong>Command-line arguments with <code>argparse</code>:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import argparse
-p = argparse.ArgumentParser(description=&quot;Grade report&quot;)
-p.add_argument(&quot;file&quot;)
-p.add_argument(&quot;--min&quot;, type=float, default=75)
+p = argparse.ArgumentParser(description="Grade report")
+p.add_argument("file")
+p.add_argument("--min", type=float, default=75)
 args = p.parse_args()
 print(args.file, args.min)          # python report.py grades.csv --min 80
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py grades.csv --min 80</code> (Windows: <code>python example.py grades.csv --min 80</code>).</div><div class="out-label">Contents of the sample file <code>grades.csv</code> that it reads:</div><pre class="out">name,course,grade
@@ -1532,7 +1546,7 @@ Di,BSIS,95
 Eli,BSCS,70</pre><details class="outd" open><summary>Output</summary><pre class="out">grades.csv 80.0</pre></details></div></div>
 <p><strong>Make a <code>.exe</code> (Windows) with PyInstaller:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">pip install pyinstaller
-pyinstaller --onefile --windowed app.py      # --windowed = walang console (para sa GUI)
+pyinstaller --onefile --windowed app.py      # --windowed = no console window (for GUI apps)
 # resulta: dist/app.exe
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Project structure:</strong></p>
@@ -1661,7 +1675,11 @@ pyinstaller --onefile --windowed app.py      # --windowed = walang console (para
 <td>decorator</td>
 </tr>
 </tbody>
-</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>25. Next steps: project ideas</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>25. Next steps: project ideas</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>27. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">27.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span>Wrong indentation</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>IndentationError: expected an indented block</code> / <code>unindent does not match any outer indentation level</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use 4 spaces per level and never mix tabs and spaces. Code inside <code>if</code>, <code>for</code>, <code>def</code> must be indented.</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span>Forgetting the colon</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>SyntaxError: expected &#x27;:&#x27;</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Always end <code>if</code>, <code>elif</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>def</code>, <code>class</code> lines with <code>:</code>.</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>Adding a string and a number</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>TypeError: can only concatenate str (not &quot;int&quot;) to str</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use an f-string: <code>f&quot;Age: {age}&quot;</code>, or convert: <code>str(age)</code>. <code>input()</code> always returns a string, so use <code>int(input())</code> when you need a number.</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span><code>=</code> instead of <code>==</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>SyntaxError: invalid syntax. Maybe you meant &#x27;==&#x27; ...</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>=</code> assigns; <code>==</code> compares. <code>if x == 5:</code>.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span>An index past the end of a list</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>IndexError: list index out of range</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Indexes start at 0, so the last one is <code>len(lst) - 1</code> (or <code>lst[-1]</code>). <code>for item in lst:</code> is safer.</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span>A key that isn&#x27;t in the dict</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>KeyError: &#x27;name&#x27;</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>d.get(&quot;name&quot;, default)</code> or check first: <code>if &quot;name&quot; in d:</code>.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span>A mutable default argument</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The list keeps its contents between calls</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Don&#x27;t write <code>def f(items=[])</code>. Use <code>def f(items=None):</code> then <code>if items is None: items = []</code>.</div></div></div><div class="mist"><div class="mist-h"><b>8</b><span>Naming your file <code>random.py</code> or <code>csv.py</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>AttributeError: module &#x27;random&#x27; has no attribute &#x27;randint&#x27;</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Your file gets imported instead of the library. Rename your file and delete <code>__pycache__</code>.</div></div></div></div><div class="pager"><a class="pv" href="#python-quick-reference"><small>← Previous</small><span>26. Python quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>28. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">28.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>Variable</dt><dd>A name that points to a value.</dd></div><div class="gl-row"><dt>Type</dt><dd>The kind of value: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>list</code>, <code>dict</code>.</dd></div><div class="gl-row"><dt>List</dt><dd>An ordered, changeable collection: <code>[1, 2, 3]</code>.</dd></div><div class="gl-row"><dt>Tuple</dt><dd>Like a list but unchangeable: <code>(1, 2)</code>.</dd></div><div class="gl-row"><dt>Dictionary</dt><dd>Key-value pairs: <code>{&quot;name&quot;: &quot;Juan&quot;}</code>.</dd></div><div class="gl-row"><dt>Function</dt><dd>A named block of code you can call again (<code>def</code>).</dd></div><div class="gl-row"><dt>Argument / parameter</dt><dd>A parameter is the name in <code>def</code>; an argument is the value you pass.</dd></div><div class="gl-row"><dt>Module</dt><dd>A <code>.py</code> file you can <code>import</code>.</dd></div><div class="gl-row"><dt>Package</dt><dd>A library installed with <code>pip</code>.</dd></div><div class="gl-row"><dt>Exception</dt><dd>A runtime error; caught with <code>try/except</code>.</dd></div><div class="gl-row"><dt>Comprehension</dt><dd>A short way to build a list/dict: <code>[x*2 for x in nums]</code>.</dd></div><div class="gl-row"><dt>Virtual environment</dt><dd>A separate package space for one project (<code>venv</code>).</dd></div><div class="gl-row"><dt>Class / object</dt><dd>A class is a blueprint; an object is made from it.</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>27. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
 <aside class="settings" id="settings" aria-label="Settings">
 <div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
 <div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>

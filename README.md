@@ -53,6 +53,8 @@ The most beginner-friendly language. A great first language for learning logic.
 
 **Cheat Sheet**
 - Python quick reference
+- Common mistakes
+- Glossary
 
 ---
 
