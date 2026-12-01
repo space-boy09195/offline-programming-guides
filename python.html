@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="tl" data-pl="tl" data-alt="python.en.html" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>Python Guide</title>
+<script>(function(){var s={};try{s=JSON.parse(localStorage.getItem('offlinelearn:settings')||'{}');
+var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){s.theme=old;localStorage.setItem('offlinelearn:settings',JSON.stringify(s));}}catch(e){}
+var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){location.replace(d.dataset.alt+location.hash);}
+var t=s.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+d.dataset.theme=t;d.dataset.fs=s.fs||'m';d.dataset.cs=s.cs||'m';d.dataset.fx=s.fx||'on';d.dataset.out=s.out||'auto';d.dataset.side=s.side||'show';})();</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d1f23;--muted:#5d6470;--line:#e3e1da;--accent:#2d6cdf;--accent-soft:#e6eefc;
+--code-bg:#1e2128;--code-ink:#e6e6e6;--easy:#2e8b57;--intermediate:#c7841f;--hard:#c0392b;--tip:#eaf6ee}
+[data-theme=dark]{--bg:#15171b;--panel:#1d2025;--ink:#e7e7e7;--muted:#9aa1ab;--line:#2c3038;--accent:#6ea0ff;--accent-soft:#22304a;--code-bg:#0f1115;--tip:#1b2a20}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px}
+header h1{font-size:18px;margin:0}header a.home{color:var(--muted);text-decoration:none;font-size:14px}
+.tier{font-size:12px;font-weight:600;color:#fff;padding:2px 10px;border-radius:20px}
+.t-easy{background:var(--easy)}.t-intermediate{background:var(--intermediate)}.t-hard{background:var(--hard)}
+.spacer{flex:1}.tool{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+.layout{display:grid;grid-template-columns:280px 1fr;max-width:1280px;margin:0 auto}
+nav{position:sticky;top:55px;align-self:start;height:calc(100vh - 55px);overflow:auto;padding:14px 10px 40px 16px;border-right:1px solid var(--line)}
+nav .part{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 8px 4px}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--accent-soft)}nav a.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:26px 36px 80px;min-width:0}
+.part-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.part-title:first-child{margin-top:0}
+section.lesson{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 22px;scroll-margin-top:70px}
+section.lesson h2{margin:0 0 10px;font-size:22px}section.lesson h3{margin:22px 0 8px;font-size:17px}
+p code,li code,td code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 6px;border-radius:4px;font-size:.92em}
+pre{position:relative;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow:auto;font:14px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace}
+pre .copy{position:absolute;top:6px;right:6px;background:#ffffff1a;color:#ddd;border:0;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;opacity:.7}
+pre .copy:hover{opacity:1}
+.k{color:#c792ea}.s{color:#c3e88d}.c{color:#7f8a99;font-style:italic}.n{color:#f78c6c}.f{color:#82aaff}.t{color:#f07178}.a{color:#ffcb6b}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--accent-soft)}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--easy);background:var(--tip);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}
+.cheat table td:first-child{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.roadmap ol{margin:6px 0}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:10}
+.filter{width:calc(100% - 8px);margin:2px 4px 6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+nav a.hide,nav .part.hide{display:none}
+#totop{position:fixed;right:18px;bottom:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#totop.on{opacity:1;pointer-events:auto}
+.secno{color:var(--muted);font-weight:500;margin-right:6px}
+.meta-line{color:var(--muted);font-size:14px;margin:-4px 0 16px}
+#menu{display:none}
+@media (max-width:860px){section.lesson table{display:block;overflow-x:auto}#menu{display:inline-block}.home .lbl{display:none}header{gap:8px;padding:8px 12px;z-index:20}header h1{font-size:16px}.layout{grid-template-columns:1fr}nav{display:none;position:fixed;top:48px;left:0;right:0;height:calc(100vh - 48px);overflow:auto;z-index:8;background:var(--panel);border-right:0}nav.open{display:block}main{padding:18px 14px}section.lesson{padding:16px}}
+@media print{header,nav,.copy{display:none}.layout{display:block}}
+
+.runbox{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;margin:-14px 0 16px;padding:12px 14px 10px;background:var(--bg);font-size:14.5px}
+.runbox .how{line-height:1.6}.runbox .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--easy);border-radius:6px;padding:1px 8px;margin-right:4px}
+.runbox code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.out-label{margin:10px 0 4px;font-weight:600;font-size:13.5px}
+pre.out{background:#0b0d10;color:#d7f7d7;margin:0 0 6px;padding:10px 14px;border-radius:8px;font-size:13.5px;white-space:pre;overflow:auto}
+pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d10;color:#ffd866;padding:0 4px;border-radius:4px}
+.muted{color:var(--muted);font-weight:400}.small{font-size:13px}
+iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+/* ===== palette ===== */
+:root{
+ --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
+ --line:rgba(30,50,110,.14);--accent:#0a7cff;--accent2:#b026ff;--accent-soft:rgba(10,124,255,.10);
+ --code-bg:rgba(9,14,30,.92);--tip:rgba(0,200,160,.10);--glow:rgba(10,124,255,.25);
+ --easy:#00b386;--intermediate:#e39400;--hard:#ff3b6b;
+ --bg-grad:radial-gradient(1200px 700px at 10% -10%,rgba(10,124,255,.22),transparent 60%),
+           radial-gradient(900px 600px at 110% 10%,rgba(176,38,255,.18),transparent 60%),
+           radial-gradient(800px 600px at 50% 120%,rgba(0,220,200,.16),transparent 60%),linear-gradient(180deg,#f4f7ff,#e8edf8);
+ --grid:rgba(30,60,140,.06);--shine:rgba(255,255,255,.9);
+}
+[data-theme=dark]{
+ --bg:#05070f;--panel:rgba(18,24,44,.55);--panel-strong:rgba(20,28,52,.78);--ink:#e8f1ff;--muted:#8fa0c3;
+ --line:rgba(120,170,255,.16);--accent:#38e1ff;--accent2:#c15bff;--accent-soft:rgba(56,225,255,.10);
+ --code-bg:rgba(3,6,16,.85);--tip:rgba(0,255,200,.07);--glow:rgba(56,225,255,.35);
+ --easy:#19f5b0;--intermediate:#ffbe3b;--hard:#ff4d7e;
+ --bg-grad:radial-gradient(1100px 700px at 8% -10%,rgba(56,225,255,.16),transparent 60%),
+           radial-gradient(900px 650px at 105% 5%,rgba(193,91,255,.18),transparent 60%),
+           radial-gradient(900px 650px at 50% 115%,rgba(0,255,190,.10),transparent 60%),linear-gradient(180deg,#05070f,#070b18);
+ --grid:rgba(120,170,255,.05);--shine:rgba(255,255,255,.14);
+}
+
+/* ===== background: gradient + tech grid + drifting orbs ===== */
+html{background:var(--bg)}
+body{background:var(--bg-grad);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
+body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:60%;top:55%;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(-45vw,-30vh)}100%{transform:translate(-10vw,-60vh)}}
+
+/* ===== glass surfaces ===== */
+header,section.lesson,.card,.wrap>.how,nav,.runbox{
+ background:var(--panel);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid var(--line)}
+header{background:var(--panel-strong);border-width:0 0 1px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.8}
+header h1{font-weight:700;letter-spacing:.02em}header h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-width:0 1px 0 0}
+section.lesson{position:relative;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);overflow:hidden}
+section.lesson::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.55}
+section.lesson h2{font-size:23px;letter-spacing:.01em}
+.secno{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--accent);text-shadow:0 0 12px var(--glow)}
+.part-title{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.22em;color:var(--accent);border-bottom:1px solid var(--line)}
+.part-title::before{content:"// "}
+
+/* ===== nav ===== */
+nav .part{font-family:ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--accent);opacity:.85}
+nav a{border:1px solid transparent;transition:background .15s,border-color .15s}
+nav a:hover{background:var(--accent-soft);border-color:var(--line)}
+nav a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.filter{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(10px)}
+.filter:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 18px var(--glow)}
+
+/* ===== chips, buttons ===== */
+.tier{border:1px solid currentColor;background:transparent!important;font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 12px currentColor inset,0 0 10px rgba(0,0,0,.0)}
+.t-easy{color:var(--easy)}.t-intermediate{color:var(--intermediate)}.t-hard{color:var(--hard)}
+.tool,#totop{background:var(--panel);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.tool:hover,#totop:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+#prog{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--glow)}
+
+/* ===== code ===== */
+pre{background:var(--code-bg);border:1px solid rgba(120,170,255,.18);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
+pre .copy{background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3)}
+pre .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5)}
+.k{color:#ff79f2}.s{color:#7dffb3}.c{color:#6b7fa8}.n{color:#ffb86b}.f{color:#5fd4ff}.t{color:#ff6b9a}.a{color:#ffd866}
+p code,li code,td code,.runbox code{background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+
+/* ===== run box ===== */
+.runbox{border-radius:0 0 14px 14px;border-top:0;background:var(--panel-strong)}
+.runbox .tag{background:linear-gradient(90deg,var(--easy),var(--accent));color:#001018;box-shadow:0 0 12px var(--glow)}
+pre.out{background:rgba(0,8,6,.88);color:#9dffcf;border:1px solid rgba(25,245,176,.25);font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+pre.out .typed{color:#ffd866;text-shadow:0 0 8px rgba(255,216,102,.5)}
+iframe.preview{border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+
+/* ===== tables, callouts ===== */
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{background:linear-gradient(90deg,var(--accent-soft),transparent);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+tbody tr:hover td{background:var(--accent-soft)}
+blockquote{background:var(--tip);border-left:3px solid var(--easy);border-radius:0 12px 12px 0;box-shadow:inset 0 0 0 1px var(--line)}
+a{color:var(--accent)}
+
+/* ===== index ===== */
+.hero h1{font-size:40px;letter-spacing:-.01em}.hero h1 .grad{background:linear-gradient(90deg,var(--ink) 20%,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .6s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 24px var(--glow)}
+.card:hover::after{left:130%}
+.card h3{letter-spacing:.01em}
+h2.grp{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.wrap>.how{border-radius:18px}
+
+/* ===== typography & rhythm ===== */
+main{padding:30px 40px 90px}
+section.lesson{padding:30px 34px 22px;margin:0 0 30px}
+section.lesson h2{font-size:25px;line-height:1.3;margin:0 0 16px}
+section.lesson>p,section.lesson>ul,section.lesson>ol,section.lesson>blockquote,.example>p,.ex-row p{max-width:78ch}
+section.lesson p{margin:0 0 14px}
+section.lesson ul,section.lesson ol{padding-left:1.3em;margin:0 0 16px}
+section.lesson li{margin:5px 0}
+section.lesson h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:30px 0 12px}
+section.lesson h3::before{content:"";flex:none;width:4px;height:1.05em;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+strong{font-weight:650}
+table{margin:14px 0 20px}
+th,td{padding:9px 12px}
+
+/* ===== code card ===== */
+.codecard{margin:16px 0 22px;border-radius:14px;border:1px solid rgba(120,170,255,.2);overflow:hidden;
+ box-shadow:0 12px 34px rgba(0,0,0,.22);background:var(--panel-strong)}
+.codecard>pre{background:var(--code-bg)}
+.codecard>pre{margin:0;border:0;border-radius:0;box-shadow:none}
+.codecard.plain>pre{border-radius:14px}
+.cc-head{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;background:linear-gradient(90deg,rgba(56,225,255,.10),rgba(193,91,255,.08)),#0a1020;
+ border-bottom:1px solid rgba(120,170,255,.16);font:12px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace}
+.cc-lang{letter-spacing:.12em;text-transform:uppercase;color:#7fe9ff;font-weight:700}
+.cc-lang::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;box-shadow:0 0 8px currentColor;vertical-align:1px}
+.l-python{color:#ffd43b}.l-javascript{color:#f7df1e}.l-php{color:#a8a6ff}.l-java{color:#ff9e5e}.l-c,.l-cpp{color:#6fb6ff}
+.l-html{color:#ff7a59}.l-css{color:#5fa8ff}.l-sql{color:#3ee6c4}.l-bash{color:#9dffcf}.l-xml{color:#ffb86b}
+.cc-file{color:#b9c6e4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:1px 8px;border-radius:6px}
+.cc-sp{flex:1}
+.cc-head .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5);background:rgba(56,225,255,.2)}
+.cc-head .copy{position:static;opacity:1;cursor:pointer;background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3);font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.06em;padding:4px 10px;border-radius:7px}
+.codecard>.runbox{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel-strong)}
+.runbox{padding:14px 16px 12px;font-size:14.5px}
+.runbox .how{line-height:1.7}
+.out-label{margin:14px 0 6px;font-size:12.5px;letter-spacing:.04em}
+pre.out{border-radius:10px;margin:0 0 4px}
+details.outd{margin:12px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft)}
+details.outd>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;list-style:none}
+details.outd>summary::-webkit-details-marker{display:none}
+details.outd>summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--accent);transition:transform .15s}
+details.outd[open]>summary::before{transform:rotate(90deg)}
+details.outd>pre.out,details.outd>.out-label{margin:0 10px 10px}
+details.outd>.out-label{margin-top:4px}
+
+/* ===== browser frame preview ===== */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.bbar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(120,140,180,.18);font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{margin-left:10px;background:var(--panel);border:1px solid var(--line);padding:1px 12px;border-radius:6px}
+.browser iframe.preview{border:0;border-radius:0;box-shadow:none;display:block;height:260px}
+
+/* ===== worked example card ===== */
+.example{margin:26px 0 8px;padding:18px 20px 6px;border:1px solid var(--line);border-radius:16px;
+ background:linear-gradient(135deg,var(--accent-soft),transparent 55%)}
+.ex-kicker{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
+.example h3{margin:4px 0 14px!important;font-size:19px!important}
+.example h3::before{display:none}
+.ex-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline;margin:0 0 10px}
+.ex-row p{margin:0}
+.ex-k{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+
+/* ===== prev / next ===== */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 4px;padding-top:18px;border-top:1px dashed var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.pager a:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+.pager .nx{text-align:right}
+.pager small{font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.pager span{font-size:14.5px;font-weight:600}
+
+/* ===== callouts ===== */
+blockquote{padding:12px 16px 12px 44px;position:relative;margin:16px 0 18px}
+blockquote::before{content:"i";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+ font:700 12px ui-monospace,Consolas,monospace;color:#001a12;background:var(--easy);box-shadow:0 0 10px var(--easy)}
+
+@media (max-width:860px){main{padding:16px 12px 70px}section.lesson{padding:20px 16px 14px}section.lesson h2{font-size:21px}
+ .ex-row{grid-template-columns:1fr;gap:2px}.example{padding:14px 14px 4px}.pager{grid-template-columns:1fr}.pager .nx{text-align:left}
+ .cc-file{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ===== top nav ===== */
+:root{--hh:104px}
+header{flex-wrap:wrap;row-gap:0;padding-bottom:0;max-width:100vw;box-sizing:border-box}
+header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav{flex-basis:100%;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px 0 9px;margin-top:8px;border-top:1px solid var(--line)}
+.tn-row{min-width:0;max-width:100%;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:30px}
+.tn-row::-webkit-scrollbar{display:none}
+.tn-guide{flex:none;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1px solid var(--line);
+ background:var(--panel);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;position:relative;transition:border-color .15s,box-shadow .15s}
+.tn-guide .ic{font-size:14px}
+.tn-guide::after{content:"";width:6px;height:6px;border-radius:50%;margin-left:2px;background:currentColor;opacity:.9}
+.t-dot-easy::after{background:var(--easy);box-shadow:0 0 6px var(--easy)}.t-dot-intermediate::after{background:var(--intermediate);box-shadow:0 0 6px var(--intermediate)}.t-dot-hard::after{background:var(--hard);box-shadow:0 0 6px var(--hard)}
+.tn-guide:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow)}
+.tn-guide.cur{border-color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent);color:var(--accent);box-shadow:0 0 14px var(--glow) inset}
+.tn-label{flex:none;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.tn-chip{flex:none;padding:3px 11px;border-radius:8px;font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--muted);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.tn-chip:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+.tn-chip.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 10px var(--glow)}
+nav{top:var(--hh)!important;height:calc(100vh - var(--hh))!important}
+section.lesson,.part-title{scroll-margin-top:calc(var(--hh) + 14px)}
+header.idx{position:sticky;top:0;z-index:20}
+header.idx h1{font-size:18px;margin:0}
+
+/* ===== roadmap ===== */
+.rm-part{margin:22px 0 6px}
+.rm-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.rm-title{font-weight:700;font-size:16px}
+.rm-title::before{content:"";display:inline-block;width:4px;height:.95em;margin-right:9px;vertical-align:-1px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.rm-count{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted);letter-spacing:.06em}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.rm-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+ color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35;transition:border-color .15s,box-shadow .15s,transform .15s}
+.rm-item b{flex:none;font:700 13px ui-monospace,Consolas,monospace;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.rm-item:hover{border-color:var(--accent);box-shadow:0 0 14px var(--glow);transform:translateY(-1px)}
+.rm-cheat{display:flex;align-items:center;gap:10px;margin:22px 0 6px;padding:12px 14px;border:1px dashed var(--accent);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--accent-soft)}
+.rm-cheat span{font-size:18px;color:var(--accent)}
+.rm-cheat:hover{box-shadow:0 0 14px var(--glow)}
+.roadmap ol{display:none}
+
+@media (max-width:860px){.topnav{margin-top:6px;padding:6px 0 7px}.tn-label{display:none}nav{top:var(--hh)!important}}
+
+@media (prefers-reduced-motion:reduce){body::after{animation:none}.card,.card::after{transition:none}}
+@media (max-width:860px){nav{background:var(--panel-strong);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}}
+@media print{body{background:#fff}body::before,body::after{display:none}section.lesson,header{backdrop-filter:none;background:#fff}}
+
+/* ================= header bar ================= */
+:root{--menu-bg:rgba(250,252,255,.97)}[data-theme=dark]{--menu-bg:rgba(10,15,32,.96)}
+header.bar{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:8px 14px;position:sticky;top:0;z-index:30}
+header.bar .topnav{display:none}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:15px;padding:5px 8px;border-radius:10px}
+.brand span{font-size:18px}.brand b{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand:hover{background:var(--accent-soft)}
+.gs-wrap{position:relative;flex:none}
+.gs{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+ font:600 14.5px/1 inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.gs:hover,.gs[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.gs .ic{font-size:17px}.gs .tier{font-size:10.5px;padding:1px 7px}.gs .caret{color:var(--muted);font-size:12px}
+.gmenu{position:absolute;top:calc(100% + 8px);left:0;width:min(560px,92vw);max-height:min(72vh,660px);overflow:auto;display:none;z-index:40;
+ padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--menu-bg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gmenu.open{display:block}
+.gm-grp+.gm-grp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gm-h{display:flex;align-items:center;gap:10px;margin:2px 4px 8px;font-size:12.5px;color:var(--muted)}
+.gm-grp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gm-h{grid-column:1/-1}
+.gm-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;border:1px solid transparent;color:var(--ink);text-decoration:none}
+.gm-item .ic{font-size:20px;line-height:1.2}
+.gm-t{display:flex;flex-direction:column;gap:2px;min-width:0}.gm-t b{font-size:14.5px}.gm-t small{font-size:12px;color:var(--muted);line-height:1.35}
+.gm-item:hover{border-color:var(--line);background:var(--accent-soft)}
+.gm-item.cur{border-color:var(--accent);background:var(--accent-soft)}
+.tn-parts{flex:1;min-width:0;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);padding-left:8px}
+.tn-parts::-webkit-scrollbar{display:none}
+.sbtn{flex:none;display:flex;align-items:center;gap:2px;font-size:15px;padding:6px 11px;border-radius:10px}
+.sbtn-l{font-size:13.5px;font-weight:600}
+header.bar #menu{display:none;flex:none}
+html[data-side=hide] header.bar #menu{display:inline-block}
+
+/* ================= settings panel ================= */
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(2,6,18,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.settings{position:fixed;top:10px;right:10px;bottom:10px;width:min(360px,calc(100vw - 20px));z-index:50;overflow:auto;
+ padding:16px 18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--menu-bg);
+ backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 30px 80px rgba(0,0,0,.45);
+ transform:translateX(calc(100% + 30px));transition:transform .25s ease;visibility:hidden}
+.settings.open{transform:none;visibility:visible}
+.set-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}
+.set-row{padding:12px 0 6px;border-top:1px solid var(--line)}
+.set-head+.set-row{border-top:0}
+.set-l{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.seg button{flex:1;padding:7px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 13px inherit;cursor:pointer}
+.seg button:hover{background:var(--accent-soft)}
+.seg button.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 14px var(--glow)}
+.set-note{font-size:12.5px;color:var(--muted);margin:6px 2px 2px;line-height:1.45}
+.set-reset{margin-top:16px;width:100%;padding:9px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;font:600 13px inherit}
+.set-reset:hover{border-color:var(--accent)}
+
+/* ================= sidebar ================= */
+.layout>nav{padding:14px 12px 40px 14px}
+.side-card{display:flex;align-items:center;gap:10px;padding:10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px}
+.side-card .ic{font-size:24px}.side-card b{display:block;font-size:15px}.side-card small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:2px}
+.side-card .tier{font-size:10px;padding:0 6px}
+.side-x{margin-left:auto;padding:3px 9px;font-size:14px}
+.side-prog{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted)}
+.side-prog .bar{flex:1;height:5px;border-radius:4px;background:var(--line);overflow:hidden}
+.side-prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--easy),var(--accent));box-shadow:0 0 8px var(--glow);transition:width .3s}
+.side-prog button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;padding:0 2px}
+.side-prog button:hover{color:var(--accent)}
+.layout>nav .filter{width:100%;margin:0 0 8px}
+details.grp{margin:4px 0;border-radius:12px}
+details.grp>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 8px;border-radius:10px;
+ font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"▸";transition:transform .15s;color:var(--muted)}
+details.grp[open]>summary::before{transform:rotate(90deg)}
+details.grp>summary em{margin-left:auto;font-style:normal;color:var(--muted);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;letter-spacing:0}
+details.grp>summary:hover{background:var(--accent-soft)}
+.layout>nav details.grp a{display:flex;align-items:flex-start;gap:9px;padding:6px 8px 6px 10px;margin:1px 0;border-radius:9px;font-size:13.8px;line-height:1.35;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.layout>nav details.grp a b{flex:none;font:600 11px/1.6 ui-monospace,Consolas,monospace;color:var(--muted);min-width:20px}
+.layout>nav details.grp a span{flex:1}
+.layout>nav details.grp a .ck{flex:none;font-style:normal;font-size:11px;color:transparent;line-height:1.6}
+.layout>nav details.grp a.seen .ck{color:var(--easy)}
+.layout>nav details.grp a.seen b{color:var(--easy)}
+.layout>nav details.grp a:hover{background:var(--accent-soft)}
+.layout>nav details.grp a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.layout>nav details.grp a.cur b{color:var(--accent)}
+.layout>nav .hide{display:none!important}
+html[data-side=hide] .layout{grid-template-columns:1fr;max-width:1100px}
+html[data-side=hide] .layout>nav{display:none}
+
+/* ================= settings effects ================= */
+html[data-fs=s] main{zoom:.92}html[data-fs=l] main{zoom:1.1}html[data-fs=xl] main{zoom:1.22}
+html[data-cs=s] pre{font-size:12.5px}html[data-cs=m] pre{font-size:14px}html[data-cs=l] pre{font-size:16px}
+html[data-fx=off] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+html[data-fx=off] body::after,html[data-fx=off] body::before{display:none}
+html[data-fx=off][data-theme=dark]{--panel:#11172a;--panel-strong:#141b31}
+html[data-fx=off][data-theme=light]{--panel:#ffffff;--panel-strong:#ffffff}
+html[data-fx=off] .card::after{display:none}
+
+/* ================= index ================= */
+.wrap{max-width:1100px;margin:0 auto;padding:36px 20px 60px}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:760px}
+h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px}
+.card{display:block;padding:18px;color:var(--ink);text-decoration:none}
+.card .ic{font-size:28px}.card h3{margin:6px 0 4px;font-size:19px}
+.card p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.5}.meta{font-size:13px;color:var(--muted)}
+.wrap>.how{padding:18px 22px;margin-top:34px}.wrap>.how h3{margin:14px 0 8px}.wrap>.how li{margin:5px 0}
+
+/* ================= mobile ================= */
+@media (max-width:860px){
+ header.bar{flex-wrap:wrap;gap:8px;padding:8px 10px}
+ header.bar #menu{display:inline-block}
+ .brand b,.sbtn-l{display:none}
+ .gs{max-width:56vw}.gs-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .gs-wrap{flex:1;min-width:0}.gs{width:100%}
+ .tn-parts{flex-basis:100%;order:5;padding-left:0}
+ .gmenu{position:fixed;left:8px;right:8px;width:auto;top:calc(var(--hh) + 4px)}
+ .gm-grp{grid-template-columns:1fr}
+ html[data-side=hide] .layout>nav.open{display:block}
+}
+</style></head>
+<body data-lang="python" data-page="python"><header class="bar"><button class="tool" id="menu" aria-label="Mga topic" title="Mga topic">☰</button><a class="brand" href="index.html" title="Lahat ng guide"><span>📚</span><b>Guides</b></a>
+<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🐍</span><span class="gs-name">Python</span><span class="tier t-easy">Easy</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Madaling aralin — magandang simula</span></div><a class="gm-item" href="html.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>Ang istruktura ng bawat web page. Unang hakbang sa web development.</small></span></a><a class="gm-item" href="css.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>Itsura at layout ng web pages: kulay, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item cur" href="python.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>Pinaka-beginner-friendly. Magandang unang language para matutunan ang logic.</small></span></a><a class="gm-item" href="sql.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>Wika ng databases: pag-imbak, paghahanap, at pag-uugnay ng data.</small></span></a><a class="gm-item" href="git.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: i-save ang history ng code mo, bumalik sa dati, at makipag-collab sa group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Kailangan ng kaunting basics bago aralin</span></div><a class="gm-item" href="javascript.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>Language ng web. Tumatakbo sa browser at sa server (Node.js).</small></span></a><a class="gm-item" href="php.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, at web apps na kumokonekta sa database.</small></span></a><a class="gm-item" href="java.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly-typed at OOP-focused. Gamit sa Android, enterprise, at maraming school subjects.</small></span></a><a class="gm-item" href="linux.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions at processes → Bash scripting, networking, sysadmin at security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Pinakamahirap — mas maganda kapag may alam ka nang ibang language</span></div><a class="gm-item" href="c.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, at kung paano talaga gumagana ang computer.</small></span></a><a class="gm-item" href="cpp.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C na may OOP, STL at modern features. Gamit sa games, competitive programming, systems.</small></span></a></div></div></div>
+<div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Simula</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Mas malalim</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Mga topic">
+<div class="side-card"><span class="ic">🐍</span><div><b>Python</b><small><span class="tier t-easy">Easy</span> 27 sections</small></div>
+<button class="tool side-x" id="sidehide" title="Itago ang sidebar" aria-label="Itago ang sidebar">«</button></div>
+<div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} nabasa"></span><button id="preset" title="I-reset ang progress">↺</button></div>
+<input class="filter" id="filter" placeholder="🔍 Hanapin ang topic o salita..." aria-label="Hanapin">
+<details class="grp" open data-part="part-start-here"><summary><span>Simula</span><em>2</em></summary><a href="#setup-paano-mag-install-at-mag-run"><b>01</b><span>Setup: paano mag-install at mag-run</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>Paano mag-isip kapag nagco-code (Problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: paano aralin</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#print-variables-at-data-types"><b>03</b><span>Print, variables at data types</span><i class="ck">✓</i></a><a href="#input-at-type-conversion"><b>04</b><span>Input at type conversion</span><i class="ck">✓</i></a><a href="#conditions-if-elif-else"><b>05</b><span>Conditions: if / elif / else</span><i class="ck">✓</i></a><a href="#loops-for-at-while"><b>06</b><span>Loops: for at while</span><i class="ck">✓</i></a><a href="#lists"><b>07</b><span>Lists</span><i class="ck">✓</i></a><a href="#functions"><b>08</b><span>Functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Mas malalim</span><em>5</em></summary><a href="#strings-nang-mas-malalim"><b>09</b><span>Strings nang mas malalim</span><i class="ck">✓</i></a><a href="#dictionaries-tuples-at-sets"><b>10</b><span>Dictionaries, tuples at sets</span><i class="ck">✓</i></a><a href="#list-comprehension-lambda-at-built-ins"><b>11</b><span>List comprehension, lambda at built-ins</span><i class="ck">✓</i></a><a href="#error-handling-try-except"><b>12</b><span>Error handling (try/except)</span><i class="ck">✓</i></a><a href="#files-at-modules"><b>13</b><span>Files at modules</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#object-oriented-programming-oop"><b>14</b><span>Object-Oriented Programming (OOP)</span><i class="ck">✓</i></a><a href="#recursion"><b>15</b><span>Recursion</span><i class="ck">✓</i></a><a href="#algorithms-searching-sorting-big-o"><b>16</b><span>Algorithms: searching, sorting, Big-O</span><i class="ck">✓</i></a><a href="#advanced-features-generators-decorators-dataclasse"><b>17</b><span>Advanced features: generators, decorators, dataclasses, typing</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>8</em></summary><a href="#pip-virtual-environments-at-requirements-txt"><b>18</b><span>pip, virtual environments at requirements.txt</span><i class="ck">✓</i></a><a href="#regex-at-datetime"><b>19</b><span>Regex at datetime</span><i class="ck">✓</i></a><a href="#gui-apps-gamit-ang-tkinter"><b>20</b><span>GUI apps gamit ang Tkinter</span><i class="ck">✓</i></a><a href="#web-apps-gamit-ang-flask"><b>21</b><span>Web apps gamit ang Flask</span><i class="ck">✓</i></a><a href="#data-analysis-pandas-at-matplotlib"><b>22</b><span>Data analysis: pandas at matplotlib</span><i class="ck">✓</i></a><a href="#testing-gamit-ang-pytest-at-debugging"><b>23</b><span>Testing gamit ang pytest at debugging</span><i class="ck">✓</i></a><a href="#pag-package-at-pag-share-ng-python-program"><b>24</b><span>Pag-package at pag-share ng Python program</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>25</b><span>Susunod na hakbang: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#python-quick-reference"><b>26</b><span>Python quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Simula</div><section class="lesson" id="setup-paano-mag-install-at-mag-run" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: paano mag-install at mag-run</h2><p><strong>Install (Windows):</strong> i-download ang installer sa python.org (gawin habang may internet), tapos <strong>i-check ang "Add Python to PATH"</strong> bago i-click ang Install.
+<strong>Linux:</strong> kadalasan naka-install na. I-check: <code>python3 --version</code>.</p>
+<p><strong>Editor:</strong> VS Code + Python extension, o kahit IDLE (kasama na sa Python).</p>
+<p><strong>Pag-run ng file:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">python3 hello.py      # Linux/Mac
+python hello.py       # Windows
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<p><strong>Interactive mode (REPL)</strong> — magandang pang-experiment:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">python3
+&gt;&gt;&gt; 2 + 3
+5
+&gt;&gt;&gt; exit()
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<blockquote>
+<p>Tip: Gumawa ng isang folder na <code>practice/</code> at doon i-save ang mga sinusubukan mo, isang file kada topic (<code>01_variables.py</code>, <code>02_input.py</code>, atbp.).</p>
+</blockquote><div class="pager"><span></span><a class="nx" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>Susunod →</small><span>2. Paano mag-isip kapag nagco-code (Problem-solving)</span></a></div></section><section class="lesson" id="paano-mag-isip-kapag-nagco-code-problem-solving" data-part="part-start-here"><h2><span class="secno">2.</span>Paano mag-isip kapag nagco-code (Problem-solving)</h2><p>Ang programming ay <strong>hindi pagmememorize ng syntax</strong> — pag-iisip ito ng <em>steps</em>. Ang syntax ay hahanapin mo lang sa cheat sheet. Ito ang workflow na gamitin mo sa <strong>bawat</strong> problem na sosolusyonan mo:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Gagawin</th>
+<th>Tanong sa sarili</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Intindihin</td>
+<td>Basahin ang problem nang 2x. Isulat ang <strong>input</strong> at <strong>output</strong>.</td>
+<td>"Ano ang ibinibigay sa akin? Ano ang dapat kong ilabas?"</td>
+</tr>
+<tr>
+<td>2. Example by hand</td>
+<td>Gumawa ng 2–3 sample input at solve <strong>sa papel</strong>.</td>
+<td>"Kung ako ang computer, ano ang gagawin ko step by step?"</td>
+</tr>
+<tr>
+<td>3. Pseudocode</td>
+<td>Isulat ang steps sa Tagalog/English, hindi pa code.</td>
+<td>"Anong mga hakbang ang inuulit? Anong desisyon ang ginagawa?"</td>
+</tr>
+<tr>
+<td>4. Code nang paunti-unti</td>
+<td>I-code ang isang step, <strong>i-run</strong>, i-check, saka sunod.</td>
+<td>"Gumagana na ba itong maliit na piraso?"</td>
+</tr>
+<tr>
+<td>5. Test</td>
+<td>Subukan ang normal, empty/zero, negative, at malaking input.</td>
+<td>"Saan ito pwedeng masira?"</td>
+</tr>
+<tr>
+<td>6. Linisin</td>
+<td>Ayusin ang variable names, alisin ang duplicate code.</td>
+<td>"Maiintindihan ba ito ng ibang tao?"</td>
+</tr>
+</tbody>
+</table>
+<h3>Ang 4 na building blocks ng lahat ng program</h3>
+<ol>
+<li><strong>Sequence</strong> — sunod-sunod na utos.</li>
+<li><strong>Selection</strong> — <code>if / else</code> (pagdedesisyon).</li>
+<li><strong>Repetition</strong> — <code>loop</code> (pag-uulit).</li>
+<li><strong>Abstraction</strong> — <code>function</code> (pagbibigay ng pangalan sa isang grupo ng steps).</li>
+</ol>
+<p>Halos lahat ng problem ay kombinasyon lang nito. Kapag na-stuck ka, itanong: <em>"Saan dito ang desisyon? Saan ang inuulit?"</em></p>
+<h3>Halimbawa: "Hanapin ang pinakamalaking number sa listahan"</h3>
+<p><strong>Pseudocode:</strong></p>
+<div class="codecard plain"><pre><code class="language-text">max = unang item
+para sa bawat item sa listahan:
+    kung item &gt; max:
+        max = item
+ibalik ang max
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> <b>Pseudocode</b> ito — hindi pinapatakbo. Isinusulat ito sa papel o comment para planuhin ang steps bago mag-code.</div></div></div>
+<p><strong>Sa Python:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">numbers = [4, 17, 9, 23, 5]
+biggest = numbers[0]
+for n in numbers:
+    if n &gt; biggest:
+        biggest = n
+print(biggest)  # 23
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">23</pre></details></div></div>
+<h3>Common patterns na paulit-ulit mong gagamitin</h3>
+<ul>
+<li><strong>Accumulator</strong> — <code>total = 0</code>, tapos sa loop <code>total = total + x</code> (sum, count, product).</li>
+<li><strong>Max/Min tracker</strong> — tulad ng nasa taas.</li>
+<li><strong>Counter / frequency map</strong> — bilangin kung ilang beses lumabas ang bawat item.</li>
+<li><strong>Flag</strong> — <code>found = false</code>, gawing <code>true</code> kapag may nahanap.</li>
+<li><strong>Two pointers</strong> — isang index sa simula, isa sa dulo, palapitin (hal. palindrome check).</li>
+<li><strong>Divide the problem</strong> — hatiin sa maliliit na functions.</li>
+</ul>
+<h3>Kapag may error (debugging)</h3>
+<ol>
+<li><strong>Basahin ang error message</strong> — sinasabi nito ang <em>line number</em> at uri ng error.</li>
+<li><strong>Print debugging</strong> — mag-print ng values sa gitna ng code para makita kung saan nag-iba sa inaasahan mo.</li>
+<li><strong>Rubber duck</strong> — ipaliwanag ang code line by line nang malakas. Madalas makikita mo ang mali habang nagpapaliwanag.</li>
+<li><strong>Bawasan ang problem</strong> — i-comment out ang parts hanggang mahanap kung aling line ang may problema.</li>
+<li>Kung 30+ minutes ka nang stuck, magpahinga muna. Seryoso — gumagana ito.</li>
+</ol>
+<blockquote>
+<p><strong>Golden rule:</strong> Mag-code araw-araw kahit 30 minutes. Mas mabuti ang consistent kaysa sa isang mahabang session kada linggo.</p>
+</blockquote><div class="pager"><a class="pv" href="#setup-paano-mag-install-at-mag-run"><small>← Nakaraan</small><span>1. Setup: paano mag-install at mag-run</span></a><a class="nx" href="#roadmap"><small>Susunod →</small><span>Roadmap: paano aralin ang guide na ito</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: paano aralin ang guide na ito</h2><p>Basahin nang <b>sunod-sunod</b>. Bawat section ay nakabase sa nauna. Huwag lumipat sa susunod hangga't hindi mo kayang i-type mula sa alaala ang mga example ng kasalukuyang section at maipaliwanag kung ano ang ginagawa ng bawat linya.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#print-variables-at-data-types"><b>03</b><span>Print, variables at data types</span></a><a class="rm-item" href="#input-at-type-conversion"><b>04</b><span>Input at type conversion</span></a><a class="rm-item" href="#conditions-if-elif-else"><b>05</b><span>Conditions: if / elif / else</span></a><a class="rm-item" href="#loops-for-at-while"><b>06</b><span>Loops: for at while</span></a><a class="rm-item" href="#lists"><b>07</b><span>Lists</span></a><a class="rm-item" href="#functions"><b>08</b><span>Functions</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Mas malalim</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#strings-nang-mas-malalim"><b>09</b><span>Strings nang mas malalim</span></a><a class="rm-item" href="#dictionaries-tuples-at-sets"><b>10</b><span>Dictionaries, tuples at sets</span></a><a class="rm-item" href="#list-comprehension-lambda-at-built-ins"><b>11</b><span>List comprehension, lambda at built-ins</span></a><a class="rm-item" href="#error-handling-try-except"><b>12</b><span>Error handling (try/except)</span></a><a class="rm-item" href="#files-at-modules"><b>13</b><span>Files at modules</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#object-oriented-programming-oop"><b>14</b><span>Object-Oriented Programming (OOP)</span></a><a class="rm-item" href="#recursion"><b>15</b><span>Recursion</span></a><a class="rm-item" href="#algorithms-searching-sorting-big-o"><b>16</b><span>Algorithms: searching, sorting, Big-O</span></a><a class="rm-item" href="#advanced-features-generators-decorators-dataclasse"><b>17</b><span>Advanced features: generators, decorators, dataclasses, typing</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">8 sections</span></div><div class="rm-grid"><a class="rm-item" href="#pip-virtual-environments-at-requirements-txt"><b>18</b><span>pip, virtual environments at requirements.txt</span></a><a class="rm-item" href="#regex-at-datetime"><b>19</b><span>Regex at datetime</span></a><a class="rm-item" href="#gui-apps-gamit-ang-tkinter"><b>20</b><span>GUI apps gamit ang Tkinter</span></a><a class="rm-item" href="#web-apps-gamit-ang-flask"><b>21</b><span>Web apps gamit ang Flask</span></a><a class="rm-item" href="#data-analysis-pandas-at-matplotlib"><b>22</b><span>Data analysis: pandas at matplotlib</span></a><a class="rm-item" href="#testing-gamit-ang-pytest-at-debugging"><b>23</b><span>Testing gamit ang pytest at debugging</span></a><a class="rm-item" href="#pag-package-at-pag-share-ng-python-program"><b>24</b><span>Pag-package at pag-share ng Python program</span></a><a class="rm-item" href="#susunod-na-hakbang-project-ideas"><b>25</b><span>Susunod na hakbang: project ideas</span></a></div></div><a class="rm-cheat" href="#python-quick-reference"><span>⌘</span> Nakalimutan ang syntax? Pumunta sa <b>Cheat Sheet</b> sa dulo →</a><div class="pager"><a class="pv" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>← Nakaraan</small><span>2. Paano mag-isip kapag nagco-code (Problem-solving)</span></a><a class="nx" href="#print-variables-at-data-types"><small>Susunod →</small><span>3. Print, variables at data types</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="print-variables-at-data-types" data-part="part-easy"><h2><span class="secno">3.</span>Print, variables at data types</h2><p>Ang <strong>variable</strong> ay pangalan na tumuturo sa isang value. Hindi mo kailangang sabihin ang type — si Python na ang bahala.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">name = &quot;Juan&quot;        # str  (text)
+age = 20             # int  (whole number)
+gpa = 1.75           # float (may decimal)
+is_enrolled = True   # bool (True/False)
+
+print(&quot;Hello,&quot;, name)
+print(f&quot;{name} is {age} years old&quot;)   # f-string: pinakamadaling paraan mag-format
+print(type(gpa))                       # &lt;class 'float'&gt;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Hello, Juan
+Juan is 20 years old
+&lt;class &#x27;float&#x27;&gt;</pre></details></div></div>
+<p><strong>Operators:</strong> <code>+ - * /</code> (division laging float), <code>//</code> (floor division), <code>%</code> (remainder/modulo), <code>**</code> (power).</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">print(7 / 2)   # 3.5
+print(7 // 2)  # 3
+print(7 % 2)   # 1  -&gt; gamit para malaman kung odd/even
+print(2 ** 10) # 1024
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3.5
+3
+1
+1024</pre></details></div></div>
+<blockquote>
+<p>Naming rule: gumamit ng <code>snake_case</code>, malinaw na pangalan (<code>total_price</code>, hindi <code>tp</code>).</p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Personal card</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng variables para sa pangalan, edad, at course mo, tapos i-print sa isang linya gamit ang f-string.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">name = &quot;Juan&quot;
+age = 20
+course = &quot;BSIT&quot;
+print(f&quot;Ako si {name}, {age} taong gulang, {course}.&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Ako si Juan, 20 taong gulang, BSIT.</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Seconds converter</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Given <code>total = 3725</code> seconds, i-print kung ilang hours, minutes, at seconds iyon. Expected: <code>1h 2m 5s</code>.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Gamitin ang <code>//</code> at <code>%</code>. Ilang seconds ang 1 hour? Ano ang matitira pagkatapos kunin ang hours?</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">total = 3725
+h = total // 3600
+m = (total % 3600) // 60
+s = total % 60
+print(f&quot;{h}h {m}m {s}s&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">1h 2m 5s</pre></details></div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Nakaraan</small><span>Roadmap: paano aralin ang guide na ito</span></a><a class="nx" href="#input-at-type-conversion"><small>Susunod →</small><span>4. Input at type conversion</span></a></div></section><section class="lesson" id="input-at-type-conversion" data-part="part-easy"><h2><span class="secno">4.</span>Input at type conversion</h2><p>Ang <code>input()</code> ay <strong>laging nagbabalik ng string</strong>. Kailangan mong i-convert kung number ang kailangan.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">name = input(&quot;Pangalan: &quot;)
+age = int(input(&quot;Edad: &quot;))          # str -&gt; int
+price = float(input(&quot;Presyo: &quot;))    # str -&gt; float
+print(f&quot;Next year, {age + 1} ka na, {name}.&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Pangalan: <b class="typed">Juan</b>
+Edad: <b class="typed">20</b>
+Presyo: <b class="typed">15.50</b>
+Next year, 21 ka na, Juan.</pre></details></div></div>
+<p>Common error: <code>"5" + 3</code> → <strong>TypeError</strong>. Kaya <code>int("5") + 3</code>.
+Conversions: <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>.</p><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Area ng rectangle</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Humingi ng length at width (puwedeng may decimal), i-print ang area at perimeter.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">l = float(input(&quot;Length: &quot;))
+w = float(input(&quot;Width: &quot;))
+print(&quot;Area:&quot;, l * w)
+print(&quot;Perimeter:&quot;, 2 * (l + w))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Length: <b class="typed">5</b>
+Width: <b class="typed">3.5</b>
+Area: 17.5
+Perimeter: 17.0</pre></details></div></div></div><div class="pager"><a class="pv" href="#print-variables-at-data-types"><small>← Nakaraan</small><span>3. Print, variables at data types</span></a><a class="nx" href="#conditions-if-elif-else"><small>Susunod →</small><span>5. Conditions: if / elif / else</span></a></div></section><section class="lesson" id="conditions-if-elif-else" data-part="part-easy"><h2><span class="secno">5.</span>Conditions: if / elif / else</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">grade = int(input(&quot;Grade: &quot;))
+if grade &gt;= 90:
+    print(&quot;Excellent&quot;)
+elif grade &gt;= 75:
+    print(&quot;Passed&quot;)
+else:
+    print(&quot;Failed&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Grade: <b class="typed">82</b>
+Passed</pre></details></div></div>
+<ul>
+<li>Ang <strong>indentation (4 spaces)</strong> ang nagsasabi kung ano ang nasa loob ng <code>if</code>. Mahalaga ito sa Python!</li>
+<li>Comparison: <code>== != &lt; &gt; &lt;= &gt;=</code></li>
+<li>Logical: <code>and</code>, <code>or</code>, <code>not</code></li>
+</ul>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">age = 19
+has_id = True
+if age &gt;= 18 and has_id:
+    print(&quot;Pwede pumasok&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Pwede pumasok</pre></details></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Odd or even</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Humingi ng number, i-print kung <code>Even</code> o <code>Odd</code>.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Ano ang <code>n % 2</code> kapag even?</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">n = int(input(&quot;Number: &quot;))
+print(&quot;Even&quot; if n % 2 == 0 else &quot;Odd&quot;)   # ternary / one-line if
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Number: <b class="typed">7</b>
+Odd</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Leap year</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Ang year ay leap year kung divisible by 4, <strong>pero hindi</strong> by 100, <strong>maliban</strong> kung divisible by 400. (2000 = leap, 1900 = hindi, 2024 = leap)</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Isulat muna ang condition sa salita, tapos isalin sa <code>and</code>/<code>or</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">y = int(input(&quot;Year: &quot;))
+if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0:
+    print(&quot;Leap year&quot;)
+else:
+    print(&quot;Not leap year&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Year: <b class="typed">2024</b>
+Leap year</pre></details></div></div></div><div class="pager"><a class="pv" href="#input-at-type-conversion"><small>← Nakaraan</small><span>4. Input at type conversion</span></a><a class="nx" href="#loops-for-at-while"><small>Susunod →</small><span>6. Loops: for at while</span></a></div></section><section class="lesson" id="loops-for-at-while" data-part="part-easy"><h2><span class="secno">6.</span>Loops: for at while</h2><p><strong>for</strong> — kapag alam mo kung ilang beses o may listahang iikutin.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">for i in range(5):        # 0,1,2,3,4
+    print(i)
+for i in range(1, 11, 2): # start, stop (hindi kasama), step -&gt; 1,3,5,7,9
+    print(i)
+for ch in &quot;hello&quot;:
+    print(ch)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" data-long="1"><summary>Output <span class="muted">· 15 linya — i-click para buksan</span></summary><pre class="out">0
+1
+2
+3
+4
+1
+3
+5
+7
+9
+h
+e
+l
+l
+o</pre></details></div></div>
+<p><strong>while</strong> — kapag uulit <em>habang</em> totoo ang condition (hindi mo alam kung ilan).</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">pin = &quot;&quot;
+while pin != &quot;1234&quot;:
+    pin = input(&quot;PIN: &quot;)
+print(&quot;Welcome!&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">PIN: <b class="typed">0000</b>
+PIN: <b class="typed">1234</b>
+Welcome!</pre></details></div></div>
+<p><code>break</code> — lumabas agad sa loop. <code>continue</code> — laktawan ang natitira at pumunta sa susunod na ikot.</p>
+<blockquote>
+<p>Ingat sa <strong>infinite loop</strong>: siguraduhing nagbabago ang variable sa condition. Pindutin ang <code>Ctrl+C</code> para itigil.</p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Sum 1 to N</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Humingi ng N, i-print ang 1 + 2 + ... + N gamit ang loop.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Accumulator pattern: <code>total = 0</code> bago ang loop.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">n = int(input(&quot;N: &quot;))
+total = 0
+for i in range(1, n + 1):
+    total += i
+print(total)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">N: <b class="typed">10</b>
+55</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Multiplication table</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>I-print ang 1–10 multiplication table ng isang number (hal. <code>7 x 3 = 21</code>).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">n = int(input(&quot;Number: &quot;))
+for i in range(1, 11):
+    print(f&quot;{n} x {i} = {n * i}&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Number: <b class="typed">7</b>
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Number guessing</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Ang secret number ay 7. Paulit-ulit na humingi ng hula hanggang tama. Sabihin kung <code>Too high</code> o <code>Too low</code>. Sa dulo, i-print kung ilang tries.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">secret = 7
+tries = 0
+while True:
+    guess = int(input(&quot;Hula: &quot;))
+    tries += 1
+    if guess &gt; secret:
+        print(&quot;Too high&quot;)
+    elif guess &lt; secret:
+        print(&quot;Too low&quot;)
+    else:
+        print(f&quot;Tama! {tries} tries&quot;)
+        break
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Hula: <b class="typed">5</b>
+Too low
+Hula: <b class="typed">9</b>
+Too high
+Hula: <b class="typed">7</b>
+Tama! 3 tries</pre></details></div></div></div><div class="pager"><a class="pv" href="#conditions-if-elif-else"><small>← Nakaraan</small><span>5. Conditions: if / elif / else</span></a><a class="nx" href="#lists"><small>Susunod →</small><span>7. Lists</span></a></div></section><section class="lesson" id="lists" data-part="part-easy"><h2><span class="secno">7.</span>Lists</h2><p>Ang <strong>list</strong> ay ordered collection na puwedeng baguhin.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;mango&quot;]
+print(fruits[0])     # apple  (index nagsisimula sa 0)
+print(fruits[-1])    # mango  (negative = mula sa dulo)
+fruits.append(&quot;kiwi&quot;)
+fruits.remove(&quot;banana&quot;)
+print(len(fruits))   # 3
+print(fruits[0:2])   # slicing: ['apple', 'mango']
+
+for f in fruits:
+    print(f.upper())
+
+nums = [5, 3, 9, 1]
+print(sum(nums), max(nums), min(nums), sorted(nums))
+if 9 in nums:
+    print(&quot;May 9&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">apple
+mango
+3
+[&#x27;apple&#x27;, &#x27;mango&#x27;]
+APPLE
+MANGO
+KIWI
+18 9 1 [1, 3, 5, 9]
+May 9</pre></details></div></div>
+<p>Kailangan ang index habang umiikot? Gamitin ang <code>enumerate</code>:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">for i, f in enumerate(fruits):
+    print(i, f)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>). Ituloy lang ito sa parehong file ng naunang example sa section na ito (ginagamit nito ang mga variable doon).</div><details class="outd" open><summary>Output</summary><pre class="out">0 apple
+1 mango
+2 kiwi</pre></details></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Average ng grades</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Mag-input ng 5 grades sa loop, i-store sa list, tapos i-print ang average, highest, at lowest.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">grades = []
+for i in range(5):
+    grades.append(float(input(f&quot;Grade {i+1}: &quot;)))
+print(&quot;Average:&quot;, sum(grades) / len(grades))
+print(&quot;Highest:&quot;, max(grades), &quot;Lowest:&quot;, min(grades))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Grade 1: <b class="typed">88</b>
+Grade 2: <b class="typed">92</b>
+Grade 3: <b class="typed">75</b>
+Grade 4: <b class="typed">64</b>
+Grade 5: <b class="typed">99</b>
+Average: 83.6
+Highest: 99.0 Lowest: 64.0</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Bilangin ang even</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Given <code>nums = [3, 8, 12, 5, 6, 7]</code>, bilangin kung ilan ang even <strong>nang hindi gumagamit ng built-in na count</strong>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">nums = [3, 8, 12, 5, 6, 7]
+count = 0
+for n in nums:
+    if n % 2 == 0:
+        count += 1
+print(count)  # 3
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3</pre></details></div></div></div><div class="pager"><a class="pv" href="#loops-for-at-while"><small>← Nakaraan</small><span>6. Loops: for at while</span></a><a class="nx" href="#functions"><small>Susunod →</small><span>8. Functions</span></a></div></section><section class="lesson" id="functions" data-part="part-easy"><h2><span class="secno">8.</span>Functions</h2><p>Ang <strong>function</strong> ay pinangalanang grupo ng steps na puwedeng gamitin nang paulit-ulit.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def greet(name):
+    print(f&quot;Hi, {name}!&quot;)
+
+def area(length, width=1):     # default parameter
+    return length * width      # return = ibabalik ang value
+
+greet(&quot;Ana&quot;)
+a = area(5, 3)
+print(a)          # 15
+print(area(4))    # 4
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Hi, Ana!
+15
+4</pre></details></div></div>
+<ul>
+<li><strong>Parameter</strong> — variable sa definition (<code>name</code>). <strong>Argument</strong> — ang aktwal na value na ipinasa (<code>"Ana"</code>).</li>
+<li><code>print</code> ≠ <code>return</code>. Ang <code>print</code> ay nagpapakita lang; ang <code>return</code> ay nagbibigay ng value na magagamit mo ulit.</li>
+<li>Variables sa loob ng function ay <strong>local</strong> — hindi makikita sa labas.</li>
+</ul>
+<blockquote>
+<p>Rule of thumb: kung kinopya mo ang parehong code nang 2+ beses, gawing function.</p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>is_prime</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>is_prime(n)</code> na nagre-return ng <code>True</code>/<code>False</code>. I-print lahat ng prime mula 1 hanggang 50.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Ang prime ay &gt; 1 at walang divisor mula 2 hanggang √n. Kapag may nakitang divisor, <code>return False</code> agad.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def is_prime(n):
+    if n &lt; 2:
+        return False
+    i = 2
+    while i * i &lt;= n:
+        if n % i == 0:
+            return False
+        i += 1
+    return True
+
+print([x for x in range(1, 51) if is_prime(x)])
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Celsius ↔ Fahrenheit</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>c_to_f(c)</code> at <code>f_to_c(f)</code>. F = C × 9/5 + 32.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def c_to_f(c):
+    return c * 9 / 5 + 32
+def f_to_c(f):
+    return (f - 32) * 5 / 9
+print(c_to_f(100), f_to_c(98.6))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">212.0 37.0</pre></details></div></div></div><div class="pager"><a class="pv" href="#lists"><small>← Nakaraan</small><span>7. Lists</span></a><a class="nx" href="#strings-nang-mas-malalim"><small>Susunod →</small><span>9. Strings nang mas malalim</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Mas malalim</div><section class="lesson" id="strings-nang-mas-malalim" data-part="part-intermediate"><h2><span class="secno">9.</span>Strings nang mas malalim</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">s = &quot;  Hello, World  &quot;
+s.strip()            # 'Hello, World'
+s.lower(), s.upper()
+s.replace(&quot;World&quot;, &quot;PH&quot;)
+&quot;a,b,c&quot;.split(&quot;,&quot;)   # ['a', 'b', 'c']
+&quot;-&quot;.join([&quot;a&quot;, &quot;b&quot;]) # 'a-b'
+&quot;hello&quot;[::-1]        # 'olleh'  (reverse)
+&quot;py&quot; in &quot;python&quot;     # True
+&quot;abc&quot;.isalpha(), &quot;123&quot;.isdigit()
+f&quot;{3.14159:.2f}&quot;     # '3.14'
+f&quot;{42:&gt;5}&quot;           # '   42' (right-align, width 5)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Pinakamadaling subukan sa <b>Python REPL</b>: i-type ang <code>python3</code> (Windows: <code>python</code>) sa terminal, tapos i-type ang bawat linya. Ang mga linyang may value ay agad na ipapakita. (Kung isasave sa file, lagyan ng <code>print()</code> ang gusto mong makita.)</div><details class="outd" data-long="1"><summary>Ganito ang lalabas sa Python REPL <span class="muted">· 20 linya — i-click para buksan</span></summary><pre class="out">&gt;&gt;&gt; s.strip()
+&#x27;Hello, World&#x27;
+&gt;&gt;&gt; s.lower(), s.upper()
+(&#x27;  hello, world  &#x27;, &#x27;  HELLO, WORLD  &#x27;)
+&gt;&gt;&gt; s.replace(&quot;World&quot;, &quot;PH&quot;)
+&#x27;  Hello, PH  &#x27;
+&gt;&gt;&gt; &quot;a,b,c&quot;.split(&quot;,&quot;)
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]
+&gt;&gt;&gt; &quot;-&quot;.join([&quot;a&quot;, &quot;b&quot;])
+&#x27;a-b&#x27;
+&gt;&gt;&gt; &quot;hello&quot;[::-1]
+&#x27;olleh&#x27;
+&gt;&gt;&gt; &quot;py&quot; in &quot;python&quot;
+True
+&gt;&gt;&gt; &quot;abc&quot;.isalpha(), &quot;123&quot;.isdigit()
+(True, True)
+&gt;&gt;&gt; f&quot;{3.14159:.2f}&quot;
+&#x27;3.14&#x27;
+&gt;&gt;&gt; f&quot;{42:&gt;5}&quot;
+&#x27;   42&#x27;</pre></details></div></div>
+<p>Strings ay <strong>immutable</strong> — hindi mo mababago ang isang character; gagawa ka ng bago.</p><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Palindrome</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>is_palindrome(s)</code> na hindi pinapansin ang spaces at capitalization. <code>"Race car"</code> → True.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def is_palindrome(s):
+    clean = s.replace(&quot; &quot;, &quot;&quot;).lower()
+    return clean == clean[::-1]
+print(is_palindrome(&quot;Race car&quot;))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">True</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Vowel counter</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Bilangin ang vowels sa isang sentence.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">text = input(&quot;Text: &quot;).lower()
+print(sum(1 for ch in text if ch in &quot;aeiou&quot;))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Text: <b class="typed">Programming is fun</b>
+5</pre></details></div></div></div><div class="pager"><a class="pv" href="#functions"><small>← Nakaraan</small><span>8. Functions</span></a><a class="nx" href="#dictionaries-tuples-at-sets"><small>Susunod →</small><span>10. Dictionaries, tuples at sets</span></a></div></section><section class="lesson" id="dictionaries-tuples-at-sets" data-part="part-intermediate"><h2><span class="secno">10.</span>Dictionaries, tuples at sets</h2><p><strong>Dictionary</strong> — key → value. Pinakamabilis na paraan maghanap gamit ang pangalan/ID.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">student = {&quot;name&quot;: &quot;Ana&quot;, &quot;age&quot;: 20, &quot;course&quot;: &quot;BSIT&quot;}
+print(student[&quot;name&quot;])
+student[&quot;age&quot;] = 21                  # update
+student[&quot;email&quot;] = &quot;ana@mail.com&quot;    # add
+print(student.get(&quot;phone&quot;, &quot;N/A&quot;))   # safe get, may default
+for key, value in student.items():
+    print(key, &quot;=&quot;, value)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Ana
+N/A
+name = Ana
+age = 21
+course = BSIT
+email = ana@mail.com</pre></details></div></div>
+<p><strong>Tuple</strong> — parang list pero hindi nababago: <code>point = (3, 4)</code>; <code>x, y = point</code> (unpacking).</p>
+<p><strong>Set</strong> — walang duplicate, walang order:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">s = set([1, 2, 2, 3])     # {1, 2, 3}
+a, b = {1, 2, 3}, {2, 3, 4}
+a &amp; b   # {2, 3} intersection
+a | b   # {1, 2, 3, 4} union
+a - b   # {1}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Pinakamadaling subukan sa <b>Python REPL</b>: i-type ang <code>python3</code> (Windows: <code>python</code>) sa terminal, tapos i-type ang bawat linya. Ang mga linyang may value ay agad na ipapakita. (Kung isasave sa file, lagyan ng <code>print()</code> ang gusto mong makita.)</div><details class="outd" open><summary>Ganito ang lalabas sa Python REPL</summary><pre class="out">&gt;&gt;&gt; a &amp; b
+{2, 3}
+&gt;&gt;&gt; a | b
+{1, 2, 3, 4}
+&gt;&gt;&gt; a - b
+{1}</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Kailangan mo...</th>
+<th>Gamitin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordered, nababago</td>
+<td>list</td>
+</tr>
+<tr>
+<td>Hindi nagbabago, pang-return ng maraming value</td>
+<td>tuple</td>
+</tr>
+<tr>
+<td>Hanapin gamit ang key</td>
+<td>dict</td>
+</tr>
+<tr>
+<td>Walang duplicate / mabilis na <code>in</code> check</td>
+<td>set</td>
+</tr>
+</tbody>
+</table><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Word frequency</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Given ang isang sentence, bilangin kung ilang beses lumabas ang bawat word (dict). I-print mula pinakamarami.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Frequency map pattern: <code>counts[w] = counts.get(w, 0) + 1</code>. Para mag-sort: <code>sorted(counts.items(), key=lambda kv: kv[1], reverse=True)</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">text = &quot;the cat and the dog and the bird&quot;
+counts = {}
+for w in text.split():
+    counts[w] = counts.get(w, 0) + 1
+for word, c in sorted(counts.items(), key=lambda kv: kv[1], reverse=True):
+    print(word, c)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">the 3
+and 2
+cat 1
+dog 1
+bird 1</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Phonebook</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng simpleng menu: [1] Add contact [2] Search [3] List all [4] Exit, gamit ang dict.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">book = {}
+while True:
+    choice = input(&quot;[1]Add [2]Search [3]List [4]Exit: &quot;)
+    if choice == &quot;1&quot;:
+        name = input(&quot;Name: &quot;)
+        book[name] = input(&quot;Number: &quot;)
+    elif choice == &quot;2&quot;:
+        print(book.get(input(&quot;Name: &quot;), &quot;Not found&quot;))
+    elif choice == &quot;3&quot;:
+        for n, num in book.items():
+            print(f&quot;{n}: {num}&quot;)
+    elif choice == &quot;4&quot;:
+        break
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">[<b class="typed">1</b>]Add [2]Search [3]List [4]Exit: 1
+Name: <b class="typed">Ana</b>
+Number: <b class="typed">09171234567</b>
+[<b class="typed">1</b>]Add [2]Search [3]List [4]Exit: 1
+Name: <b class="typed">Ben</b>
+Number: <b class="typed">09181112222</b>
+[1]Add [2]Search [<b class="typed">3</b>]List [4]Exit: 3
+Ana: 09171<b class="typed">2</b>34567
+Ben: 09181112222
+[1]Add [2]Search [3]List [4]Exit: 2
+Name: <b class="typed">Ana</b>
+0917123<b class="typed">4</b>567
+[1]Add [2]Search [3]List [4]Exit: 4</pre></details></div></div></div><div class="pager"><a class="pv" href="#strings-nang-mas-malalim"><small>← Nakaraan</small><span>9. Strings nang mas malalim</span></a><a class="nx" href="#list-comprehension-lambda-at-built-ins"><small>Susunod →</small><span>11. List comprehension, lambda at built-ins</span></a></div></section><section class="lesson" id="list-comprehension-lambda-at-built-ins" data-part="part-intermediate"><h2><span class="secno">11.</span>List comprehension, lambda at built-ins</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">squares = [x * x for x in range(10)]
+evens   = [x for x in range(20) if x % 2 == 0]
+names   = [&quot;ana&quot;, &quot;ben&quot;]
+caps    = [n.title() for n in names]
+lookup  = {n: len(n) for n in names}       # dict comprehension
+
+people = [(&quot;Ana&quot;, 22), (&quot;Ben&quot;, 19), (&quot;Cy&quot;, 25)]
+people.sort(key=lambda p: p[1])            # sort by age
+print(list(map(str.upper, names)))
+print(list(filter(lambda x: x &gt; 2, [1, 2, 3, 4])))
+print(list(zip([&quot;a&quot;, &quot;b&quot;], [1, 2])))       # [('a', 1), ('b', 2)]
+print(any(x &gt; 3 for x in [1, 5]), all(x &gt; 0 for x in [1, 5]))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[&#x27;ANA&#x27;, &#x27;BEN&#x27;]
+[3, 4]
+[(&#x27;a&#x27;, 1), (&#x27;b&#x27;, 2)]
+True True</pre></details></div></div>
+<blockquote>
+<p>Huwag gawing sobrang haba ang comprehension. Kung mahirap basahin, gumamit ng normal na loop.</p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Filter at transform</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Mula sa <code>[1..30]</code>, gumawa ng list ng squares ng mga number na divisible by 3, gamit ang <strong>isang</strong> comprehension.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">print([x * x for x in range(1, 31) if x % 3 == 0])
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[9, 36, 81, 144, 225, 324, 441, 576, 729, 900]</pre></details></div></div></div><div class="pager"><a class="pv" href="#dictionaries-tuples-at-sets"><small>← Nakaraan</small><span>10. Dictionaries, tuples at sets</span></a><a class="nx" href="#error-handling-try-except"><small>Susunod →</small><span>12. Error handling (try/except)</span></a></div></section><section class="lesson" id="error-handling-try-except" data-part="part-intermediate"><h2><span class="secno">12.</span>Error handling (try/except)</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">try:
+    n = int(input(&quot;Number: &quot;))
+    print(100 / n)
+except ValueError:
+    print(&quot;Hindi number iyan.&quot;)
+except ZeroDivisionError:
+    print(&quot;Bawal ang zero.&quot;)
+else:
+    print(&quot;Walang error!&quot;)
+finally:
+    print(&quot;Laging tatakbo ito.&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Number: <b class="typed">4</b>
+25.0
+Walang error!
+Laging tatakbo ito.</pre></details></div></div>
+<p>Sariling error: <code>raise ValueError("Negative age")</code>.</p>
+<p>Pattern para sa <strong>validated input</strong>:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def ask_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print(&quot;Number lang, please.&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>). Walang ipi-print ang code na ito nang mag-isa: nagde-define lang ito ng function/class. Tawagin ito (hal. sa ilalim ng file) para makita ang resulta.</div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Safe calculator</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng calculator (+ - * /) na hindi nag-crash kahit mali ang input o division by zero.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">try:
+    a = float(input(&quot;a: &quot;))
+    op = input(&quot;op (+ - * /): &quot;)
+    b = float(input(&quot;b: &quot;))
+    ops = {&quot;+&quot;: a + b, &quot;-&quot;: a - b, &quot;*&quot;: a * b}
+    if op == &quot;/&quot;:
+        print(a / b)
+    elif op in ops:
+        print(ops[op])
+    else:
+        print(&quot;Unknown operator&quot;)
+except ValueError:
+    print(&quot;Invalid number&quot;)
+except ZeroDivisionError:
+    print(&quot;Cannot divide by zero&quot;)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">a: <b class="typed">10</b>
+op (+ - * <b class="typed">/</b>): /
+b: <b class="typed">0</b>
+Cannot divide by zero</pre></details></div></div></div><div class="pager"><a class="pv" href="#list-comprehension-lambda-at-built-ins"><small>← Nakaraan</small><span>11. List comprehension, lambda at built-ins</span></a><a class="nx" href="#files-at-modules"><small>Susunod →</small><span>13. Files at modules</span></a></div></section><section class="lesson" id="files-at-modules" data-part="part-intermediate"><h2><span class="secno">13.</span>Files at modules</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># Write (overwrite) at append
+with open(&quot;notes.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;Line 1\n&quot;)
+with open(&quot;notes.txt&quot;, &quot;a&quot;) as f:
+    f.write(&quot;Line 2\n&quot;)
+
+# Read
+with open(&quot;notes.txt&quot;) as f:
+    for line in f:
+        print(line.strip())
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><div class="out-label">Laman ng sample na <code>notes.txt</code> na binabasa nito:</div><pre class="out">Line 1
+Line 2</pre><details class="outd" open><summary>Output</summary><pre class="out">Line 1
+Line 2</pre></details></div></div>
+<p>Ang <code>with</code> ay awtomatikong nagsasara ng file.</p>
+<p><strong>CSV at JSON:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import csv, json
+with open(&quot;grades.csv&quot;, newline=&quot;&quot;) as f:
+    for row in csv.DictReader(f):      # bawat row ay dict
+        print(row[&quot;name&quot;], row[&quot;grade&quot;])
+
+data = {&quot;name&quot;: &quot;Ana&quot;, &quot;skills&quot;: [&quot;python&quot;, &quot;sql&quot;]}
+with open(&quot;data.json&quot;, &quot;w&quot;) as f:
+    json.dump(data, f, indent=2)
+with open(&quot;data.json&quot;) as f:
+    print(json.load(f)[&quot;skills&quot;])
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><div class="out-label">Laman ng sample na <code>grades.csv</code> na binabasa nito:</div><pre class="out">name,course,grade
+Ana,BSIT,92
+Ben,BSCS,78
+Cy,BSIT,85
+Di,BSIS,95
+Eli,BSCS,70</pre><details class="outd" open><summary>Output</summary><pre class="out">Ana 92
+Ben 78
+Cy 85
+Di 95
+Eli 70
+[&#x27;python&#x27;, &#x27;sql&#x27;]</pre></details><div class="out-label">Gumawa rin ito ng file: <code>data.json</code></div></div></div>
+<p><strong>Modules:</strong> <code>import math</code>, <code>import random</code>, <code>from datetime import date</code>. Ang sarili mong file na <code>utils.py</code> ay puwedeng <code>import utils</code>.</p><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>To-do app na naka-save</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng to-do list (add, list, remove) na naka-save sa <code>todo.json</code> para hindi mawala pag sinara ang program.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Sa simula, i-load ang file kung meron (<code>try/except FileNotFoundError</code>). Pagkatapos ng bawat pagbabago, i-save.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import json
+FILE = &quot;todo.json&quot;
+try:
+    with open(FILE) as f:
+        todos = json.load(f)
+except FileNotFoundError:
+    todos = []
+
+def save():
+    with open(FILE, &quot;w&quot;) as f:
+        json.dump(todos, f, indent=2)
+
+while True:
+    c = input(&quot;[a]dd [l]ist [r]emove [q]uit: &quot;)
+    if c == &quot;a&quot;:
+        todos.append(input(&quot;Task: &quot;)); save()
+    elif c == &quot;l&quot;:
+        for i, t in enumerate(todos, 1):
+            print(i, t)
+    elif c == &quot;r&quot;:
+        i = int(input(&quot;Number: &quot;)) - 1
+        if 0 &lt;= i &lt; len(todos):
+            todos.pop(i); save()
+    elif c == &quot;q&quot;:
+        break
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">[<b class="typed">a</b>]dd [l]ist [r]emove [q]uit: a
+Task: <b class="typed">Mag-aral ng Python</b>
+[<b class="typed">a</b>]dd [l]ist [r]emove [q]uit: a
+Task: <b class="typed">Gumawa ng project</b>
+[a]dd [<b class="typed">l</b>]ist [<b class="typed">r</b>]emove [q]uit: l
+<b class="typed">1</b> Mag-ara<b class="typed">l</b> ng Python
+2 Gumawa ng project
+[a]dd [l]ist [r]emove [<b class="typed">q</b>]uit: r
+Number: 1
+[a]dd [l]ist [r]emove [q]uit: l
+1 Gumawa ng project
+[a]dd [l]ist [r]emove [q]uit: q</pre></details><div class="out-label">Gumawa rin ito ng file: <code>todo.json</code></div></div></div></div><div class="pager"><a class="pv" href="#error-handling-try-except"><small>← Nakaraan</small><span>12. Error handling (try/except)</span></a><a class="nx" href="#object-oriented-programming-oop"><small>Susunod →</small><span>14. Object-Oriented Programming (OOP)</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="object-oriented-programming-oop" data-part="part-hard"><h2><span class="secno">14.</span>Object-Oriented Programming (OOP)</h2><p>Ang <strong>class</strong> ay blueprint; ang <strong>object</strong> ay ginawa mula rito.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">class BankAccount:
+    bank_name = &quot;PyBank&quot;                 # class attribute (shared)
+
+    def __init__(self, owner, balance=0):  # constructor
+        self.owner = owner
+        self._balance = balance            # _ = &quot;private&quot; by convention
+
+    def deposit(self, amount):
+        if amount &lt;= 0:
+            raise ValueError(&quot;Amount must be positive&quot;)
+        self._balance += amount
+
+    def withdraw(self, amount):
+        if amount &gt; self._balance:
+            raise ValueError(&quot;Insufficient funds&quot;)
+        self._balance -= amount
+
+    @property
+    def balance(self):                    # read-only access
+        return self._balance
+
+    def __str__(self):
+        return f&quot;{self.owner}: ₱{self._balance:,.2f}&quot;
+
+acct = BankAccount(&quot;Ana&quot;, 1000)
+acct.deposit(500)
+print(acct)            # Ana: ₱1,500.00
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Ana: ₱1,500.00</pre></details></div></div>
+<p><strong>Inheritance at polymorphism:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">class Shape:
+    def area(self):
+        raise NotImplementedError
+
+class Circle(Shape):
+    def __init__(self, r): self.r = r
+    def area(self): return 3.14159 * self.r ** 2
+
+class Rect(Shape):
+    def __init__(self, w, h): self.w, self.h = w, h
+    def area(self): return self.w * self.h
+
+for s in [Circle(2), Rect(3, 4)]:
+    print(type(s).__name__, s.area())   # parehong method, ibang behavior
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Circle 12.56636
+Rect 12</pre></details></div></div>
+<p><strong>4 pillars:</strong> Encapsulation (itago ang data), Inheritance (magmana), Polymorphism (parehong interface, ibang behavior), Abstraction (ipakita lang ang kailangan).</p><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Library system</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>Book</code> (title, author, is_borrowed) at <code>Library</code> (list ng books) na may <code>add_book</code>, <code>borrow(title)</code>, <code>return_book(title)</code>, at <code>available()</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">class Book:
+    def __init__(self, title, author):
+        self.title, self.author, self.is_borrowed = title, author, False
+
+class Library:
+    def __init__(self):
+        self.books = []
+    def add_book(self, book):
+        self.books.append(book)
+    def _find(self, title):
+        for b in self.books:
+            if b.title.lower() == title.lower():
+                return b
+        return None
+    def borrow(self, title):
+        b = self._find(title)
+        if b and not b.is_borrowed:
+            b.is_borrowed = True
+            return True
+        return False
+    def return_book(self, title):
+        b = self._find(title)
+        if b: b.is_borrowed = False
+    def available(self):
+        return [b.title for b in self.books if not b.is_borrowed]
+
+lib = Library()
+lib.add_book(Book(&quot;Noli&quot;, &quot;Rizal&quot;)); lib.add_book(Book(&quot;Fili&quot;, &quot;Rizal&quot;))
+lib.borrow(&quot;noli&quot;)
+print(lib.available())  # ['Fili']
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[&#x27;Fili&#x27;]</pre></details></div></div></div><div class="pager"><a class="pv" href="#files-at-modules"><small>← Nakaraan</small><span>13. Files at modules</span></a><a class="nx" href="#recursion"><small>Susunod →</small><span>15. Recursion</span></a></div></section><section class="lesson" id="recursion" data-part="part-hard"><h2><span class="secno">15.</span>Recursion</h2><p>Ang <strong>recursive function</strong> ay tumatawag sa sarili. Kailangan ng dalawa:</p>
+<ol>
+<li><strong>Base case</strong> — kailan titigil.</li>
+<li><strong>Recursive case</strong> — paliitin ang problem at tawagin ulit.</li>
+</ol>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def factorial(n):
+    if n &lt;= 1:            # base case
+        return 1
+    return n * factorial(n - 1)
+
+def fib(n, memo={}):      # memoization: i-save ang nakalkula na
+    if n &lt; 2:
+        return n
+    if n not in memo:
+        memo[n] = fib(n - 1) + fib(n - 2)
+    return memo[n]
+
+def sum_nested(items):    # recursion para sa nested data
+    total = 0
+    for x in items:
+        total += sum_nested(x) if isinstance(x, list) else x
+    return total
+
+print(factorial(5), fib(50), sum_nested([1, [2, [3, 4]], 5]))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">120 12586269025 15</pre></details></div></div>
+<blockquote>
+<p>Paano mag-isip: <em>"Kung alam ko na ang sagot para sa mas maliit na version, paano ko makukuha ang sagot para sa buong problem?"</em></p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Power at reverse</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng recursive <code>power(b, e)</code> at recursive <code>reverse(s)</code> (string).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def power(b, e):
+    return 1 if e == 0 else b * power(b, e - 1)
+def reverse(s):
+    return s if len(s) &lt;= 1 else reverse(s[1:]) + s[0]
+print(power(2, 10), reverse(&quot;python&quot;))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">1024 nohtyp</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Permutations</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>I-print lahat ng permutations ng <code>"abc"</code> nang walang <code>itertools</code>.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Para sa bawat character: kunin ito bilang una, tapos i-permute ang natitira.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def perms(s):
+    if len(s) &lt;= 1:
+        return [s]
+    out = []
+    for i, ch in enumerate(s):
+        for p in perms(s[:i] + s[i+1:]):
+            out.append(ch + p)
+    return out
+print(perms(&quot;abc&quot;))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[&#x27;abc&#x27;, &#x27;acb&#x27;, &#x27;bac&#x27;, &#x27;bca&#x27;, &#x27;cab&#x27;, &#x27;cba&#x27;]</pre></details></div></div></div><div class="pager"><a class="pv" href="#object-oriented-programming-oop"><small>← Nakaraan</small><span>14. Object-Oriented Programming (OOP)</span></a><a class="nx" href="#algorithms-searching-sorting-big-o"><small>Susunod →</small><span>16. Algorithms: searching, sorting, Big-O</span></a></div></section><section class="lesson" id="algorithms-searching-sorting-big-o" data-part="part-hard"><h2><span class="secno">16.</span>Algorithms: searching, sorting, Big-O</h2><p><strong>Big-O</strong> — gaano bumabagal ang algorithm habang lumalaki ang input (n).</p>
+<table>
+<thead>
+<tr>
+<th>Big-O</th>
+<th>Pangalan</th>
+<th>Halimbawa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O(1)</td>
+<td>constant</td>
+<td><code>d[key]</code>, <code>lst[i]</code></td>
+</tr>
+<tr>
+<td>O(log n)</td>
+<td>logarithmic</td>
+<td>binary search</td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>linear</td>
+<td>isang loop</td>
+</tr>
+<tr>
+<td>O(n log n)</td>
+<td></td>
+<td><code>sorted()</code>, merge sort</td>
+</tr>
+<tr>
+<td>O(n²)</td>
+<td>quadratic</td>
+<td>nested loops, bubble sort</td>
+</tr>
+</tbody>
+</table>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def binary_search(arr, target):      # arr ay dapat sorted
+    lo, hi = 0, len(arr) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if arr[mid] == target:
+            return mid
+        if arr[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+def merge_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    mid = len(a) // 2
+    left, right = merge_sort(a[:mid]), merge_sort(a[mid:])
+    out, i, j = [], 0, 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            out.append(left[i]); i += 1
+        else:
+            out.append(right[j]); j += 1
+    return out + left[i:] + right[j:]
+
+print(binary_search([1, 3, 5, 7, 9], 7), merge_sort([5, 2, 9, 1, 3]))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3 [1, 2, 3, 5, 9]</pre></details></div></div>
+<p><strong>Optimization trick:</strong> palitan ang nested loop ng <code>set</code>/<code>dict</code> lookup.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># May dalawang number ba na ang sum ay target?
+# Nested loop = O(n^2). Gamit ang dict = O(n):
+def two_sum(nums, target):
+    seen = {}
+    for i, n in enumerate(nums):        # O(n)
+        if target - n in seen:
+            return seen[target - n], i
+        seen[n] = i
+
+print(two_sum([2, 7, 11, 15], 9))   # (0, 1)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">(0, 1)</pre></details></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Bubble sort</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>I-implement ang bubble sort mula sa scratch, at gawing optimized: tumigil kapag walang na-swap sa isang pass.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def bubble_sort(a):
+    a = a[:]
+    for end in range(len(a) - 1, 0, -1):
+        swapped = False
+        for i in range(end):
+            if a[i] &gt; a[i + 1]:
+                a[i], a[i + 1] = a[i + 1], a[i]
+                swapped = True
+        if not swapped:
+            break
+    return a
+print(bubble_sort([5, 1, 4, 2, 8]))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[1, 2, 4, 5, 8]</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Anagram groups</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Given <code>["eat","tea","tan","ate","nat","bat"]</code>, i-group ang mga anagram. Target: O(n·k log k).</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Ano ang pareho sa lahat ng anagram? Ang <code>sorted</code> letters nila — gamitin iyon bilang dict key.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">from collections import defaultdict
+def group_anagrams(words):
+    groups = defaultdict(list)
+    for w in words:
+        groups[&quot;&quot;.join(sorted(w))].append(w)
+    return list(groups.values())
+print(group_anagrams([&quot;eat&quot;,&quot;tea&quot;,&quot;tan&quot;,&quot;ate&quot;,&quot;nat&quot;,&quot;bat&quot;]))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">[[&#x27;eat&#x27;, &#x27;tea&#x27;, &#x27;ate&#x27;], [&#x27;tan&#x27;, &#x27;nat&#x27;], [&#x27;bat&#x27;]]</pre></details></div></div></div><div class="pager"><a class="pv" href="#recursion"><small>← Nakaraan</small><span>15. Recursion</span></a><a class="nx" href="#advanced-features-generators-decorators-dataclasse"><small>Susunod →</small><span>17. Advanced features: generators, decorators, dataclasses, typing</span></a></div></section><section class="lesson" id="advanced-features-generators-decorators-dataclasse" data-part="part-hard"><h2><span class="secno">17.</span>Advanced features: generators, decorators, dataclasses, typing</h2><p><strong>Generator</strong> — gumagawa ng values isa-isa (tipid sa memory).</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+for x in countdown(3):
+    print(x)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3
+2
+1</pre></details></div></div>
+<p><strong>Decorator</strong> — function na bumabalot sa ibang function.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import time
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f&quot;{func.__name__} took {time.time() - start:.4f}s&quot;)
+        return result
+    return wrapper
+
+@timer
+def slow_sum(n):
+    return sum(range(n))
+slow_sum(10_000_000)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">slow_sum took 0.1468s</pre></details><div class="muted small">Maaaring iba nang kaunti ang output mo (gumagamit ng random, oras/petsa, o threads).</div></div></div>
+<p><strong>Dataclass + type hints:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">from dataclasses import dataclass, field
+
+@dataclass
+class Item:
+    name: str
+    price: float
+    tags: list[str] = field(default_factory=list)
+
+def total(items: list[Item]) -&gt; float:
+    return sum(i.price for i in items)
+
+print(total([Item(&quot;pen&quot;, 12.5), Item(&quot;book&quot;, 150)]))
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">162.5</pre></details></div></div>
+<p><strong>Useful standard library:</strong> <code>collections</code> (Counter, defaultdict, deque), <code>itertools</code>, <code>pathlib</code>, <code>datetime</code>, <code>re</code> (regex), <code>sqlite3</code> (built-in database!).</p><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Mini project: Inventory with SQLite</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng inventory program gamit ang <code>sqlite3</code>: table <code>items(id, name, qty, price)</code>, may add, list, update qty, at total value.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import sqlite3
+db = sqlite3.connect(&quot;inventory.db&quot;)
+db.execute(&quot;CREATE TABLE IF NOT EXISTS items(id INTEGER PRIMARY KEY, name TEXT, qty INTEGER, price REAL)&quot;)
+
+def add(name, qty, price):
+    db.execute(&quot;INSERT INTO items(name, qty, price) VALUES (?, ?, ?)&quot;, (name, qty, price))
+    db.commit()
+
+def list_items():
+    for row in db.execute(&quot;SELECT id, name, qty, price FROM items&quot;):
+        print(row)
+
+def update_qty(item_id, qty):
+    db.execute(&quot;UPDATE items SET qty = ? WHERE id = ?&quot;, (qty, item_id))
+    db.commit()
+
+def total_value():
+    return db.execute(&quot;SELECT COALESCE(SUM(qty * price), 0) FROM items&quot;).fetchone()[0]
+
+add(&quot;Ballpen&quot;, 50, 12.0)
+add(&quot;Notebook&quot;, 20, 45.0)
+list_items()
+print(&quot;Total:&quot;, total_value())
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">(1, &#x27;Ballpen&#x27;, 50, 12.0)
+(2, &#x27;Notebook&#x27;, 20, 45.0)
+Total: 1500.0</pre></details><div class="out-label">Gumawa rin ito ng file: <code>inventory.db</code></div></div></div>
+<p>Pansinin ang <code>?</code> placeholders — <strong>laging gamitin ito</strong> para iwas SQL injection.</p></div><div class="pager"><a class="pv" href="#algorithms-searching-sorting-big-o"><small>← Nakaraan</small><span>16. Algorithms: searching, sorting, Big-O</span></a><a class="nx" href="#pip-virtual-environments-at-requirements-txt"><small>Susunod →</small><span>18. pip, virtual environments at requirements.txt</span></a></div></section><div class="part-title" id="part-real-world">Part 4 · Real-world tools</div><section class="lesson" id="pip-virtual-environments-at-requirements-txt" data-part="part-real-world"><h2><span class="secno">18.</span>pip, virtual environments at requirements.txt</h2><p><strong>pip</strong> ang nag-i-install ng packages mula sa PyPI. <strong>Virtual environment (venv)</strong> — hiwalay na lalagyan ng packages kada project para hindi magbanggaan ang versions.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">python3 -m venv .venv                    # gumawa (isang beses kada project)
+source .venv/bin/activate                # Linux/Mac
+.venv\Scripts\activate                   # Windows (PowerShell/cmd)
+pip install requests flask               # (kailangan ng internet)
+pip list
+pip freeze &gt; requirements.txt            # i-save ang listahan ng packages
+pip install -r requirements.txt          # i-install sa ibang computer
+deactivate
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<p><strong>Offline install:</strong> habang may internet, i-download ang packages:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">pip download -r requirements.txt -d wheels/
+# sa offline na computer:
+pip install --no-index --find-links wheels/ -r requirements.txt
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<blockquote>
+<p>Idagdag ang <code>.venv/</code> sa <code>.gitignore</code>; ang <code>requirements.txt</code> ang i-commit.</p>
+</blockquote><div class="pager"><a class="pv" href="#advanced-features-generators-decorators-dataclasse"><small>← Nakaraan</small><span>17. Advanced features: generators, decorators, dataclasses, typing</span></a><a class="nx" href="#regex-at-datetime"><small>Susunod →</small><span>19. Regex at datetime</span></a></div></section><section class="lesson" id="regex-at-datetime" data-part="part-real-world"><h2><span class="secno">19.</span>Regex at datetime</h2><p><strong>Regular expressions (<code>re</code>):</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import re
+phone = re.compile(r&quot;^09\d{9}$&quot;)
+print(bool(phone.match(&quot;09171234567&quot;)))                 # True
+
+text = &quot;Ana: 0917-123-4567, Ben: 0918-765-4321&quot;
+print(re.findall(r&quot;\d{4}-\d{3}-\d{4}&quot;, text))         # lahat ng tugma
+m = re.search(r&quot;STU-(\d+)&quot;, &quot;ID: STU-0042&quot;)
+print(m.group(1))                                       # 0042
+print(re.sub(r&quot;\s+&quot;, &quot; &quot;, &quot;sobrang   daming    space&quot;)) # palitan
+print(re.split(r&quot;[,;]\s*&quot;, &quot;a, b;c&quot;))                   # ['a', 'b', 'c']
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">True
+[&#x27;0917-123-4567&#x27;, &#x27;0918-765-4321&#x27;]
+0042
+sobrang daming space
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]</pre></details></div></div>
+<p>Gumamit ng raw string <code>r"..."</code> para hindi na kailangang i-double ang backslash. (Tingnan ang JavaScript guide → Regular expressions para sa table ng patterns — pareho ang syntax.)</p>
+<p><strong>datetime:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">from datetime import datetime, date, timedelta
+now = datetime.now()
+d = date(2026, 12, 1)
+print(now.strftime(&quot;%B %d, %Y %I:%M %p&quot;))     # December 01, 2026 09:30 PM
+deadline = d + timedelta(days=7)
+print((deadline - d).days)                    # 7
+parsed = datetime.strptime(&quot;2026-12-01 14:30&quot;, &quot;%Y-%m-%d %H:%M&quot;)
+print(d.weekday())                            # 0 = Monday
+print(d.isoformat())                          # '2026-12-01'
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">December 01, 2026 10:13 PM
+7
+1
+2026-12-01</pre></details><div class="muted small">Maaaring iba nang kaunti ang output mo (gumagamit ng random, oras/petsa, o threads).</div></div></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Ibig sabihin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%Y %m %d</code></td>
+<td>2026, 12, 01</td>
+</tr>
+<tr>
+<td><code>%H:%M:%S</code></td>
+<td>24-hour time</td>
+</tr>
+<tr>
+<td><code>%I %p</code></td>
+<td>12-hour + AM/PM</td>
+</tr>
+<tr>
+<td><code>%B %b %A</code></td>
+<td>December, Dec, Tuesday</td>
+</tr>
+</tbody>
+</table><div class="pager"><a class="pv" href="#pip-virtual-environments-at-requirements-txt"><small>← Nakaraan</small><span>18. pip, virtual environments at requirements.txt</span></a><a class="nx" href="#gui-apps-gamit-ang-tkinter"><small>Susunod →</small><span>20. GUI apps gamit ang Tkinter</span></a></div></section><section class="lesson" id="gui-apps-gamit-ang-tkinter" data-part="part-real-world"><h2><span class="secno">20.</span>GUI apps gamit ang Tkinter</h2><p>Kasama na ang <strong>Tkinter</strong> sa Python — walang kailangang i-install.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import tkinter as tk
+from tkinter import ttk, messagebox
+
+def add_item():
+    name = entry.get().strip()
+    if not name:
+        messagebox.showwarning(&quot;Oops&quot;, &quot;Walang laman&quot;)
+        return
+    listbox.insert(tk.END, name)
+    entry.delete(0, tk.END)
+
+def delete_item():
+    for i in reversed(listbox.curselection()):
+        listbox.delete(i)
+
+root = tk.Tk()
+root.title(&quot;To-do&quot;)
+root.geometry(&quot;320x360&quot;)
+
+frame = ttk.Frame(root, padding=12)
+frame.pack(fill=&quot;both&quot;, expand=True)
+
+entry = ttk.Entry(frame)
+entry.grid(row=0, column=0, sticky=&quot;ew&quot;, padx=(0, 6))
+entry.bind(&quot;&lt;Return&gt;&quot;, lambda e: add_item())
+ttk.Button(frame, text=&quot;Add&quot;, command=add_item).grid(row=0, column=1)
+
+listbox = tk.Listbox(frame, height=12)
+listbox.grid(row=1, column=0, columnspan=2, sticky=&quot;nsew&quot;, pady=8)
+ttk.Button(frame, text=&quot;Delete selected&quot;, command=delete_item).grid(row=2, column=0, columnspan=2, sticky=&quot;ew&quot;)
+
+frame.columnconfigure(0, weight=1)
+frame.rowconfigure(1, weight=1)
+root.mainloop()
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos <code>python3 example.py</code>. May lalabas na window; tatakbo ito hanggang isara mo.</div></div></div>
+<p><strong>Mga konsepto:</strong> <em>widgets</em> (Label, Entry, Button, Listbox, ttk.Treeview para sa tables), <em>layout managers</em> (<code>pack</code>, <code>grid</code>, <code>place</code> — huwag paghaluin sa iisang container), <em>event loop</em> (<code>mainloop()</code>), <em>callbacks</em> (<code>command=</code>).</p>
+<p>Iba pang GUI options: <strong>CustomTkinter</strong> (modern na itsura), <strong>PySide6/PyQt</strong> (mas malakas), <strong>Kivy</strong> (mobile).</p><div class="pager"><a class="pv" href="#regex-at-datetime"><small>← Nakaraan</small><span>19. Regex at datetime</span></a><a class="nx" href="#web-apps-gamit-ang-flask"><small>Susunod →</small><span>21. Web apps gamit ang Flask</span></a></div></section><section class="lesson" id="web-apps-gamit-ang-flask" data-part="part-real-world"><h2><span class="secno">21.</span>Web apps gamit ang Flask</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">pip install flask
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">app.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># app.py
+from flask import Flask, render_template, request, redirect, url_for, jsonify
+import sqlite3
+
+app = Flask(__name__)
+
+def db():
+    con = sqlite3.connect(&quot;school.db&quot;)
+    con.row_factory = sqlite3.Row
+    return con
+
+@app.route(&quot;/&quot;)
+def index():
+    with db() as con:
+        students = con.execute(&quot;SELECT * FROM students ORDER BY name&quot;).fetchall()
+    return render_template(&quot;index.html&quot;, students=students)
+
+@app.route(&quot;/add&quot;, methods=[&quot;POST&quot;])
+def add():
+    name = request.form.get(&quot;name&quot;, &quot;&quot;).strip()
+    if name:
+        with db() as con:
+            con.execute(&quot;INSERT INTO students (name) VALUES (?)&quot;, (name,))
+    return redirect(url_for(&quot;index&quot;))
+
+@app.route(&quot;/api/students&quot;)
+def api_students():
+    with db() as con:
+        return jsonify([dict(r) for r in con.execute(&quot;SELECT id, name FROM students&quot;)])
+
+if __name__ == &quot;__main__&quot;:
+    with db() as con:
+        con.execute(&quot;CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, name TEXT NOT NULL)&quot;)
+    app.run(debug=True)          # http://127.0.0.1:5000
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-install muna ang Flask (<code>pip install flask</code>), i-save bilang <code>app.py</code>, tapos <code>python3 app.py</code>. Buksan sa browser ang <code>http://127.0.0.1:5000</code>. Hindi ito titigil hangga't hindi mo pinipindot ang Ctrl+C.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">templates/index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;!-- templates/index.html (Jinja2 template; awtomatikong naka-escape ang {{ }}) --&gt;
+&lt;h1&gt;Students&lt;/h1&gt;
+&lt;form method=&quot;post&quot; action=&quot;/add&quot;&gt;
+    &lt;input name=&quot;name&quot; required&gt; &lt;button&gt;Add&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul&gt;
+    {% for s in students %}
+        &lt;li&gt;{{ s.name }}&lt;/li&gt;
+    {% else %}
+        &lt;li&gt;Wala pa.&lt;/li&gt;
+    {% endfor %}
+&lt;/ul&gt;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Template ito na ginagamit ng server (PHP/Flask/Laravel) — hindi ito direktang binubuksan sa browser.</div></div></div>
+<p><strong>Django</strong> — mas malaking framework na may built-in na admin panel, ORM at auth (<code>pip install django</code>, <code>django-admin startproject mysite</code>). <strong>FastAPI</strong> — moderno at mabilis para sa APIs.</p><div class="pager"><a class="pv" href="#gui-apps-gamit-ang-tkinter"><small>← Nakaraan</small><span>20. GUI apps gamit ang Tkinter</span></a><a class="nx" href="#data-analysis-pandas-at-matplotlib"><small>Susunod →</small><span>22. Data analysis: pandas at matplotlib</span></a></div></section><section class="lesson" id="data-analysis-pandas-at-matplotlib" data-part="part-real-world"><h2><span class="secno">22.</span>Data analysis: pandas at matplotlib</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">pip install pandas matplotlib openpyxl
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv(&quot;grades.csv&quot;)           # o pd.read_excel(&quot;grades.xlsx&quot;)
+print(df.head())                         # unang 5 rows
+print(df.info())                         # columns at types
+print(df.describe())                     # mean, min, max, atbp.
+
+passed = df[df[&quot;grade&quot;] &gt;= 75]                             # filter
+df[&quot;remark&quot;] = df[&quot;grade&quot;].apply(lambda g: &quot;Passed&quot; if g &gt;= 75 else &quot;Failed&quot;)
+by_course = df.groupby(&quot;course&quot;)[&quot;grade&quot;].agg([&quot;count&quot;, &quot;mean&quot;, &quot;max&quot;])
+print(by_course.sort_values(&quot;mean&quot;, ascending=False))
+
+df.to_csv(&quot;report.csv&quot;, index=False)
+df.to_excel(&quot;report.xlsx&quot;, index=False)
+
+by_course[&quot;mean&quot;].plot(kind=&quot;bar&quot;, title=&quot;Average grade per course&quot;)
+plt.ylabel(&quot;Grade&quot;)
+plt.tight_layout()
+plt.savefig(&quot;chart.png&quot;)                # o plt.show()
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-install muna (<code>pip install matplotlib pandas</code>), tapos i-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><div class="out-label">Laman ng sample na <code>grades.csv</code> na binabasa nito:</div><pre class="out">name,course,grade
+Ana,BSIT,92
+Ben,BSCS,78
+Cy,BSIT,85
+Di,BSIS,95
+Eli,BSCS,70</pre><details class="outd" data-long="1"><summary>Output <span class="muted">· 31 linya — i-click para buksan</span></summary><pre class="out">  name course  grade
+0  Ana   BSIT     92
+1  Ben   BSCS     78
+2   Cy   BSIT     85
+3   Di   BSIS     95
+4  Eli   BSCS     70
+&lt;class &#x27;pandas.DataFrame&#x27;&gt;
+RangeIndex: 5 entries, 0 to 4
+Data columns (total 3 columns):
+ #   Column  Non-Null Count  Dtype
+---  ------  --------------  -----
+ 0   name    5 non-null      str  
+ 1   course  5 non-null      str  
+ 2   grade   5 non-null      int64
+dtypes: int64(1), str(2)
+memory usage: 252.0 bytes
+None
+           grade
+count   5.000000
+mean   84.000000
+std    10.222524
+min    70.000000
+25%    78.000000
+50%    85.000000
+75%    92.000000
+max    95.000000
+        count  mean  max
+course                  
+BSIS        1  95.0   95
+BSIT        2  88.5   92
+BSCS        2  74.0   78</pre></details><div class="out-label">Gumawa rin ito ng file: <code>chart.png</code>, <code>report.csv</code>, <code>report.xlsx</code></div></div></div>
+<p>Ang pandas ay parang SQL + Excel sa Python: <code>df[cond]</code> ≈ <code>WHERE</code>, <code>groupby</code> ≈ <code>GROUP BY</code>, <code>merge</code> ≈ <code>JOIN</code>.</p><div class="pager"><a class="pv" href="#web-apps-gamit-ang-flask"><small>← Nakaraan</small><span>21. Web apps gamit ang Flask</span></a><a class="nx" href="#testing-gamit-ang-pytest-at-debugging"><small>Susunod →</small><span>23. Testing gamit ang pytest at debugging</span></a></div></section><section class="lesson" id="testing-gamit-ang-pytest-at-debugging" data-part="part-real-world"><h2><span class="secno">23.</span>Testing gamit ang pytest at debugging</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">pip install pytest
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">grades.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># grades.py
+def remark(gpa: float) -&gt; str:
+    if not 1.0 &lt;= gpa &lt;= 5.0:
+        raise ValueError(&quot;invalid gpa&quot;)
+    return &quot;Passed&quot; if gpa &lt;= 3.0 else &quot;Failed&quot;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>grades.py</code>, tapos sa terminal: <code>python3 grades.py</code> (Windows: <code>python grades.py</code>). Walang ipi-print ang code na ito nang mag-isa: nagde-define lang ito ng function/class. Tawagin ito (hal. sa ilalim ng file) para makita ang resulta.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">test_grades.py</span><span class="cc-sp"></span></div><pre><code class="language-python"># test_grades.py
+import pytest
+from grades import remark
+
+def test_passed():
+    assert remark(1.5) == &quot;Passed&quot;
+
+def test_failed():
+    assert remark(5.0) == &quot;Failed&quot;
+
+@pytest.mark.parametrize(&quot;gpa&quot;, [0.5, 6, -1])
+def test_invalid(gpa):
+    with pytest.raises(ValueError):
+        remark(gpa)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save ang dalawang file sa iisang folder, tapos sa terminal: <code>pytest -v test_grades.py</code> (kailangan ng <code>pip install pytest</code>).</div><details class="outd" open><summary>Ganito ang lalabas sa Python REPL</summary><pre class="out">.....                                                                    [100%]
+5 passed in 0.01s</pre></details></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">pytest -v
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<p><strong>Debugging:</strong></p>
+<ul>
+<li><code>breakpoint()</code> sa code → hihinto at magbubukas ng <code>pdb</code>: <code>n</code> (next), <code>s</code> (step into), <code>p var</code> (print), <code>c</code> (continue), <code>q</code> (quit).</li>
+<li>VS Code: i-click ang gilid ng line number para sa breakpoint, tapos <strong>Run → Start Debugging</strong> (F5).</li>
+<li><code>logging</code> imbes na <code>print</code> sa malalaking program:</li>
+</ul>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import logging
+logging.basicConfig(level=logging.INFO, format=&quot;%(asctime)s %(levelname)s %(message)s&quot;)
+logging.info(&quot;Loaded %d students&quot;, 42)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">2026-12-01 22:13:05,936 INFO Loaded 42 students</pre></details></div></div><div class="pager"><a class="pv" href="#data-analysis-pandas-at-matplotlib"><small>← Nakaraan</small><span>22. Data analysis: pandas at matplotlib</span></a><a class="nx" href="#pag-package-at-pag-share-ng-python-program"><small>Susunod →</small><span>24. Pag-package at pag-share ng Python program</span></a></div></section><section class="lesson" id="pag-package-at-pag-share-ng-python-program" data-part="part-real-world"><h2><span class="secno">24.</span>Pag-package at pag-share ng Python program</h2><p><strong>Command-line arguments gamit ang <code>argparse</code>:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import argparse
+p = argparse.ArgumentParser(description=&quot;Grade report&quot;)
+p.add_argument(&quot;file&quot;)
+p.add_argument(&quot;--min&quot;, type=float, default=75)
+args = p.parse_args()
+print(args.file, args.min)          # python report.py grades.csv --min 80
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>example.py</code>, tapos sa terminal: <code>python3 example.py grades.csv --min 80</code> (Windows: <code>python example.py grades.csv --min 80</code>).</div><div class="out-label">Laman ng sample na <code>grades.csv</code> na binabasa nito:</div><pre class="out">name,course,grade
+Ana,BSIT,92
+Ben,BSCS,78
+Cy,BSIT,85
+Di,BSIS,95
+Eli,BSCS,70</pre><details class="outd" open><summary>Output</summary><pre class="out">grades.csv 80.0</pre></details></div></div>
+<p><strong>Gawing <code>.exe</code> (Windows) gamit ang PyInstaller:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">pip install pyinstaller
+pyinstaller --onefile --windowed app.py      # --windowed = walang console (para sa GUI)
+# resulta: dist/app.exe
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<p><strong>Project structure:</strong></p>
+<div class="codecard plain"><pre><code class="language-text">my_app/
+├── .venv/              (hindi naka-commit)
+├── app/
+│   ├── __init__.py
+│   ├── models.py
+│   └── services.py
+├── tests/
+│   └── test_services.py
+├── main.py
+├── requirements.txt
+└── README.md
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Folder structure ito: gumawa ng ganitong mga folder at file sa project mo (sa File Explorer, VS Code, o <code>mkdir</code>/<code>touch</code>).</div></div></div>
+<p>Ang <code>if __name__ == "__main__":</code> ay nagsasabing "patakbuhin lang ito kapag direktang pinatakbo ang file, hindi kapag ini-import".</p><div class="pager"><a class="pv" href="#testing-gamit-ang-pytest-at-debugging"><small>← Nakaraan</small><span>23. Testing gamit ang pytest at debugging</span></a><a class="nx" href="#susunod-na-hakbang-project-ideas"><small>Susunod →</small><span>25. Susunod na hakbang: project ideas</span></a></div></section><section class="lesson" id="susunod-na-hakbang-project-ideas" data-part="part-real-world"><h2><span class="secno">25.</span>Susunod na hakbang: project ideas</h2><p>Gawin ang mga ito <strong>mag-isa</strong>. Ito ang tunay na test kung natuto ka na.</p>
+<ol>
+<li><strong>Student Grade Manager</strong> — CRUD ng students, compute GWA, save sa JSON/SQLite, export sa CSV.</li>
+<li><strong>Text adventure game</strong> — rooms bilang dict, inventory, save/load.</li>
+<li><strong>Expense tracker</strong> — categories, monthly summary, gamit ang <code>datetime</code>.</li>
+<li><strong>File organizer</strong> — i-sort ang files sa folder ayon sa extension gamit ang <code>pathlib</code> at <code>shutil</code>.</li>
+<li><strong>Tic-tac-toe na may simpleng AI</strong> — subukan ang minimax algorithm (recursion!).</li>
+</ol>
+<p><strong>Paano simulan ang project:</strong> isulat muna ang features bilang listahan → idisenyo ang data (anong classes/dicts?) → gawin ang pinakamaliit na gumaganang version → dagdagan nang paunti-unti.</p><div class="pager"><a class="pv" href="#pag-package-at-pag-share-ng-python-program"><small>← Nakaraan</small><span>24. Pag-package at pag-share ng Python program</span></a><a class="nx" href="#python-quick-reference"><small>Susunod →</small><span>26. Python quick reference</span></a></div></section><div class="part-title" id="part-cheat-sheet">Cheat Sheet</div><section class="lesson cheat" id="python-quick-reference" data-part="part-cheat-sheet"><h2><span class="secno">26.</span>Python quick reference</h2><table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Ibig sabihin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x = 5</code></td>
+<td>variable</td>
+</tr>
+<tr>
+<td><code>int() float() str() bool()</code></td>
+<td>type conversion</td>
+</tr>
+<tr>
+<td><code>input("? ")</code></td>
+<td>input (laging str)</td>
+</tr>
+<tr>
+<td><code>print(a, b, sep=", ", end="")</code></td>
+<td>print na may options</td>
+</tr>
+<tr>
+<td><code>f"{x:.2f}"</code></td>
+<td>format 2 decimals</td>
+</tr>
+<tr>
+<td><code>if / elif / else</code></td>
+<td>condition</td>
+</tr>
+<tr>
+<td><code>for i in range(a, b, step)</code></td>
+<td>count loop</td>
+</tr>
+<tr>
+<td><code>while cond:</code></td>
+<td>condition loop</td>
+</tr>
+<tr>
+<td><code>break / continue / pass</code></td>
+<td>loop control / placeholder</td>
+</tr>
+<tr>
+<td><code>lst.append(x) .pop() .insert(i,x) .remove(x) .sort()</code></td>
+<td>list methods</td>
+</tr>
+<tr>
+<td><code>lst[a:b] lst[::-1]</code></td>
+<td>slicing / reverse</td>
+</tr>
+<tr>
+<td><code>d.get(k, default) d.items() d.keys() d.values()</code></td>
+<td>dict</td>
+</tr>
+<tr>
+<td><code>s.split() s.strip() s.join() s.replace()</code></td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>len() sum() max() min() sorted() enumerate() zip()</code></td>
+<td>built-ins</td>
+</tr>
+<tr>
+<td><code>[x for x in it if cond]</code></td>
+<td>list comprehension</td>
+</tr>
+<tr>
+<td><code>lambda x: x * 2</code></td>
+<td>anonymous function</td>
+</tr>
+<tr>
+<td><code>def f(a, b=1, *args, **kwargs):</code></td>
+<td>function</td>
+</tr>
+<tr>
+<td><code>try / except E / else / finally</code></td>
+<td>error handling</td>
+</tr>
+<tr>
+<td><code>with open(p, "r/w/a") as f:</code></td>
+<td>files</td>
+</tr>
+<tr>
+<td><code>class C: def __init__(self):</code></td>
+<td>class</td>
+</tr>
+<tr>
+<td><code>class B(A): super().__init__()</code></td>
+<td>inheritance</td>
+</tr>
+<tr>
+<td><code>import m</code> / <code>from m import x</code></td>
+<td>modules</td>
+</tr>
+<tr>
+<td><code>yield</code></td>
+<td>generator</td>
+</tr>
+<tr>
+<td><code>@decorator</code></td>
+<td>decorator</td>
+</tr>
+</tbody>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Nakaraan</small><span>25. Susunod na hakbang: project ideas</span></a><span></span></div></section></main></div><button id="totop" title="Bumalik sa itaas" aria-label="Bumalik sa itaas">↑</button><div class="scrim" id="scrim"></div>
+<aside class="settings" id="settings" aria-label="Settings">
+<div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Isara">✕</button></div>
+<div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>
+<div class="set-row"><div class="set-l">Theme</div><div class="seg" data-k="theme" data-def="dark"><button type="button" data-v="dark">Dark</button><button type="button" data-v="light">Light</button><button type="button" data-v="auto">Auto</button></div></div>
+<div class="set-note">Auto = susunod sa setting ng computer mo.</div>
+<div class="set-row"><div class="set-l">Laki ng text</div><div class="seg" data-k="fs" data-def="m"><button type="button" data-v="s">A−</button><button type="button" data-v="m">A</button><button type="button" data-v="l">A+</button><button type="button" data-v="xl">A++</button></div></div>
+<div class="set-row"><div class="set-l">Laki ng code</div><div class="seg" data-k="cs" data-def="m"><button type="button" data-v="s">S</button><button type="button" data-v="m">M</button><button type="button" data-v="l">L</button></div></div>
+<div class="set-row"><div class="set-l">Effects (glass at animation)</div><div class="seg" data-k="fx" data-def="on"><button type="button" data-v="on">On</button><button type="button" data-v="off">Off</button></div></div>
+<div class="set-note">I-Off kung bumabagal ang computer mo.</div>
+<div class="set-row"><div class="set-l">Output boxes</div><div class="seg" data-k="out" data-def="auto"><button type="button" data-v="auto">Auto</button><button type="button" data-v="open">Laging bukas</button><button type="button" data-v="folded">Laging sarado</button></div></div>
+<div class="set-row"><div class="set-l">Sidebar</div><div class="seg" data-k="side" data-def="show"><button type="button" data-v="show">Ipakita</button><button type="button" data-v="hide">Itago</button></div></div>
+<button class="set-reset" id="sreset">I-reset sa default</button>
+<div class="set-note">Naka-save ang settings sa browser na ito at gagamitin sa lahat ng guide.</div>
+</aside><script>
+const KW={
+python:'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield print len range self',
+javascript:'async await break case catch class const continue default delete do else export extends finally for function if import in instanceof let new of return static super switch this throw try typeof var void while yield null undefined true false console document',
+php:'abstract and array as break case catch class const continue default do echo else elseif empty endforeach endif extends false final finally fn for foreach function if implements include interface isset match namespace new null or private protected public readonly require require_once return static switch throw true try unset use while print',
+java:'abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws try void while true false var record String System',
+c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
+cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
+bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
+sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hlMarkup(code){ // HTML
+  return code.replace(/(<!--[\s\S]*?-->)|(<\/?)([a-zA-Z0-9-]+)([^>]*)(>)|([^<]+)/g,(m,cm,o,tag,attrs,cl,txt)=>{
+    if(cm)return '<span class=c>'+esc(cm)+'</span>';
+    if(txt!==undefined)return esc(txt);
+    const a=attrs.replace(/([\w:@.-]+)(=)?("[^"]*"|'[^']*')?/g,(x,n,eq,v)=>'<span class=a>'+n+'</span>'+(eq||'')+(v?'<span class=s>'+esc(v)+'</span>':''));
+    return '&lt;'+(o.length>1?'/':'')+'<span class=t>'+tag+'</span>'+a+'&gt;';});
+}
+function hlCSS(code){
+  return code.replace(/(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|([a-z-]+)(\s*:)(?=[^{]*;)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms|fr|deg)?\b)|([^/"'a-z#\d]+|[\s\S])/gi,
+   (m,cm,str,prop,colon,num,other)=>cm?'<span class=c>'+esc(cm)+'</span>':str?'<span class=s>'+esc(str)+'</span>':prop?'<span class=f>'+prop+'</span>'+colon:num?'<span class=n>'+num+'</span>':esc(m));
+}
+function hl(code,lang){
+  if(lang==='html'||lang==='xml')return hlMarkup(code);
+  if(lang==='css')return hlCSS(code);
+  const ci=lang==='sql';
+  const kw=new Set((KW[lang]||KW.bash).split(' '));
+  const cm=lang==='python'||lang==='bash'?'#[^\\n]*':lang==='sql'?'--[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':lang==='php'?'\\/\\/[^\\n]*|#[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':'\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/';
+  const re=new RegExp('('+cm+')|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`[^`]*`)|(\\b\\d+(?:\\.\\d+)?\\b)|(\\$?[A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()|(\\$?[A-Za-z_][A-Za-z0-9_]*)','g');
+  let out='',last=0,m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));last=re.lastIndex;
+    if(m[1]){const pc=m.index>0?code[m.index-1]:'\n';
+      if(m[1][0]==='#'&&!/\s/.test(pc)){out+='#';re.lastIndex=m.index+1;} else out+='<span class=c>'+esc(m[1])+'</span>';}
+    else if(m[2])out+='<span class=s>'+esc(m[2])+'</span>';
+    else if(m[3])out+='<span class=n>'+m[3]+'</span>';
+    else{const w=m[4]||m[5];const isK=kw.has(ci?w.toLowerCase():w);
+      out+=isK?'<span class=k>'+w+'</span>':(m[4]?'<span class=f>'+w+'</span>':(w[0]==='$'&&lang==='php'?'<span class=a>'+w+'</span>':w));}
+  }
+  return out+esc(code.slice(last));
+}
+document.querySelectorAll('pre code').forEach(el=>{
+  const lang=(el.className.match(/language-(\w+)/)||[])[1]||document.body.dataset.lang;
+  if(lang!=='text')el.innerHTML=hl(el.textContent,lang);
+  const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=()=>{const t=el.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied!'},()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'});setTimeout(()=>b.textContent='Copy',1500)};
+  const sp=el.closest('.codecard')&&el.closest('.codecard').querySelector('.cc-sp');if(sp)sp.after(b);else el.parentNode.appendChild(b);
+});
+const KEY='offlinelearn:';
+const D=document.documentElement, PAGE=document.body.dataset.page||'index';
+function getS(){try{return JSON.parse(localStorage.getItem(KEY+'settings')||'{}')}catch(e){return {}}}
+function putS(s){try{localStorage.setItem(KEY+'settings',JSON.stringify(s))}catch(e){}}
+/* ---------- settings ---------- */
+function applyOutputs(mode){document.querySelectorAll('details.outd').forEach(d=>{
+  if(mode==='open')d.open=true;else if(mode==='folded')d.open=false;else d.open=!d.dataset.long;});}
+function applyS(){const s=getS();let t=s.theme||'dark';
+  if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  D.dataset.theme=t;D.dataset.fs=s.fs||'m';D.dataset.cs=s.cs||'m';D.dataset.fx=s.fx||'on';D.dataset.out=s.out||'auto';D.dataset.side=s.side||'show';
+  applyOutputs(s.out||'auto');
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.dataset.k;const v=(s[k]||b.parentNode.dataset.def);b.classList.toggle('on',b.dataset.v===v)});
+  setTimeout(setHH,0);}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentNode.dataset.k,v=b.dataset.v,s=getS();s[k]=v;putS(s);
+  if(k==='lang'&&v!==D.dataset.pl){location.href=D.dataset.alt+location.hash;return;}applyS();}));
+const sp=document.getElementById('settings'),sbtn=document.getElementById('sbtn'),scrim=document.getElementById('scrim');
+function openS(o){sp.classList.toggle('open',o);scrim.classList.toggle('on',o);sbtn.setAttribute('aria-expanded',o);if(o)sp.querySelector('button').focus();}
+sbtn.onclick=()=>openS(!sp.classList.contains('open'));
+scrim.onclick=()=>{openS(false);closeG();};
+document.getElementById('sclose').onclick=()=>openS(false);
+document.getElementById('sreset').onclick=()=>{const keep=getS().lang;putS(keep?{lang:keep}:{});applyS();};
+addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);closeG();}});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyS);
+/* ---------- guide switcher ---------- */
+const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
+function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
+gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
+document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+/* ---------- header height ---------- */
+function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
+setHH();addEventListener('resize',setHH);
+/* ---------- guide page features ---------- */
+const nav=document.querySelector('.layout>nav');
+if(nav){
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const VK=KEY+'visited:'+PAGE;let seen={};try{seen=JSON.parse(localStorage.getItem(VK)||'{}')}catch(e){}
+  const total=document.querySelectorAll('section.lesson').length;
+  function prog(){const n=Object.keys(seen).length;const b=document.querySelector('.side-prog i');if(b)b.style.width=Math.min(100,100*n/total)+'%';
+    const t=document.querySelector('.side-prog span');if(t)t.textContent=t.dataset.tpl.replace('{n}',n).replace('{t}',total);
+    links.forEach(a=>a.classList.toggle('seen',!!seen[a.getAttribute('href').slice(1)]));}
+  prog();
+  const chips=[...document.querySelectorAll('.tn-chip')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;
+    links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+    const cur=nav.querySelector('a.cur');
+    if(cur){const g=cur.closest('details');if(g&&!g.open)g.open=true;const r=cur.offsetTop;if(r<nav.scrollTop+60||r>nav.scrollTop+nav.clientHeight-60)nav.scrollTop=r-140;}
+    const p=id==='roadmap'?'roadmap':e.target.dataset.part;
+    chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
+    const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
+    if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+  })},{rootMargin:'-110px 0px -65% 0px'});
+  document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
+  document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};
+  /* search */
+  const fi=document.getElementById('filter');
+  fi.addEventListener('input',()=>{const q=fi.value.trim().toLowerCase();
+    nav.querySelectorAll('details.grp').forEach(g=>{let any=false;
+      g.querySelectorAll('a').forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));
+        const hit=!q||a.textContent.toLowerCase().includes(q)||(sec&&sec.textContent.toLowerCase().includes(q));a.classList.toggle('hide',!hit);any=any||hit;});
+      g.classList.toggle('hide',!any);if(q&&any)g.open=true;});});
+  /* sidebar toggle (mobile drawer / desktop collapse) */
+  const mb=document.getElementById('menu');
+  mb.onclick=()=>{if(innerWidth<=860)nav.classList.toggle('open');else{const s=getS();s.side=(s.side==='hide')?'show':'hide';putS(s);applyS();}};
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+  document.getElementById('sidehide').onclick=()=>{if(innerWidth<=860){nav.classList.remove('open');return;}const s=getS();s.side='hide';putS(s);applyS();};
+  /* progress bar + back to top */
+  const pb=document.getElementById('prog'),tt=document.getElementById('totop');
+  addEventListener('scroll',()=>{const h=document.documentElement;const r=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    pb.style.width=(r*100)+'%';tt.classList.toggle('on',h.scrollTop>800);},{passive:true});
+  tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+}
+applyS();
+</script></body></html>
