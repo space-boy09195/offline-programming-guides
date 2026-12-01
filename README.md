@@ -28,6 +28,7 @@ Server-side language: forms, login, and web apps that connect to a database.
 - Loops
 - Arrays
 - Functions
+- Dates, numbers and math
 
 **Part 2 · Going deeper**
 - Forms: GET and POST
@@ -35,6 +36,7 @@ Server-side language: forms, login, and web apps that connect to a database.
 - Databases with PDO (MySQL)
 - A secure login system
 - File uploads
+- Reading and writing files: text, CSV and JSON
 
 **Part 3 · Advanced**
 - OOP in PHP
