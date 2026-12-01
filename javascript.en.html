@@ -57,6 +57,20 @@ pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d1
 .muted{color:var(--muted);font-weight:400}.small{font-size:13px}
 iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -398,16 +412,16 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <body data-lang="javascript" data-page="javascript"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
 <div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🟨</span><span class="gs-name">JavaScript</span><span class="tier t-intermediate">Intermediate</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item cur" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
-<div class="side-card"><span class="ic">🟨</span><div><b>JavaScript</b><small><span class="tier t-intermediate">Intermediate</span> 26 sections</small></div>
+<div class="side-card"><span class="ic">🟨</span><div><b>JavaScript</b><small><span class="tier t-intermediate">Intermediate</span> 28 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
 <div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
 <input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
-<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-paano-mag-run-ng-javascript-offline"><b>01</b><span>Setup: how to run JavaScript offline</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#variables-types-at-console-log"><b>03</b><span>Variables, types and console.log</span><i class="ck">✓</i></a><a href="#conditions"><b>04</b><span>Conditions</span><i class="ck">✓</i></a><a href="#loops"><b>05</b><span>Loops</span><i class="ck">✓</i></a><a href="#arrays"><b>06</b><span>Arrays</span><i class="ck">✓</i></a><a href="#functions"><b>07</b><span>Functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#objects-at-json"><b>08</b><span>Objects and JSON</span><i class="ck">✓</i></a><a href="#array-methods-map-filter-reduce-find"><b>09</b><span>Array methods: map, filter, reduce, find</span><i class="ck">✓</i></a><a href="#dom-at-events-browser"><b>10</b><span>DOM and events (browser)</span><i class="ck">✓</i></a><a href="#error-handling-at-input-sa-node"><b>11</b><span>Error handling and input in Node</span><i class="ck">✓</i></a><a href="#scope-closures-at-higher-order-functions"><b>12</b><span>Scope, closures and higher-order functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#asynchronous-js-callbacks-promises-async-await"><b>13</b><span>Asynchronous JS: callbacks, Promises, async/await</span><i class="ck">✓</i></a><a href="#classes-at-oop"><b>14</b><span>Classes and OOP</span><i class="ck">✓</i></a><a href="#data-structures-at-algorithms"><b>15</b><span>Data structures and algorithms</span><i class="ck">✓</i></a><a href="#node-js-files-modules-at-simpleng-server"><b>16</b><span>Node.js: files, modules and a simple server</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>8</em></summary><a href="#modules-npm-at-project-setup"><b>17</b><span>Modules, npm and project setup</span><i class="ck">✓</i></a><a href="#regular-expressions-regex"><b>18</b><span>Regular expressions (regex)</span><i class="ck">✓</i></a><a href="#dates-at-numbers"><b>19</b><span>Dates and numbers</span><i class="ck">✓</i></a><a href="#typescript-javascript-na-may-types"><b>20</b><span>TypeScript: JavaScript with types</span><i class="ck">✓</i></a><a href="#react-intro-sa-frontend-framework"><b>21</b><span>React: intro to a frontend framework</span><i class="ck">✓</i></a><a href="#testing-at-debugging"><b>22</b><span>Testing and debugging</span><i class="ck">✓</i></a><a href="#deployment-ng-js-apps"><b>23</b><span>Deploying JS apps</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>24</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#javascript-quick-reference"><b>25</b><span>JavaScript quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-paano-mag-run-ng-javascript-offline" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: how to run JavaScript offline</h2><p><strong>Option A — Just the browser (no install):</strong> open any page, press <code>F12</code> → the <strong>Console</strong> tab. Type code there.</p>
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-paano-mag-run-ng-javascript-offline"><b>01</b><span>Setup: how to run JavaScript offline</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#variables-types-at-console-log"><b>03</b><span>Variables, types and console.log</span><i class="ck">✓</i></a><a href="#conditions"><b>04</b><span>Conditions</span><i class="ck">✓</i></a><a href="#loops"><b>05</b><span>Loops</span><i class="ck">✓</i></a><a href="#arrays"><b>06</b><span>Arrays</span><i class="ck">✓</i></a><a href="#functions"><b>07</b><span>Functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#objects-at-json"><b>08</b><span>Objects and JSON</span><i class="ck">✓</i></a><a href="#array-methods-map-filter-reduce-find"><b>09</b><span>Array methods: map, filter, reduce, find</span><i class="ck">✓</i></a><a href="#dom-at-events-browser"><b>10</b><span>DOM and events (browser)</span><i class="ck">✓</i></a><a href="#error-handling-at-input-sa-node"><b>11</b><span>Error handling and input in Node</span><i class="ck">✓</i></a><a href="#scope-closures-at-higher-order-functions"><b>12</b><span>Scope, closures and higher-order functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#asynchronous-js-callbacks-promises-async-await"><b>13</b><span>Asynchronous JS: callbacks, Promises, async/await</span><i class="ck">✓</i></a><a href="#classes-at-oop"><b>14</b><span>Classes and OOP</span><i class="ck">✓</i></a><a href="#data-structures-at-algorithms"><b>15</b><span>Data structures and algorithms</span><i class="ck">✓</i></a><a href="#node-js-files-modules-at-simpleng-server"><b>16</b><span>Node.js: files, modules and a simple server</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>8</em></summary><a href="#modules-npm-at-project-setup"><b>17</b><span>Modules, npm and project setup</span><i class="ck">✓</i></a><a href="#regular-expressions-regex"><b>18</b><span>Regular expressions (regex)</span><i class="ck">✓</i></a><a href="#dates-at-numbers"><b>19</b><span>Dates and numbers</span><i class="ck">✓</i></a><a href="#typescript-javascript-na-may-types"><b>20</b><span>TypeScript: JavaScript with types</span><i class="ck">✓</i></a><a href="#react-intro-sa-frontend-framework"><b>21</b><span>React: intro to a frontend framework</span><i class="ck">✓</i></a><a href="#testing-at-debugging"><b>22</b><span>Testing and debugging</span><i class="ck">✓</i></a><a href="#deployment-ng-js-apps"><b>23</b><span>Deploying JS apps</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>24</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#javascript-quick-reference"><b>25</b><span>JavaScript quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>26</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>27</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-paano-mag-run-ng-javascript-offline" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: how to run JavaScript offline</h2><p><strong>Option A — Just the browser (no install):</strong> open any page, press <code>F12</code> → the <strong>Console</strong> tab. Type code there.</p>
 <p><strong>Option B — An HTML file:</strong> create <code>practice.html</code>:</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html&gt;&lt;body&gt;
-  &lt;h1 id=&quot;title&quot;&gt;Hello&lt;/h1&gt;
-  &lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+  &lt;h1 id="title"&gt;Hello&lt;/h1&gt;
+  &lt;script src="app.js"&gt;&lt;/script&gt;
 &lt;/body&gt;&lt;/html&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html&gt;&lt;body&gt;
@@ -510,12 +524,12 @@ console.log(biggest); // 23
 <blockquote>
 <p><strong>Golden rule:</strong> code every day, even for 30 minutes. Consistency beats one long session per week.</p>
 </blockquote><div class="pager"><a class="pv" href="#setup-paano-mag-run-ng-javascript-offline"><small>← Previous</small><span>1. Setup: how to run JavaScript offline</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#variables-types-at-console-log"><b>03</b><span>Variables, types and console.log</span></a><a class="rm-item" href="#conditions"><b>04</b><span>Conditions</span></a><a class="rm-item" href="#loops"><b>05</b><span>Loops</span></a><a class="rm-item" href="#arrays"><b>06</b><span>Arrays</span></a><a class="rm-item" href="#functions"><b>07</b><span>Functions</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#objects-at-json"><b>08</b><span>Objects and JSON</span></a><a class="rm-item" href="#array-methods-map-filter-reduce-find"><b>09</b><span>Array methods: map, filter, reduce, find</span></a><a class="rm-item" href="#dom-at-events-browser"><b>10</b><span>DOM and events (browser)</span></a><a class="rm-item" href="#error-handling-at-input-sa-node"><b>11</b><span>Error handling and input in Node</span></a><a class="rm-item" href="#scope-closures-at-higher-order-functions"><b>12</b><span>Scope, closures and higher-order functions</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#asynchronous-js-callbacks-promises-async-await"><b>13</b><span>Asynchronous JS: callbacks, Promises, async/await</span></a><a class="rm-item" href="#classes-at-oop"><b>14</b><span>Classes and OOP</span></a><a class="rm-item" href="#data-structures-at-algorithms"><b>15</b><span>Data structures and algorithms</span></a><a class="rm-item" href="#node-js-files-modules-at-simpleng-server"><b>16</b><span>Node.js: files, modules and a simple server</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">8 sections</span></div><div class="rm-grid"><a class="rm-item" href="#modules-npm-at-project-setup"><b>17</b><span>Modules, npm and project setup</span></a><a class="rm-item" href="#regular-expressions-regex"><b>18</b><span>Regular expressions (regex)</span></a><a class="rm-item" href="#dates-at-numbers"><b>19</b><span>Dates and numbers</span></a><a class="rm-item" href="#typescript-javascript-na-may-types"><b>20</b><span>TypeScript: JavaScript with types</span></a><a class="rm-item" href="#react-intro-sa-frontend-framework"><b>21</b><span>React: intro to a frontend framework</span></a><a class="rm-item" href="#testing-at-debugging"><b>22</b><span>Testing and debugging</span></a><a class="rm-item" href="#deployment-ng-js-apps"><b>23</b><span>Deploying JS apps</span></a><a class="rm-item" href="#susunod-na-hakbang-project-ideas"><b>24</b><span>Next steps: project ideas</span></a></div></div><a class="rm-cheat" href="#javascript-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>← Previous</small><span>2. How to think when coding (problem-solving)</span></a><a class="nx" href="#variables-types-at-console-log"><small>Next →</small><span>3. Variables, types and console.log</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="variables-types-at-console-log" data-part="part-easy"><h2><span class="secno">3.</span>Variables, types and console.log</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">let age = 20;            // nababago
-const name = &quot;Juan&quot;;     // hindi na mare-reassign (default mo ito)
+const name = "Juan";     // cannot be reassigned (make this your default)
 // var  -&gt; luma, iwasan
 
-console.log(&quot;Hello&quot;, name);
+console.log("Hello", name);
 console.log(`Ako si ${name}, ${age} years old`);  // template literal (backtick)
-console.log(typeof age);  // &quot;number&quot;
+console.log(typeof age);  // "number"
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">Hello Juan
 Ako si Juan, 20 years old
 number</pre></details></div></div>
@@ -524,9 +538,9 @@ number</pre></details></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">console.log(7 / 2);    // 3.5
 console.log(Math.floor(7 / 2)); // 3
 console.log(7 % 2);    // 1
-console.log(&quot;5&quot; + 3);  // &quot;53&quot;  (string concat!)
-console.log(&quot;5&quot; - 3);  // 2     (naging number)
-console.log(Number(&quot;5&quot;) + 3); // 8
+console.log("5" + 3);  // "53"  (string concat!)
+console.log("5" - 3);  // 2     (became a number)
+console.log(Number("5") + 3); // 8
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">3.5
 3
 1
@@ -542,36 +556,36 @@ const s = total % 60;
 console.log(`${h}h ${m}m ${s}s`);
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">1h 2m 5s</pre></details></div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#conditions"><small>Next →</small><span>4. Conditions</span></a></div></section><section class="lesson" id="conditions" data-part="part-easy"><h2><span class="secno">4.</span>Conditions</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const grade = 82;
 if (grade &gt;= 90) {
-  console.log(&quot;Excellent&quot;);
+  console.log("Excellent");
 } else if (grade &gt;= 75) {
-  console.log(&quot;Passed&quot;);
+  console.log("Passed");
 } else {
-  console.log(&quot;Failed&quot;);
+  console.log("Failed");
 }
 
 // Ternary
-const status = grade &gt;= 75 ? &quot;Passed&quot; : &quot;Failed&quot;;
+const status = grade &gt;= 75 ? "Passed" : "Failed";
 
 // Switch
-const day = &quot;Sat&quot;;
+const day = "Sat";
 switch (day) {
-  case &quot;Sat&quot;:
-  case &quot;Sun&quot;:
-    console.log(&quot;Weekend&quot;);
+  case "Sat":
+  case "Sun":
+    console.log("Weekend");
     break;
   default:
-    console.log(&quot;Weekday&quot;);
+    console.log("Weekday");
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">Passed
 Weekend</pre></details></div></div>
 <p>Logical: <code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not).
 <strong>Truthy/Falsy:</strong> <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>, <code>false</code> are falsy. Everything else is truthy.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Leap year</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write the logic for a leap year (div by 4, not by 100, unless by 400).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const y = 2024;
 const leap = (y % 4 === 0 &amp;&amp; y % 100 !== 0) || y % 400 === 0;
-console.log(leap ? &quot;Leap year&quot; : &quot;Not leap year&quot;);
+console.log(leap ? "Leap year" : "Not leap year");
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">Leap year</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>FizzBuzz</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>For 1–30: log <code>Fizz</code> if divisible by 3, <code>Buzz</code> if by 5, <code>FizzBuzz</code> if both, otherwise the number.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Check the <strong>both</strong> case (divisible by 15) first. Why?</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">for (let i = 1; i &lt;= 30; i++) {
-  if (i % 15 === 0) console.log(&quot;FizzBuzz&quot;);
-  else if (i % 3 === 0) console.log(&quot;Fizz&quot;);
-  else if (i % 5 === 0) console.log(&quot;Buzz&quot;);
+  if (i % 15 === 0) console.log("FizzBuzz");
+  else if (i % 3 === 0) console.log("Fizz");
+  else if (i % 5 === 0) console.log("Buzz");
   else console.log(i);
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" data-long="1"><summary>Output <span class="muted">· 30 lines — click to open</span></summary><pre class="out">1
@@ -606,12 +620,12 @@ Fizz
 FizzBuzz</pre></details></div></div></div><div class="pager"><a class="pv" href="#variables-types-at-console-log"><small>← Previous</small><span>3. Variables, types and console.log</span></a><a class="nx" href="#loops"><small>Next →</small><span>5. Loops</span></a></div></section><section class="lesson" id="loops" data-part="part-easy"><h2><span class="secno">5.</span>Loops</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">for (let i = 0; i &lt; 5; i++) {      // classic for
   console.log(i);
 }
-const fruits = [&quot;apple&quot;, &quot;mango&quot;];
-for (const f of fruits) {          // for...of: values ng array/string
+const fruits = ["apple", "mango"];
+for (const f of fruits) {          // for...of: values of an array/string
   console.log(f);
 }
-const person = { name: &quot;Ana&quot;, age: 20 };
-for (const key in person) {        // for...in: keys ng object
+const person = { name: "Ana", age: 20 };
+for (const key in person) {        // for...in: keys of an object
   console.log(key, person[key]);
 }
 let n = 3;
@@ -643,21 +657,21 @@ console.log(sum); // 29
 ***
 ****
 </code></pre></div></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">for (let i = 1; i &lt;= 4; i++) {
-  console.log(&quot;*&quot;.repeat(i));
+  console.log("*".repeat(i));
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">*
 **
 ***
 ****</pre></details></div></div></div><div class="pager"><a class="pv" href="#conditions"><small>← Previous</small><span>4. Conditions</span></a><a class="nx" href="#arrays"><small>Next →</small><span>6. Arrays</span></a></div></section><section class="lesson" id="arrays" data-part="part-easy"><h2><span class="secno">6.</span>Arrays</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const nums = [5, 3, 9];
-nums.push(1);          // dagdag sa dulo
-nums.pop();            // tanggal sa dulo
-nums.unshift(0);       // dagdag sa simula
-nums.shift();          // tanggal sa simula
+nums.push(1);          // add to the end
+nums.pop();            // remove from the end
+nums.unshift(0);       // add to the start
+nums.shift();          // remove from the start
 console.log(nums.length, nums[0], nums.at(-1));
 console.log(nums.includes(9), nums.indexOf(9));
-console.log(nums.slice(0, 2));     // kopya ng part
-nums.splice(1, 1);                 // tanggalin ang 1 item sa index 1
-console.log(nums.join(&quot;, &quot;));
+console.log(nums.slice(0, 2));     // copy of a part
+nums.splice(1, 1);                 // remove 1 item at index 1
+console.log(nums.join(", "));
 const sorted = [...nums].sort((a, b) =&gt; a - b);  // numeric sort!
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">3 5 9
 true 2
@@ -677,7 +691,7 @@ console.log(sum / grades.length, max, min);
   return a + b;
 }
 const multiply = (a, b) =&gt; a * b;          // arrow function (maikli)
-const greet = (name = &quot;friend&quot;) =&gt; `Hi, ${name}!`;  // default param
+const greet = (name = "friend") =&gt; `Hi, ${name}!`;  // default param
 
 console.log(add(2, 3), multiply(4, 5), greet());
 
@@ -702,30 +716,30 @@ console.log(primes);
   17, 19, 23, 29, 31, 37,
   41, 43, 47
 ]</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Palindrome</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p><code>isPalindrome("Race car")</code> → <code>true</code>.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>.toLowerCase()</code>, <code>.replaceAll(" ", "")</code>, <code>.split("").reverse().join("")</code></p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const isPalindrome = (s) =&gt; {
-  const c = s.toLowerCase().replaceAll(&quot; &quot;, &quot;&quot;);
-  return c === c.split(&quot;&quot;).reverse().join(&quot;&quot;);
+  const c = s.toLowerCase().replaceAll(" ", "");
+  return c === c.split("").reverse().join("");
 };
-console.log(isPalindrome(&quot;Race car&quot;));
+console.log(isPalindrome("Race car"));
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">true</pre></details></div></div></div><div class="pager"><a class="pv" href="#arrays"><small>← Previous</small><span>6. Arrays</span></a><a class="nx" href="#objects-at-json"><small>Next →</small><span>8. Objects and JSON</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="objects-at-json" data-part="part-intermediate"><h2><span class="secno">8.</span>Objects and JSON</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const student = {
-  name: &quot;Ana&quot;,
+  name: "Ana",
   age: 20,
-  skills: [&quot;html&quot;, &quot;css&quot;],
+  skills: ["html", "css"],
   greet() { return `Hi, I'm ${this.name}`; },
 };
 student.age = 21;
-student.email = &quot;ana@mail.com&quot;;
+student.email = "ana@mail.com";
 delete student.email;
-console.log(student[&quot;name&quot;], student.greet());
+console.log(student["name"], student.greet());
 
 // Destructuring
 const { name, age } = student;
 const [first, second] = student.skills;
 
-// Spread: kopya / merge
+// Spread: copy / merge
 const copy = { ...student, age: 22 };
 
 console.log(Object.keys(student), Object.entries(student));
-console.log(student.address?.city);   // optional chaining -&gt; undefined, hindi error
+console.log(student.address?.city);   // optional chaining -&gt; undefined, not an error
 
 // JSON: string &lt;-&gt; object
 const text = JSON.stringify(student);
@@ -738,7 +752,7 @@ const back = JSON.parse(text);
   [ &#x27;greet&#x27;, [Function: greet] ]
 ]
 undefined</pre></details></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Word frequency</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Count each word in <code>"the cat and the dog and the bird"</code> using an object.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const counts = {};
-for (const w of &quot;the cat and the dog and the bird&quot;.split(&quot; &quot;)) {
+for (const w of "the cat and the dog and the bird".split(" ")) {
   counts[w] = (counts[w] || 0) + 1;
 }
 console.log(Object.entries(counts).sort((a, b) =&gt; b[1] - a[1]));
@@ -750,14 +764,14 @@ console.log(Object.entries(counts).sort((a, b) =&gt; b[1] - a[1]));
   [ &#x27;bird&#x27;, 1 ]
 ]</pre></details></div></div></div><div class="pager"><a class="pv" href="#functions"><small>← Previous</small><span>7. Functions</span></a><a class="nx" href="#array-methods-map-filter-reduce-find"><small>Next →</small><span>9. Array methods: map, filter, reduce, find</span></a></div></section><section class="lesson" id="array-methods-map-filter-reduce-find" data-part="part-intermediate"><h2><span class="secno">9.</span>Array methods: map, filter, reduce, find</h2><p>These are what you'll use most in real JavaScript.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const products = [
-  { name: &quot;Pen&quot;, price: 12, qty: 10 },
-  { name: &quot;Notebook&quot;, price: 45, qty: 3 },
-  { name: &quot;Bag&quot;, price: 550, qty: 1 },
+  { name: "Pen", price: 12, qty: 10 },
+  { name: "Notebook", price: 45, qty: 3 },
+  { name: "Bag", price: 550, qty: 1 },
 ];
-const names = products.map(p =&gt; p.name);                 // transform bawat isa
+const names = products.map(p =&gt; p.name);                 // transform each one
 const cheap = products.filter(p =&gt; p.price &lt; 100);       // piliin
 const total = products.reduce((sum, p) =&gt; sum + p.price * p.qty, 0);  // pagsamahin
-const bag = products.find(p =&gt; p.name === &quot;Bag&quot;);        // unang tugma
+const bag = products.find(p =&gt; p.name === "Bag");        // first match
 const anyExpensive = products.some(p =&gt; p.price &gt; 500);
 const allInStock = products.every(p =&gt; p.qty &gt; 0);
 products.forEach(p =&gt; console.log(`${p.name}: ₱${p.price}`));
@@ -768,27 +782,27 @@ const result = products
   .map(p =&gt; p.name.toUpperCase());
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">Pen: ₱12
 Notebook: ₱45
-Bag: ₱550</pre></details></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Class report</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Given <code>const s = [{n:"Ana",g:90},{n:"Ben",g:70},{n:"Cy",g:85}]</code>: (1) names of those who passed (≥75), (2) the average, (3) the top student.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const s = [{n:&quot;Ana&quot;,g:90},{n:&quot;Ben&quot;,g:70},{n:&quot;Cy&quot;,g:85}];
+Bag: ₱550</pre></details></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Class report</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Given <code>const s = [{n:"Ana",g:90},{n:"Ben",g:70},{n:"Cy",g:85}]</code>: (1) names of those who passed (≥75), (2) the average, (3) the top student.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const s = [{n:"Ana",g:90},{n:"Ben",g:70},{n:"Cy",g:85}];
 const passed = s.filter(x =&gt; x.g &gt;= 75).map(x =&gt; x.n);
 const avg = s.reduce((a, x) =&gt; a + x.g, 0) / s.length;
 const top = s.reduce((best, x) =&gt; (x.g &gt; best.g ? x : best));
 console.log(passed, avg, top.n);
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">[ &#x27;Ana&#x27;, &#x27;Cy&#x27; ] 81.66666666666667 Ana</pre></details></div></div></div><div class="pager"><a class="pv" href="#objects-at-json"><small>← Previous</small><span>8. Objects and JSON</span></a><a class="nx" href="#dom-at-events-browser"><small>Next →</small><span>10. DOM and events (browser)</span></a></div></section><section class="lesson" id="dom-at-events-browser" data-part="part-intermediate"><h2><span class="secno">10.</span>DOM and events (browser)</h2><p>The <strong>DOM</strong> is the HTML page as objects that JavaScript can change.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;input id=&quot;task&quot; placeholder=&quot;New task&quot;&gt;
-&lt;button id=&quot;add&quot;&gt;Add&lt;/button&gt;
-&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;input id="task" placeholder="New task"&gt;
+&lt;button id="add"&gt;Add&lt;/button&gt;
+&lt;ul id="list"&gt;&lt;/ul&gt;
 &lt;script&gt;
-  const input = document.querySelector(&quot;#task&quot;);
-  const list = document.querySelector(&quot;#list&quot;);
+  const input = document.querySelector("#task");
+  const list = document.querySelector("#list");
 
-  document.querySelector(&quot;#add&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  document.querySelector("#add").addEventListener("click", () =&gt; {
     const text = input.value.trim();
     if (!text) return;
-    const li = document.createElement(&quot;li&quot;);
-    li.textContent = text;          // ligtas; iwasan ang innerHTML sa user input
-    li.addEventListener(&quot;click&quot;, () =&gt; li.classList.toggle(&quot;done&quot;));
+    const li = document.createElement("li");
+    li.textContent = text;          // safe; avoid innerHTML with user input
+    li.addEventListener("click", () =&gt; li.classList.toggle("done"));
     list.appendChild(li);
-    input.value = &quot;&quot;;
+    input.value = "";
   });
 &lt;/script&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;input id=&quot;task&quot; placeholder=&quot;New task&quot;&gt;
@@ -802,7 +816,7 @@ console.log(passed, avg, top.n);
     const text = input.value.trim();
     if (!text) return;
     const li = document.createElement(&quot;li&quot;);
-    li.textContent = text;          // ligtas; iwasan ang innerHTML sa user input
+    li.textContent = text;          // safe; avoid innerHTML with user input
     li.addEventListener(&quot;click&quot;, () =&gt; li.classList.toggle(&quot;done&quot;));
     list.appendChild(li);
     input.value = &quot;&quot;;
@@ -810,14 +824,14 @@ console.log(passed, avg, top.n);
 &lt;/script&gt;
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div>
 <p>Other common ones: <code>.style.color = "red"</code>, <code>.classList.add()</code>, <code>.setAttribute()</code>, <code>.remove()</code>, events: <code>input</code>, <code>submit</code>, <code>keydown</code>, <code>change</code>.</p>
-<p><strong>localStorage</strong> (saving in the browser): <code>localStorage.setItem("k", JSON.stringify(obj))</code> and <code>JSON.parse(localStorage.getItem("k"))</code>.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Counter app</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Make an HTML page with a number display and <code>+</code>, <code>-</code>, <code>Reset</code> buttons. It must not go below 0.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;h1 id=&quot;n&quot;&gt;0&lt;/h1&gt;
-&lt;button id=&quot;dec&quot;&gt;-&lt;/button&gt;&lt;button id=&quot;inc&quot;&gt;+&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;Reset&lt;/button&gt;
+<p><strong>localStorage</strong> (saving in the browser): <code>localStorage.setItem("k", JSON.stringify(obj))</code> and <code>JSON.parse(localStorage.getItem("k"))</code>.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Counter app</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Make an HTML page with a number display and <code>+</code>, <code>-</code>, <code>Reset</code> buttons. It must not go below 0.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;h1 id="n"&gt;0&lt;/h1&gt;
+&lt;button id="dec"&gt;-&lt;/button&gt;&lt;button id="inc"&gt;+&lt;/button&gt;&lt;button id="reset"&gt;Reset&lt;/button&gt;
 &lt;script&gt;
   let count = 0;
-  const show = () =&gt; (document.querySelector(&quot;#n&quot;).textContent = count);
-  document.querySelector(&quot;#inc&quot;).onclick = () =&gt; { count++; show(); };
-  document.querySelector(&quot;#dec&quot;).onclick = () =&gt; { if (count &gt; 0) count--; show(); };
-  document.querySelector(&quot;#reset&quot;).onclick = () =&gt; { count = 0; show(); };
+  const show = () =&gt; (document.querySelector("#n").textContent = count);
+  document.querySelector("#inc").onclick = () =&gt; { count++; show(); };
+  document.querySelector("#dec").onclick = () =&gt; { if (count &gt; 0) count--; show(); };
+  document.querySelector("#reset").onclick = () =&gt; { count = 0; show(); };
 &lt;/script&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h1 id=&quot;n&quot;&gt;0&lt;/h1&gt;
 &lt;button id=&quot;dec&quot;&gt;-&lt;/button&gt;&lt;button id=&quot;inc&quot;&gt;+&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;Reset&lt;/button&gt;
@@ -828,25 +842,25 @@ console.log(passed, avg, top.n);
   document.querySelector(&quot;#dec&quot;).onclick = () =&gt; { if (count &gt; 0) count--; show(); };
   document.querySelector(&quot;#reset&quot;).onclick = () =&gt; { count = 0; show(); };
 &lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>A to-do list that saves</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Extend the to-do example above: save it to <code>localStorage</code> so it isn't lost on refresh.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Keep a <code>todos</code> array. Write a <code>render()</code> that builds the <code>&lt;ul&gt;</code> from the array, and a <code>save()</code> called after every change.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;input id=&quot;task&quot;&gt;&lt;button id=&quot;add&quot;&gt;Add&lt;/button&gt;&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>A to-do list that saves</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Extend the to-do example above: save it to <code>localStorage</code> so it isn't lost on refresh.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Keep a <code>todos</code> array. Write a <code>render()</code> that builds the <code>&lt;ul&gt;</code> from the array, and a <code>save()</code> called after every change.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;input id="task"&gt;&lt;button id="add"&gt;Add&lt;/button&gt;&lt;ul id="list"&gt;&lt;/ul&gt;
 &lt;script&gt;
-  let todos = JSON.parse(localStorage.getItem(&quot;todos&quot;) || &quot;[]&quot;);
-  const list = document.querySelector(&quot;#list&quot;);
-  const save = () =&gt; localStorage.setItem(&quot;todos&quot;, JSON.stringify(todos));
+  let todos = JSON.parse(localStorage.getItem("todos") || "[]");
+  const list = document.querySelector("#list");
+  const save = () =&gt; localStorage.setItem("todos", JSON.stringify(todos));
   function render() {
-    list.innerHTML = &quot;&quot;;
+    list.innerHTML = "";
     todos.forEach((t, i) =&gt; {
-      const li = document.createElement(&quot;li&quot;);
-      li.textContent = t + &quot; &quot;;
-      const del = document.createElement(&quot;button&quot;);
-      del.textContent = &quot;x&quot;;
+      const li = document.createElement("li");
+      li.textContent = t + " ";
+      const del = document.createElement("button");
+      del.textContent = "x";
       del.onclick = () =&gt; { todos.splice(i, 1); save(); render(); };
       li.appendChild(del);
       list.appendChild(li);
     });
   }
-  document.querySelector(&quot;#add&quot;).onclick = () =&gt; {
-    const v = document.querySelector(&quot;#task&quot;).value.trim();
+  document.querySelector("#add").onclick = () =&gt; {
+    const v = document.querySelector("#task").value.trim();
     if (v) { todos.push(v); save(); render(); }
   };
   render();
@@ -875,40 +889,40 @@ console.log(passed, avg, top.n);
   render();
 &lt;/script&gt;
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div></div><div class="pager"><a class="pv" href="#array-methods-map-filter-reduce-find"><small>← Previous</small><span>9. Array methods: map, filter, reduce, find</span></a><a class="nx" href="#error-handling-at-input-sa-node"><small>Next →</small><span>11. Error handling and input in Node</span></a></div></section><section class="lesson" id="error-handling-at-input-sa-node" data-part="part-intermediate"><h2><span class="secno">11.</span>Error handling and input in Node</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">try {
-  const data = JSON.parse(&quot;{bad json}&quot;);
+  const data = JSON.parse("{bad json}");
 } catch (err) {
-  console.error(&quot;Invalid JSON:&quot;, err.message);
+  console.error("Invalid JSON:", err.message);
 } finally {
-  console.log(&quot;done&quot;);
+  console.log("done");
 }
 
 function withdraw(balance, amount) {
-  if (amount &gt; balance) throw new Error(&quot;Insufficient funds&quot;);
+  if (amount &gt; balance) throw new Error("Insufficient funds");
   return balance - amount;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">done</pre></details></div></div>
 <p><strong>User input in Node.js:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const readline = require(&quot;readline/promises&quot;);
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const readline = require("readline/promises");
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
 async function main() {
-  const name = await rl.question(&quot;Name: &quot;);
-  const age = Number(await rl.question(&quot;Age: &quot;));
-  if (Number.isNaN(age)) console.log(&quot;Invalid age&quot;);
+  const name = await rl.question("Name: ");
+  const age = Number(await rl.question("Age: "));
+  if (Number.isNaN(age)) console.log("Invalid age");
   else console.log(`Hi ${name}, next year ${age + 1} ka na.`);
   rl.close();
 }
 main();
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then <code>node app.js</code>. Open <code>http://localhost:3000</code> in a browser. It runs until you press Ctrl+C.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Number guessing (Node)</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Make a number guessing game in Node with a random secret (1–100) that counts the tries.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const readline = require(&quot;readline/promises&quot;);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then <code>node app.js</code>. Open <code>http://localhost:3000</code> in a browser. It runs until you press Ctrl+C.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Number guessing (Node)</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Make a number guessing game in Node with a random secret (1–100) that counts the tries.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const readline = require("readline/promises");
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 async function main() {
   const secret = Math.floor(Math.random() * 100) + 1;
   let tries = 0;
   while (true) {
-    const g = Number(await rl.question(&quot;Hula: &quot;));
+    const g = Number(await rl.question("Hula: "));
     tries++;
-    if (g &gt; secret) console.log(&quot;Too high&quot;);
-    else if (g &lt; secret) console.log(&quot;Too low&quot;);
+    if (g &gt; secret) console.log("Too high");
+    else if (g &lt; secret) console.log("Too low");
     else { console.log(`Tama! ${tries} tries`); break; }
   }
   rl.close();
@@ -927,17 +941,17 @@ Too high
 Hula: <b class="typed">1</b>
 Tama! 6 tries</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div></div><div class="pager"><a class="pv" href="#dom-at-events-browser"><small>← Previous</small><span>10. DOM and events (browser)</span></a><a class="nx" href="#scope-closures-at-higher-order-functions"><small>Next →</small><span>12. Scope, closures and higher-order functions</span></a></div></section><section class="lesson" id="scope-closures-at-higher-order-functions" data-part="part-intermediate"><h2><span class="secno">12.</span>Scope, closures and higher-order functions</h2><p><strong>Closure</strong> — a function remembers the variables from the place where it was created.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">function makeCounter() {
-  let count = 0;                // &quot;private&quot; variable
+  let count = 0;                // "private" variable
   return () =&gt; ++count;
 }
 const next = makeCounter();
 console.log(next(), next(), next());  // 1 2 3
 
-// Higher-order: function na tumatanggap o nagbabalik ng function
+// Higher-order: a function that takes or returns a function
 function repeat(n, action) {
   for (let i = 0; i &lt; n; i++) action(i);
 }
-repeat(3, i =&gt; console.log(&quot;Round&quot;, i));
+repeat(3, i =&gt; console.log("Round", i));
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">1 2 3
 Round 0
 Round 1
@@ -949,13 +963,13 @@ Round 2</pre></details></div></div>
     return result;
   };
 }
-const init = once(() =&gt; { console.log(&quot;init!&quot;); return 42; });
-console.log(init(), init()); // &quot;init!&quot; isang beses lang, 42 42
+const init = once(() =&gt; { console.log("init!"); return 42; });
+console.log(init(), init()); // "init!" only once, 42 42
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">init!
 42 42</pre></details></div></div></div><div class="pager"><a class="pv" href="#error-handling-at-input-sa-node"><small>← Previous</small><span>11. Error handling and input in Node</span></a><a class="nx" href="#asynchronous-js-callbacks-promises-async-await"><small>Next →</small><span>13. Asynchronous JS: callbacks, Promises, async/await</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="asynchronous-js-callbacks-promises-async-await" data-part="part-hard"><h2><span class="secno">13.</span>Asynchronous JS: callbacks, Promises, async/await</h2><p>JS is <strong>single-threaded</strong> — it doesn't wait for slow tasks (timers, network, files). It uses the <strong>event loop</strong>.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">console.log(&quot;1&quot;);
-setTimeout(() =&gt; console.log(&quot;2 (after 1s)&quot;), 1000);
-console.log(&quot;3&quot;);
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">console.log("1");
+setTimeout(() =&gt; console.log("2 (after 1s)"), 1000);
+console.log("3");
 // Output: 1, 3, 2
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">1
 3
@@ -966,8 +980,8 @@ console.log(&quot;3&quot;);
 function fakeFetchUser(id) {
   return new Promise((resolve, reject) =&gt; {
     setTimeout(() =&gt; {
-      if (id &gt; 0) resolve({ id, name: &quot;User &quot; + id });
-      else reject(new Error(&quot;Invalid id&quot;));
+      if (id &gt; 0) resolve({ id, name: "User " + id });
+      else reject(new Error("Invalid id"));
     }, 500);
   });
 }
@@ -992,26 +1006,26 @@ main();
 <p><code>fetch(url)</code> (when there's internet) also returns a Promise: <code>const data = await (await fetch(url)).json();</code></p><div class="example"><div class="ex-kicker">Example program</div><h3>Sequential vs parallel</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>task(name, ms)</code> that resolves after <code>ms</code>. Run 3 tasks (1000, 1000, 1000ms) <strong>one after another</strong> and <strong>at the same time</strong>, and log how long each approach takes.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const task = (name, ms) =&gt; new Promise(r =&gt; setTimeout(() =&gt; r(name), ms));
 async function main() {
   let t = Date.now();
-  await task(&quot;A&quot;, 1000); await task(&quot;B&quot;, 1000); await task(&quot;C&quot;, 1000);
-  console.log(&quot;sequential:&quot;, Date.now() - t, &quot;ms&quot;);  // ~3000
+  await task("A", 1000); await task("B", 1000); await task("C", 1000);
+  console.log("sequential:", Date.now() - t, "ms");  // ~3000
   t = Date.now();
-  await Promise.all([task(&quot;A&quot;, 1000), task(&quot;B&quot;, 1000), task(&quot;C&quot;, 1000)]);
-  console.log(&quot;parallel:&quot;, Date.now() - t, &quot;ms&quot;);    // ~1000
+  await Promise.all([task("A", 1000), task("B", 1000), task("C", 1000)]);
+  console.log("parallel:", Date.now() - t, "ms");    // ~1000
 }
 main();
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">sequential: 3004 ms
 parallel: 1000 ms</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div></div><div class="pager"><a class="pv" href="#scope-closures-at-higher-order-functions"><small>← Previous</small><span>12. Scope, closures and higher-order functions</span></a><a class="nx" href="#classes-at-oop"><small>Next →</small><span>14. Classes and OOP</span></a></div></section><section class="lesson" id="classes-at-oop" data-part="part-hard"><h2><span class="secno">14.</span>Classes and OOP</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">class BankAccount {
-  #balance = 0;                    // tunay na private field
-  static bankName = &quot;JSBank&quot;;
+  #balance = 0;                    // a truly private field
+  static bankName = "JSBank";
 
   constructor(owner, initial = 0) {
     this.owner = owner;
     this.#balance = initial;
   }
   deposit(amount) {
-    if (amount &lt;= 0) throw new Error(&quot;Must be positive&quot;);
+    if (amount &lt;= 0) throw new Error("Must be positive");
     this.#balance += amount;
-    return this;                   // para ma-chain
+    return this;                   // so it can be chained
   }
   get balance() { return this.#balance; }
   toString() { return `${this.owner}: ₱${this.#balance.toLocaleString()}`; }
@@ -1025,26 +1039,26 @@ class SavingsAccount extends BankAccount {
   addInterest() { return this.deposit(this.balance * this.rate); }
 }
 
-const s = new SavingsAccount(&quot;Ana&quot;, 1000, 0.05);
+const s = new SavingsAccount("Ana", 1000, 0.05);
 s.deposit(500).addInterest();
 console.log(String(s));   // Ana: ₱1,575
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">Ana: ₱1,575</pre></details></div></div>
-<p>Under the hood, classes are <strong>prototypes</strong> — every object links to a prototype where its methods are looked up.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Shapes</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Create a base class <code>Shape</code> with <code>area()</code>, and <code>Circle</code>, <code>Rect</code> that override it. Make an array of shapes and get the total area with <code>reduce</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">class Shape { area() { throw new Error(&quot;not implemented&quot;); } }
+<p>Under the hood, classes are <strong>prototypes</strong> — every object links to a prototype where its methods are looked up.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Shapes</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Create a base class <code>Shape</code> with <code>area()</code>, and <code>Circle</code>, <code>Rect</code> that override it. Make an array of shapes and get the total area with <code>reduce</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">class Shape { area() { throw new Error("not implemented"); } }
 class Circle extends Shape { constructor(r){ super(); this.r = r; } area(){ return Math.PI * this.r ** 2; } }
 class Rect extends Shape { constructor(w,h){ super(); this.w = w; this.h = h; } area(){ return this.w * this.h; } }
 const shapes = [new Circle(1), new Rect(2, 3)];
 console.log(shapes.reduce((s, sh) =&gt; s + sh.area(), 0).toFixed(2));
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">9.14</pre></details></div></div></div><div class="pager"><a class="pv" href="#asynchronous-js-callbacks-promises-async-await"><small>← Previous</small><span>13. Asynchronous JS: callbacks, Promises, async/await</span></a><a class="nx" href="#data-structures-at-algorithms"><small>Next →</small><span>15. Data structures and algorithms</span></a></div></section><section class="lesson" id="data-structures-at-algorithms" data-part="part-hard"><h2><span class="secno">15.</span>Data structures and algorithms</h2><p><strong>Map and Set</strong> — better than plain objects for lookups:</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const m = new Map();
-m.set(&quot;a&quot;, 1).set(&quot;b&quot;, 2);
-console.log(m.get(&quot;a&quot;), m.has(&quot;b&quot;), m.size);
+m.set("a", 1).set("b", 2);
+console.log(m.get("a"), m.has("b"), m.size);
 const unique = [...new Set([1, 2, 2, 3])];   // [1, 2, 3]
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">1 true 2</pre></details></div></div>
 <p><strong>Stack and Queue:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const stack = []; stack.push(1); stack.push(2);
-console.log(stack.pop());   // 2  (LIFO: huling pumasok, unang lalabas)
+console.log(stack.pop());   // 2  (LIFO: last in, first out)
 const queue = []; queue.push(1); queue.push(2);
-console.log(queue.shift()); // 1  (FIFO: unang pumasok, unang lalabas)
+console.log(queue.shift()); // 1  (FIFO: first in, first out)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">2
 1</pre></details></div></div>
 <p><strong>Binary search and recursion:</strong></p>
@@ -1061,17 +1075,17 @@ const fib = (n, memo = {}) =&gt;
   n &lt; 2 ? n : (memo[n] ??= fib(n - 1, memo) + fib(n - 2, memo));
 console.log(binarySearch([1, 3, 5, 7], 5), fib(60));
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">2 1548008755920</pre></details></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Balanced brackets</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p><code>isBalanced("{[()]}")</code> → true, <code>isBalanced("([)]")</code> → false.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Use a stack. Opening bracket → push. Closing → must match the pop.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">function isBalanced(s) {
-  const pairs = { &quot;)&quot;: &quot;(&quot;, &quot;]&quot;: &quot;[&quot;, &quot;}&quot;: &quot;{&quot; };
+  const pairs = { ")": "(", "]": "[", "}": "{" };
   const stack = [];
   for (const ch of s) {
-    if (&quot;([{&quot;.includes(ch)) stack.push(ch);
+    if ("([{".includes(ch)) stack.push(ch);
     else if (ch in pairs) {
       if (stack.pop() !== pairs[ch]) return false;
     }
   }
   return stack.length === 0;
 }
-console.log(isBalanced(&quot;{[()]}&quot;), isBalanced(&quot;([)]&quot;));
+console.log(isBalanced("{[()]}"), isBalanced("([)]"));
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">true false</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Two sum (O(n))</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Given <code>nums</code> and <code>target</code>, return the indexes of the two numbers that add up to target, in a single pass.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">function twoSum(nums, target) {
   const seen = new Map();
   for (let i = 0; i &lt; nums.length; i++) {
@@ -1084,83 +1098,83 @@ console.log(isBalanced(&quot;{[()]}&quot;), isBalanced(&quot;([)]&quot;));
 console.log(twoSum([2, 7, 11, 15], 9)); // [0, 1]
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">[ 0, 1 ]</pre></details></div></div></div><div class="pager"><a class="pv" href="#classes-at-oop"><small>← Previous</small><span>14. Classes and OOP</span></a><a class="nx" href="#node-js-files-modules-at-simpleng-server"><small>Next →</small><span>16. Node.js: files, modules and a simple server</span></a></div></section><section class="lesson" id="node-js-files-modules-at-simpleng-server" data-part="part-hard"><h2><span class="secno">16.</span>Node.js: files, modules and a simple server</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">math.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">// math.js
 export function add(a, b) { return a + b; }
-// app.mjs  (o i-set ang &quot;type&quot;: &quot;module&quot; sa package.json)
-import { add } from &quot;./math.js&quot;;
+// app.mjs  (or set "type": "module" in package.json)
+import { add } from "./math.js";
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are ES modules: save each part in its own file (see the comment at the top of each). In Node, use the <code>.mjs</code> extension or add <code>&quot;type&quot;: &quot;module&quot;</code> to <code>package.json</code>, then <code>node main.mjs</code>. In the browser you need <code>&lt;script type=&quot;module&quot;&gt;</code> and a local server.</div></div></div>
 <p><strong>Files:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const fs = require(&quot;fs/promises&quot;);
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const fs = require("fs/promises");
 async function main() {
-  await fs.writeFile(&quot;notes.txt&quot;, &quot;Hello\n&quot;);
-  await fs.appendFile(&quot;notes.txt&quot;, &quot;World\n&quot;);
-  const text = await fs.readFile(&quot;notes.txt&quot;, &quot;utf8&quot;);
-  console.log(text.split(&quot;\n&quot;).filter(Boolean));
+  await fs.writeFile("notes.txt", "Hello\n");
+  await fs.appendFile("notes.txt", "World\n");
+  const text = await fs.readFile("notes.txt", "utf8");
+  console.log(text.split("\n").filter(Boolean));
 }
 main();
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>.</div><div class="out-label">Contents of the sample file <code>notes.txt</code> that it reads:</div><pre class="out">Line 1
 Line 2</pre><details class="outd" open><summary>Output</summary><pre class="out">[ &#x27;Hello&#x27;, &#x27;World&#x27; ]</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
 <p><strong>A simple HTTP server (no install, works offline on localhost):</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const http = require(&quot;http&quot;);
-const todos = [&quot;Learn JS&quot;];
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const http = require("http");
+const todos = ["Learn JS"];
 http.createServer((req, res) =&gt; {
-  if (req.url === &quot;/api/todos&quot;) {
-    res.writeHead(200, { &quot;Content-Type&quot;: &quot;application/json&quot; });
+  if (req.url === "/api/todos") {
+    res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify(todos));
   } else {
-    res.writeHead(200, { &quot;Content-Type&quot;: &quot;text/html&quot; });
-    res.end(&quot;&lt;h1&gt;Hello from Node&lt;/h1&gt;&quot;);
+    res.writeHead(200, { "Content-Type": "text/html" });
+    res.end("&lt;h1&gt;Hello from Node&lt;/h1&gt;");
   }
-}).listen(3000, () =&gt; console.log(&quot;http://localhost:3000&quot;));
+}).listen(3000, () =&gt; console.log("http://localhost:3000"));
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then <code>node app.js</code>. Open <code>http://localhost:3000</code> in a browser. It runs until you press Ctrl+C.</div></div></div>
-<p><code>npm init -y</code> to create a project; <code>npm install &lt;pkg&gt;</code> when you have internet.</p><div class="example"><div class="ex-kicker">Example program</div><h3>JSON notes CLI</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Make <code>notes.js</code> where <code>node notes.js add "text"</code> adds to <code>notes.json</code>, and <code>node notes.js list</code> lists them.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>process.argv</code> is an array: <code>[node, file, ...args]</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const fs = require(&quot;fs&quot;);
-const FILE = &quot;notes.json&quot;;
-const notes = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, &quot;utf8&quot;)) : [];
+<p><code>npm init -y</code> to create a project; <code>npm install &lt;pkg&gt;</code> when you have internet.</p><div class="example"><div class="ex-kicker">Example program</div><h3>JSON notes CLI</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Make <code>notes.js</code> where <code>node notes.js add "text"</code> adds to <code>notes.json</code>, and <code>node notes.js list</code> lists them.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>process.argv</code> is an array: <code>[node, file, ...args]</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const fs = require("fs");
+const FILE = "notes.json";
+const notes = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : [];
 const [cmd, ...rest] = process.argv.slice(2);
-if (cmd === &quot;add&quot;) {
-  notes.push({ text: rest.join(&quot; &quot;), at: new Date().toISOString() });
+if (cmd === "add") {
+  notes.push({ text: rest.join(" "), at: new Date().toISOString() });
   fs.writeFileSync(FILE, JSON.stringify(notes, null, 2));
-  console.log(&quot;Saved.&quot;);
-} else if (cmd === &quot;list&quot;) {
+  console.log("Saved.");
+} else if (cmd === "list") {
   notes.forEach((n, i) =&gt; console.log(`${i + 1}. ${n.text}`));
 } else {
-  console.log('Usage: node notes.js add &quot;text&quot; | list');
+  console.log('Usage: node notes.js add "text" | list');
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js add Bumili ng kape</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">Saved.</pre></details><div class="out-label">It also created: <code>notes.json</code></div><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div></div><div class="pager"><a class="pv" href="#data-structures-at-algorithms"><small>← Previous</small><span>15. Data structures and algorithms</span></a><a class="nx" href="#modules-npm-at-project-setup"><small>Next →</small><span>17. Modules, npm and project setup</span></a></div></section><div class="part-title" id="part-real-world">Part 4 · Real-world tools</div><section class="lesson" id="modules-npm-at-project-setup" data-part="part-real-world"><h2><span class="secno">17.</span>Modules, npm and project setup</h2><p><strong>ES Modules</strong> — split your code into files:</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">utils.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">// utils.js
-export function formatPeso(n) { return &quot;₱&quot; + n.toLocaleString(&quot;en-PH&quot;, { minimumFractionDigits: 2 }); }
+export function formatPeso(n) { return "₱" + n.toLocaleString("en-PH", { minimumFractionDigits: 2 }); }
 export const TAX = 0.12;
 export default function greet(name) { return `Hi ${name}`; }
 
 // main.js
-import greet, { formatPeso, TAX } from &quot;./utils.js&quot;;
-console.log(greet(&quot;Ana&quot;), formatPeso(1234.5));
+import greet, { formatPeso, TAX } from "./utils.js";
+console.log(greet("Ana"), formatPeso(1234.5));
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are ES modules: save each part in its own file (see the comment at the top of each). In Node, use the <code>.mjs</code> extension or add <code>&quot;type&quot;: &quot;module&quot;</code> to <code>package.json</code>, then <code>node main.mjs</code>. In the browser you need <code>&lt;script type=&quot;module&quot;&gt;</code> and a local server.</div></div></div>
 <p>In the browser: <code>&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</code> (needs a local server, e.g. VS Code Live Server — it won't work from <code>file://</code>).</p>
 <p><strong>npm (Node Package Manager):</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">npm init -y                     # gumawa ng package.json
-npm install dayjs               # dependency (kailangan ng internet sa install)
-npm install -D vite             # dev dependency (para lang sa development)
-npm run dev                     # patakbuhin ang script sa package.json
-npm ci                          # i-install ayon sa package-lock.json (eksaktong versions)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">npm init -y                     # create package.json
+npm install dayjs               # dependency (needs internet to install)
+npm install -D vite             # dev dependency (only for development)
+npm run dev                     # run a script from package.json
+npm ci                          # install exactly what package-lock.json says (exact versions)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Vite</strong> — a fast dev server and build tool:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">npm create vite@latest my-app   # pumili ng template (vanilla, react, ...)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">npm create vite@latest my-app   # choose a template (vanilla, react, ...)
 cd my-app &amp;&amp; npm install &amp;&amp; npm run dev
-npm run build                   # gumagawa ng optimized na files sa dist/ para i-deploy
+npm run build                   # builds optimized files in dist/ for deployment
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <blockquote>
 <p>Don't commit <code>node_modules/</code> to Git; commit <code>package.json</code> and <code>package-lock.json</code>.</p>
 </blockquote><div class="pager"><a class="pv" href="#node-js-files-modules-at-simpleng-server"><small>← Previous</small><span>16. Node.js: files, modules and a simple server</span></a><a class="nx" href="#regular-expressions-regex"><small>Next →</small><span>18. Regular expressions (regex)</span></a></div></section><section class="lesson" id="regular-expressions-regex" data-part="part-real-world"><h2><span class="secno">18.</span>Regular expressions (regex)</h2><p>A <strong>regex</strong> is a pattern for searching/validating text.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const phone = /^09\d{9}$/;                    // PH mobile: 09 + 9 digits
-console.log(phone.test(&quot;09171234567&quot;));       // true
+console.log(phone.test("09171234567"));       // true
 
 const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-&quot;Ana: 0917-123-4567, Ben: 0918-765-4321&quot;.match(/\d{4}-\d{3}-\d{4}/g);   // lahat ng tugma
+"Ana: 0917-123-4567, Ben: 0918-765-4321".match(/\d{4}-\d{3}-\d{4}/g);   // all matches
 
-&quot;hello world&quot;.replace(/o/g, &quot;0&quot;);             // hell0 w0rld
-&quot;2026-12-01&quot;.split(/-/);                      // ['2026', '12', '01']
+"hello world".replace(/o/g, "0");             // hell0 w0rld
+"2026-12-01".split(/-/);                      // ['2026', '12', '01']
 
-const m = &quot;ID: STU-0042&quot;.match(/STU-(\d+)/);  // capture group
-console.log(m[1]);                            // &quot;0042&quot;
+const m = "ID: STU-0042".match(/STU-(\d+)/);  // capture group
+console.log(m[1]);                            // "0042"
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">true
 0042</pre></details></div></div>
 <table>
@@ -1205,27 +1219,27 @@ console.log(m[1]);                            // &quot;0042&quot;
 </tr>
 </tbody>
 </table>
-<p>Regex syntax is the same in Python (<code>re</code>), PHP (<code>preg_match</code>), Java and others — you only learn it once.</p><div class="pager"><a class="pv" href="#modules-npm-at-project-setup"><small>← Previous</small><span>17. Modules, npm and project setup</span></a><a class="nx" href="#dates-at-numbers"><small>Next →</small><span>19. Dates and numbers</span></a></div></section><section class="lesson" id="dates-at-numbers" data-part="part-real-world"><h2><span class="secno">19.</span>Dates and numbers</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const now = new Date();                      // petsa at oras ngayon
-const d = new Date(2026, 11, 1);             // ⚠️ month ay 0-based: 11 = December
-const iso = new Date(&quot;2026-12-01T09:30:00&quot;);
+<p>Regex syntax is the same in Python (<code>re</code>), PHP (<code>preg_match</code>), Java and others — you only learn it once.</p><div class="pager"><a class="pv" href="#modules-npm-at-project-setup"><small>← Previous</small><span>17. Modules, npm and project setup</span></a><a class="nx" href="#dates-at-numbers"><small>Next →</small><span>19. Dates and numbers</span></a></div></section><section class="lesson" id="dates-at-numbers" data-part="part-real-world"><h2><span class="secno">19.</span>Dates and numbers</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const now = new Date();                      // current date and time
+const d = new Date(2026, 11, 1);             // ⚠️ month is 0-based: 11 = December
+const iso = new Date("2026-12-01T09:30:00");
 
 console.log(d.getFullYear(), d.getMonth() + 1, d.getDate(), d.getDay());   // getDay: 0 = Sunday
-console.log(d.toISOString());                // UTC (kaya puwedeng iba ang araw/oras sa Pilipinas, UTC+8)
-console.log(d.toLocaleDateString(&quot;en-PH&quot;, { year: &quot;numeric&quot;, month: &quot;long&quot;, day: &quot;numeric&quot; }));
-console.log(iso.toLocaleTimeString(&quot;en-PH&quot;));
+console.log(d.toISOString());                // UTC (so the day/time may differ from the Philippines, UTC+8)
+console.log(d.toLocaleDateString("en-PH", { year: "numeric", month: "long", day: "numeric" }));
+console.log(iso.toLocaleTimeString("en-PH"));
 
-// Magdagdag ng 7 araw
+// Add 7 days
 const next = new Date(d);
 next.setDate(next.getDate() + 7);
 console.log(next.toDateString());
 
-// Pagitan ng dalawang petsa (sa araw)
+// Difference between two dates (in days)
 const days = Math.round((next - d) / (1000 * 60 * 60 * 24));
 console.log(days);
 
-// Numbers at pera
+// Numbers and money
 console.log((1234.5).toFixed(2));
-console.log(new Intl.NumberFormat(&quot;en-PH&quot;, { style: &quot;currency&quot;, currency: &quot;PHP&quot; }).format(1234.5));
+console.log(new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(1234.5));
 console.log(0.1 + 0.2);                              // floating point!
 console.log(Math.round((0.1 + 0.2) * 100) / 100);
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">2026 12 1 2
@@ -1248,22 +1262,22 @@ interface Student {
     gpa?: number;                 // optional
 }
 
-type Status = &quot;active&quot; | &quot;inactive&quot;;   // union ng literal values
+type Status = "active" | "inactive";   // union of literal values
 
-function describe(s: Student, status: Status = &quot;active&quot;): string {
+function describe(s: Student, status: Status = "active"): string {
     return `${s.name} (${status})`;
 }
 
-const list: Student[] = [{ id: 1, name: &quot;Ana&quot;, gpa: 1.5 }];
+const list: Student[] = [{ id: 1, name: "Ana", gpa: 1.5 }];
 describe(list[0]);
-describe({ id: 2 });              // ❌ Error: kulang ang 'name'
+describe({ id: 2 });              // ❌ Error: 'name' is missing
 
 function first&lt;T&gt;(items: T[]): T | undefined {   // generic
     return items[0];
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a config/file: save it as <code>student.ts</code> (see the path on the first line).</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">npm install -D typescript
-npx tsc --init          # gumawa ng tsconfig.json
+npx tsc --init          # create tsconfig.json
 npx tsc                 # compile .ts -&gt; .js
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p>Once you know JavaScript and Java/C++, TypeScript comes quickly — it combines the two.</p><div class="pager"><a class="pv" href="#dates-at-numbers"><small>← Previous</small><span>19. Dates and numbers</span></a><a class="nx" href="#react-intro-sa-frontend-framework"><small>Next →</small><span>21. React: intro to a frontend framework</span></a></div></section><section class="lesson" id="react-intro-sa-frontend-framework" data-part="part-real-world"><h2><span class="secno">21.</span>React: intro to a frontend framework</h2><p><strong>React</strong> is a library for building UIs from <strong>components</strong> — functions that return what to display based on <strong>state</strong>.</p>
@@ -1271,9 +1285,9 @@ npx tsc                 # compile .ts -&gt; .js
 cd my-react-app &amp;&amp; npm install &amp;&amp; npm run dev
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">src/App.jsx</span><span class="cc-sp"></span></div><pre><code class="language-javascript">// src/App.jsx
-import { useState } from &quot;react&quot;;
+import { useState } from "react";
 
-function TodoItem({ text, onDelete }) {          // component na may props
+function TodoItem({ text, onDelete }) {          // component with props
   return (
     &lt;li&gt;
       {text} &lt;button onClick={onDelete}&gt;x&lt;/button&gt;
@@ -1283,12 +1297,12 @@ function TodoItem({ text, onDelete }) {          // component na may props
 
 export default function App() {
   const [todos, setTodos] = useState([]);       // state
-  const [input, setInput] = useState(&quot;&quot;);
+  const [input, setInput] = useState("");
 
   function add() {
     if (!input.trim()) return;
-    setTodos([...todos, input.trim()]);         // huwag i-mutate; gumawa ng bagong array
-    setInput(&quot;&quot;);
+    setTodos([...todos, input.trim()]);         // don't mutate; create a new array
+    setInput("");
   }
 
   return (
@@ -1310,9 +1324,9 @@ export default function App() {
 <p>Study plain JavaScript well (arrays, objects, functions, async) before React — that's where 90% of the difficulty comes from.</p>
 </blockquote><div class="pager"><a class="pv" href="#typescript-javascript-na-may-types"><small>← Previous</small><span>20. TypeScript: JavaScript with types</span></a><a class="nx" href="#testing-at-debugging"><small>Next →</small><span>22. Testing and debugging</span></a></div></section><section class="lesson" id="testing-at-debugging" data-part="part-real-world"><h2><span class="secno">22.</span>Testing and debugging</h2><p><strong>Debugger in the browser:</strong> DevTools → <strong>Sources</strong> → click a line number to set a <em>breakpoint</em>. When it stops, you can see every variable's value; use <em>Step over</em> / <em>Step into</em>. You can also write <code>debugger;</code> in the code.</p>
 <p><strong>Console tricks:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">console.table([{ name: &quot;Ana&quot;, gpa: 1.5 }, { name: &quot;Ben&quot;, gpa: 2 }]);
-console.error(&quot;may mali&quot;); console.warn(&quot;ingat&quot;);
-console.time(&quot;loop&quot;); /* ... */ console.timeEnd(&quot;loop&quot;);
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">console.table([{ name: "Ana", gpa: 1.5 }, { name: "Ben", gpa: 2 }]);
+console.error("may mali"); console.warn("ingat");
+console.time("loop"); /* ... */ console.timeEnd("loop");
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console).</div><details class="outd" open><summary>Output</summary><pre class="out">┌─────────┬───────┬─────┐
 │ (index) │ name  │ gpa │
 ├─────────┼───────┼─────┤
@@ -1326,19 +1340,19 @@ loop: 0.005ms</pre></details><div class="muted small">Your output may differ sli
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">math.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">// math.js
 export const add = (a, b) =&gt; a + b;
 export function isPalindrome(s) {
-  const c = s.toLowerCase().replaceAll(&quot; &quot;, &quot;&quot;);
-  return c === [...c].reverse().join(&quot;&quot;);
+  const c = s.toLowerCase().replaceAll(" ", "");
+  return c === [...c].reverse().join("");
 }
 
 // math.test.js
-import { describe, it, expect } from &quot;vitest&quot;;
-import { add, isPalindrome } from &quot;./math.js&quot;;
+import { describe, it, expect } from "vitest";
+import { add, isPalindrome } from "./math.js";
 
-describe(&quot;math&quot;, () =&gt; {
-  it(&quot;adds numbers&quot;, () =&gt; expect(add(2, 3)).toBe(5));
-  it(&quot;detects palindromes&quot;, () =&gt; {
-    expect(isPalindrome(&quot;Race car&quot;)).toBe(true);
-    expect(isPalindrome(&quot;hello&quot;)).toBe(false);
+describe("math", () =&gt; {
+  it("adds numbers", () =&gt; expect(add(2, 3)).toBe(5));
+  it("detects palindromes", () =&gt; {
+    expect(isPalindrome("Race car")).toBe(true);
+    expect(isPalindrome("hello")).toBe(false);
   });
 });
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save both files in one project, <code>npm install -D vitest</code>, then <code>npx vitest</code>. It shows whether each test passed (✓) or failed (✗).</div></div></div>
@@ -1366,8 +1380,8 @@ describe(&quot;math&quot;, () =&gt; {
 <p><strong>Node server on a Linux VPS (summary):</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git clone https://github.com/user/api.git &amp;&amp; cd api
 npm ci --omit=dev
-PORT=3000 node server.js          # i-test
-# Gawing service na awtomatikong tumatakbo: systemd o pm2
+PORT=3000 node server.js          # test it
+# Make it a service that runs automatically: systemd or pm2
 npm install -g pm2 &amp;&amp; pm2 start server.js --name api &amp;&amp; pm2 save
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p>Then put it behind Nginx as a reverse proxy (see the Linux guide → Nginx).</p>
@@ -1487,7 +1501,11 @@ npm install -g pm2 &amp;&amp; pm2 start server.js --name api &amp;&amp; pm2 save
 <td>browser storage</td>
 </tr>
 </tbody>
-</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>24. Next steps: project ideas</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>24. Next steps: project ideas</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>26. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">26.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span><code>==</code> instead of <code>===</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>surprising <code>true</code> results</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Always use <code>===</code> and <code>!==</code> (no type conversion).</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span>An element is <code>null</code> because the script ran too early</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>TypeError: Cannot read properties of null (reading &#x27;addEventListener&#x27;)</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Put <code>&lt;script&gt;</code> at the end of <code>&lt;body&gt;</code> or use <code>defer</code>. Also check the spelling of the id/selector.</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>Reassigning a <code>const</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>TypeError: Assignment to constant variable.</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>let</code> if the value will change. (The contents of a <code>const</code> array/object can still be modified.)</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span>Forgetting <code>await</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>You see <code>Promise { &lt;pending&gt; }</code> or <code>[object Promise]</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Put <code>await</code> before the async call, inside an <code>async</code> function: <code>const data = await res.json();</code>.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span>Strings joined instead of added</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>&quot;2&quot; + 3</code> gives <code>&quot;23&quot;</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Values from inputs are always strings. Convert them: <code>Number(input.value)</code>.</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span><code>innerHTML</code> with user input</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>XSS: the user&#x27;s <code>&lt;script&gt;</code> or <code>onerror</code> runs</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>textContent</code> for text. If you need HTML, escape it first.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span>Ignoring <code>fetch</code> errors</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>It fails silently; a 404 doesn&#x27;t throw</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Check <code>res.ok</code> and wrap it in <code>try/catch</code>: <code>if (!res.ok) throw new Error(res.status);</code>.</div></div></div></div><div class="pager"><a class="pv" href="#javascript-quick-reference"><small>← Previous</small><span>25. JavaScript quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>27. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">27.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>Variable (<code>let</code>/<code>const</code>)</dt><dd>Holds a value; <code>const</code> when it won&#x27;t be reassigned.</dd></div><div class="gl-row"><dt>Function</dt><dd>A reusable block of code; also arrow functions <code>() =&gt; {}</code>.</dd></div><div class="gl-row"><dt>Object</dt><dd>Key-value pairs: <code>{ name: &quot;Juan&quot; }</code>.</dd></div><div class="gl-row"><dt>Array</dt><dd>An ordered list: <code>[1, 2, 3]</code>.</dd></div><div class="gl-row"><dt>DOM</dt><dd>The page as objects JS can read and change.</dd></div><div class="gl-row"><dt>Event</dt><dd>Something like <code>click</code> or <code>submit</code> that a listener waits for.</dd></div><div class="gl-row"><dt>Callback</dt><dd>A function passed in to be called later.</dd></div><div class="gl-row"><dt>Promise</dt><dd>A value that will arrive later (pending → fulfilled/rejected).</dd></div><div class="gl-row"><dt>async / await</dt><dd>An easier way to write code that waits for a Promise.</dd></div><div class="gl-row"><dt>Scope</dt><dd>Where a variable is visible (block, function, global).</dd></div><div class="gl-row"><dt>Closure</dt><dd>A function that remembers the variables where it was created.</dd></div><div class="gl-row"><dt>JSON</dt><dd>A text data format: <code>JSON.stringify</code> / <code>JSON.parse</code>.</dd></div><div class="gl-row"><dt>Module</dt><dd>A file with <code>export</code>; used elsewhere with <code>import</code>.</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>26. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
 <aside class="settings" id="settings" aria-label="Settings">
 <div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
 <div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>

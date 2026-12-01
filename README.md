@@ -52,6 +52,8 @@ The language of the web. Runs in the browser and on the server (Node.js).
 
 **Cheat Sheet**
 - JavaScript quick reference
+- Common mistakes
+- Glossary
 
 ---
 
