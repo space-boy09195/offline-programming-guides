@@ -26,6 +26,7 @@ Terminal commands → permissions and processes → Bash scripting, networking, 
 - Reading files
 - Permissions basics
 - sudo and package management
+- Editing files in the terminal: nano and vim
 
 **Part 2 · Going deeper**
 - Redirection and pipes
@@ -34,6 +35,7 @@ Terminal commands → permissions and processes → Bash scripting, networking, 
 - Processes and jobs
 - Users, groups and ownership
 - Archives, compression and environment
+- Faster in the terminal: history, aliases and shortcuts
 
 **Part 3 · Advanced**
 - Bash scripting: basics
