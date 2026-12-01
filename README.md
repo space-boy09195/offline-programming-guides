@@ -33,6 +33,8 @@ C with OOP, the STL and modern features. Used for games, competitive programming
 - Lambdas and algorithms
 - File streams and stringstream
 - Inheritance and polymorphism
+- Exceptions and error handling
+- enum class, struct and namespaces
 
 **Part 3 · Advanced**
 - Memory, RAII and smart pointers
