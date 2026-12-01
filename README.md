@@ -4,6 +4,8 @@ Isang guide kada language — mula setup at basic syntax hanggang advanced topic
 
 *One guide per language — from setup and basic syntax to advanced topics and real-world tools — that **works without internet**. Available in **Taglish** and **English**.*
 
+**Created by R. Nabong**
+
 ### 🌐 [Buksan online / Open online →](https://space-boy09195.github.io/offline-programming-guides/)
 
 ---
@@ -101,3 +103,13 @@ python3 build/gen.py .
 ```
 
 Kung nagdagdag ka ng bagong text at gusto mo ng English version: `python3 build/dump.py` → isulat ang translation sa `build/tr/en_<guide>.txt` → `python3 build/gen.py .`
+
+## Tungkol dito / About
+
+**Created by R. Nabong.**
+
+Ginawa ang mga guide na ito base sa kaalamang alam ko, para mas madaling matutunan kahit papaano ang basics ng bawat language — lalo na kung nag-aaral ka nang mag-isa o walang internet.
+
+*These guides were made from what I know, to make learning at least the basics of each language easier — especially if you're studying on your own or offline.*
+
+> Hindi ito kapalit ng official documentation. Kapag may nakita kang mali o gustong idagdag, mag-open ng **Issue** o **Pull Request**.
