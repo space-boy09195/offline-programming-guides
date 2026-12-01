@@ -1,47 +1,47 @@
 # 🌿 Git & GitHub Guide
 
-Version control: i-save ang history ng code mo, bumalik sa dati, at makipag-collab sa group.
+Version control: save your code's history, go back to earlier versions, and collaborate with a group.
 
-Hirap: **🟢 Madali** · **Created by R. Nabong**
+**Level:** 🟢 Beginner · **Author:** R. Nabong
 
-### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/git.html) · [English](https://space-boy09195.github.io/offline-programming-guides/git.en.html)
+### Open the guide online: [English](https://space-boy09195.github.io/offline-programming-guides/git.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/git.html)
 
-## Paano gamitin kahit walang internet
+## Using the Guide Offline
 
-1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
-2. I-extract ang ZIP.
-3. Buksan ang **`git.html`** (Taglish) o **`git.en.html`** (English) sa browser.
+1. Click the green **Code** button and select **Download ZIP**.
+2. Extract the downloaded ZIP file.
+3. Open **`git.en.html`** (English) or **`git.html`** (Taglish) in any web browser.
 
-> Ito lang ang Git & GitHub guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
+> This branch contains only the Git & GitHub guide. The complete collection is available on the **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-## Mga lesson
+## Contents
 
-**Simula**
-- Ano ang Git at bakit kailangan mo ito
-- Paano mag-isip sa Git: ang 3 lugar
+**Getting started**
+- What Git is and why you need it
+- How to think in Git: the 3 places
 
 **Part 1 · Basics**
-- Paggawa ng repository at unang commit
-- .gitignore: mga file na hindi dapat i-commit
-- Pagtingin ng mga pagbabago at history
-- Pag-undo ng mga pagkakamali
+- Creating a repository and your first commit
+- .gitignore: files that shouldn't be committed
+- Viewing changes and history
+- Undoing mistakes
 
-**Part 2 · Mas malalim**
+**Part 2 · Going deeper**
 - Branches
 - Merge conflicts
 - GitHub: remote, push, pull
 - Group workflow: fork, pull request, code review
 
 **Part 3 · Advanced**
-- Rebase, cherry-pick at malinis na history
-- Tags, releases at semantic versioning
-- Debugging gamit ang Git: bisect
-- Mga karaniwang problema at solusyon
-- Susunod na hakbang
+- Rebase, cherry-pick and a clean history
+- Tags, releases and semantic versioning
+- Debugging with Git: bisect
+- Common problems and solutions
+- Next steps
 
 **Cheat Sheet**
 - Git quick reference
 
 ---
 
-Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
+Created by **R. Nabong** to make learning the basics of programming easier.
