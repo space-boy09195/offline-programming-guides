@@ -52,6 +52,8 @@ Strongly typed and OOP-focused. Used for Android, enterprise systems, and many s
 
 **Cheat Sheet**
 - Java quick reference
+- Common mistakes
+- Glossary
 
 ---
 
