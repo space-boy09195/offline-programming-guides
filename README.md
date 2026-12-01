@@ -1,47 +1,47 @@
-# 🌿 Git & GitHub Guide — 🟢 Easy
+# 🌿 Git & GitHub Guide
 
 Version control: i-save ang history ng code mo, bumalik sa dati, at makipag-collab sa group.
 
-*Version control: save your code's history, go back to earlier versions, and collaborate with a group.*
+Hirap: **🟢 Madali** · **Created by R. Nabong**
 
-### 🌐 Buksan online / Open online: [Taglish](https://space-boy09195.github.io/offline-programming-guides/git.html) · [English](https://space-boy09195.github.io/offline-programming-guides/git.en.html)
+### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/git.html) · [English](https://space-boy09195.github.io/offline-programming-guides/git.en.html)
 
-Bahagi ito ng **[Offline Programming Guides](https://github.com/space-boy09195/offline-programming-guides)** — nasa `main` branch ang lahat ng guide.
-*This branch contains only the Git & GitHub guide. The `main` branch has every guide.*
+## Paano gamitin kahit walang internet
 
-## Paano buksan offline / Open offline
+1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
+2. I-extract ang ZIP.
+3. Buksan ang **`git.html`** (Taglish) o **`git.en.html`** (English) sa browser.
 
-1. **Code → Download ZIP** (habang naka-select ang branch na `git`), o `git clone -b git https://github.com/space-boy09195/offline-programming-guides.git`.
-2. Buksan ang **`git.html`** (Taglish) o **`git.en.html`** (English) sa browser.
+> Ito lang ang Git & GitHub guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-> Gumagana nang buo ang guide kahit mag-isa. Ang links papunta sa ibang guide sa top nav ay gagana lang sa `main` branch (kung saan kumpleto ang lahat ng files).
+## Mga lesson
 
-## Laman / Contents (17 sections)
-
-**Getting started**
-- What Git is and why you need it
-- How to think in Git: the 3 places
+**Simula**
+- Ano ang Git at bakit kailangan mo ito
+- Paano mag-isip sa Git: ang 3 lugar
 
 **Part 1 · Basics**
-- Creating a repository and your first commit
-- .gitignore: files that shouldn't be committed
-- Viewing changes and history
-- Undoing mistakes
+- Paggawa ng repository at unang commit
+- .gitignore: mga file na hindi dapat i-commit
+- Pagtingin ng mga pagbabago at history
+- Pag-undo ng mga pagkakamali
 
-**Part 2 · Going deeper**
+**Part 2 · Mas malalim**
 - Branches
 - Merge conflicts
 - GitHub: remote, push, pull
 - Group workflow: fork, pull request, code review
 
 **Part 3 · Advanced**
-- Rebase, cherry-pick and a clean history
-- Tags, releases and semantic versioning
-- Debugging with Git: bisect
-- Common problems and solutions
-- Next steps
+- Rebase, cherry-pick at malinis na history
+- Tags, releases at semantic versioning
+- Debugging gamit ang Git: bisect
+- Mga karaniwang problema at solusyon
+- Susunod na hakbang
 
 **Cheat Sheet**
 - Git quick reference
 
-Bawat code example ay may **▶ How to run** at ang totoong output. May ⚙ Settings para sa language, theme at laki ng text.
+---
+
+Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
