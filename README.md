@@ -34,6 +34,8 @@ Strongly typed and OOP-focused. Used for Android, enterprise systems, and many s
 - Collections: ArrayList, HashMap, HashSet
 - Exceptions
 - File I/O
+- Enums and records
+- Dates and times: java.time
 
 **Part 3 · Advanced**
 - Inheritance, abstract classes and interfaces
