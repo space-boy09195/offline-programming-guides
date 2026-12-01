@@ -57,6 +57,20 @@ pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d1
 .muted{color:var(--muted);font-weight:400}.small{font-size:13px}
 iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -398,11 +412,11 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <body data-lang="sql" data-page="sql"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
 <div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🗄️</span><span class="gs-name">SQL</span><span class="tier t-easy">Easy</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item cur" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
-<div class="side-card"><span class="ic">🗄️</span><div><b>SQL</b><small><span class="tier t-easy">Easy</span> 26 sections</small></div>
+<div class="side-card"><span class="ic">🗄️</span><div><b>SQL</b><small><span class="tier t-easy">Easy</span> 28 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
 <div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
 <input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
-<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>3</em></summary><a href="#ano-ang-sql-at-paano-mag-setup-offline"><b>01</b><span>What SQL is and how to set it up offline</span><i class="ck">✓</i></a><a href="#paano-basahin-ang-sql-at-paano-mag-isip-sa-sql"><b>02</b><span>How to read SQL and how to think in SQL</span><i class="ck">✓</i></a><a href="#sample-database-na-gagamitin-sa-guide"><b>03</b><span>The sample database used in this guide</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#paggawa-ng-table-create-table-at-data-types"><b>04</b><span>Creating a table (CREATE TABLE) and data types</span><i class="ck">✓</i></a><a href="#paglalagay-ng-data-insert"><b>05</b><span>Inserting data (INSERT)</span><i class="ck">✓</i></a><a href="#pagkuha-ng-data-select-where"><b>06</b><span>Getting data (SELECT, WHERE)</span><i class="ck">✓</i></a><a href="#pag-aayos-at-paglilimita-order-by-limit"><b>07</b><span>Sorting and limiting (ORDER BY, LIMIT)</span><i class="ck">✓</i></a><a href="#pagbabago-at-pagbura-update-delete"><b>08</b><span>Changing and deleting (UPDATE, DELETE)</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#aggregate-functions-at-group-by"><b>09</b><span>Aggregate functions and GROUP BY</span><i class="ck">✓</i></a><a href="#relationships-primary-keys-at-foreign-keys"><b>10</b><span>Relationships, primary keys and foreign keys</span><i class="ck">✓</i></a><a href="#joins-pagsasama-ng-tables"><b>11</b><span>JOINs: combining tables</span><i class="ck">✓</i></a><a href="#subqueries-at-case"><b>12</b><span>Subqueries and CASE</span><i class="ck">✓</i></a><a href="#mga-madalas-na-functions"><b>13</b><span>Commonly used functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>5</em></summary><a href="#normalization-paano-magdisenyo-ng-database"><b>14</b><span>Normalization: how to design a database</span><i class="ck">✓</i></a><a href="#indexes-at-performance"><b>15</b><span>Indexes and performance</span><i class="ck">✓</i></a><a href="#transactions"><b>16</b><span>Transactions</span><i class="ck">✓</i></a><a href="#views-window-functions-at-ctes"><b>17</b><span>Views, window functions and CTEs</span><i class="ck">✓</i></a><a href="#security-sql-injection-at-users"><b>18</b><span>Security: SQL injection and users</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>6</em></summary><a href="#stored-procedures-at-functions-mysql"><b>19</b><span>Stored procedures and functions (MySQL)</span><i class="ck">✓</i></a><a href="#triggers"><b>20</b><span>Triggers</span><i class="ck">✓</i></a><a href="#pagkonekta-ng-sql-sa-mga-programming-language"><b>21</b><span>Connecting SQL to programming languages</span><i class="ck">✓</i></a><a href="#backup-restore-at-import-export"><b>22</b><span>Backup, restore and import/export</span><i class="ck">✓</i></a><a href="#nosql-kailan-hindi-sql-ang-sagot"><b>23</b><span>NoSQL: when SQL isn&#x27;t the answer</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-mga-database-na-puwede-mong-idi"><b>24</b><span>Next steps: databases you can design</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#sql-quick-reference"><b>25</b><span>SQL quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="ano-ang-sql-at-paano-mag-setup-offline" data-part="part-start-here"><h2><span class="secno">1.</span>What SQL is and how to set it up offline</h2><p><strong>SQL (Structured Query Language)</strong> is used to talk to a <strong>relational database</strong> — data organized into related <strong>tables</strong> (like spreadsheets).</p>
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>3</em></summary><a href="#ano-ang-sql-at-paano-mag-setup-offline"><b>01</b><span>What SQL is and how to set it up offline</span><i class="ck">✓</i></a><a href="#paano-basahin-ang-sql-at-paano-mag-isip-sa-sql"><b>02</b><span>How to read SQL and how to think in SQL</span><i class="ck">✓</i></a><a href="#sample-database-na-gagamitin-sa-guide"><b>03</b><span>The sample database used in this guide</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#paggawa-ng-table-create-table-at-data-types"><b>04</b><span>Creating a table (CREATE TABLE) and data types</span><i class="ck">✓</i></a><a href="#paglalagay-ng-data-insert"><b>05</b><span>Inserting data (INSERT)</span><i class="ck">✓</i></a><a href="#pagkuha-ng-data-select-where"><b>06</b><span>Getting data (SELECT, WHERE)</span><i class="ck">✓</i></a><a href="#pag-aayos-at-paglilimita-order-by-limit"><b>07</b><span>Sorting and limiting (ORDER BY, LIMIT)</span><i class="ck">✓</i></a><a href="#pagbabago-at-pagbura-update-delete"><b>08</b><span>Changing and deleting (UPDATE, DELETE)</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#aggregate-functions-at-group-by"><b>09</b><span>Aggregate functions and GROUP BY</span><i class="ck">✓</i></a><a href="#relationships-primary-keys-at-foreign-keys"><b>10</b><span>Relationships, primary keys and foreign keys</span><i class="ck">✓</i></a><a href="#joins-pagsasama-ng-tables"><b>11</b><span>JOINs: combining tables</span><i class="ck">✓</i></a><a href="#subqueries-at-case"><b>12</b><span>Subqueries and CASE</span><i class="ck">✓</i></a><a href="#mga-madalas-na-functions"><b>13</b><span>Commonly used functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>5</em></summary><a href="#normalization-paano-magdisenyo-ng-database"><b>14</b><span>Normalization: how to design a database</span><i class="ck">✓</i></a><a href="#indexes-at-performance"><b>15</b><span>Indexes and performance</span><i class="ck">✓</i></a><a href="#transactions"><b>16</b><span>Transactions</span><i class="ck">✓</i></a><a href="#views-window-functions-at-ctes"><b>17</b><span>Views, window functions and CTEs</span><i class="ck">✓</i></a><a href="#security-sql-injection-at-users"><b>18</b><span>Security: SQL injection and users</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>6</em></summary><a href="#stored-procedures-at-functions-mysql"><b>19</b><span>Stored procedures and functions (MySQL)</span><i class="ck">✓</i></a><a href="#triggers"><b>20</b><span>Triggers</span><i class="ck">✓</i></a><a href="#pagkonekta-ng-sql-sa-mga-programming-language"><b>21</b><span>Connecting SQL to programming languages</span><i class="ck">✓</i></a><a href="#backup-restore-at-import-export"><b>22</b><span>Backup, restore and import/export</span><i class="ck">✓</i></a><a href="#nosql-kailan-hindi-sql-ang-sagot"><b>23</b><span>NoSQL: when SQL isn&#x27;t the answer</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-mga-database-na-puwede-mong-idi"><b>24</b><span>Next steps: databases you can design</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#sql-quick-reference"><b>25</b><span>SQL quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>26</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>27</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="ano-ang-sql-at-paano-mag-setup-offline" data-part="part-start-here"><h2><span class="secno">1.</span>What SQL is and how to set it up offline</h2><p><strong>SQL (Structured Query Language)</strong> is used to talk to a <strong>relational database</strong> — data organized into related <strong>tables</strong> (like spreadsheets).</p>
 <div class="codecard plain"><pre><code class="language-text">students                              enrollments
 ┌────┬────────┬────────┐              ┌────┬────────────┬───────────┐
 │ id │ name   │ course │              │ id │ student_id │ subject   │
@@ -436,14 +450,14 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 </tbody>
 </table>
 <p>Quick way: Python has SQLite built in:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">python3 -c &quot;import sqlite3&quot;        # walang error = meron ka
-sqlite3 school.db                  # kung naka-install ang sqlite3 CLI
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">python3 -c "import sqlite3"        # no error = you have it
+sqlite3 school.db                  # if the sqlite3 CLI is installed
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <blockquote>
 <p>The examples here are standard SQL that works in SQLite and MySQL. Where they differ, it's noted.</p>
-</blockquote><div class="pager"><span></span><a class="nx" href="#paano-basahin-ang-sql-at-paano-mag-isip-sa-sql"><small>Next →</small><span>2. How to read SQL and how to think in SQL</span></a></div></section><section class="lesson" id="paano-basahin-ang-sql-at-paano-mag-isip-sa-sql" data-part="part-start-here"><h2><span class="secno">2.</span>How to read SQL and how to think in SQL</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">SELECT name, course        -- ANONG columns ang gusto ko
-FROM students              -- MULA SA anong table
-WHERE course = 'BSIT'      -- ANONG rows lang (filter)
+</blockquote><div class="pager"><span></span><a class="nx" href="#paano-basahin-ang-sql-at-paano-mag-isip-sa-sql"><small>Next →</small><span>2. How to read SQL and how to think in SQL</span></a></div></section><section class="lesson" id="paano-basahin-ang-sql-at-paano-mag-isip-sa-sql" data-part="part-start-here"><h2><span class="secno">2.</span>How to read SQL and how to think in SQL</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">SELECT name, course        -- WHICH columns I want
+FROM students              -- FROM which table
+WHERE course = 'BSIT'      -- WHICH rows only (filter)
 ORDER BY name;             -- PAANO ayusin
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab, using the <b>sample database</b> (Getting started → Sample database).</div><div class="out-label">Result of <code>SELECT name, course</code></div><pre class="out">| name       | course |
 |------------|--------|
@@ -476,7 +490,7 @@ ORDER BY name;             -- PAANO ayusin
 </ol>
 <p>Or in a terminal: save the script as <code>sample.sql</code>, then <code>sqlite3 school.db &lt; sample.sql</code>.</p>
 <p><strong>MySQL/phpMyAdmin:</strong> create a database named <code>school</code>, open the <strong>SQL</strong> tab, paste the script, but first replace <code>AUTOINCREMENT</code> with <code>AUTO_INCREMENT</code>.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">-- Sample database na ginagamit ng mga example sa guide na ito
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">-- Sample database used by the examples in this guide
 CREATE TABLE courses (
     id    INTEGER PRIMARY KEY,
     code  VARCHAR(10) UNIQUE NOT NULL,
@@ -615,12 +629,12 @@ INSERT INTO accounts (id, owner, balance) VALUES (1, 'Ana', 1000), (2, 'Ben', 50
 </tr>
 </tbody>
 </table>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">DROP TABLE IF EXISTS old_table;          -- burahin ang buong table
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">DROP TABLE IF EXISTS old_table;          -- delete the whole table
 ALTER TABLE students ADD COLUMN address VARCHAR(200);
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab, using the <b>sample database</b> (Getting started → Sample database).</div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#paglalagay-ng-data-insert"><small>Next →</small><span>5. Inserting data (INSERT)</span></a></div></section><section class="lesson" id="paglalagay-ng-data-insert" data-part="part-easy"><h2><span class="secno">5.</span>Inserting data (INSERT)</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">INSERT INTO students (name, email, course, gpa)
 VALUES ('Ana Santos', 'ana@mail.com', 'BSIT', 1.50);
 
--- Maraming rows nang sabay
+-- Several rows at once
 INSERT INTO students (name, email, course, gpa) VALUES
     ('Ben Reyes',  'ben@mail.com', 'BSCS', 2.25),
     ('Cy Garcia',  'cy@mail.com',  'BSIT', 1.75),
@@ -630,11 +644,11 @@ INSERT INTO students (name, email, course, gpa) VALUES
 <li>List the columns so it's clear and doesn't break when a column is added to the table.</li>
 <li><code>id</code> fills itself in because of AUTOINCREMENT.</li>
 <li>Columns you don't mention become <code>DEFAULT</code> or <code>NULL</code>.</li>
-</ul><div class="pager"><a class="pv" href="#paggawa-ng-table-create-table-at-data-types"><small>← Previous</small><span>4. Creating a table (CREATE TABLE) and data types</span></a><a class="nx" href="#pagkuha-ng-data-select-where"><small>Next →</small><span>6. Getting data (SELECT, WHERE)</span></a></div></section><section class="lesson" id="pagkuha-ng-data-select-where" data-part="part-easy"><h2><span class="secno">6.</span>Getting data (SELECT, WHERE)</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">SELECT * FROM students;                         -- lahat ng columns (ok sa pag-explore)
+</ul><div class="pager"><a class="pv" href="#paggawa-ng-table-create-table-at-data-types"><small>← Previous</small><span>4. Creating a table (CREATE TABLE) and data types</span></a><a class="nx" href="#pagkuha-ng-data-select-where"><small>Next →</small><span>6. Getting data (SELECT, WHERE)</span></a></div></section><section class="lesson" id="pagkuha-ng-data-select-where" data-part="part-easy"><h2><span class="secno">6.</span>Getting data (SELECT, WHERE)</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">SELECT * FROM students;                         -- all columns (fine for exploring)
 SELECT name, gpa FROM students;                 -- piling columns
-SELECT name AS student_name, gpa * 10 AS score  -- alias at expressions
+SELECT name AS student_name, gpa * 10 AS score  -- aliases and expressions
 FROM students;
-SELECT DISTINCT course FROM students;           -- walang duplicate
+SELECT DISTINCT course FROM students;           -- no duplicates
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab, using the <b>sample database</b> (Getting started → Sample database).</div><details class="outd"><summary>Results of 4 queries <span class="muted">— click to open</span></summary><div class="out-label">Result of <code>SELECT * FROM students;</code></div><pre class="out">| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |
 |----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|
 | 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-01 14:13:05 |
@@ -663,12 +677,12 @@ SELECT DISTINCT course FROM students;           -- walang duplicate
 SELECT * FROM students WHERE gpa &lt;= 1.75;
 SELECT * FROM students WHERE course = 'BSIT' AND gpa &lt;= 2.0;
 SELECT * FROM students WHERE course = 'BSIT' OR course = 'BSCS';
-SELECT * FROM students WHERE course IN ('BSIT', 'BSCS');      -- mas maikli
-SELECT * FROM students WHERE gpa BETWEEN 1.0 AND 2.0;         -- kasama ang dulo
-SELECT * FROM students WHERE name LIKE 'A%';                   -- nagsisimula sa A
-SELECT * FROM students WHERE email LIKE '%@gmail.com';         -- nagtatapos sa
-SELECT * FROM students WHERE name LIKE '_e%';                  -- pangalawang letra ay e
-SELECT * FROM students WHERE phone IS NULL;                    -- walang laman
+SELECT * FROM students WHERE course IN ('BSIT', 'BSCS');      -- shorter
+SELECT * FROM students WHERE gpa BETWEEN 1.0 AND 2.0;         -- includes the end
+SELECT * FROM students WHERE name LIKE 'A%';                   -- starts with A
+SELECT * FROM students WHERE email LIKE '%@gmail.com';         -- ends with
+SELECT * FROM students WHERE name LIKE '_e%';                  -- second letter is e
+SELECT * FROM students WHERE phone IS NULL;                    -- empty
 SELECT * FROM students WHERE phone IS NOT NULL;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab, using the <b>sample database</b> (Getting started → Sample database).</div><details class="outd"><summary>Results of 11 queries <span class="muted">— click to open</span></summary><div class="out-label">Result of <code>SELECT * FROM students WHERE course = &#x27;BSIT&#x27;;</code></div><pre class="out">| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |
 |----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|
@@ -746,9 +760,9 @@ SELECT * FROM students WHERE phone IS NOT NULL;
 <p><code>NULL</code> means "unknown" — not zero and not an empty string. That's why <code>phone = NULL</code> is never true — use <code>IS NULL</code>.</p>
 </blockquote><div class="pager"><a class="pv" href="#paglalagay-ng-data-insert"><small>← Previous</small><span>5. Inserting data (INSERT)</span></a><a class="nx" href="#pag-aayos-at-paglilimita-order-by-limit"><small>Next →</small><span>7. Sorting and limiting (ORDER BY, LIMIT)</span></a></div></section><section class="lesson" id="pag-aayos-at-paglilimita-order-by-limit" data-part="part-easy"><h2><span class="secno">7.</span>Sorting and limiting (ORDER BY, LIMIT)</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">SELECT name, gpa FROM students ORDER BY gpa;             -- ascending (default)
 SELECT name, gpa FROM students ORDER BY gpa DESC;        -- descending
-SELECT * FROM students ORDER BY course, name;            -- una ayon sa course, tapos name
+SELECT * FROM students ORDER BY course, name;            -- first by course, then by name
 SELECT * FROM students ORDER BY gpa LIMIT 3;             -- top 3 (pinakamababang GPA = pinakamagaling)
-SELECT * FROM students ORDER BY id LIMIT 10 OFFSET 20;   -- page 3 kung 10 kada page (pagination)
+SELECT * FROM students ORDER BY id LIMIT 10 OFFSET 20;   -- page 3 with 10 per page (pagination)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab, using the <b>sample database</b> (Getting started → Sample database).</div><details class="outd"><summary>Results of 5 queries <span class="muted">— click to open</span></summary><div class="out-label">Result of <code>SELECT name, gpa FROM students ORDER BY gpa;</code></div><pre class="out">| name       | gpa  |
 |------------|------|
 | Ana Santos | 1.5  |
@@ -778,7 +792,7 @@ SELECT * FROM students ORDER BY id LIMIT 10 OFFSET 20;   -- page 3 kung 10 kada 
 SET gpa = 1.25, course = 'BSCS'
 WHERE id = 3;
 
-UPDATE students SET gpa = gpa - 0.25 WHERE course = 'BSIT';   -- base sa lumang value
+UPDATE students SET gpa = gpa - 0.25 WHERE course = 'BSIT';   -- based on the old value
 
 DELETE FROM students WHERE id = 4;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab, using the <b>sample database</b> (Getting started → Sample database).</div></div></div>
@@ -786,13 +800,13 @@ DELETE FROM students WHERE id = 4;
 <p>⚠️ <strong>An <code>UPDATE</code> or <code>DELETE</code> without <code>WHERE</code> hits EVERY row.</strong>
 A pro habit: write it as a <code>SELECT</code> with the same <code>WHERE</code> first, check that the rows are right, then change it to <code>UPDATE</code>/<code>DELETE</code>.</p>
 </blockquote>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">SELECT * FROM students WHERE course = 'BSIS';   -- 1. tingnan muna
-DELETE FROM students WHERE course = 'BSIS';     -- 2. saka burahin
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">SELECT * FROM students WHERE course = 'BSIS';   -- 1. look first
+DELETE FROM students WHERE course = 'BSIS';     -- 2. then delete
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab, using the <b>sample database</b> (Getting started → Sample database).</div><div class="out-label">Result of <code>SELECT * FROM students WHERE course = &#x27;BSIS&#x27;;</code></div><pre class="out">| id | name       | email       | course | course_id | gpa | birthday   | phone | created_at          |
 |----|------------|-------------|--------|-----------|-----|------------|-------|---------------------|
 | 4  | Di Mendoza | di@mail.com | BSIS   | 3         | 2   | 2004-01-30 | NULL  | 2026-12-01 14:13:05 |</pre></div></div><div class="pager"><a class="pv" href="#pag-aayos-at-paglilimita-order-by-limit"><small>← Previous</small><span>7. Sorting and limiting (ORDER BY, LIMIT)</span></a><a class="nx" href="#aggregate-functions-at-group-by"><small>Next →</small><span>9. Aggregate functions and GROUP BY</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="aggregate-functions-at-group-by" data-part="part-intermediate"><h2><span class="secno">9.</span>Aggregate functions and GROUP BY</h2><p>Aggregate functions summarize many rows into one value.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">SELECT COUNT(*) FROM students;                       -- ilan lahat
-SELECT COUNT(phone) FROM students;                   -- ilan ang may phone (hindi binibilang ang NULL)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">SELECT COUNT(*) FROM students;                       -- count all
+SELECT COUNT(phone) FROM students;                   -- how many have a phone (NULL is not counted)
 SELECT AVG(gpa), MIN(gpa), MAX(gpa), SUM(gpa) FROM students;
 SELECT ROUND(AVG(gpa), 2) AS avg_gpa FROM students;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab, using the <b>sample database</b> (Getting started → Sample database).</div><details class="outd"><summary>Results of 4 queries <span class="muted">— click to open</span></summary><div class="out-label">Result of <code>SELECT COUNT(*) FROM students;</code></div><pre class="out">| COUNT(*) |
@@ -821,9 +835,9 @@ BSCS   |   1   |  2.25
 <p><strong>HAVING — filter after grouping</strong> (<code>WHERE</code> filters before grouping):</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">SELECT course, COUNT(*) AS total
 FROM students
-WHERE gpa IS NOT NULL          -- filter ng rows
+WHERE gpa IS NOT NULL          -- filter the rows
 GROUP BY course
-HAVING COUNT(*) &gt;= 2;          -- filter ng grupo
+HAVING COUNT(*) &gt;= 2;          -- filter the groups
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab, using the <b>sample database</b> (Getting started → Sample database).</div><div class="out-label">Result of <code>SELECT course, COUNT(*) AS total</code></div><pre class="out">| course | total |
 |--------|-------|
 | BSIT   | 3     |</pre></div></div>
@@ -879,29 +893,29 @@ CREATE TABLE enrollments (                  -- many-to-many
     student_id INTEGER,
     subject_id INTEGER,
     grade      DECIMAL(3,2),
-    PRIMARY KEY (student_id, subject_id),   -- composite key: walang dobleng enrollment
+    PRIMARY KEY (student_id, subject_id),   -- composite key: no duplicate enrollment
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
     FOREIGN KEY (subject_id) REFERENCES subjects(id)
 );
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab on a new (empty) database.</div></div></div>
 <p><code>ON DELETE CASCADE</code> — when a student is deleted, their enrollments are deleted automatically.
-(In SQLite, turn foreign keys on with <code>PRAGMA foreign_keys = ON;</code>.)</p><div class="pager"><a class="pv" href="#aggregate-functions-at-group-by"><small>← Previous</small><span>9. Aggregate functions and GROUP BY</span></a><a class="nx" href="#joins-pagsasama-ng-tables"><small>Next →</small><span>11. JOINs: combining tables</span></a></div></section><section class="lesson" id="joins-pagsasama-ng-tables" data-part="part-intermediate"><h2><span class="secno">11.</span>JOINs: combining tables</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">-- INNER JOIN: rows na may tugma sa DALAWANG table lang
+(In SQLite, turn foreign keys on with <code>PRAGMA foreign_keys = ON;</code>.)</p><div class="pager"><a class="pv" href="#aggregate-functions-at-group-by"><small>← Previous</small><span>9. Aggregate functions and GROUP BY</span></a><a class="nx" href="#joins-pagsasama-ng-tables"><small>Next →</small><span>11. JOINs: combining tables</span></a></div></section><section class="lesson" id="joins-pagsasama-ng-tables" data-part="part-intermediate"><h2><span class="secno">11.</span>JOINs: combining tables</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">-- INNER JOIN: only rows that match in BOTH tables
 SELECT s.name, c.code
 FROM students AS s
 INNER JOIN courses AS c ON s.course_id = c.id;
 
--- LEFT JOIN: LAHAT ng students, kahit walang course (NULL ang c.code)
+-- LEFT JOIN: ALL students, even without a course (c.code is NULL)
 SELECT s.name, c.code
 FROM students s
 LEFT JOIN courses c ON s.course_id = c.id;
 
--- Hanapin ang WALANG tugma (students na walang course)
+-- Find the ones with NO match (students without a course)
 SELECT s.name
 FROM students s
 LEFT JOIN courses c ON s.course_id = c.id
 WHERE c.id IS NULL;
 
--- Tatlong table: pangalan, subject at grade
+-- Three tables: name, subject and grade
 SELECT s.name, sub.code, e.grade
 FROM enrollments e
 JOIN students s   ON e.student_id = s.id
@@ -933,11 +947,11 @@ ORDER BY s.name;
   (gitna lang)     + tugma sa B       + tugma sa A
 </code></pre></div>
 <p><strong>How to think about a JOIN:</strong> <em>"Which column connects the two tables?"</em> Almost always it's <code>foreign_key = primary_key</code>. Use short aliases (<code>s</code>, <code>c</code>) so the query doesn't get long.</p><div class="pager"><a class="pv" href="#relationships-primary-keys-at-foreign-keys"><small>← Previous</small><span>10. Relationships, primary keys and foreign keys</span></a><a class="nx" href="#subqueries-at-case"><small>Next →</small><span>12. Subqueries and CASE</span></a></div></section><section class="lesson" id="subqueries-at-case" data-part="part-intermediate"><h2><span class="secno">12.</span>Subqueries and CASE</h2><p><strong>Subquery</strong> — a query inside a query.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">-- Students na mas magaling sa average (mas mababang GPA)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">-- Students better than average (lower GPA)
 SELECT name, gpa FROM students
 WHERE gpa &lt; (SELECT AVG(gpa) FROM students);
 
--- Students na naka-enroll sa Math 101
+-- Students enrolled in Math 101
 SELECT name FROM students
 WHERE id IN (
     SELECT student_id FROM enrollments e
@@ -945,7 +959,7 @@ WHERE id IN (
     WHERE sub.code = 'Math 101'
 );
 
--- EXISTS: may kahit isang enrollment ba?
+-- EXISTS: is there at least one enrollment?
 SELECT name FROM students s
 WHERE EXISTS (SELECT 1 FROM enrollments e WHERE e.student_id = s.id);
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab, using the <b>sample database</b> (Getting started → Sample database).</div><details class="outd"><summary>Results of 3 queries <span class="muted">— click to open</span></summary><div class="out-label">Result of <code>SELECT name, gpa FROM students</code></div><pre class="out">| name       | gpa  |
@@ -982,13 +996,13 @@ SELECT UPPER(name), LOWER(email), LENGTH(name) FROM students;
 SELECT name || ' (' || course || ')' FROM students;     -- SQLite/PostgreSQL concat
 SELECT CONCAT(name, ' (', course, ')') FROM students;   -- MySQL concat
 SELECT TRIM('  hi  '), REPLACE(email, '@mail.com', '@school.edu') FROM students;
-SELECT SUBSTR(name, 1, 3) FROM students;                -- unang 3 letra
+SELECT SUBSTR(name, 1, 3) FROM students;                -- first 3 letters
 
 -- Numbers
 SELECT ROUND(3.14159, 2), ABS(-5), 10 % 3;
 
 -- NULL handling
-SELECT name, COALESCE(phone, 'walang phone') FROM students;   -- unang hindi NULL
+SELECT name, COALESCE(phone, 'walang phone') FROM students;   -- first non-NULL value
 
 -- Dates (SQLite)
 SELECT DATE('now'), DATE('now', '-7 days'), STRFTIME('%Y', birthday) FROM students;
@@ -1052,9 +1066,9 @@ EXPLAIN SELECT * FROM students WHERE name = 'Ana';              -- MySQL
 UPDATE accounts SET balance = balance - 500 WHERE id = 1;
 UPDATE accounts SET balance = balance + 500 WHERE id = 2;
 
-COMMIT;        -- i-save ang lahat
--- o kung may mali:
-ROLLBACK;      -- ibalik sa dati
+COMMIT;        -- save everything
+-- or if something went wrong:
+ROLLBACK;      -- go back to the previous state
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is for <b>MySQL/MariaDB</b>: run it in phpMyAdmin → SQL tab, or in <code>mysql -u root -p school</code>. (It won't work in SQLite.)</div></div></div>
 <p><strong>ACID</strong> — the promises of a transaction:</p>
 <table>
@@ -1124,9 +1138,9 @@ Query na nabuo:  SELECT * FROM users WHERE username = '' OR '1'='1' AND ...
                  -&gt; babalik ang LAHAT ng users; makakapag-login nang walang password
 </code></pre></div>
 <p><strong>The fix: prepared statements / parameterized queries</strong> — the SQL and the data are kept separate. Here's how in Python and PHP:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">cur.execute(&quot;SELECT * FROM users WHERE username = ?&quot;, (username,))
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">cur.execute("SELECT * FROM users WHERE username = ?", (username,))
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>). This is only part of a bigger program — combine it with the earlier code in the section before running.</div></div></div>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">$stmt = $pdo-&gt;prepare(&quot;SELECT * FROM users WHERE username = ?&quot;);
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">$stmt = $pdo-&gt;prepare("SELECT * FROM users WHERE username = ?");
 $stmt-&gt;execute([$username]);
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> and <b>MySQL</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
 <p><strong>Other security practices:</strong></p>
@@ -1224,30 +1238,30 @@ DELIMITER ;
 </tbody>
 </table>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import sqlite3
-con = sqlite3.connect(&quot;school.db&quot;)
+con = sqlite3.connect("school.db")
 con.row_factory = sqlite3.Row
-rows = con.execute(&quot;SELECT name, gpa FROM students WHERE course = ?&quot;, (&quot;BSIT&quot;,)).fetchall()
+rows = con.execute("SELECT name, gpa FROM students WHERE course = ?", ("BSIT",)).fetchall()
 for r in rows:
-    print(r[&quot;name&quot;], r[&quot;gpa&quot;])
-with con:                          # transaction: auto-commit o rollback
-    con.execute(&quot;UPDATE students SET gpa = ? WHERE id = ?&quot;, (1.25, 3))
+    print(r["name"], r["gpa"])
+with con:                          # transaction: auto-commit or rollback
+    con.execute("UPDATE students SET gpa = ? WHERE id = ?", (1.25, 3))
 con.close()
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Ana Santos 1.5
 Cy Garcia 1.75
 Eli Cruz 3.25</pre></details></div></div>
 <p>See the PHP guide (PDO) and the Java guide (JDBC) for complete examples.</p>
 <p><strong>ORMs</strong> map tables to classes so you don't write raw SQL: SQLAlchemy (Python), Eloquent (Laravel), Hibernate/JPA (Java), Prisma (Node). Learn SQL first — every ORM generates SQL underneath, and you'll need it for debugging.</p><div class="pager"><a class="pv" href="#triggers"><small>← Previous</small><span>20. Triggers</span></a><a class="nx" href="#backup-restore-at-import-export"><small>Next →</small><span>22. Backup, restore and import/export</span></a></div></section><section class="lesson" id="backup-restore-at-import-export" data-part="part-real-world"><h2><span class="secno">22.</span>Backup, restore and import/export</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash"># MySQL / MariaDB
-mysqldump -u root -p school &gt; school_backup.sql          # backup ng buong database
-mysqldump -u root -p school students &gt; students.sql     # isang table lang
+mysqldump -u root -p school &gt; school_backup.sql          # backup of the whole database
+mysqldump -u root -p school students &gt; students.sql     # one table only
 mysql -u root -p school &lt; school_backup.sql              # restore
 
 # SQLite
-sqlite3 school.db &quot;.backup school_backup.db&quot;
+sqlite3 school.db ".backup school_backup.db"
 sqlite3 school.db .dump &gt; school.sql                     # bilang SQL text
 sqlite3 new.db &lt; school.sql
 
 # CSV export/import (SQLite CLI)
-sqlite3 -header -csv school.db &quot;SELECT * FROM students;&quot; &gt; students.csv
+sqlite3 -header -csv school.db "SELECT * FROM students;" &gt; students.csv
 sqlite3 school.db
 sqlite&gt; .mode csv
 sqlite&gt; .import students.csv students_import
@@ -1292,8 +1306,8 @@ sqlite&gt; .import students.csv students_import
 </tbody>
 </table>
 <div class="codecard plain"><pre><code class="language-text">// MongoDB document
-{ &quot;_id&quot;: 1, &quot;name&quot;: &quot;Ana&quot;, &quot;course&quot;: &quot;BSIT&quot;,
-  &quot;subjects&quot;: [ { &quot;code&quot;: &quot;Math 101&quot;, &quot;grade&quot;: 1.5 } ] }
+{ "_id": 1, "name": "Ana", "course": "BSIT",
+  "subjects": [ { "code": "Math 101", "grade": 1.5 } ] }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> An example MongoDB document (just to show the structure).</div></div></div>
 <p>For most school and business systems, <strong>SQL is the right default</strong>. Learn NoSQL when you have a specific need.</p><div class="pager"><a class="pv" href="#backup-restore-at-import-export"><small>← Previous</small><span>22. Backup, restore and import/export</span></a><a class="nx" href="#susunod-na-hakbang-mga-database-na-puwede-mong-idi"><small>Next →</small><span>24. Next steps: databases you can design</span></a></div></section><section class="lesson" id="susunod-na-hakbang-mga-database-na-puwede-mong-idi" data-part="part-real-world"><h2><span class="secno">24.</span>Next steps: databases you can design</h2><ol>
 <li><strong>Library system</strong> — books, authors (many-to-many), members, loans with due dates.</li>
@@ -1404,7 +1418,11 @@ sqlite&gt; .import students.csv students_import
 <td>window function</td>
 </tr>
 </tbody>
-</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-mga-database-na-puwede-mong-idi"><small>← Previous</small><span>24. Next steps: databases you can design</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-mga-database-na-puwede-mong-idi"><small>← Previous</small><span>24. Next steps: databases you can design</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>26. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">26.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span>Forgetting <code>WHERE</code> on <code>UPDATE</code>/<code>DELETE</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Every row gets changed or deleted</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Run a <code>SELECT</code> with the same <code>WHERE</code> first, check the result, then change it to <code>UPDATE</code>/<code>DELETE</code>. Use a transaction (<code>BEGIN</code> … <code>COMMIT</code>/<code>ROLLBACK</code>).</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span><code>= NULL</code> instead of <code>IS NULL</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>No rows come back even though NULLs exist</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>NULL is never <code>=</code> to anything. Write <code>WHERE phone IS NULL</code> / <code>IS NOT NULL</code>.</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>A column missing from <code>GROUP BY</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>must appear in the GROUP BY clause</code> (PostgreSQL) or wrong results in SQLite/MySQL</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Every non-aggregate column in <code>SELECT</code> must also be in <code>GROUP BY</code>.</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span><code>WHERE</code> instead of <code>HAVING</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>misuse of aggregate: COUNT()</code> / <code>Invalid use of group function</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters groups: <code>HAVING COUNT(*) &gt; 2</code>.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span>Double quotes for text</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>no such column: BSIT</code> / <code>Unknown column &#x27;BSIT&#x27;</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Text uses single quotes: <code>&#x27;BSIT&#x27;</code>. Double quotes are for column/table names.</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span>A JOIN without <code>ON</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Sobrang daming rows (bawat row × bawat row) / Far too many rows (every row × every row)</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Always say how the tables relate: <code>JOIN courses c ON c.id = s.course_id</code>.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span>Gluing user input into a query</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>SQL injection (hal. <code>&#x27; OR 1=1 --</code>) / SQL injection (e.g. <code>&#x27; OR 1=1 --</code>)</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use parameters (<code>?</code> or <code>:name</code>) in your code; never concatenate strings.</div></div></div></div><div class="pager"><a class="pv" href="#sql-quick-reference"><small>← Previous</small><span>25. SQL quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>27. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">27.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>Table</dt><dd>Data organized in rows and columns.</dd></div><div class="gl-row"><dt>Row / record</dt><dd>One entry in a table.</dd></div><div class="gl-row"><dt>Column / field</dt><dd>One attribute with a type (e.g. <code>name TEXT</code>).</dd></div><div class="gl-row"><dt>Primary key</dt><dd>A column that uniquely identifies each row.</dd></div><div class="gl-row"><dt>Foreign key</dt><dd>A column pointing to another table&#x27;s primary key.</dd></div><div class="gl-row"><dt>Query</dt><dd>A command that asks for or changes data.</dd></div><div class="gl-row"><dt>JOIN</dt><dd>Combining rows from two tables on a related column.</dd></div><div class="gl-row"><dt>Aggregate</dt><dd>A function summarizing many rows: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>.</dd></div><div class="gl-row"><dt>NULL</dt><dd>No value / unknown. Not 0 and not an empty string.</dd></div><div class="gl-row"><dt>Index</dt><dd>A structure that speeds up searches on a column.</dd></div><div class="gl-row"><dt>Transaction</dt><dd>A group of changes saved together (<code>COMMIT</code>) or undone (<code>ROLLBACK</code>).</dd></div><div class="gl-row"><dt>Normalization</dt><dd>Organizing tables so data isn&#x27;t repeated.</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>26. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
 <aside class="settings" id="settings" aria-label="Settings">
 <div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
 <div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>

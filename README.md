@@ -52,6 +52,8 @@ The language of databases: storing, searching, and connecting data.
 
 **Cheat Sheet**
 - SQL quick reference
+- Common mistakes
+- Glossary
 
 ---
 
