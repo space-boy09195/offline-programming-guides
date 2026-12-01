@@ -1,53 +1,53 @@
-# 🧱 HTML Guide — 🟢 Easy
+# 🧱 HTML Guide
 
 Ang istruktura ng bawat web page. Unang hakbang sa web development.
 
-*The structure of every web page. Your first step into web development.*
+Hirap: **🟢 Madali** · **Created by R. Nabong**
 
-### 🌐 Buksan online / Open online: [Taglish](https://space-boy09195.github.io/offline-programming-guides/html.html) · [English](https://space-boy09195.github.io/offline-programming-guides/html.en.html)
+### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/html.html) · [English](https://space-boy09195.github.io/offline-programming-guides/html.en.html)
 
-Bahagi ito ng **[Offline Programming Guides](https://github.com/space-boy09195/offline-programming-guides)** — nasa `main` branch ang lahat ng guide.
-*This branch contains only the HTML guide. The `main` branch has every guide.*
+## Paano gamitin kahit walang internet
 
-## Paano buksan offline / Open offline
+1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
+2. I-extract ang ZIP.
+3. Buksan ang **`html.html`** (Taglish) o **`html.en.html`** (English) sa browser.
 
-1. **Code → Download ZIP** (habang naka-select ang branch na `html`), o `git clone -b html https://github.com/space-boy09195/offline-programming-guides.git`.
-2. Buksan ang **`html.html`** (Taglish) o **`html.en.html`** (English) sa browser.
+> Ito lang ang HTML guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-> Gumagana nang buo ang guide kahit mag-isa. Ang links papunta sa ibang guide sa top nav ay gagana lang sa `main` branch (kung saan kumpleto ang lahat ng files).
+## Mga lesson
 
-## Laman / Contents (21 sections)
-
-**Getting started**
-- What HTML is and how it works
-- How to read HTML syntax
+**Simula**
+- Ano ang HTML at paano ito gumagana
+- Paano basahin ang HTML syntax
 
 **Part 1 · Basics**
-- The basic page skeleton
+- Ang basic na skeleton ng page
 - Text: headings, paragraphs, formatting
-- Links and images
+- Links at images
 - Lists
 - Tables
 
-**Part 2 · Going deeper**
-- Forms and inputs
-- Semantic HTML and page layout
-- Commonly used attributes
+**Part 2 · Mas malalim**
+- Forms at inputs
+- Semantic HTML at page layout
+- Attributes na madalas gamitin
 - Media: audio, video, iframe
 
 **Part 3 · Advanced**
-- Combining HTML, CSS and JavaScript
-- Accessibility (a11y) and SEO basics
-- How to debug and validate HTML
+- Pagsasama ng HTML, CSS at JavaScript
+- Accessibility (a11y) at SEO basics
+- Paano mag-debug at mag-validate ng HTML
 
 **Part 4 · Real-world tools**
-- SVG: vector graphics inside HTML
-- Canvas: drawing with JavaScript
-- Bootstrap: fast layouts with a framework
-- Putting a website online (deployment)
-- Next steps: pages you can build
+- SVG: vector graphics sa loob ng HTML
+- Canvas: pagguhit gamit ang JavaScript
+- Bootstrap: mabilis na layout gamit ang framework
+- Paglalagay ng website online (deployment)
+- Susunod na hakbang: mga page na puwede mong gawin
 
 **Cheat Sheet**
 - HTML quick reference
 
-Bawat code example ay may **▶ How to run** at ang totoong output. May ⚙ Settings para sa language, theme at laki ng text.
+---
+
+Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
