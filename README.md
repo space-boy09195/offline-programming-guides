@@ -50,9 +50,11 @@ Each language has its own branch containing only that guide. Select the branch f
 
 ## About
 
-These guides were created by **R. Nabong**, based on his own knowledge and experience, with the goal of making the basics of programming easier to learn — particularly for students who study independently or have limited internet access.
+I created these guides based on my own knowledge and experience, with the goal of making the basics of programming easier to learn — particularly for students who study independently or have limited internet access.
 
 The guides are intended as a starting point and are not a replacement for official documentation. If you find an error or would like to suggest an improvement, please open an **Issue** in this repository.
+
+— **R. Nabong**
 
 ---
 
