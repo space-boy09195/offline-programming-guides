@@ -26,12 +26,14 @@ The structure of every web page. Your first step into web development.
 - Links and images
 - Lists
 - Tables
+- Special characters, entities and comments
 
 **Part 2 · Going deeper**
 - Forms and inputs
 - Semantic HTML and page layout
 - Commonly used attributes
 - Media: audio, video, iframe
+- Interactive elements without JavaScript
 
 **Part 3 · Advanced**
 - Combining HTML, CSS and JavaScript
