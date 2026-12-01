@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="tl" data-pl="tl" data-alt="c.en.html" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>C Guide</title>
+<script>(function(){var s={};try{s=JSON.parse(localStorage.getItem('offlinelearn:settings')||'{}');
+var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){s.theme=old;localStorage.setItem('offlinelearn:settings',JSON.stringify(s));}}catch(e){}
+var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){location.replace(d.dataset.alt+location.hash);}
+var t=s.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+d.dataset.theme=t;d.dataset.fs=s.fs||'m';d.dataset.cs=s.cs||'m';d.dataset.fx=s.fx||'on';d.dataset.out=s.out||'auto';d.dataset.side=s.side||'show';})();</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d1f23;--muted:#5d6470;--line:#e3e1da;--accent:#2d6cdf;--accent-soft:#e6eefc;
+--code-bg:#1e2128;--code-ink:#e6e6e6;--easy:#2e8b57;--intermediate:#c7841f;--hard:#c0392b;--tip:#eaf6ee}
+[data-theme=dark]{--bg:#15171b;--panel:#1d2025;--ink:#e7e7e7;--muted:#9aa1ab;--line:#2c3038;--accent:#6ea0ff;--accent-soft:#22304a;--code-bg:#0f1115;--tip:#1b2a20}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px}
+header h1{font-size:18px;margin:0}header a.home{color:var(--muted);text-decoration:none;font-size:14px}
+.tier{font-size:12px;font-weight:600;color:#fff;padding:2px 10px;border-radius:20px}
+.t-easy{background:var(--easy)}.t-intermediate{background:var(--intermediate)}.t-hard{background:var(--hard)}
+.spacer{flex:1}.tool{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+.layout{display:grid;grid-template-columns:280px 1fr;max-width:1280px;margin:0 auto}
+nav{position:sticky;top:55px;align-self:start;height:calc(100vh - 55px);overflow:auto;padding:14px 10px 40px 16px;border-right:1px solid var(--line)}
+nav .part{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 8px 4px}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--accent-soft)}nav a.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:26px 36px 80px;min-width:0}
+.part-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.part-title:first-child{margin-top:0}
+section.lesson{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 22px;scroll-margin-top:70px}
+section.lesson h2{margin:0 0 10px;font-size:22px}section.lesson h3{margin:22px 0 8px;font-size:17px}
+p code,li code,td code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 6px;border-radius:4px;font-size:.92em}
+pre{position:relative;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow:auto;font:14px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace}
+pre .copy{position:absolute;top:6px;right:6px;background:#ffffff1a;color:#ddd;border:0;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;opacity:.7}
+pre .copy:hover{opacity:1}
+.k{color:#c792ea}.s{color:#c3e88d}.c{color:#7f8a99;font-style:italic}.n{color:#f78c6c}.f{color:#82aaff}.t{color:#f07178}.a{color:#ffcb6b}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--accent-soft)}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--easy);background:var(--tip);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}
+.cheat table td:first-child{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.roadmap ol{margin:6px 0}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:10}
+.filter{width:calc(100% - 8px);margin:2px 4px 6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+nav a.hide,nav .part.hide{display:none}
+#totop{position:fixed;right:18px;bottom:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#totop.on{opacity:1;pointer-events:auto}
+.secno{color:var(--muted);font-weight:500;margin-right:6px}
+.meta-line{color:var(--muted);font-size:14px;margin:-4px 0 16px}
+#menu{display:none}
+@media (max-width:860px){section.lesson table{display:block;overflow-x:auto}#menu{display:inline-block}.home .lbl{display:none}header{gap:8px;padding:8px 12px;z-index:20}header h1{font-size:16px}.layout{grid-template-columns:1fr}nav{display:none;position:fixed;top:48px;left:0;right:0;height:calc(100vh - 48px);overflow:auto;z-index:8;background:var(--panel);border-right:0}nav.open{display:block}main{padding:18px 14px}section.lesson{padding:16px}}
+@media print{header,nav,.copy{display:none}.layout{display:block}}
+
+.runbox{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;margin:-14px 0 16px;padding:12px 14px 10px;background:var(--bg);font-size:14.5px}
+.runbox .how{line-height:1.6}.runbox .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--easy);border-radius:6px;padding:1px 8px;margin-right:4px}
+.runbox code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.out-label{margin:10px 0 4px;font-weight:600;font-size:13.5px}
+pre.out{background:#0b0d10;color:#d7f7d7;margin:0 0 6px;padding:10px 14px;border-radius:8px;font-size:13.5px;white-space:pre;overflow:auto}
+pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d10;color:#ffd866;padding:0 4px;border-radius:4px}
+.muted{color:var(--muted);font-weight:400}.small{font-size:13px}
+iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+/* ===== palette ===== */
+:root{
+ --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
+ --line:rgba(30,50,110,.14);--accent:#0a7cff;--accent2:#b026ff;--accent-soft:rgba(10,124,255,.10);
+ --code-bg:rgba(9,14,30,.92);--tip:rgba(0,200,160,.10);--glow:rgba(10,124,255,.25);
+ --easy:#00b386;--intermediate:#e39400;--hard:#ff3b6b;
+ --bg-grad:radial-gradient(1200px 700px at 10% -10%,rgba(10,124,255,.22),transparent 60%),
+           radial-gradient(900px 600px at 110% 10%,rgba(176,38,255,.18),transparent 60%),
+           radial-gradient(800px 600px at 50% 120%,rgba(0,220,200,.16),transparent 60%),linear-gradient(180deg,#f4f7ff,#e8edf8);
+ --grid:rgba(30,60,140,.06);--shine:rgba(255,255,255,.9);
+}
+[data-theme=dark]{
+ --bg:#05070f;--panel:rgba(18,24,44,.55);--panel-strong:rgba(20,28,52,.78);--ink:#e8f1ff;--muted:#8fa0c3;
+ --line:rgba(120,170,255,.16);--accent:#38e1ff;--accent2:#c15bff;--accent-soft:rgba(56,225,255,.10);
+ --code-bg:rgba(3,6,16,.85);--tip:rgba(0,255,200,.07);--glow:rgba(56,225,255,.35);
+ --easy:#19f5b0;--intermediate:#ffbe3b;--hard:#ff4d7e;
+ --bg-grad:radial-gradient(1100px 700px at 8% -10%,rgba(56,225,255,.16),transparent 60%),
+           radial-gradient(900px 650px at 105% 5%,rgba(193,91,255,.18),transparent 60%),
+           radial-gradient(900px 650px at 50% 115%,rgba(0,255,190,.10),transparent 60%),linear-gradient(180deg,#05070f,#070b18);
+ --grid:rgba(120,170,255,.05);--shine:rgba(255,255,255,.14);
+}
+
+/* ===== background: gradient + tech grid + drifting orbs ===== */
+html{background:var(--bg)}
+body{background:var(--bg-grad);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
+body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:60%;top:55%;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(-45vw,-30vh)}100%{transform:translate(-10vw,-60vh)}}
+
+/* ===== glass surfaces ===== */
+header,section.lesson,.card,.wrap>.how,nav,.runbox{
+ background:var(--panel);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid var(--line)}
+header{background:var(--panel-strong);border-width:0 0 1px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.8}
+header h1{font-weight:700;letter-spacing:.02em}header h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-width:0 1px 0 0}
+section.lesson{position:relative;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);overflow:hidden}
+section.lesson::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.55}
+section.lesson h2{font-size:23px;letter-spacing:.01em}
+.secno{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--accent);text-shadow:0 0 12px var(--glow)}
+.part-title{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.22em;color:var(--accent);border-bottom:1px solid var(--line)}
+.part-title::before{content:"// "}
+
+/* ===== nav ===== */
+nav .part{font-family:ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--accent);opacity:.85}
+nav a{border:1px solid transparent;transition:background .15s,border-color .15s}
+nav a:hover{background:var(--accent-soft);border-color:var(--line)}
+nav a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.filter{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(10px)}
+.filter:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 18px var(--glow)}
+
+/* ===== chips, buttons ===== */
+.tier{border:1px solid currentColor;background:transparent!important;font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 12px currentColor inset,0 0 10px rgba(0,0,0,.0)}
+.t-easy{color:var(--easy)}.t-intermediate{color:var(--intermediate)}.t-hard{color:var(--hard)}
+.tool,#totop{background:var(--panel);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.tool:hover,#totop:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+#prog{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--glow)}
+
+/* ===== code ===== */
+pre{background:var(--code-bg);border:1px solid rgba(120,170,255,.18);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
+pre .copy{background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3)}
+pre .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5)}
+.k{color:#ff79f2}.s{color:#7dffb3}.c{color:#6b7fa8}.n{color:#ffb86b}.f{color:#5fd4ff}.t{color:#ff6b9a}.a{color:#ffd866}
+p code,li code,td code,.runbox code{background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+
+/* ===== run box ===== */
+.runbox{border-radius:0 0 14px 14px;border-top:0;background:var(--panel-strong)}
+.runbox .tag{background:linear-gradient(90deg,var(--easy),var(--accent));color:#001018;box-shadow:0 0 12px var(--glow)}
+pre.out{background:rgba(0,8,6,.88);color:#9dffcf;border:1px solid rgba(25,245,176,.25);font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+pre.out .typed{color:#ffd866;text-shadow:0 0 8px rgba(255,216,102,.5)}
+iframe.preview{border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+
+/* ===== tables, callouts ===== */
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{background:linear-gradient(90deg,var(--accent-soft),transparent);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+tbody tr:hover td{background:var(--accent-soft)}
+blockquote{background:var(--tip);border-left:3px solid var(--easy);border-radius:0 12px 12px 0;box-shadow:inset 0 0 0 1px var(--line)}
+a{color:var(--accent)}
+
+/* ===== index ===== */
+.hero h1{font-size:40px;letter-spacing:-.01em}.hero h1 .grad{background:linear-gradient(90deg,var(--ink) 20%,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .6s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 24px var(--glow)}
+.card:hover::after{left:130%}
+.card h3{letter-spacing:.01em}
+h2.grp{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.wrap>.how{border-radius:18px}
+
+/* ===== typography & rhythm ===== */
+main{padding:30px 40px 90px}
+section.lesson{padding:30px 34px 22px;margin:0 0 30px}
+section.lesson h2{font-size:25px;line-height:1.3;margin:0 0 16px}
+section.lesson>p,section.lesson>ul,section.lesson>ol,section.lesson>blockquote,.example>p,.ex-row p{max-width:78ch}
+section.lesson p{margin:0 0 14px}
+section.lesson ul,section.lesson ol{padding-left:1.3em;margin:0 0 16px}
+section.lesson li{margin:5px 0}
+section.lesson h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:30px 0 12px}
+section.lesson h3::before{content:"";flex:none;width:4px;height:1.05em;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+strong{font-weight:650}
+table{margin:14px 0 20px}
+th,td{padding:9px 12px}
+
+/* ===== code card ===== */
+.codecard{margin:16px 0 22px;border-radius:14px;border:1px solid rgba(120,170,255,.2);overflow:hidden;
+ box-shadow:0 12px 34px rgba(0,0,0,.22);background:var(--panel-strong)}
+.codecard>pre{background:var(--code-bg)}
+.codecard>pre{margin:0;border:0;border-radius:0;box-shadow:none}
+.codecard.plain>pre{border-radius:14px}
+.cc-head{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;background:linear-gradient(90deg,rgba(56,225,255,.10),rgba(193,91,255,.08)),#0a1020;
+ border-bottom:1px solid rgba(120,170,255,.16);font:12px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace}
+.cc-lang{letter-spacing:.12em;text-transform:uppercase;color:#7fe9ff;font-weight:700}
+.cc-lang::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;box-shadow:0 0 8px currentColor;vertical-align:1px}
+.l-python{color:#ffd43b}.l-javascript{color:#f7df1e}.l-php{color:#a8a6ff}.l-java{color:#ff9e5e}.l-c,.l-cpp{color:#6fb6ff}
+.l-html{color:#ff7a59}.l-css{color:#5fa8ff}.l-sql{color:#3ee6c4}.l-bash{color:#9dffcf}.l-xml{color:#ffb86b}
+.cc-file{color:#b9c6e4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:1px 8px;border-radius:6px}
+.cc-sp{flex:1}
+.cc-head .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5);background:rgba(56,225,255,.2)}
+.cc-head .copy{position:static;opacity:1;cursor:pointer;background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3);font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.06em;padding:4px 10px;border-radius:7px}
+.codecard>.runbox{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel-strong)}
+.runbox{padding:14px 16px 12px;font-size:14.5px}
+.runbox .how{line-height:1.7}
+.out-label{margin:14px 0 6px;font-size:12.5px;letter-spacing:.04em}
+pre.out{border-radius:10px;margin:0 0 4px}
+details.outd{margin:12px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft)}
+details.outd>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;list-style:none}
+details.outd>summary::-webkit-details-marker{display:none}
+details.outd>summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--accent);transition:transform .15s}
+details.outd[open]>summary::before{transform:rotate(90deg)}
+details.outd>pre.out,details.outd>.out-label{margin:0 10px 10px}
+details.outd>.out-label{margin-top:4px}
+
+/* ===== browser frame preview ===== */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.bbar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(120,140,180,.18);font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{margin-left:10px;background:var(--panel);border:1px solid var(--line);padding:1px 12px;border-radius:6px}
+.browser iframe.preview{border:0;border-radius:0;box-shadow:none;display:block;height:260px}
+
+/* ===== worked example card ===== */
+.example{margin:26px 0 8px;padding:18px 20px 6px;border:1px solid var(--line);border-radius:16px;
+ background:linear-gradient(135deg,var(--accent-soft),transparent 55%)}
+.ex-kicker{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
+.example h3{margin:4px 0 14px!important;font-size:19px!important}
+.example h3::before{display:none}
+.ex-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline;margin:0 0 10px}
+.ex-row p{margin:0}
+.ex-k{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+
+/* ===== prev / next ===== */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 4px;padding-top:18px;border-top:1px dashed var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.pager a:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+.pager .nx{text-align:right}
+.pager small{font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.pager span{font-size:14.5px;font-weight:600}
+
+/* ===== callouts ===== */
+blockquote{padding:12px 16px 12px 44px;position:relative;margin:16px 0 18px}
+blockquote::before{content:"i";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+ font:700 12px ui-monospace,Consolas,monospace;color:#001a12;background:var(--easy);box-shadow:0 0 10px var(--easy)}
+
+@media (max-width:860px){main{padding:16px 12px 70px}section.lesson{padding:20px 16px 14px}section.lesson h2{font-size:21px}
+ .ex-row{grid-template-columns:1fr;gap:2px}.example{padding:14px 14px 4px}.pager{grid-template-columns:1fr}.pager .nx{text-align:left}
+ .cc-file{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ===== top nav ===== */
+:root{--hh:104px}
+header{flex-wrap:wrap;row-gap:0;padding-bottom:0;max-width:100vw;box-sizing:border-box}
+header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav{flex-basis:100%;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px 0 9px;margin-top:8px;border-top:1px solid var(--line)}
+.tn-row{min-width:0;max-width:100%;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:30px}
+.tn-row::-webkit-scrollbar{display:none}
+.tn-guide{flex:none;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1px solid var(--line);
+ background:var(--panel);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;position:relative;transition:border-color .15s,box-shadow .15s}
+.tn-guide .ic{font-size:14px}
+.tn-guide::after{content:"";width:6px;height:6px;border-radius:50%;margin-left:2px;background:currentColor;opacity:.9}
+.t-dot-easy::after{background:var(--easy);box-shadow:0 0 6px var(--easy)}.t-dot-intermediate::after{background:var(--intermediate);box-shadow:0 0 6px var(--intermediate)}.t-dot-hard::after{background:var(--hard);box-shadow:0 0 6px var(--hard)}
+.tn-guide:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow)}
+.tn-guide.cur{border-color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent);color:var(--accent);box-shadow:0 0 14px var(--glow) inset}
+.tn-label{flex:none;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.tn-chip{flex:none;padding:3px 11px;border-radius:8px;font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--muted);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.tn-chip:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+.tn-chip.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 10px var(--glow)}
+nav{top:var(--hh)!important;height:calc(100vh - var(--hh))!important}
+section.lesson,.part-title{scroll-margin-top:calc(var(--hh) + 14px)}
+header.idx{position:sticky;top:0;z-index:20}
+header.idx h1{font-size:18px;margin:0}
+
+/* ===== roadmap ===== */
+.rm-part{margin:22px 0 6px}
+.rm-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.rm-title{font-weight:700;font-size:16px}
+.rm-title::before{content:"";display:inline-block;width:4px;height:.95em;margin-right:9px;vertical-align:-1px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.rm-count{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted);letter-spacing:.06em}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.rm-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+ color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35;transition:border-color .15s,box-shadow .15s,transform .15s}
+.rm-item b{flex:none;font:700 13px ui-monospace,Consolas,monospace;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.rm-item:hover{border-color:var(--accent);box-shadow:0 0 14px var(--glow);transform:translateY(-1px)}
+.rm-cheat{display:flex;align-items:center;gap:10px;margin:22px 0 6px;padding:12px 14px;border:1px dashed var(--accent);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--accent-soft)}
+.rm-cheat span{font-size:18px;color:var(--accent)}
+.rm-cheat:hover{box-shadow:0 0 14px var(--glow)}
+.roadmap ol{display:none}
+
+@media (max-width:860px){.topnav{margin-top:6px;padding:6px 0 7px}.tn-label{display:none}nav{top:var(--hh)!important}}
+
+@media (prefers-reduced-motion:reduce){body::after{animation:none}.card,.card::after{transition:none}}
+@media (max-width:860px){nav{background:var(--panel-strong);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}}
+@media print{body{background:#fff}body::before,body::after{display:none}section.lesson,header{backdrop-filter:none;background:#fff}}
+
+/* ================= header bar ================= */
+:root{--menu-bg:rgba(250,252,255,.97)}[data-theme=dark]{--menu-bg:rgba(10,15,32,.96)}
+header.bar{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:8px 14px;position:sticky;top:0;z-index:30}
+header.bar .topnav{display:none}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:15px;padding:5px 8px;border-radius:10px}
+.brand span{font-size:18px}.brand b{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand:hover{background:var(--accent-soft)}
+.gs-wrap{position:relative;flex:none}
+.gs{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+ font:600 14.5px/1 inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.gs:hover,.gs[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.gs .ic{font-size:17px}.gs .tier{font-size:10.5px;padding:1px 7px}.gs .caret{color:var(--muted);font-size:12px}
+.gmenu{position:absolute;top:calc(100% + 8px);left:0;width:min(560px,92vw);max-height:min(72vh,660px);overflow:auto;display:none;z-index:40;
+ padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--menu-bg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gmenu.open{display:block}
+.gm-grp+.gm-grp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gm-h{display:flex;align-items:center;gap:10px;margin:2px 4px 8px;font-size:12.5px;color:var(--muted)}
+.gm-grp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gm-h{grid-column:1/-1}
+.gm-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;border:1px solid transparent;color:var(--ink);text-decoration:none}
+.gm-item .ic{font-size:20px;line-height:1.2}
+.gm-t{display:flex;flex-direction:column;gap:2px;min-width:0}.gm-t b{font-size:14.5px}.gm-t small{font-size:12px;color:var(--muted);line-height:1.35}
+.gm-item:hover{border-color:var(--line);background:var(--accent-soft)}
+.gm-item.cur{border-color:var(--accent);background:var(--accent-soft)}
+.tn-parts{flex:1;min-width:0;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);padding-left:8px}
+.tn-parts::-webkit-scrollbar{display:none}
+.sbtn{flex:none;display:flex;align-items:center;gap:2px;font-size:15px;padding:6px 11px;border-radius:10px}
+.sbtn-l{font-size:13.5px;font-weight:600}
+header.bar #menu{display:none;flex:none}
+html[data-side=hide] header.bar #menu{display:inline-block}
+
+/* ================= settings panel ================= */
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(2,6,18,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.settings{position:fixed;top:10px;right:10px;bottom:10px;width:min(360px,calc(100vw - 20px));z-index:50;overflow:auto;
+ padding:16px 18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--menu-bg);
+ backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 30px 80px rgba(0,0,0,.45);
+ transform:translateX(calc(100% + 30px));transition:transform .25s ease;visibility:hidden}
+.settings.open{transform:none;visibility:visible}
+.set-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}
+.set-row{padding:12px 0 6px;border-top:1px solid var(--line)}
+.set-head+.set-row{border-top:0}
+.set-l{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.seg button{flex:1;padding:7px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 13px inherit;cursor:pointer}
+.seg button:hover{background:var(--accent-soft)}
+.seg button.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 14px var(--glow)}
+.set-note{font-size:12.5px;color:var(--muted);margin:6px 2px 2px;line-height:1.45}
+.set-reset{margin-top:16px;width:100%;padding:9px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;font:600 13px inherit}
+.set-reset:hover{border-color:var(--accent)}
+
+/* ================= sidebar ================= */
+.layout>nav{padding:14px 12px 40px 14px}
+.side-card{display:flex;align-items:center;gap:10px;padding:10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px}
+.side-card .ic{font-size:24px}.side-card b{display:block;font-size:15px}.side-card small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:2px}
+.side-card .tier{font-size:10px;padding:0 6px}
+.side-x{margin-left:auto;padding:3px 9px;font-size:14px}
+.side-prog{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted)}
+.side-prog .bar{flex:1;height:5px;border-radius:4px;background:var(--line);overflow:hidden}
+.side-prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--easy),var(--accent));box-shadow:0 0 8px var(--glow);transition:width .3s}
+.side-prog button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;padding:0 2px}
+.side-prog button:hover{color:var(--accent)}
+.layout>nav .filter{width:100%;margin:0 0 8px}
+details.grp{margin:4px 0;border-radius:12px}
+details.grp>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 8px;border-radius:10px;
+ font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"▸";transition:transform .15s;color:var(--muted)}
+details.grp[open]>summary::before{transform:rotate(90deg)}
+details.grp>summary em{margin-left:auto;font-style:normal;color:var(--muted);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;letter-spacing:0}
+details.grp>summary:hover{background:var(--accent-soft)}
+.layout>nav details.grp a{display:flex;align-items:flex-start;gap:9px;padding:6px 8px 6px 10px;margin:1px 0;border-radius:9px;font-size:13.8px;line-height:1.35;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.layout>nav details.grp a b{flex:none;font:600 11px/1.6 ui-monospace,Consolas,monospace;color:var(--muted);min-width:20px}
+.layout>nav details.grp a span{flex:1}
+.layout>nav details.grp a .ck{flex:none;font-style:normal;font-size:11px;color:transparent;line-height:1.6}
+.layout>nav details.grp a.seen .ck{color:var(--easy)}
+.layout>nav details.grp a.seen b{color:var(--easy)}
+.layout>nav details.grp a:hover{background:var(--accent-soft)}
+.layout>nav details.grp a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.layout>nav details.grp a.cur b{color:var(--accent)}
+.layout>nav .hide{display:none!important}
+html[data-side=hide] .layout{grid-template-columns:1fr;max-width:1100px}
+html[data-side=hide] .layout>nav{display:none}
+
+/* ================= settings effects ================= */
+html[data-fs=s] main{zoom:.92}html[data-fs=l] main{zoom:1.1}html[data-fs=xl] main{zoom:1.22}
+html[data-cs=s] pre{font-size:12.5px}html[data-cs=m] pre{font-size:14px}html[data-cs=l] pre{font-size:16px}
+html[data-fx=off] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+html[data-fx=off] body::after,html[data-fx=off] body::before{display:none}
+html[data-fx=off][data-theme=dark]{--panel:#11172a;--panel-strong:#141b31}
+html[data-fx=off][data-theme=light]{--panel:#ffffff;--panel-strong:#ffffff}
+html[data-fx=off] .card::after{display:none}
+
+/* ================= index ================= */
+.wrap{max-width:1100px;margin:0 auto;padding:36px 20px 60px}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:760px}
+h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px}
+.card{display:block;padding:18px;color:var(--ink);text-decoration:none}
+.card .ic{font-size:28px}.card h3{margin:6px 0 4px;font-size:19px}
+.card p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.5}.meta{font-size:13px;color:var(--muted)}
+.wrap>.how{padding:18px 22px;margin-top:34px}.wrap>.how h3{margin:14px 0 8px}.wrap>.how li{margin:5px 0}
+
+/* ================= mobile ================= */
+@media (max-width:860px){
+ header.bar{flex-wrap:wrap;gap:8px;padding:8px 10px}
+ header.bar #menu{display:inline-block}
+ .brand b,.sbtn-l{display:none}
+ .gs{max-width:56vw}.gs-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .gs-wrap{flex:1;min-width:0}.gs{width:100%}
+ .tn-parts{flex-basis:100%;order:5;padding-left:0}
+ .gmenu{position:fixed;left:8px;right:8px;width:auto;top:calc(var(--hh) + 4px)}
+ .gm-grp{grid-template-columns:1fr}
+ html[data-side=hide] .layout>nav.open{display:block}
+}
+</style></head>
+<body data-lang="c" data-page="c"><header class="bar"><button class="tool" id="menu" aria-label="Mga topic" title="Mga topic">☰</button><a class="brand" href="index.html" title="Lahat ng guide"><span>📚</span><b>Guides</b></a>
+<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🔧</span><span class="gs-name">C</span><span class="tier t-hard">Hard</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Madaling aralin — magandang simula</span></div><a class="gm-item" href="html.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>Ang istruktura ng bawat web page. Unang hakbang sa web development.</small></span></a><a class="gm-item" href="css.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>Itsura at layout ng web pages: kulay, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>Pinaka-beginner-friendly. Magandang unang language para matutunan ang logic.</small></span></a><a class="gm-item" href="sql.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>Wika ng databases: pag-imbak, paghahanap, at pag-uugnay ng data.</small></span></a><a class="gm-item" href="git.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: i-save ang history ng code mo, bumalik sa dati, at makipag-collab sa group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Kailangan ng kaunting basics bago aralin</span></div><a class="gm-item" href="javascript.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>Language ng web. Tumatakbo sa browser at sa server (Node.js).</small></span></a><a class="gm-item" href="php.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, at web apps na kumokonekta sa database.</small></span></a><a class="gm-item" href="java.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly-typed at OOP-focused. Gamit sa Android, enterprise, at maraming school subjects.</small></span></a><a class="gm-item" href="linux.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions at processes → Bash scripting, networking, sysadmin at security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Pinakamahirap — mas maganda kapag may alam ka nang ibang language</span></div><a class="gm-item cur" href="c.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, at kung paano talaga gumagana ang computer.</small></span></a><a class="gm-item" href="cpp.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C na may OOP, STL at modern features. Gamit sa games, competitive programming, systems.</small></span></a></div></div></div>
+<div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Simula</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Mas malalim</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Mga topic">
+<div class="side-card"><span class="ic">🔧</span><div><b>C</b><small><span class="tier t-hard">Hard</span> 25 sections</small></div>
+<button class="tool side-x" id="sidehide" title="Itago ang sidebar" aria-label="Itago ang sidebar">«</button></div>
+<div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} nabasa"></span><button id="preset" title="I-reset ang progress">↺</button></div>
+<input class="filter" id="filter" placeholder="🔍 Hanapin ang topic o salita..." aria-label="Hanapin">
+<details class="grp" open data-part="part-start-here"><summary><span>Simula</span><em>2</em></summary><a href="#setup-compiler-at-pag-run"><b>01</b><span>Setup: compiler at pag-run</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>Paano mag-isip kapag nagco-code (Problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: paano aralin</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#variables-types-at-printf"><b>03</b><span>Variables, types at printf</span><i class="ck">✓</i></a><a href="#input-gamit-ang-scanf"><b>04</b><span>Input gamit ang scanf</span><i class="ck">✓</i></a><a href="#conditions-at-switch"><b>05</b><span>Conditions at switch</span><i class="ck">✓</i></a><a href="#loops"><b>06</b><span>Loops</span><i class="ck">✓</i></a><a href="#arrays-at-strings"><b>07</b><span>Arrays at strings</span><i class="ck">✓</i></a><a href="#functions"><b>08</b><span>Functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Mas malalim</span><em>5</em></summary><a href="#pointers"><b>09</b><span>Pointers</span><i class="ck">✓</i></a><a href="#dynamic-memory-malloc-at-free"><b>10</b><span>Dynamic memory: malloc at free</span><i class="ck">✓</i></a><a href="#structs-typedef-at-enum"><b>11</b><span>Structs, typedef at enum</span><i class="ck">✓</i></a><a href="#file-i-o"><b>12</b><span>File I/O</span><i class="ck">✓</i></a><a href="#multi-file-programs-at-makefile"><b>13</b><span>Multi-file programs at Makefile</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#linked-list"><b>14</b><span>Linked list</span><i class="ck">✓</i></a><a href="#stack-queue-at-binary-search-tree"><b>15</b><span>Stack, queue at binary search tree</span><i class="ck">✓</i></a><a href="#sorting-at-function-pointers"><b>16</b><span>Sorting at function pointers</span><i class="ck">✓</i></a><a href="#bit-manipulation-macros-at-debugging"><b>17</b><span>Bit manipulation, macros at debugging</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>6</em></summary><a href="#mga-karaniwang-library-functions"><b>18</b><span>Mga karaniwang library functions</span><i class="ck">✓</i></a><a href="#threads-posix-pthreads"><b>19</b><span>Threads (POSIX pthreads)</span><i class="ck">✓</i></a><a href="#networking-tcp-sockets"><b>20</b><span>Networking: TCP sockets</span><i class="ck">✓</i></a><a href="#testing-cmake-at-magandang-c-project-structure"><b>21</b><span>Testing, CMake at magandang C project structure</span><i class="ck">✓</i></a><a href="#saan-ginagamit-ang-c-pagkatapos-nito"><b>22</b><span>Saan ginagamit ang C pagkatapos nito</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>23</b><span>Susunod na hakbang: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#c-quick-reference"><b>24</b><span>C quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Simula</div><section class="lesson" id="setup-compiler-at-pag-run" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: compiler at pag-run</h2><p>Ang C ay <strong>compiled</strong> — isasalin muna ang code sa executable bago patakbuhin.</p>
+<p><strong>Windows:</strong> i-install ang <strong>MSYS2</strong> o <strong>MinGW-w64</strong> (gcc), o gumamit ng <strong>Code::Blocks</strong> (may kasamang compiler). <strong>Linux:</strong> <code>sudo apt install build-essential</code>.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gcc --version
+gcc -Wall -Wextra -g hello.c -o hello   # compile (may warnings at debug info)
+./hello                                  # run (Linux)
+hello.exe                                # run (Windows)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<p><strong>Hello World:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&quot;Hello, World!\n&quot;);
+    return 0;   // 0 = successful
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Hello, World!</pre></details></div></div>
+<blockquote>
+<p><strong>Laging gamitin ang <code>-Wall -Wextra</code>.</strong> Maraming bug sa C ang nahuhuli ng compiler warnings bago pa tumakbo.</p>
+</blockquote><div class="pager"><span></span><a class="nx" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>Susunod →</small><span>2. Paano mag-isip kapag nagco-code (Problem-solving)</span></a></div></section><section class="lesson" id="paano-mag-isip-kapag-nagco-code-problem-solving" data-part="part-start-here"><h2><span class="secno">2.</span>Paano mag-isip kapag nagco-code (Problem-solving)</h2><p>Ang programming ay <strong>hindi pagmememorize ng syntax</strong> — pag-iisip ito ng <em>steps</em>. Ang syntax ay hahanapin mo lang sa cheat sheet. Ito ang workflow na gamitin mo sa <strong>bawat</strong> problem na sosolusyonan mo:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Gagawin</th>
+<th>Tanong sa sarili</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Intindihin</td>
+<td>Basahin ang problem nang 2x. Isulat ang <strong>input</strong> at <strong>output</strong>.</td>
+<td>"Ano ang ibinibigay sa akin? Ano ang dapat kong ilabas?"</td>
+</tr>
+<tr>
+<td>2. Example by hand</td>
+<td>Gumawa ng 2–3 sample input at solve <strong>sa papel</strong>.</td>
+<td>"Kung ako ang computer, ano ang gagawin ko step by step?"</td>
+</tr>
+<tr>
+<td>3. Pseudocode</td>
+<td>Isulat ang steps sa Tagalog/English, hindi pa code.</td>
+<td>"Anong mga hakbang ang inuulit? Anong desisyon ang ginagawa?"</td>
+</tr>
+<tr>
+<td>4. Code nang paunti-unti</td>
+<td>I-code ang isang step, <strong>i-run</strong>, i-check, saka sunod.</td>
+<td>"Gumagana na ba itong maliit na piraso?"</td>
+</tr>
+<tr>
+<td>5. Test</td>
+<td>Subukan ang normal, empty/zero, negative, at malaking input.</td>
+<td>"Saan ito pwedeng masira?"</td>
+</tr>
+<tr>
+<td>6. Linisin</td>
+<td>Ayusin ang variable names, alisin ang duplicate code.</td>
+<td>"Maiintindihan ba ito ng ibang tao?"</td>
+</tr>
+</tbody>
+</table>
+<h3>Ang 4 na building blocks ng lahat ng program</h3>
+<ol>
+<li><strong>Sequence</strong> — sunod-sunod na utos.</li>
+<li><strong>Selection</strong> — <code>if / else</code> (pagdedesisyon).</li>
+<li><strong>Repetition</strong> — <code>loop</code> (pag-uulit).</li>
+<li><strong>Abstraction</strong> — <code>function</code> (pagbibigay ng pangalan sa isang grupo ng steps).</li>
+</ol>
+<p>Halos lahat ng problem ay kombinasyon lang nito. Kapag na-stuck ka, itanong: <em>"Saan dito ang desisyon? Saan ang inuulit?"</em></p>
+<h3>Halimbawa: "Hanapin ang pinakamalaking number sa listahan"</h3>
+<p><strong>Pseudocode:</strong></p>
+<div class="codecard plain"><pre><code class="language-text">max = unang item
+para sa bawat item sa listahan:
+    kung item &gt; max:
+        max = item
+ibalik ang max
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> <b>Pseudocode</b> ito — hindi pinapatakbo. Isinusulat ito sa papel o comment para planuhin ang steps bago mag-code.</div></div></div>
+<p><strong>Sa C:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    int numbers[] = {4, 17, 9, 23, 5};
+    int n = sizeof(numbers) / sizeof(numbers[0]);
+    int biggest = numbers[0];
+    for (int i = 0; i &lt; n; i++) {
+        if (numbers[i] &gt; biggest) {
+            biggest = numbers[i];
+        }
+    }
+    printf(&quot;%d\n&quot;, biggest);  // 23
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">23</pre></details></div></div>
+<h3>Common patterns na paulit-ulit mong gagamitin</h3>
+<ul>
+<li><strong>Accumulator</strong> — <code>total = 0</code>, tapos sa loop <code>total = total + x</code> (sum, count, product).</li>
+<li><strong>Max/Min tracker</strong> — tulad ng nasa taas.</li>
+<li><strong>Counter / frequency map</strong> — bilangin kung ilang beses lumabas ang bawat item.</li>
+<li><strong>Flag</strong> — <code>found = false</code>, gawing <code>true</code> kapag may nahanap.</li>
+<li><strong>Two pointers</strong> — isang index sa simula, isa sa dulo, palapitin (hal. palindrome check).</li>
+<li><strong>Divide the problem</strong> — hatiin sa maliliit na functions.</li>
+</ul>
+<h3>Kapag may error (debugging)</h3>
+<ol>
+<li><strong>Basahin ang error message</strong> — sinasabi nito ang <em>line number</em> at uri ng error.</li>
+<li><strong>Print debugging</strong> — mag-print ng values sa gitna ng code para makita kung saan nag-iba sa inaasahan mo.</li>
+<li><strong>Rubber duck</strong> — ipaliwanag ang code line by line nang malakas. Madalas makikita mo ang mali habang nagpapaliwanag.</li>
+<li><strong>Bawasan ang problem</strong> — i-comment out ang parts hanggang mahanap kung aling line ang may problema.</li>
+<li>Kung 30+ minutes ka nang stuck, magpahinga muna. Seryoso — gumagana ito.</li>
+</ol>
+<blockquote>
+<p><strong>Golden rule:</strong> Mag-code araw-araw kahit 30 minutes. Mas mabuti ang consistent kaysa sa isang mahabang session kada linggo.</p>
+</blockquote><div class="pager"><a class="pv" href="#setup-compiler-at-pag-run"><small>← Nakaraan</small><span>1. Setup: compiler at pag-run</span></a><a class="nx" href="#roadmap"><small>Susunod →</small><span>Roadmap: paano aralin ang guide na ito</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: paano aralin ang guide na ito</h2><p>Basahin nang <b>sunod-sunod</b>. Bawat section ay nakabase sa nauna. Huwag lumipat sa susunod hangga't hindi mo kayang i-type mula sa alaala ang mga example ng kasalukuyang section at maipaliwanag kung ano ang ginagawa ng bawat linya.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#variables-types-at-printf"><b>03</b><span>Variables, types at printf</span></a><a class="rm-item" href="#input-gamit-ang-scanf"><b>04</b><span>Input gamit ang scanf</span></a><a class="rm-item" href="#conditions-at-switch"><b>05</b><span>Conditions at switch</span></a><a class="rm-item" href="#loops"><b>06</b><span>Loops</span></a><a class="rm-item" href="#arrays-at-strings"><b>07</b><span>Arrays at strings</span></a><a class="rm-item" href="#functions"><b>08</b><span>Functions</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Mas malalim</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#pointers"><b>09</b><span>Pointers</span></a><a class="rm-item" href="#dynamic-memory-malloc-at-free"><b>10</b><span>Dynamic memory: malloc at free</span></a><a class="rm-item" href="#structs-typedef-at-enum"><b>11</b><span>Structs, typedef at enum</span></a><a class="rm-item" href="#file-i-o"><b>12</b><span>File I/O</span></a><a class="rm-item" href="#multi-file-programs-at-makefile"><b>13</b><span>Multi-file programs at Makefile</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#linked-list"><b>14</b><span>Linked list</span></a><a class="rm-item" href="#stack-queue-at-binary-search-tree"><b>15</b><span>Stack, queue at binary search tree</span></a><a class="rm-item" href="#sorting-at-function-pointers"><b>16</b><span>Sorting at function pointers</span></a><a class="rm-item" href="#bit-manipulation-macros-at-debugging"><b>17</b><span>Bit manipulation, macros at debugging</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#mga-karaniwang-library-functions"><b>18</b><span>Mga karaniwang library functions</span></a><a class="rm-item" href="#threads-posix-pthreads"><b>19</b><span>Threads (POSIX pthreads)</span></a><a class="rm-item" href="#networking-tcp-sockets"><b>20</b><span>Networking: TCP sockets</span></a><a class="rm-item" href="#testing-cmake-at-magandang-c-project-structure"><b>21</b><span>Testing, CMake at magandang C project structure</span></a><a class="rm-item" href="#saan-ginagamit-ang-c-pagkatapos-nito"><b>22</b><span>Saan ginagamit ang C pagkatapos nito</span></a><a class="rm-item" href="#susunod-na-hakbang-project-ideas"><b>23</b><span>Susunod na hakbang: project ideas</span></a></div></div><a class="rm-cheat" href="#c-quick-reference"><span>⌘</span> Nakalimutan ang syntax? Pumunta sa <b>Cheat Sheet</b> sa dulo →</a><div class="pager"><a class="pv" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>← Nakaraan</small><span>2. Paano mag-isip kapag nagco-code (Problem-solving)</span></a><a class="nx" href="#variables-types-at-printf"><small>Susunod →</small><span>3. Variables, types at printf</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="variables-types-at-printf" data-part="part-easy"><h2><span class="secno">3.</span>Variables, types at printf</h2><p>Sa C, <strong>kailangan mong sabihin ang type</strong> ng bawat variable.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    int age = 20;           // whole number
+    double gpa = 1.75;      // decimal (mas precise kaysa float)
+    char grade = 'A';       // isang character (single quotes)
+    const int MAX = 100;    // hindi mababago
+
+    printf(&quot;Age: %d\n&quot;, age);
+    printf(&quot;GPA: %.2f\n&quot;, gpa);
+    printf(&quot;Grade: %c\n&quot;, grade);
+    printf(&quot;Max: %d\n&quot;, MAX);
+    printf(&quot;Size of int: %zu bytes\n&quot;, sizeof(int));
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Age: 20
+GPA: 1.75
+Grade: A
+Max: 100
+Size of int: 4 bytes</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%d</code></td>
+<td>int</td>
+</tr>
+<tr>
+<td><code>%ld</code></td>
+<td>long</td>
+</tr>
+<tr>
+<td><code>%f</code> / <code>%.2f</code></td>
+<td>double/float</td>
+</tr>
+<tr>
+<td><code>%c</code></td>
+<td>char</td>
+</tr>
+<tr>
+<td><code>%s</code></td>
+<td>string (char array)</td>
+</tr>
+<tr>
+<td><code>%zu</code></td>
+<td>size_t (sizeof)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Integer division:</strong> <code>7 / 2</code> ay <code>3</code> (parehong int). Para makakuha ng <code>3.5</code>: <code>7 / 2.0</code> o <code>(double)7 / 2</code>.</p><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Seconds converter</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p><code>int total = 3725;</code> → i-print <code>1h 2m 5s</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+int main(void) {
+    int total = 3725;
+    printf(&quot;%dh %dm %ds\n&quot;, total / 3600, (total % 3600) / 60, total % 60);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">1h 2m 5s</pre></details></div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Nakaraan</small><span>Roadmap: paano aralin ang guide na ito</span></a><a class="nx" href="#input-gamit-ang-scanf"><small>Susunod →</small><span>4. Input gamit ang scanf</span></a></div></section><section class="lesson" id="input-gamit-ang-scanf" data-part="part-easy"><h2><span class="secno">4.</span>Input gamit ang scanf</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    int age;
+    double price;
+    char name[50];
+
+    printf(&quot;Name: &quot;);
+    scanf(&quot;%49s&quot;, name);          // walang &amp; para sa array; limit para iwas overflow
+    printf(&quot;Age: &quot;);
+    scanf(&quot;%d&quot;, &amp;age);            // &amp; = address ng variable
+    printf(&quot;Price: &quot;);
+    scanf(&quot;%lf&quot;, &amp;price);         // %lf para sa double sa scanf
+
+    printf(&quot;%s, %d, %.2f\n&quot;, name, age, price);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Name: <b class="typed">Juan</b>
+Age: <b class="typed">20</b>
+Price: <b class="typed">15.50</b>
+Juan, 20, 15.50</pre></details></div></div>
+<blockquote>
+<p>Bakit <code>&amp;age</code>? Kailangan ng <code>scanf</code> ang <strong>address</strong> kung saan isusulat ang value. Mas maiintindihan mo ito sa Pointers lesson.</p>
+</blockquote>
+<p>Para sa buong linya na may spaces: <code>fgets(name, sizeof name, stdin);</code></p><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Rectangle</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Humingi ng length at width (double), i-print ang area at perimeter.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+int main(void) {
+    double l, w;
+    printf(&quot;Length: &quot;); scanf(&quot;%lf&quot;, &amp;l);
+    printf(&quot;Width: &quot;);  scanf(&quot;%lf&quot;, &amp;w);
+    printf(&quot;Area: %.2f\nPerimeter: %.2f\n&quot;, l * w, 2 * (l + w));
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Length: <b class="typed">5</b>
+Width: <b class="typed">3.5</b>
+Area: 17.50
+Perimeter: 17.00</pre></details></div></div></div><div class="pager"><a class="pv" href="#variables-types-at-printf"><small>← Nakaraan</small><span>3. Variables, types at printf</span></a><a class="nx" href="#conditions-at-switch"><small>Susunod →</small><span>5. Conditions at switch</span></a></div></section><section class="lesson" id="conditions-at-switch" data-part="part-easy"><h2><span class="secno">5.</span>Conditions at switch</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">int grade = 82;
+if (grade &gt;= 90) {
+    printf(&quot;Excellent\n&quot;);
+} else if (grade &gt;= 75) {
+    printf(&quot;Passed\n&quot;);
+} else {
+    printf(&quot;Failed\n&quot;);
+}
+
+char op = '+';
+switch (op) {
+    case '+': printf(&quot;add\n&quot;); break;
+    case '-': printf(&quot;subtract\n&quot;); break;
+    default:  printf(&quot;unknown\n&quot;);
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div>
+<p>Sa C, ang <code>0</code> ay <strong>false</strong> at lahat ng hindi zero ay <strong>true</strong>. Operators: <code>&amp;&amp; || !</code>.</p>
+<blockquote>
+<p>Classic bug: <code>if (x = 5)</code> (assignment!) imbes na <code>if (x == 5)</code>. Huhulihin ito ng <code>-Wall</code>.</p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Simple calculator</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Humingi ng <code>a op b</code> (hal. <code>5 * 3</code>), i-compute gamit ang <code>switch</code>. I-handle ang division by zero.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+int main(void) {
+    double a, b; char op;
+    printf(&quot;Expr (e.g. 5 * 3): &quot;);
+    scanf(&quot;%lf %c %lf&quot;, &amp;a, &amp;op, &amp;b);
+    switch (op) {
+        case '+': printf(&quot;%.2f\n&quot;, a + b); break;
+        case '-': printf(&quot;%.2f\n&quot;, a - b); break;
+        case '*': printf(&quot;%.2f\n&quot;, a * b); break;
+        case '/':
+            if (b == 0) printf(&quot;Error: divide by zero\n&quot;);
+            else printf(&quot;%.2f\n&quot;, a / b);
+            break;
+        default: printf(&quot;Unknown operator\n&quot;);
+    }
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Expr (e.g. <b class="typed">5 * 3</b>): 5 * 3
+15.00</pre></details></div></div></div><div class="pager"><a class="pv" href="#input-gamit-ang-scanf"><small>← Nakaraan</small><span>4. Input gamit ang scanf</span></a><a class="nx" href="#loops"><small>Susunod →</small><span>6. Loops</span></a></div></section><section class="lesson" id="loops" data-part="part-easy"><h2><span class="secno">6.</span>Loops</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">for (int i = 0; i &lt; 5; i++) {
+    printf(&quot;%d &quot;, i);
+}
+
+int n = 3;
+while (n &gt; 0) {
+    printf(&quot;%d\n&quot;, n);
+    n--;
+}
+
+int choice;
+do {                          // tatakbo ng kahit isang beses
+    printf(&quot;Enter 0 to quit: &quot;);
+    scanf(&quot;%d&quot;, &amp;choice);
+} while (choice != 0);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Sum ng digits</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Humingi ng positive integer, i-print ang sum ng digits nito.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+int main(void) {
+    int n, sum = 0;
+    scanf(&quot;%d&quot;, &amp;n);
+    while (n &gt; 0) { sum += n % 10; n /= 10; }
+    printf(&quot;%d\n&quot;, sum);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out"><b class="typed">9875</b>
+29</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Pyramid</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Humingi ng height <code>h</code>, i-print ang centered pyramid ng <code>*</code>.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Sa row <code>i</code> (1..h): <code>h - i</code> spaces, tapos <code>2*i - 1</code> stars.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+int main(void) {
+    int h; scanf(&quot;%d&quot;, &amp;h);
+    for (int i = 1; i &lt;= h; i++) {
+        for (int s = 0; s &lt; h - i; s++) putchar(' ');
+        for (int k = 0; k &lt; 2 * i - 1; k++) putchar('*');
+        putchar('\n');
+    }
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out"><b class="typed">4</b>
+   *
+  ***
+ *****
+*******</pre></details></div></div></div><div class="pager"><a class="pv" href="#conditions-at-switch"><small>← Nakaraan</small><span>5. Conditions at switch</span></a><a class="nx" href="#arrays-at-strings"><small>Susunod →</small><span>7. Arrays at strings</span></a></div></section><section class="lesson" id="arrays-at-strings" data-part="part-easy"><h2><span class="secno">7.</span>Arrays at strings</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">int nums[5] = {5, 3, 9, 1, 7};
+int len = sizeof(nums) / sizeof(nums[0]);   // 5 (gumagana lang sa totoong array)
+for (int i = 0; i &lt; len; i++) printf(&quot;%d &quot;, nums[i]);
+
+int grid[2][3] = {{1, 2, 3}, {4, 5, 6}};   // 2D array
+printf(&quot;%d\n&quot;, grid[1][2]);                // 6
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga statement ito: ilagay sa loob ng <code>int main() { ... }</code> (kasama ang <code>#include &lt;stdio.h&gt;</code> at iba pang kailangang header sa itaas), tapos i-compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">5 3 9 1 7 6</pre></details></div></div>
+<p><strong>Strings</strong> ay <code>char</code> arrays na nagtatapos sa <code>'\0'</code> (null terminator).</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;string.h&gt;
+char name[20] = &quot;Ana&quot;;
+printf(&quot;%zu\n&quot;, strlen(name));       // 3
+strcpy(name, &quot;Benjamin&quot;);             // copy (ingat sa size!)
+strcat(name, &quot;!&quot;);                    // append
+if (strcmp(name, &quot;Benjamin!&quot;) == 0)   // compare: 0 = pareho
+    printf(&quot;same\n&quot;);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga statement ito: ilagay sa loob ng <code>int main() { ... }</code> (kasama ang <code>#include &lt;stdio.h&gt;</code> at iba pang kailangang header sa itaas), tapos i-compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3
+same</pre></details></div></div>
+<blockquote>
+<p><strong>Walang bounds checking ang C.</strong> Ang <code>nums[10]</code> sa 5-element array ay hindi mag-e-error — babasahin nito ang random memory (undefined behavior). Ikaw ang responsable.</p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Reverse array</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>I-reverse ang array <strong>in place</strong> (walang ibang array).</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Two pointers: <code>i = 0</code>, <code>j = len - 1</code>, i-swap habang <code>i &lt; j</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+int main(void) {
+    int a[] = {1, 2, 3, 4, 5};
+    int n = sizeof a / sizeof a[0];
+    for (int i = 0, j = n - 1; i &lt; j; i++, j--) {
+        int t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    for (int i = 0; i &lt; n; i++) printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">5 4 3 2 1 </pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Count vowels</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Bilangin ang vowels sa isang string gamit ang loop hanggang <code>'\0'</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+int main(void) {
+    char s[] = &quot;Programming in C&quot;;
+    int count = 0;
+    for (int i = 0; s[i] != '\0'; i++) {
+        char c = tolower(s[i]);
+        if (c=='a'||c=='e'||c=='i'||c=='o'||c=='u') count++;
+    }
+    printf(&quot;%d\n&quot;, count);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">4</pre></details></div></div></div><div class="pager"><a class="pv" href="#loops"><small>← Nakaraan</small><span>6. Loops</span></a><a class="nx" href="#functions"><small>Susunod →</small><span>8. Functions</span></a></div></section><section class="lesson" id="functions" data-part="part-easy"><h2><span class="secno">8.</span>Functions</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int add(int a, int b);            // prototype (declaration) bago gamitin
+
+int is_even(int n) {
+    return n % 2 == 0;
+}
+
+void print_line(int width) {      // void = walang return value
+    for (int i = 0; i &lt; width; i++) putchar('-');
+    putchar('\n');
+}
+
+double average(const int arr[], int size) {   // arrays ay ipinapasa kasama ang size
+    int sum = 0;
+    for (int i = 0; i &lt; size; i++) sum += arr[i];
+    return (double)sum / size;
+}
+
+int main(void) {
+    int g[] = {80, 90, 75};
+    print_line(20);
+    printf(&quot;%d %d %.2f\n&quot;, add(2, 3), is_even(4), average(g, 3));
+    return 0;
+}
+
+int add(int a, int b) { return a + b; }
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">--------------------
+5 1 81.67</pre></details></div></div>
+<blockquote>
+<p>Ang C ay <strong>pass by value</strong> — kopya ang natatanggap ng function. Para baguhin ang original, kailangan ng pointer (tingnan ang Pointers section).</p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>is_prime at gcd</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>int is_prime(int n)</code> at <code>int gcd(int a, int b)</code> (Euclid: <code>gcd(a,b) = gcd(b, a % b)</code>, <code>gcd(a,0)=a</code>).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+int is_prime(int n) {
+    if (n &lt; 2) return 0;
+    for (int i = 2; i * i &lt;= n; i++)
+        if (n % i == 0) return 0;
+    return 1;
+}
+int gcd(int a, int b) {
+    while (b != 0) { int t = a % b; a = b; b = t; }
+    return a;
+}
+int main(void) {
+    for (int i = 1; i &lt;= 30; i++) if (is_prime(i)) printf(&quot;%d &quot;, i);
+    printf(&quot;\ngcd(48, 18) = %d\n&quot;, gcd(48, 18));
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">2 3 5 7 11 13 17 19 23 29 
+gcd(48, 18) = 6</pre></details></div></div></div><div class="pager"><a class="pv" href="#arrays-at-strings"><small>← Nakaraan</small><span>7. Arrays at strings</span></a><a class="nx" href="#pointers"><small>Susunod →</small><span>9. Pointers</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Mas malalim</div><section class="lesson" id="pointers" data-part="part-intermediate"><h2><span class="secno">9.</span>Pointers</h2><p>Ang <strong>pointer</strong> ay variable na naglalaman ng <strong>address</strong> ng ibang variable.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">int x = 10;
+int *p = &amp;x;          // p = address ni x
+printf(&quot;%d\n&quot;, *p);  // 10   (*p = &quot;ang value sa address na p&quot;)
+*p = 20;              // binago si x sa pamamagitan ng p
+printf(&quot;%d\n&quot;, x);   // 20
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga statement ito: ilagay sa loob ng <code>int main() { ... }</code> (kasama ang <code>#include &lt;stdio.h&gt;</code> at iba pang kailangang header sa itaas), tapos i-compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">10
+20</pre></details></div></div>
+<p><strong>Swap gamit ang pointers</strong> (dahil pass-by-value ang C):</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">void swap(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+int m = 1, n = 2;
+swap(&amp;m, &amp;n);   // m = 2, n = 1
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div>
+<p><strong>Pointers at arrays</strong> — ang pangalan ng array ay nagiging pointer sa unang element.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">int arr[] = {10, 20, 30};
+int *q = arr;
+printf(&quot;%d %d\n&quot;, *(q + 1), q[2]);   // 20 30  (pointer arithmetic)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga statement ito: ilagay sa loob ng <code>int main() { ... }</code> (kasama ang <code>#include &lt;stdio.h&gt;</code> at iba pang kailangang header sa itaas), tapos i-compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">20 30</pre></details></div></div>
+<p><strong>Mental model:</strong> isipin ang memory bilang mahabang hanay ng mga kahon na may numero (address). Ang pointer ay papel na may nakasulat na numero ng kahon.</p>
+<blockquote>
+<p><code>NULL</code> = pointer na walang tinuturo. <strong>Laging i-check bago i-dereference.</strong></p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>min_max via pointers</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>void min_max(int arr[], int n, int *min, int *max)</code> na ibinabalik ang dalawang value sa pamamagitan ng pointers.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+void min_max(const int arr[], int n, int *min, int *max) {
+    *min = *max = arr[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (arr[i] &lt; *min) *min = arr[i];
+        if (arr[i] &gt; *max) *max = arr[i];
+    }
+}
+int main(void) {
+    int a[] = {4, 17, 9, 23, 5}, lo, hi;
+    min_max(a, 5, &amp;lo, &amp;hi);
+    printf(&quot;min=%d max=%d\n&quot;, lo, hi);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">min=4 max=23</pre></details></div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>my_strlen</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Isulat ang sariling <code>strlen</code> gamit ang pointer arithmetic (walang index).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stddef.h&gt;
+size_t my_strlen(const char *s) {
+    const char *p = s;
+    while (*p) p++;
+    return (size_t)(p - s);
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#functions"><small>← Nakaraan</small><span>8. Functions</span></a><a class="nx" href="#dynamic-memory-malloc-at-free"><small>Susunod →</small><span>10. Dynamic memory: malloc at free</span></a></div></section><section class="lesson" id="dynamic-memory-malloc-at-free" data-part="part-intermediate"><h2><span class="secno">10.</span>Dynamic memory: malloc at free</h2><p>Kapag hindi mo alam ang size sa compile time, humingi ng memory sa <strong>heap</strong>.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int n;
+    printf(&quot;How many? &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    int *arr = malloc(n * sizeof *arr);
+    if (arr == NULL) {               // laging i-check!
+        fprintf(stderr, &quot;Out of memory\n&quot;);
+        return 1;
+    }
+    for (int i = 0; i &lt; n; i++) arr[i] = i * i;
+
+    // palakihin
+    int *bigger = realloc(arr, 2 * n * sizeof *arr);
+    if (bigger) arr = bigger;
+
+    free(arr);                       // ibalik ang memory
+    arr = NULL;                      // iwas dangling pointer
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">How many? <b class="typed">5</b></pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Bug</th>
+<th>Ibig sabihin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory leak</td>
+<td>nag-<code>malloc</code> pero hindi nag-<code>free</code></td>
+</tr>
+<tr>
+<td>Dangling pointer</td>
+<td>gumamit ng pointer pagkatapos i-<code>free</code></td>
+</tr>
+<tr>
+<td>Double free</td>
+<td>dalawang beses nag-<code>free</code></td>
+</tr>
+<tr>
+<td>Buffer overflow</td>
+<td>sumulat lampas sa allocated size</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Sa Linux, gamitin ang <code>valgrind ./program</code> para mahanap ang memory bugs. O i-compile gamit ang <code>-fsanitize=address</code>.</p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Dynamic grades</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Humingi ng N, mag-<code>malloc</code> ng N doubles, basahin ang grades, i-print ang average at lahat ng above average, tapos <code>free</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    int n;
+    if (scanf(&quot;%d&quot;, &amp;n) != 1 || n &lt;= 0) return 1;
+    double *g = malloc(n * sizeof *g);
+    if (!g) return 1;
+    double sum = 0;
+    for (int i = 0; i &lt; n; i++) { scanf(&quot;%lf&quot;, &amp;g[i]); sum += g[i]; }
+    double avg = sum / n;
+    printf(&quot;Average: %.2f\nAbove: &quot;, avg);
+    for (int i = 0; i &lt; n; i++) if (g[i] &gt; avg) printf(&quot;%.2f &quot;, g[i]);
+    printf(&quot;\n&quot;);
+    free(g);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out"><b class="typed">4</b>
+<b class="typed">85 90 72 95</b>
+Average: 85.50
+Above: 90.00 95.00 </pre></details></div></div></div><div class="pager"><a class="pv" href="#pointers"><small>← Nakaraan</small><span>9. Pointers</span></a><a class="nx" href="#structs-typedef-at-enum"><small>Susunod →</small><span>11. Structs, typedef at enum</span></a></div></section><section class="lesson" id="structs-typedef-at-enum" data-part="part-intermediate"><h2><span class="secno">11.</span>Structs, typedef at enum</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+typedef enum { ACTIVE, INACTIVE } Status;
+
+typedef struct {
+    int id;
+    char name[50];
+    double gpa;
+    Status status;
+} Student;
+
+void print_student(const Student *s) {         // pointer para hindi makopya ang buong struct
+    printf(&quot;%d %-10s %.2f %s\n&quot;, s-&gt;id, s-&gt;name, s-&gt;gpa,
+           s-&gt;status == ACTIVE ? &quot;active&quot; : &quot;inactive&quot;);
+}
+
+int main(void) {
+    Student list[3] = {
+        {1, &quot;Ana&quot;, 1.50, ACTIVE},
+        {2, &quot;Ben&quot;, 2.25, ACTIVE},
+        {3, &quot;Cy&quot;,  1.75, INACTIVE},
+    };
+    strcpy(list[1].name, &quot;Benjie&quot;);
+    for (int i = 0; i &lt; 3; i++) print_student(&amp;list[i]);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">1 Ana        1.50 active
+2 Benjie     2.25 active
+3 Cy         1.75 inactive</pre></details></div></div>
+<p><code>.</code> para sa struct mismo, <code>-&gt;</code> para sa pointer to struct (<code>s-&gt;id</code> ay pareho ng <code>(*s).id</code>).</p><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Best student</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Mula sa array ng <code>Student</code>, ibalik ang <strong>pointer</strong> sa may pinakamababang (pinakamagaling) GPA.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">const Student *best(const Student arr[], int n) {
+    const Student *b = &amp;arr[0];
+    for (int i = 1; i &lt; n; i++)
+        if (arr[i].gpa &lt; b-&gt;gpa) b = &amp;arr[i];
+    return b;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#dynamic-memory-malloc-at-free"><small>← Nakaraan</small><span>10. Dynamic memory: malloc at free</span></a><a class="nx" href="#file-i-o"><small>Susunod →</small><span>12. File I/O</span></a></div></section><section class="lesson" id="file-i-o" data-part="part-intermediate"><h2><span class="secno">12.</span>File I/O</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *f = fopen(&quot;scores.txt&quot;, &quot;w&quot;);        // &quot;r&quot; read, &quot;w&quot; write, &quot;a&quot; append
+    if (!f) { perror(&quot;fopen&quot;); return 1; }
+    fprintf(f, &quot;Ana 90\nBen 85\n&quot;);
+    fclose(f);
+
+    f = fopen(&quot;scores.txt&quot;, &quot;r&quot;);
+    if (!f) { perror(&quot;fopen&quot;); return 1; }
+    char name[50];
+    int score;
+    while (fscanf(f, &quot;%49s %d&quot;, name, &amp;score) == 2) {
+        printf(&quot;%s -&gt; %d\n&quot;, name, score);
+    }
+    fclose(f);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Ana -&gt; 90
+Ben -&gt; 85</pre></details><div class="out-label">Gumawa rin ito ng file: <code>scores.txt</code></div></div></div>
+<p>Line by line: <code>char line[256]; while (fgets(line, sizeof line, f)) { ... }</code>.
+Binary: <code>fwrite(&amp;student, sizeof student, 1, f)</code> at <code>fread(...)</code>.</p><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Line, word, char counter</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng mini <code>wc</code>: basahin ang file at i-print ang bilang ng lines, words, at characters.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Basahin char by char gamit ang <code>fgetc</code>. Bagong word kapag galing sa space at ngayon ay non-space.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+int main(int argc, char *argv[]) {
+    if (argc &lt; 2) { fprintf(stderr, &quot;usage: %s file\n&quot;, argv[0]); return 1; }
+    FILE *f = fopen(argv[1], &quot;r&quot;);
+    if (!f) { perror(&quot;fopen&quot;); return 1; }
+    long lines = 0, words = 0, chars = 0;
+    int c, in_word = 0;
+    while ((c = fgetc(f)) != EOF) {
+        chars++;
+        if (c == '\n') lines++;
+        if (isspace(c)) in_word = 0;
+        else if (!in_word) { in_word = 1; words++; }
+    }
+    fclose(f);
+    printf(&quot;%ld %ld %ld\n&quot;, lines, words, chars);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog notes.txt</code> (Windows: <code>prog.exe notes.txt</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">2 4 14</pre></details></div></div></div><div class="pager"><a class="pv" href="#structs-typedef-at-enum"><small>← Nakaraan</small><span>11. Structs, typedef at enum</span></a><a class="nx" href="#multi-file-programs-at-makefile"><small>Susunod →</small><span>13. Multi-file programs at Makefile</span></a></div></section><section class="lesson" id="multi-file-programs-at-makefile" data-part="part-intermediate"><h2><span class="secno">13.</span>Multi-file programs at Makefile</h2><p><strong>math_utils.h</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">math_utils.h</span><span class="cc-sp"></span></div><pre><code class="language-c">#ifndef MATH_UTILS_H
+#define MATH_UTILS_H
+int add(int a, int b);
+int square(int x);
+#endif
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Header file ito: i-save bilang <code>math_utils.h</code> sa parehong folder ng ibang source files. Isinasama ito sa ibang file gamit ang <code>#include &quot;math_utils.h&quot;</code>.</div></div></div>
+<p><strong>math_utils.c</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">math_utils.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &quot;math_utils.h&quot;
+int add(int a, int b) { return a + b; }
+int square(int x) { return x * x; }
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>math_utils.c</code> sa parehong folder, tapos i-compile kasama ng main file: <code>gcc -Wall main.c math_utils.c -o app</code> → <code>./app</code>.</div></div></div>
+<p><strong>main.c</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &quot;math_utils.h&quot;
+int main(void) { printf(&quot;%d\n&quot;, square(add(2, 3))); return 0; }
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Kasama ito ng ibang files sa section na ito. I-compile nang sabay: <code>gcc -Wall *.c -o app</code> → <code>./app</code>.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gcc -Wall main.c math_utils.c -o app
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<p><strong>Makefile</strong> (para <code>make</code> na lang ang i-type):</p>
+<div class="codecard plain"><pre><code class="language-text">CC=gcc
+CFLAGS=-Wall -Wextra -g
+app: main.o math_utils.o
+    $(CC) $(CFLAGS) -o app main.o math_utils.o
+clean:
+    rm -f *.o app
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>Makefile</code> sa root ng project.</div></div></div>
+<blockquote>
+<p>Sa Makefile, ang indentation ay dapat <strong>TAB</strong>, hindi spaces.</p>
+</blockquote><div class="pager"><a class="pv" href="#file-i-o"><small>← Nakaraan</small><span>12. File I/O</span></a><a class="nx" href="#linked-list"><small>Susunod →</small><span>14. Linked list</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="linked-list" data-part="part-hard"><h2><span class="secno">14.</span>Linked list</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct Node {
+    int data;
+    struct Node *next;
+} Node;
+
+Node *push_front(Node *head, int value) {
+    Node *n = malloc(sizeof *n);
+    if (!n) exit(1);
+    n-&gt;data = value;
+    n-&gt;next = head;
+    return n;                      // bagong head
+}
+
+void push_back(Node **head, int value) {     // pointer-to-pointer para mabago ang head
+    Node *n = malloc(sizeof *n);
+    if (!n) exit(1);
+    n-&gt;data = value; n-&gt;next = NULL;
+    if (*head == NULL) { *head = n; return; }
+    Node *cur = *head;
+    while (cur-&gt;next) cur = cur-&gt;next;
+    cur-&gt;next = n;
+}
+
+void delete_value(Node **head, int value) {
+    Node **pp = head;
+    while (*pp &amp;&amp; (*pp)-&gt;data != value) pp = &amp;(*pp)-&gt;next;
+    if (*pp) { Node *dead = *pp; *pp = dead-&gt;next; free(dead); }
+}
+
+void print_list(const Node *h) {
+    for (; h; h = h-&gt;next) printf(&quot;%d -&gt; &quot;, h-&gt;data);
+    printf(&quot;NULL\n&quot;);
+}
+
+void free_list(Node *h) {
+    while (h) { Node *next = h-&gt;next; free(h); h = next; }
+}
+
+int main(void) {
+    Node *list = NULL;
+    list = push_front(list, 2);
+    list = push_front(list, 1);
+    push_back(&amp;list, 3);
+    delete_value(&amp;list, 2);
+    print_list(list);        // 1 -&gt; 3 -&gt; NULL
+    free_list(list);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">1 -&gt; 3 -&gt; NULL</pre></details></div></div>
+<blockquote>
+<p>Iguhit sa papel ang mga box at arrow bago mag-code ng linked list operations. Seryoso — ito ang paraan ng mga pro.</p>
+</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Reverse linked list</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>Node *reverse(Node *head)</code> na nire-reverse ang list in place.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Tatlong pointer: <code>prev = NULL</code>, <code>cur = head</code>, <code>next</code>. Sa bawat hakbang, ibaligtad ang arrow ni <code>cur</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">Node *reverse(Node *head) {
+    Node *prev = NULL, *cur = head;
+    while (cur) {
+        Node *next = cur-&gt;next;
+        cur-&gt;next = prev;
+        prev = cur;
+        cur = next;
+    }
+    return prev;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#multi-file-programs-at-makefile"><small>← Nakaraan</small><span>13. Multi-file programs at Makefile</span></a><a class="nx" href="#stack-queue-at-binary-search-tree"><small>Susunod →</small><span>15. Stack, queue at binary search tree</span></a></div></section><section class="lesson" id="stack-queue-at-binary-search-tree" data-part="part-hard"><h2><span class="secno">15.</span>Stack, queue at binary search tree</h2><p><strong>Stack gamit ang array:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#define CAP 100
+typedef struct { int items[CAP]; int top; } Stack;
+void init(Stack *s) { s-&gt;top = -1; }
+int push(Stack *s, int v) { if (s-&gt;top == CAP - 1) return 0; s-&gt;items[++s-&gt;top] = v; return 1; }
+int pop(Stack *s, int *out) { if (s-&gt;top &lt; 0) return 0; *out = s-&gt;items[s-&gt;top--]; return 1; }
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div>
+<p><strong>Binary Search Tree:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">typedef struct Tree { int key; struct Tree *left, *right; } Tree;
+
+Tree *insert(Tree *root, int key) {
+    if (!root) {
+        Tree *t = calloc(1, sizeof *t);
+        t-&gt;key = key;
+        return t;
+    }
+    if (key &lt; root-&gt;key) root-&gt;left = insert(root-&gt;left, key);
+    else if (key &gt; root-&gt;key) root-&gt;right = insert(root-&gt;right, key);
+    return root;
+}
+
+void inorder(const Tree *t) {           // sorted output
+    if (!t) return;
+    inorder(t-&gt;left);
+    printf(&quot;%d &quot;, t-&gt;key);
+    inorder(t-&gt;right);
+}
+
+void free_tree(Tree *t) {
+    if (!t) return;
+    free_tree(t-&gt;left); free_tree(t-&gt;right); free(t);
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Tree height at search</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>int height(const Tree *t)</code> at <code>int contains(const Tree *t, int key)</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">int height(const Tree *t) {
+    if (!t) return 0;
+    int l = height(t-&gt;left), r = height(t-&gt;right);
+    return 1 + (l &gt; r ? l : r);
+}
+int contains(const Tree *t, int key) {
+    while (t) {
+        if (key == t-&gt;key) return 1;
+        t = key &lt; t-&gt;key ? t-&gt;left : t-&gt;right;
+    }
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#linked-list"><small>← Nakaraan</small><span>14. Linked list</span></a><a class="nx" href="#sorting-at-function-pointers"><small>Susunod →</small><span>16. Sorting at function pointers</span></a></div></section><section class="lesson" id="sorting-at-function-pointers" data-part="part-hard"><h2><span class="secno">16.</span>Sorting at function pointers</h2><p><strong>Function pointer</strong> — variable na tumuturo sa function. Ginagamit ito ng <code>qsort</code>.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int cmp_asc(const void *a, const void *b) {
+    int x = *(const int *)a, y = *(const int *)b;
+    return (x &gt; y) - (x &lt; y);
+}
+
+void apply(int *arr, int n, int (*fn)(int)) {    // tumatanggap ng function
+    for (int i = 0; i &lt; n; i++) arr[i] = fn(arr[i]);
+}
+int dbl(int x) { return x * 2; }
+
+int main(void) {
+    int a[] = {5, 2, 9, 1, 3};
+    qsort(a, 5, sizeof a[0], cmp_asc);
+    apply(a, 5, dbl);
+    for (int i = 0; i &lt; 5; i++) printf(&quot;%d &quot;, a[i]);   // 2 4 6 10 18
+    printf(&quot;\n&quot;);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">2 4 6 10 18 </pre></details></div></div>
+<p><strong>Insertion sort (sarili mong gawa):</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">void insertion_sort(int a[], int n) {
+    for (int i = 1; i &lt; n; i++) {
+        int key = a[i], j = i - 1;
+        while (j &gt;= 0 &amp;&amp; a[j] &gt; key) { a[j + 1] = a[j]; j--; }
+        a[j + 1] = key;
+    }
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Sort students</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gamit ang <code>qsort</code>, i-sort ang array ng <code>Student</code> (mula sa Intermediate) ayon sa GPA, tapos ayon sa name kung pareho.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">int cmp_student(const void *a, const void *b) {
+    const Student *x = a, *y = b;
+    if (x-&gt;gpa &lt; y-&gt;gpa) return -1;
+    if (x-&gt;gpa &gt; y-&gt;gpa) return 1;
+    return strcmp(x-&gt;name, y-&gt;name);
+}
+/* qsort(list, n, sizeof list[0], cmp_student); */
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#stack-queue-at-binary-search-tree"><small>← Nakaraan</small><span>15. Stack, queue at binary search tree</span></a><a class="nx" href="#bit-manipulation-macros-at-debugging"><small>Susunod →</small><span>17. Bit manipulation, macros at debugging</span></a></div></section><section class="lesson" id="bit-manipulation-macros-at-debugging" data-part="part-hard"><h2><span class="secno">17.</span>Bit manipulation, macros at debugging</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">unsigned flags = 0;
+#define READ  (1u &lt;&lt; 0)   // 001
+#define WRITE (1u &lt;&lt; 1)   // 010
+#define EXEC  (1u &lt;&lt; 2)   // 100
+
+flags |= READ | WRITE;        // set bits
+flags &amp;= ~WRITE;              // clear bit
+int can_read = flags &amp; READ;  // check bit
+flags ^= EXEC;                // toggle bit
+
+int is_power_of_two(unsigned x) { return x &amp;&amp; !(x &amp; (x - 1)); }
+int count_bits(unsigned x) { int c = 0; while (x) { x &amp;= x - 1; c++; } return c; }
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div>
+<p>(Ganito rin gumagana ang Linux file permissions — <code>rwx</code> = 3 bits!)</p>
+<p><strong>Debugging gamit ang gdb:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gcc -g -Wall prog.c -o prog
+gdb ./prog
+(gdb) break main        # huminto sa main
+(gdb) run
+(gdb) next              # susunod na line
+(gdb) step              # pumasok sa function
+(gdb) print x           # tingnan ang value
+(gdb) backtrace         # saan nag-crash
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<p><strong>Segmentation fault</strong> = nag-access ng memory na hindi sa iyo (NULL pointer, lampas sa array, freed memory). Gamitin ang <code>-fsanitize=address -g</code> para malaman agad kung saan.</p><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Binary printer</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>print_binary(unsigned char x)</code> na nagpi-print ng 8 bits (hal. 5 → <code>00000101</code>).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+void print_binary(unsigned char x) {
+    for (int i = 7; i &gt;= 0; i--) putchar((x &gt;&gt; i) &amp; 1 ? '1' : '0');
+    putchar('\n');
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#sorting-at-function-pointers"><small>← Nakaraan</small><span>16. Sorting at function pointers</span></a><a class="nx" href="#mga-karaniwang-library-functions"><small>Susunod →</small><span>18. Mga karaniwang library functions</span></a></div></section><div class="part-title" id="part-real-world">Part 4 · Real-world tools</div><section class="lesson" id="mga-karaniwang-library-functions" data-part="part-real-world"><h2><span class="secno">18.</span>Mga karaniwang library functions</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;math.h&gt;      // kailangan ng -lm sa pag-compile: gcc prog.c -lm
+#include &lt;time.h&gt;
+#include &lt;stdbool.h&gt;   // bool, true, false
+#include &lt;stdint.h&gt;    // int32_t, uint8_t (eksaktong laki)
+
+int main(void) {
+    // String &lt;-&gt; number
+    int n = atoi(&quot;42&quot;);
+    long l = strtol(&quot;ff&quot;, NULL, 16);         // 255 (hex); mas ligtas kaysa atoi
+    double d = strtod(&quot;3.14&quot;, NULL);
+    char buf[32];
+    snprintf(buf, sizeof buf, &quot;%d-%s&quot;, 7, &quot;abc&quot;);   // ligtas na formatting sa string
+
+    // Math
+    printf(&quot;%.2f %.2f %.2f\n&quot;, sqrt(16.0), pow(2, 10), fabs(-3.5));
+
+    // Random
+    srand((unsigned)time(NULL));
+    int dice = rand() % 6 + 1;
+
+    // Characters
+    printf(&quot;%d %d %c\n&quot;, isdigit('5'), isalpha('x'), toupper('a'));
+
+    // Memory helpers
+    int arr[5];
+    memset(arr, 0, sizeof arr);              // punuin ng 0
+    int copy[5];
+    memcpy(copy, arr, sizeof arr);
+
+    // Time
+    time_t now = time(NULL);
+    printf(&quot;%s&quot;, ctime(&amp;now));
+
+    bool ok = true;
+    printf(&quot;%d %ld %f %d %s %d %d\n&quot;, n, l, d, dice, buf, ok, copy[0]);
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -lm -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">4.00 1024.00 3.50
+2048 1024 A
+Tue Dec  1 22:11:30 2026
+42 255 3.140000 2 7-abc 1 0</pre></details><div class="muted small">Maaaring iba nang kaunti ang output mo (gumagamit ng random, oras/petsa, o threads).</div></div></div>
+<p><strong>Ligtas na string input (iwas buffer overflow):</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">char line[100];
+if (fgets(line, sizeof line, stdin)) {
+    line[strcspn(line, &quot;\n&quot;)] = '\0';      // tanggalin ang newline
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Mga function/struct definition ito: ilagay sa <b>itaas ng <code>main()</code></b> sa iyong <code>main.c</code> (o sa sariling <code>.h/.c</code> file), tapos tawagin mula sa <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div>
+<p>Iwasan ang <code>gets()</code> (tinanggal na sa C11) at mag-ingat sa <code>strcpy</code>/<code>strcat</code> — gamitin ang <code>snprintf</code> o siguraduhing kasya.</p><div class="pager"><a class="pv" href="#bit-manipulation-macros-at-debugging"><small>← Nakaraan</small><span>17. Bit manipulation, macros at debugging</span></a><a class="nx" href="#threads-posix-pthreads"><small>Susunod →</small><span>19. Threads (POSIX pthreads)</span></a></div></section><section class="lesson" id="threads-posix-pthreads" data-part="part-real-world"><h2><span class="secno">19.</span>Threads (POSIX pthreads)</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+
+#define N 4
+long counter = 0;
+pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+
+void *work(void *arg) {
+    int id = *(int *)arg;
+    for (int i = 0; i &lt; 100000; i++) {
+        pthread_mutex_lock(&amp;lock);       // isa lang ang papasok dito sa isang pagkakataon
+        counter++;
+        pthread_mutex_unlock(&amp;lock);
+    }
+    printf(&quot;thread %d done\n&quot;, id);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t threads[N];
+    int ids[N];
+    for (int i = 0; i &lt; N; i++) {
+        ids[i] = i;
+        pthread_create(&amp;threads[i], NULL, work, &amp;ids[i]);
+    }
+    for (int i = 0; i &lt; N; i++) pthread_join(threads[i], NULL);
+    printf(&quot;counter = %ld\n&quot;, counter);   // 400000
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -pthread -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">thread 1 done
+thread 2 done
+thread 0 done
+thread 3 done
+counter = 400000</pre></details><div class="muted small">Maaaring iba nang kaunti ang output mo (gumagamit ng random, oras/petsa, o threads).</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gcc -Wall -pthread threads.c -o threads
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<p>Subukang tanggalin ang lock/unlock — makikita mong mas mababa sa 400000 ang resulta at nag-iiba-iba: iyan ang <strong>race condition</strong>.</p><div class="pager"><a class="pv" href="#mga-karaniwang-library-functions"><small>← Nakaraan</small><span>18. Mga karaniwang library functions</span></a><a class="nx" href="#networking-tcp-sockets"><small>Susunod →</small><span>20. Networking: TCP sockets</span></a></div></section><section class="lesson" id="networking-tcp-sockets" data-part="part-real-world"><h2><span class="secno">20.</span>Networking: TCP sockets</h2><p><strong>Simpleng echo server (Linux/POSIX):</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;arpa/inet.h&gt;
+
+int main(void) {
+    int server = socket(AF_INET, SOCK_STREAM, 0);
+    int opt = 1;
+    setsockopt(server, SOL_SOCKET, SO_REUSEADDR, &amp;opt, sizeof opt);
+
+    struct sockaddr_in addr = {0};
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);   // 127.0.0.1
+    addr.sin_port = htons(9000);
+
+    if (bind(server, (struct sockaddr *)&amp;addr, sizeof addr) &lt; 0) { perror(&quot;bind&quot;); return 1; }
+    listen(server, 5);
+    printf(&quot;Listening on 127.0.0.1:9000\n&quot;);
+
+    for (;;) {
+        int client = accept(server, NULL, NULL);
+        if (client &lt; 0) continue;
+        char buf[256];
+        ssize_t n;
+        while ((n = read(client, buf, sizeof buf)) &gt; 0) {
+            write(client, buf, (size_t)n);           // ibalik ang natanggap
+        }
+        close(client);
+    }
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-compile: <code>gcc -Wall main.c -o server</code> → patakbuhin: <code>./server</code>. Tatakbo ito hanggang pindutin ang Ctrl+C; sa ibang terminal, kumonekta gamit ang <code>nc 127.0.0.1 9000</code>.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gcc -Wall server.c -o server &amp;&amp; ./server
+# sa ibang terminal:
+nc 127.0.0.1 9000        # mag-type, ibabalik ng server
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<p><strong>Flow:</strong> server: <code>socket → bind → listen → accept → read/write → close</code>. Client: <code>socket → connect → write/read → close</code>. Sa Windows, Winsock (<code>winsock2.h</code>, <code>WSAStartup</code>) ang ginagamit — halos pareho ang functions.</p><div class="pager"><a class="pv" href="#threads-posix-pthreads"><small>← Nakaraan</small><span>19. Threads (POSIX pthreads)</span></a><a class="nx" href="#testing-cmake-at-magandang-c-project-structure"><small>Susunod →</small><span>21. Testing, CMake at magandang C project structure</span></a></div></section><section class="lesson" id="testing-cmake-at-magandang-c-project-structure" data-part="part-real-world"><h2><span class="secno">21.</span>Testing, CMake at magandang C project structure</h2><p><strong>Simpleng tests gamit ang <code>assert</code>:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;assert.h&gt;
+#include &lt;string.h&gt;
+#include &quot;mystr.h&quot;
+
+int main(void) {
+    assert(my_strlen(&quot;&quot;) == 0);
+    assert(my_strlen(&quot;abc&quot;) == 3);
+    assert(strcmp(reverse_copy(&quot;abc&quot;), &quot;cba&quot;) == 0);   // kung may ganitong function
+    return 0;     // kapag walang nag-fail, tahimik lang
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Kasama ito ng ibang files sa section na ito. I-compile nang sabay: <code>gcc -Wall *.c -o app</code> → <code>./app</code>.</div></div></div>
+<p>(Para sa mas malalaking project: <strong>Unity</strong> o <strong>Check</strong> testing frameworks.)</p>
+<p><strong>CMake</strong> — cross-platform build system (gumagawa ng Makefile o Visual Studio project):</p>
+<div class="codecard plain"><pre><code class="language-text"># CMakeLists.txt
+cmake_minimum_required(VERSION 3.16)
+project(school C)
+set(CMAKE_C_STANDARD 11)
+add_compile_options(-Wall -Wextra)
+add_executable(school src/main.c src/student.c)
+target_include_directories(school PRIVATE include)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Config/file ito: i-save bilang <code>CMakeLists.txt</code> (tingnan ang path sa unang linya).</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">cmake -S . -B build
+cmake --build build
+./build/school
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
+<p><strong>Structure:</strong></p>
+<div class="codecard plain"><pre><code class="language-text">school/
+├── CMakeLists.txt
+├── include/student.h
+├── src/main.c
+├── src/student.c
+└── tests/test_student.c
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Folder structure ito: gumawa ng ganitong mga folder at file sa project mo (sa File Explorer, VS Code, o <code>mkdir</code>/<code>touch</code>).</div></div></div>
+<p><strong>Static analysis:</strong> <code>gcc -fanalyzer</code>, <code>cppcheck src/</code>, <code>clang-tidy</code>. <strong>Format:</strong> <code>clang-format -i src/*.c</code>.</p><div class="pager"><a class="pv" href="#networking-tcp-sockets"><small>← Nakaraan</small><span>20. Networking: TCP sockets</span></a><a class="nx" href="#saan-ginagamit-ang-c-pagkatapos-nito"><small>Susunod →</small><span>22. Saan ginagamit ang C pagkatapos nito</span></a></div></section><section class="lesson" id="saan-ginagamit-ang-c-pagkatapos-nito" data-part="part-real-world"><h2><span class="secno">22.</span>Saan ginagamit ang C pagkatapos nito</h2><table>
+<thead>
+<tr>
+<th>Larangan</th>
+<th>Ano ang aaralin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Embedded / IoT</td>
+<td>Arduino (C/C++), microcontrollers (STM32, ESP32), registers, interrupts</td>
+</tr>
+<tr>
+<td>Operating systems</td>
+<td>Linux kernel modules, system calls (<code>fork</code>, <code>exec</code>, <code>pipe</code>, <code>mmap</code>)</td>
+</tr>
+<tr>
+<td>Networking</td>
+<td>sockets, protocols, <code>select</code>/<code>poll</code>/<code>epoll</code></td>
+</tr>
+<tr>
+<td>Security</td>
+<td>buffer overflows, memory safety, reverse engineering (para maintindihan ang vulnerabilities)</td>
+</tr>
+<tr>
+<td>Performance libraries</td>
+<td>ang Python, PHP at maraming database ay nakasulat sa C</td>
+</tr>
+<tr>
+<td>GUI</td>
+<td>GTK (C), o lumipat sa C++ (Qt)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Libro/references na sulit (kung makakakuha ka ng kopya):</strong> <em>The C Programming Language</em> (K&amp;R), <em>C Programming: A Modern Approach</em> (K. N. King), at ang <code>man 3 &lt;function&gt;</code> pages sa Linux (offline!) — hal. <code>man 3 printf</code>.</p><div class="pager"><a class="pv" href="#testing-cmake-at-magandang-c-project-structure"><small>← Nakaraan</small><span>21. Testing, CMake at magandang C project structure</span></a><a class="nx" href="#susunod-na-hakbang-project-ideas"><small>Susunod →</small><span>23. Susunod na hakbang: project ideas</span></a></div></section><section class="lesson" id="susunod-na-hakbang-project-ideas" data-part="part-real-world"><h2><span class="secno">23.</span>Susunod na hakbang: project ideas</h2><ol>
+<li><strong>Student records system</strong> — structs, dynamic array (realloc), save/load sa binary file, search at sort.</li>
+<li><strong>Mini shell</strong> — basahin ang command, gamitin ang <code>fork()</code> + <code>execvp()</code> + <code>wait()</code> (Linux).</li>
+<li><strong>Hash table</strong> — string keys, chaining gamit ang linked lists, resize kapag puno.</li>
+<li><strong>Text-based bank system</strong> — accounts, transactions log file, PIN validation.</li>
+<li><strong>Matrix calculator</strong> — dynamic 2D arrays, add/multiply/transpose.</li>
+</ol>
+<p>Checklist bago sabihing tapos: walang warning sa <code>-Wall -Wextra</code>, malinis sa <code>valgrind</code> / <code>-fsanitize=address</code>, lahat ng <code>malloc</code> may <code>free</code>, lahat ng <code>fopen</code> may <code>fclose</code>.</p><div class="pager"><a class="pv" href="#saan-ginagamit-ang-c-pagkatapos-nito"><small>← Nakaraan</small><span>22. Saan ginagamit ang C pagkatapos nito</span></a><a class="nx" href="#c-quick-reference"><small>Susunod →</small><span>24. C quick reference</span></a></div></section><div class="part-title" id="part-cheat-sheet">Cheat Sheet</div><section class="lesson cheat" id="c-quick-reference" data-part="part-cheat-sheet"><h2><span class="secno">24.</span>C quick reference</h2><table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Ibig sabihin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#include &lt;stdio.h&gt;</code></td>
+<td>standard I/O</td>
+</tr>
+<tr>
+<td><code>int double char</code> / <code>long unsigned</code></td>
+<td>basic types</td>
+</tr>
+<tr>
+<td><code>printf("%d %.2f %c %s\n", ...)</code></td>
+<td>output</td>
+</tr>
+<tr>
+<td><code>scanf("%d", &amp;x)</code> / <code>"%lf"</code> para double</td>
+<td>input</td>
+</tr>
+<tr>
+<td><code>fgets(buf, sizeof buf, stdin)</code></td>
+<td>buong linya</td>
+</tr>
+<tr>
+<td><code>(double)x</code></td>
+<td>cast</td>
+</tr>
+<tr>
+<td><code>if / else if / else</code>, <code>switch</code></td>
+<td>conditions</td>
+</tr>
+<tr>
+<td><code>for(;;) while() do{}while();</code></td>
+<td>loops</td>
+</tr>
+<tr>
+<td><code>int a[5]; sizeof a / sizeof a[0]</code></td>
+<td>array at length</td>
+</tr>
+<tr>
+<td><code>strlen strcpy strncpy strcat strcmp</code></td>
+<td><code>&lt;string.h&gt;</code></td>
+</tr>
+<tr>
+<td><code>int *p = &amp;x; *p = 5;</code></td>
+<td>pointer</td>
+</tr>
+<tr>
+<td><code>p-&gt;field</code> = <code>(*p).field</code></td>
+<td>struct pointer</td>
+</tr>
+<tr>
+<td><code>malloc calloc realloc free</code></td>
+<td><code>&lt;stdlib.h&gt;</code> heap memory</td>
+</tr>
+<tr>
+<td><code>typedef struct { ... } Name;</code></td>
+<td>struct type</td>
+</tr>
+<tr>
+<td><code>FILE *f = fopen(p, "r"); fclose(f);</code></td>
+<td>files</td>
+</tr>
+<tr>
+<td><code>fprintf fscanf fgets fgetc</code></td>
+<td>file I/O</td>
+</tr>
+<tr>
+<td><code>int main(int argc, char *argv[])</code></td>
+<td>command-line args</td>
+</tr>
+<tr>
+<td><code>#define NAME value</code></td>
+<td>macro</td>
+</tr>
+<tr>
+<td><code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></td>
+<td>bitwise</td>
+</tr>
+<tr>
+<td><code>gcc -Wall -Wextra -g f.c -o f</code></td>
+<td>compile</td>
+</tr>
+<tr>
+<td><code>gdb ./f</code> / <code>valgrind ./f</code></td>
+<td>debug</td>
+</tr>
+</tbody>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Nakaraan</small><span>23. Susunod na hakbang: project ideas</span></a><span></span></div></section></main></div><button id="totop" title="Bumalik sa itaas" aria-label="Bumalik sa itaas">↑</button><div class="scrim" id="scrim"></div>
+<aside class="settings" id="settings" aria-label="Settings">
+<div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Isara">✕</button></div>
+<div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>
+<div class="set-row"><div class="set-l">Theme</div><div class="seg" data-k="theme" data-def="dark"><button type="button" data-v="dark">Dark</button><button type="button" data-v="light">Light</button><button type="button" data-v="auto">Auto</button></div></div>
+<div class="set-note">Auto = susunod sa setting ng computer mo.</div>
+<div class="set-row"><div class="set-l">Laki ng text</div><div class="seg" data-k="fs" data-def="m"><button type="button" data-v="s">A−</button><button type="button" data-v="m">A</button><button type="button" data-v="l">A+</button><button type="button" data-v="xl">A++</button></div></div>
+<div class="set-row"><div class="set-l">Laki ng code</div><div class="seg" data-k="cs" data-def="m"><button type="button" data-v="s">S</button><button type="button" data-v="m">M</button><button type="button" data-v="l">L</button></div></div>
+<div class="set-row"><div class="set-l">Effects (glass at animation)</div><div class="seg" data-k="fx" data-def="on"><button type="button" data-v="on">On</button><button type="button" data-v="off">Off</button></div></div>
+<div class="set-note">I-Off kung bumabagal ang computer mo.</div>
+<div class="set-row"><div class="set-l">Output boxes</div><div class="seg" data-k="out" data-def="auto"><button type="button" data-v="auto">Auto</button><button type="button" data-v="open">Laging bukas</button><button type="button" data-v="folded">Laging sarado</button></div></div>
+<div class="set-row"><div class="set-l">Sidebar</div><div class="seg" data-k="side" data-def="show"><button type="button" data-v="show">Ipakita</button><button type="button" data-v="hide">Itago</button></div></div>
+<button class="set-reset" id="sreset">I-reset sa default</button>
+<div class="set-note">Naka-save ang settings sa browser na ito at gagamitin sa lahat ng guide.</div>
+</aside><script>
+const KW={
+python:'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield print len range self',
+javascript:'async await break case catch class const continue default delete do else export extends finally for function if import in instanceof let new of return static super switch this throw try typeof var void while yield null undefined true false console document',
+php:'abstract and array as break case catch class const continue default do echo else elseif empty endforeach endif extends false final finally fn for foreach function if implements include interface isset match namespace new null or private protected public readonly require require_once return static switch throw true try unset use while print',
+java:'abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws try void while true false var record String System',
+c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
+cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
+bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
+sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hlMarkup(code){ // HTML
+  return code.replace(/(<!--[\s\S]*?-->)|(<\/?)([a-zA-Z0-9-]+)([^>]*)(>)|([^<]+)/g,(m,cm,o,tag,attrs,cl,txt)=>{
+    if(cm)return '<span class=c>'+esc(cm)+'</span>';
+    if(txt!==undefined)return esc(txt);
+    const a=attrs.replace(/([\w:@.-]+)(=)?("[^"]*"|'[^']*')?/g,(x,n,eq,v)=>'<span class=a>'+n+'</span>'+(eq||'')+(v?'<span class=s>'+esc(v)+'</span>':''));
+    return '&lt;'+(o.length>1?'/':'')+'<span class=t>'+tag+'</span>'+a+'&gt;';});
+}
+function hlCSS(code){
+  return code.replace(/(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|([a-z-]+)(\s*:)(?=[^{]*;)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms|fr|deg)?\b)|([^/"'a-z#\d]+|[\s\S])/gi,
+   (m,cm,str,prop,colon,num,other)=>cm?'<span class=c>'+esc(cm)+'</span>':str?'<span class=s>'+esc(str)+'</span>':prop?'<span class=f>'+prop+'</span>'+colon:num?'<span class=n>'+num+'</span>':esc(m));
+}
+function hl(code,lang){
+  if(lang==='html'||lang==='xml')return hlMarkup(code);
+  if(lang==='css')return hlCSS(code);
+  const ci=lang==='sql';
+  const kw=new Set((KW[lang]||KW.bash).split(' '));
+  const cm=lang==='python'||lang==='bash'?'#[^\\n]*':lang==='sql'?'--[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':lang==='php'?'\\/\\/[^\\n]*|#[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':'\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/';
+  const re=new RegExp('('+cm+')|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`[^`]*`)|(\\b\\d+(?:\\.\\d+)?\\b)|(\\$?[A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()|(\\$?[A-Za-z_][A-Za-z0-9_]*)','g');
+  let out='',last=0,m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));last=re.lastIndex;
+    if(m[1]){const pc=m.index>0?code[m.index-1]:'\n';
+      if(m[1][0]==='#'&&!/\s/.test(pc)){out+='#';re.lastIndex=m.index+1;} else out+='<span class=c>'+esc(m[1])+'</span>';}
+    else if(m[2])out+='<span class=s>'+esc(m[2])+'</span>';
+    else if(m[3])out+='<span class=n>'+m[3]+'</span>';
+    else{const w=m[4]||m[5];const isK=kw.has(ci?w.toLowerCase():w);
+      out+=isK?'<span class=k>'+w+'</span>':(m[4]?'<span class=f>'+w+'</span>':(w[0]==='$'&&lang==='php'?'<span class=a>'+w+'</span>':w));}
+  }
+  return out+esc(code.slice(last));
+}
+document.querySelectorAll('pre code').forEach(el=>{
+  const lang=(el.className.match(/language-(\w+)/)||[])[1]||document.body.dataset.lang;
+  if(lang!=='text')el.innerHTML=hl(el.textContent,lang);
+  const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=()=>{const t=el.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied!'},()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'});setTimeout(()=>b.textContent='Copy',1500)};
+  const sp=el.closest('.codecard')&&el.closest('.codecard').querySelector('.cc-sp');if(sp)sp.after(b);else el.parentNode.appendChild(b);
+});
+const KEY='offlinelearn:';
+const D=document.documentElement, PAGE=document.body.dataset.page||'index';
+function getS(){try{return JSON.parse(localStorage.getItem(KEY+'settings')||'{}')}catch(e){return {}}}
+function putS(s){try{localStorage.setItem(KEY+'settings',JSON.stringify(s))}catch(e){}}
+/* ---------- settings ---------- */
+function applyOutputs(mode){document.querySelectorAll('details.outd').forEach(d=>{
+  if(mode==='open')d.open=true;else if(mode==='folded')d.open=false;else d.open=!d.dataset.long;});}
+function applyS(){const s=getS();let t=s.theme||'dark';
+  if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  D.dataset.theme=t;D.dataset.fs=s.fs||'m';D.dataset.cs=s.cs||'m';D.dataset.fx=s.fx||'on';D.dataset.out=s.out||'auto';D.dataset.side=s.side||'show';
+  applyOutputs(s.out||'auto');
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.dataset.k;const v=(s[k]||b.parentNode.dataset.def);b.classList.toggle('on',b.dataset.v===v)});
+  setTimeout(setHH,0);}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentNode.dataset.k,v=b.dataset.v,s=getS();s[k]=v;putS(s);
+  if(k==='lang'&&v!==D.dataset.pl){location.href=D.dataset.alt+location.hash;return;}applyS();}));
+const sp=document.getElementById('settings'),sbtn=document.getElementById('sbtn'),scrim=document.getElementById('scrim');
+function openS(o){sp.classList.toggle('open',o);scrim.classList.toggle('on',o);sbtn.setAttribute('aria-expanded',o);if(o)sp.querySelector('button').focus();}
+sbtn.onclick=()=>openS(!sp.classList.contains('open'));
+scrim.onclick=()=>{openS(false);closeG();};
+document.getElementById('sclose').onclick=()=>openS(false);
+document.getElementById('sreset').onclick=()=>{const keep=getS().lang;putS(keep?{lang:keep}:{});applyS();};
+addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);closeG();}});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyS);
+/* ---------- guide switcher ---------- */
+const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
+function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
+gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
+document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+/* ---------- header height ---------- */
+function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
+setHH();addEventListener('resize',setHH);
+/* ---------- guide page features ---------- */
+const nav=document.querySelector('.layout>nav');
+if(nav){
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const VK=KEY+'visited:'+PAGE;let seen={};try{seen=JSON.parse(localStorage.getItem(VK)||'{}')}catch(e){}
+  const total=document.querySelectorAll('section.lesson').length;
+  function prog(){const n=Object.keys(seen).length;const b=document.querySelector('.side-prog i');if(b)b.style.width=Math.min(100,100*n/total)+'%';
+    const t=document.querySelector('.side-prog span');if(t)t.textContent=t.dataset.tpl.replace('{n}',n).replace('{t}',total);
+    links.forEach(a=>a.classList.toggle('seen',!!seen[a.getAttribute('href').slice(1)]));}
+  prog();
+  const chips=[...document.querySelectorAll('.tn-chip')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;
+    links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+    const cur=nav.querySelector('a.cur');
+    if(cur){const g=cur.closest('details');if(g&&!g.open)g.open=true;const r=cur.offsetTop;if(r<nav.scrollTop+60||r>nav.scrollTop+nav.clientHeight-60)nav.scrollTop=r-140;}
+    const p=id==='roadmap'?'roadmap':e.target.dataset.part;
+    chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
+    const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
+    if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+  })},{rootMargin:'-110px 0px -65% 0px'});
+  document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
+  document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};
+  /* search */
+  const fi=document.getElementById('filter');
+  fi.addEventListener('input',()=>{const q=fi.value.trim().toLowerCase();
+    nav.querySelectorAll('details.grp').forEach(g=>{let any=false;
+      g.querySelectorAll('a').forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));
+        const hit=!q||a.textContent.toLowerCase().includes(q)||(sec&&sec.textContent.toLowerCase().includes(q));a.classList.toggle('hide',!hit);any=any||hit;});
+      g.classList.toggle('hide',!any);if(q&&any)g.open=true;});});
+  /* sidebar toggle (mobile drawer / desktop collapse) */
+  const mb=document.getElementById('menu');
+  mb.onclick=()=>{if(innerWidth<=860)nav.classList.toggle('open');else{const s=getS();s.side=(s.side==='hide')?'show':'hide';putS(s);applyS();}};
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+  document.getElementById('sidehide').onclick=()=>{if(innerWidth<=860){nav.classList.remove('open');return;}const s=getS();s.side='hide';putS(s);applyS();};
+  /* progress bar + back to top */
+  const pb=document.getElementById('prog'),tt=document.getElementById('totop');
+  addEventListener('scroll',()=>{const h=document.documentElement;const r=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    pb.style.width=(r*100)+'%';tt.classList.toggle('on',h.scrollTop>800);},{passive:true});
+  tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+}
+applyS();
+</script></body></html>
