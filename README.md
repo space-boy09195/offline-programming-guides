@@ -1,39 +1,39 @@
 # 🐍 Python Guide
 
-Pinaka-beginner-friendly. Magandang unang language para matutunan ang logic.
+The most beginner-friendly language. A great first language for learning logic.
 
-Hirap: **🟢 Madali** · **Created by R. Nabong**
+**Level:** 🟢 Beginner · **Author:** R. Nabong
 
-### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/python.html) · [English](https://space-boy09195.github.io/offline-programming-guides/python.en.html)
+### Open the guide online: [English](https://space-boy09195.github.io/offline-programming-guides/python.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/python.html)
 
-## Paano gamitin kahit walang internet
+## Using the Guide Offline
 
-1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
-2. I-extract ang ZIP.
-3. Buksan ang **`python.html`** (Taglish) o **`python.en.html`** (English) sa browser.
+1. Click the green **Code** button and select **Download ZIP**.
+2. Extract the downloaded ZIP file.
+3. Open **`python.en.html`** (English) or **`python.html`** (Taglish) in any web browser.
 
-> Ito lang ang Python guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
+> This branch contains only the Python guide. The complete collection is available on the **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-## Mga lesson
+## Contents
 
-**Simula**
-- Setup: paano mag-install at mag-run
-- Paano mag-isip kapag nagco-code (Problem-solving)
+**Getting started**
+- Setup: how to install and run
+- How to think when coding (problem-solving)
 
 **Part 1 · Basics**
-- Print, variables at data types
-- Input at type conversion
+- Print, variables and data types
+- Input and type conversion
 - Conditions: if / elif / else
-- Loops: for at while
+- Loops: for and while
 - Lists
 - Functions
 
-**Part 2 · Mas malalim**
-- Strings nang mas malalim
-- Dictionaries, tuples at sets
-- List comprehension, lambda at built-ins
+**Part 2 · Going deeper**
+- Strings in more depth
+- Dictionaries, tuples and sets
+- List comprehension, lambda and built-ins
 - Error handling (try/except)
-- Files at modules
+- Files and modules
 
 **Part 3 · Advanced**
 - Object-Oriented Programming (OOP)
@@ -42,18 +42,18 @@ Hirap: **🟢 Madali** · **Created by R. Nabong**
 - Advanced features: generators, decorators, dataclasses, typing
 
 **Part 4 · Real-world tools**
-- pip, virtual environments at requirements.txt
-- Regex at datetime
-- GUI apps gamit ang Tkinter
-- Web apps gamit ang Flask
-- Data analysis: pandas at matplotlib
-- Testing gamit ang pytest at debugging
-- Pag-package at pag-share ng Python program
-- Susunod na hakbang: project ideas
+- pip, virtual environments and requirements.txt
+- Regex and datetime
+- GUI apps with Tkinter
+- Web apps with Flask
+- Data analysis: pandas and matplotlib
+- Testing with pytest, and debugging
+- Packaging and sharing a Python program
+- Next steps: project ideas
 
 **Cheat Sheet**
 - Python quick reference
 
 ---
 
-Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
+Created by **R. Nabong** to make learning the basics of programming easier.
