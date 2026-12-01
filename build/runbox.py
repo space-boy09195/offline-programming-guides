@@ -11,6 +11,32 @@ except Exception:
     pass
 
 PAT = re.compile(r'<pre><code class="language-(\w+)">(.*?)</code></pre>', re.S)
+def _load_cmt():
+    import re as _r
+    try:
+        tl = json.load(open(os.path.join(HERE, "tr", "comments_tl.json")))
+    except Exception:
+        return []
+    en = {}
+    for fn in ("comments_en_1.txt", "comments_en_2.txt"):
+        p = os.path.join(HERE, "tr", fn)
+        if not os.path.exists(p): continue
+        for blk in _r.split(r"^@@ ", open(p).read(), flags=_r.M)[1:]:
+            n, _, t = blk.partition("\n")
+            en[int(n)] = t.rstrip("\n")
+    xp = os.path.join(HERE, "tr", "comments_extra.txt")
+    extra = [tuple(l.rstrip("\n").split("\t")) for l in open(xp) if "\t" in l] if os.path.exists(xp) else []
+    pairs = extra + [(tl[i], en[i]) for i in range(len(tl)) if i in en and en[i] != tl[i]]
+    pairs.sort(key=lambda p: -len(p[0]))   # longest first
+    return pairs
+CMT = _load_cmt()
+
+def en_code(code):
+    for a, b in CMT:
+        if a in code:
+            code = code.replace(a, b)
+    return code
+
 PAT_ANY = re.compile(r'<pre><code>(.*?)</code></pre>', re.S)
 DEFAULT_FILE = {"python": "example.py", "javascript": "app.js", "php": "index.php", "c": "main.c", "cpp": "main.cpp",
                 "java": "Main.java", "html": "index.html", "css": "style.css", "bash": "script.sh", "sql": "query.sql"}
@@ -281,7 +307,7 @@ def add_runboxes(body_html, page):
         if lab and not info.get("file"):
             info["file"] = lab.group(1)
         tip = how_to(lang, code, info, page)
-        extra = output_html(lang, code, info) + preview_html(lang, code)
+        extra = output_html(lang, code, info) + preview_html(lang, en_code(code) if __import__("i18n").LANG == "en" else code)
         names = {"python": "Python", "javascript": "JavaScript", "php": "PHP", "c": "C", "cpp": "C++", "java": "Java", "html": "HTML", "css": "CSS", "bash": "Terminal", "sql": "SQL", "text": "", "xml": "XML"}
         label = names.get(lang, lang.upper())
         f = info.get("file") or ""
@@ -290,7 +316,10 @@ def add_runboxes(body_html, page):
         head = (f'<div class="cc-head"><span class="cc-lang l-{lang}">{label}</span>'
                 + (f'<span class="cc-file">{html.escape(f)}</span>' if f else "") + '<span class="cc-sp"></span></div>') if label else ""
         box = ('<div class="runbox">' + (f'<div class="how"><span class="tag">▶ {__import__("i18n").L("Paano i-run", "How to run")}</span> {tip}</div>' if tip else "") + extra + "</div>") if (tip or extra) else ""
-        return f'<div class="codecard{" plain" if not label else ""}">' + head + m.group(0) + box + "</div>"
+        pre = m.group(0)
+        if __import__("i18n").LANG == "en":
+            pre = f'<pre><code class="language-{lang}">' + html.escape(en_code(code), quote=False) + '</code></pre>'
+        return f'<div class="codecard{" plain" if not label else ""}">' + head + pre + box + "</div>"
     return PAT.sub(repl, body_html)
 
 CSS = """

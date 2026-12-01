@@ -1,0 +1,53 @@
+# Error handling at cleanup	# Error handling and cleanup
+# Write (overwrite) at append	# Write (overwrite) and append
+-- Tatlong table: pangalan, subject at grade	-- Three tables: name, subject and grade
+/* 0,1,0  -> nananalo kay p */	/* 0,1,0  -> beats p */
+/* mula line 1 hanggang line 3 */	/* from line 1 to line 3 */
+/* 1. Reset at variables */	/* 1. Reset and variables */
+/* internal CSS: ok para sa maliit na page */	/* internal CSS: fine for a small page */
+// Arrow function at anonymous function	// Arrow functions and anonymous functions
+// Numbers at pera	// Numbers and money
+// try-with-resources: awtomatikong nagsasara	// try-with-resources: closes automatically
+<!-- Email at phone -->	<!-- Email and phone -->
+<!-- hanggang h6 -->	<!-- up to h6 -->
+{{-- awtomatikong naka-escape (iwas XSS) --}}	{{-- escaped automatically (prevents XSS) --}}
+-- 1. tingnan muna	-- 1. look first
+-- mas maikli	-- shorter
+-- unang 3 letra	-- first 3 letters
+-- alias at expressions	-- aliases and expressions
+// iwas dangling pointer	// avoid a dangling pointer
+# columns 1 at 3 (space-delimited)	# columns 1 and 3 (space-delimited)
+# parehong stdout at stderr	# both stdout and stderr
+/* pangalan */	/* name */
+// 2     (naging number)	// 2     (became a number)
+// 1  (FIFO: unang pumasok, unang lalabas)	// 1  (FIFO: first in, first out)
+// 2  (LIFO: huling pumasok, unang lalabas)	// 2  (LIFO: last in, first out)
+// unang tugma	// first match
+// transform bawat isa	// transform each one
+// petsa at oras ngayon	// current date and time
+# tingnan	# view
+# columns 1 at 3, comma-delimited	# columns 1 and 3, comma-delimited
+# o pd.read_excel("grades.xlsx")	# or pd.read_excel("grades.xlsx")
+// overloading: parehong pangalan, ibang params	// overloading: same name, different params
+// decimal (mas precise kaysa float)	// decimal (more precise than float)
+(tanggalin hanggang unang .)	(remove up to the first .)
+# o: git bisect bad	# or: git bisect bad
+# unang 20 lines	# first 20 lines
+// iwas overflow	// avoids overflow
+// 255 (hex); mas ligtas kaysa atoi	// 255 (hex); safer than atoi
+# img0.png hanggang img9.png	# img0.png to img9.png
+# unang argument, default "World"	# first argument, default "World"
+# o plt.show()	# or plt.show()
+# unang 5 rows	# first 5 rows
+# columns at types	# columns and types
+// o "jdbc:sqlite:school.db"	// or "jdbc:sqlite:school.db"
+// bagong head	// new head
+# sync (mas efficient)	# sync (more efficient)
+// iwas session fixation	// prevents session fixation
+# owner at group	# owner and group
+# o: sudo ufw allow 22/tcp	# or: sudo ufw allow 22/tcp
+# builtin ba o program?	# builtin or program?
+# transaction: auto-commit o rollback	# transaction: auto-commit or rollback
+<a href="#faq">Pumunta sa FAQ</a>	<a href="#faq">Go to FAQ</a>
+# palitan	# replace
+│ │  │  └─ others: r-- (read lang)	│ │  │  └─ others: r-- (read only)

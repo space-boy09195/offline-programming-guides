@@ -57,6 +57,20 @@ pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d1
 .muted{color:var(--muted);font-weight:400}.small{font-size:13px}
 iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -398,14 +412,14 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <body data-lang="c" data-page="c"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
 <div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🔧</span><span class="gs-name">C</span><span class="tier t-hard">Hard</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item cur" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
-<div class="side-card"><span class="ic">🔧</span><div><b>C</b><small><span class="tier t-hard">Hard</span> 25 sections</small></div>
+<div class="side-card"><span class="ic">🔧</span><div><b>C</b><small><span class="tier t-hard">Hard</span> 27 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
 <div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
 <input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
-<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-compiler-at-pag-run"><b>01</b><span>Setup: the compiler and running code</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#variables-types-at-printf"><b>03</b><span>Variables, types and printf</span><i class="ck">✓</i></a><a href="#input-gamit-ang-scanf"><b>04</b><span>Input with scanf</span><i class="ck">✓</i></a><a href="#conditions-at-switch"><b>05</b><span>Conditions and switch</span><i class="ck">✓</i></a><a href="#loops"><b>06</b><span>Loops</span><i class="ck">✓</i></a><a href="#arrays-at-strings"><b>07</b><span>Arrays and strings</span><i class="ck">✓</i></a><a href="#functions"><b>08</b><span>Functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#pointers"><b>09</b><span>Pointers</span><i class="ck">✓</i></a><a href="#dynamic-memory-malloc-at-free"><b>10</b><span>Dynamic memory: malloc and free</span><i class="ck">✓</i></a><a href="#structs-typedef-at-enum"><b>11</b><span>Structs, typedef and enum</span><i class="ck">✓</i></a><a href="#file-i-o"><b>12</b><span>File I/O</span><i class="ck">✓</i></a><a href="#multi-file-programs-at-makefile"><b>13</b><span>Multi-file programs and Makefiles</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#linked-list"><b>14</b><span>Linked list</span><i class="ck">✓</i></a><a href="#stack-queue-at-binary-search-tree"><b>15</b><span>Stack, queue and binary search tree</span><i class="ck">✓</i></a><a href="#sorting-at-function-pointers"><b>16</b><span>Sorting and function pointers</span><i class="ck">✓</i></a><a href="#bit-manipulation-macros-at-debugging"><b>17</b><span>Bit manipulation, macros and debugging</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>6</em></summary><a href="#mga-karaniwang-library-functions"><b>18</b><span>Common library functions</span><i class="ck">✓</i></a><a href="#threads-posix-pthreads"><b>19</b><span>Threads (POSIX pthreads)</span><i class="ck">✓</i></a><a href="#networking-tcp-sockets"><b>20</b><span>Networking: TCP sockets</span><i class="ck">✓</i></a><a href="#testing-cmake-at-magandang-c-project-structure"><b>21</b><span>Testing, CMake and a good C project structure</span><i class="ck">✓</i></a><a href="#saan-ginagamit-ang-c-pagkatapos-nito"><b>22</b><span>Where C is used after this</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>23</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#c-quick-reference"><b>24</b><span>C quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-compiler-at-pag-run" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: the compiler and running code</h2><p>C is <strong>compiled</strong> — the code is first translated into an executable before it runs.</p>
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-compiler-at-pag-run"><b>01</b><span>Setup: the compiler and running code</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#variables-types-at-printf"><b>03</b><span>Variables, types and printf</span><i class="ck">✓</i></a><a href="#input-gamit-ang-scanf"><b>04</b><span>Input with scanf</span><i class="ck">✓</i></a><a href="#conditions-at-switch"><b>05</b><span>Conditions and switch</span><i class="ck">✓</i></a><a href="#loops"><b>06</b><span>Loops</span><i class="ck">✓</i></a><a href="#arrays-at-strings"><b>07</b><span>Arrays and strings</span><i class="ck">✓</i></a><a href="#functions"><b>08</b><span>Functions</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#pointers"><b>09</b><span>Pointers</span><i class="ck">✓</i></a><a href="#dynamic-memory-malloc-at-free"><b>10</b><span>Dynamic memory: malloc and free</span><i class="ck">✓</i></a><a href="#structs-typedef-at-enum"><b>11</b><span>Structs, typedef and enum</span><i class="ck">✓</i></a><a href="#file-i-o"><b>12</b><span>File I/O</span><i class="ck">✓</i></a><a href="#multi-file-programs-at-makefile"><b>13</b><span>Multi-file programs and Makefiles</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#linked-list"><b>14</b><span>Linked list</span><i class="ck">✓</i></a><a href="#stack-queue-at-binary-search-tree"><b>15</b><span>Stack, queue and binary search tree</span><i class="ck">✓</i></a><a href="#sorting-at-function-pointers"><b>16</b><span>Sorting and function pointers</span><i class="ck">✓</i></a><a href="#bit-manipulation-macros-at-debugging"><b>17</b><span>Bit manipulation, macros and debugging</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>6</em></summary><a href="#mga-karaniwang-library-functions"><b>18</b><span>Common library functions</span><i class="ck">✓</i></a><a href="#threads-posix-pthreads"><b>19</b><span>Threads (POSIX pthreads)</span><i class="ck">✓</i></a><a href="#networking-tcp-sockets"><b>20</b><span>Networking: TCP sockets</span><i class="ck">✓</i></a><a href="#testing-cmake-at-magandang-c-project-structure"><b>21</b><span>Testing, CMake and a good C project structure</span><i class="ck">✓</i></a><a href="#saan-ginagamit-ang-c-pagkatapos-nito"><b>22</b><span>Where C is used after this</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>23</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#c-quick-reference"><b>24</b><span>C quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>25</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>26</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-compiler-at-pag-run" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: the compiler and running code</h2><p>C is <strong>compiled</strong> — the code is first translated into an executable before it runs.</p>
 <p><strong>Windows:</strong> install <strong>MSYS2</strong> or <strong>MinGW-w64</strong> (gcc), or use <strong>Code::Blocks</strong> (comes with a compiler). <strong>Linux:</strong> <code>sudo apt install build-essential</code>.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gcc --version
-gcc -Wall -Wextra -g hello.c -o hello   # compile (may warnings at debug info)
+gcc -Wall -Wextra -g hello.c -o hello   # compile (with warnings and debug info)
 ./hello                                  # run (Linux)
 hello.exe                                # run (Windows)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
@@ -413,7 +427,7 @@ hello.exe                                # run (Windows)
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 
 int main(void) {
-    printf(&quot;Hello, World!\n&quot;);
+    printf("Hello, World!\n");
     return 0;   // 0 = successful
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Hello, World!</pre></details></div></div>
@@ -489,7 +503,7 @@ int main(void) {
             biggest = numbers[i];
         }
     }
-    printf(&quot;%d\n&quot;, biggest);  // 23
+    printf("%d\n", biggest);  // 23
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">23</pre></details></div></div>
@@ -517,15 +531,15 @@ int main(void) {
 
 int main(void) {
     int age = 20;           // whole number
-    double gpa = 1.75;      // decimal (mas precise kaysa float)
-    char grade = 'A';       // isang character (single quotes)
-    const int MAX = 100;    // hindi mababago
+    double gpa = 1.75;      // decimal (more precise than float)
+    char grade = 'A';       // a single character (single quotes)
+    const int MAX = 100;    // cannot be changed
 
-    printf(&quot;Age: %d\n&quot;, age);
-    printf(&quot;GPA: %.2f\n&quot;, gpa);
-    printf(&quot;Grade: %c\n&quot;, grade);
-    printf(&quot;Max: %d\n&quot;, MAX);
-    printf(&quot;Size of int: %zu bytes\n&quot;, sizeof(int));
+    printf("Age: %d\n", age);
+    printf("GPA: %.2f\n", gpa);
+    printf("Grade: %c\n", grade);
+    printf("Max: %d\n", MAX);
+    printf("Size of int: %zu bytes\n", sizeof(int));
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Age: 20
@@ -570,7 +584,7 @@ Size of int: 4 bytes</pre></details></div></div>
 <p><strong>Integer division:</strong> <code>7 / 2</code> is <code>3</code> (both are ints). To get <code>3.5</code>: <code>7 / 2.0</code> or <code>(double)7 / 2</code>.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Seconds converter</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p><code>int total = 3725;</code> → print <code>1h 2m 5s</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 int main(void) {
     int total = 3725;
-    printf(&quot;%dh %dm %ds\n&quot;, total / 3600, (total % 3600) / 60, total % 60);
+    printf("%dh %dm %ds\n", total / 3600, (total % 3600) / 60, total % 60);
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">1h 2m 5s</pre></details></div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#input-gamit-ang-scanf"><small>Next →</small><span>4. Input with scanf</span></a></div></section><section class="lesson" id="input-gamit-ang-scanf" data-part="part-easy"><h2><span class="secno">4.</span>Input with scanf</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
@@ -580,14 +594,14 @@ int main(void) {
     double price;
     char name[50];
 
-    printf(&quot;Name: &quot;);
-    scanf(&quot;%49s&quot;, name);          // walang &amp; para sa array; limit para iwas overflow
-    printf(&quot;Age: &quot;);
-    scanf(&quot;%d&quot;, &amp;age);            // &amp; = address ng variable
-    printf(&quot;Price: &quot;);
-    scanf(&quot;%lf&quot;, &amp;price);         // %lf para sa double sa scanf
+    printf("Name: ");
+    scanf("%49s", name);          // no &amp; for arrays; limit to avoid overflow
+    printf("Age: ");
+    scanf("%d", &amp;age);            // &amp; = address of the variable
+    printf("Price: ");
+    scanf("%lf", &amp;price);         // %lf for double in scanf
 
-    printf(&quot;%s, %d, %.2f\n&quot;, name, age, price);
+    printf("%s, %d, %.2f\n", name, age, price);
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Name: <b class="typed">Juan</b>
@@ -600,9 +614,9 @@ Juan, 20, 15.50</pre></details></div></div>
 <p>For a whole line with spaces: <code>fgets(name, sizeof name, stdin);</code></p><div class="example"><div class="ex-kicker">Example program</div><h3>Rectangle</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for a length and width (double), then print the area and perimeter.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 int main(void) {
     double l, w;
-    printf(&quot;Length: &quot;); scanf(&quot;%lf&quot;, &amp;l);
-    printf(&quot;Width: &quot;);  scanf(&quot;%lf&quot;, &amp;w);
-    printf(&quot;Area: %.2f\nPerimeter: %.2f\n&quot;, l * w, 2 * (l + w));
+    printf("Length: "); scanf("%lf", &amp;l);
+    printf("Width: ");  scanf("%lf", &amp;w);
+    printf("Area: %.2f\nPerimeter: %.2f\n", l * w, 2 * (l + w));
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Length: <b class="typed">5</b>
@@ -610,18 +624,18 @@ Width: <b class="typed">3.5</b>
 Area: 17.50
 Perimeter: 17.00</pre></details></div></div></div><div class="pager"><a class="pv" href="#variables-types-at-printf"><small>← Previous</small><span>3. Variables, types and printf</span></a><a class="nx" href="#conditions-at-switch"><small>Next →</small><span>5. Conditions and switch</span></a></div></section><section class="lesson" id="conditions-at-switch" data-part="part-easy"><h2><span class="secno">5.</span>Conditions and switch</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">int grade = 82;
 if (grade &gt;= 90) {
-    printf(&quot;Excellent\n&quot;);
+    printf("Excellent\n");
 } else if (grade &gt;= 75) {
-    printf(&quot;Passed\n&quot;);
+    printf("Passed\n");
 } else {
-    printf(&quot;Failed\n&quot;);
+    printf("Failed\n");
 }
 
 char op = '+';
 switch (op) {
-    case '+': printf(&quot;add\n&quot;); break;
-    case '-': printf(&quot;subtract\n&quot;); break;
-    default:  printf(&quot;unknown\n&quot;);
+    case '+': printf("add\n"); break;
+    case '-': printf("subtract\n"); break;
+    default:  printf("unknown\n");
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/struct definitions: put them <b>above <code>main()</code></b> in your <code>main.c</code> (or in their own <code>.h/.c</code> file), then call them from <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div>
 <p>In C, <code>0</code> is <strong>false</strong> and anything non-zero is <strong>true</strong>. Operators: <code>&amp;&amp; || !</code>.</p>
@@ -630,48 +644,48 @@ switch (op) {
 </blockquote><div class="example"><div class="ex-kicker">Example program</div><h3>Simple calculator</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for <code>a op b</code> (e.g. <code>5 * 3</code>) and compute it with a <code>switch</code>. Handle division by zero.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 int main(void) {
     double a, b; char op;
-    printf(&quot;Expr (e.g. 5 * 3): &quot;);
-    scanf(&quot;%lf %c %lf&quot;, &amp;a, &amp;op, &amp;b);
+    printf("Expr (e.g. 5 * 3): ");
+    scanf("%lf %c %lf", &amp;a, &amp;op, &amp;b);
     switch (op) {
-        case '+': printf(&quot;%.2f\n&quot;, a + b); break;
-        case '-': printf(&quot;%.2f\n&quot;, a - b); break;
-        case '*': printf(&quot;%.2f\n&quot;, a * b); break;
+        case '+': printf("%.2f\n", a + b); break;
+        case '-': printf("%.2f\n", a - b); break;
+        case '*': printf("%.2f\n", a * b); break;
         case '/':
-            if (b == 0) printf(&quot;Error: divide by zero\n&quot;);
-            else printf(&quot;%.2f\n&quot;, a / b);
+            if (b == 0) printf("Error: divide by zero\n");
+            else printf("%.2f\n", a / b);
             break;
-        default: printf(&quot;Unknown operator\n&quot;);
+        default: printf("Unknown operator\n");
     }
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Expr (e.g. <b class="typed">5 * 3</b>): 5 * 3
 15.00</pre></details></div></div></div><div class="pager"><a class="pv" href="#input-gamit-ang-scanf"><small>← Previous</small><span>4. Input with scanf</span></a><a class="nx" href="#loops"><small>Next →</small><span>6. Loops</span></a></div></section><section class="lesson" id="loops" data-part="part-easy"><h2><span class="secno">6.</span>Loops</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">for (int i = 0; i &lt; 5; i++) {
-    printf(&quot;%d &quot;, i);
+    printf("%d ", i);
 }
 
 int n = 3;
 while (n &gt; 0) {
-    printf(&quot;%d\n&quot;, n);
+    printf("%d\n", n);
     n--;
 }
 
 int choice;
-do {                          // tatakbo ng kahit isang beses
-    printf(&quot;Enter 0 to quit: &quot;);
-    scanf(&quot;%d&quot;, &amp;choice);
+do {                          // runs at least once
+    printf("Enter 0 to quit: ");
+    scanf("%d", &amp;choice);
 } while (choice != 0);
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/struct definitions: put them <b>above <code>main()</code></b> in your <code>main.c</code> (or in their own <code>.h/.c</code> file), then call them from <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Sum of digits</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for a positive integer and print the sum of its digits.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 int main(void) {
     int n, sum = 0;
-    scanf(&quot;%d&quot;, &amp;n);
+    scanf("%d", &amp;n);
     while (n &gt; 0) { sum += n % 10; n /= 10; }
-    printf(&quot;%d\n&quot;, sum);
+    printf("%d\n", sum);
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out"><b class="typed">9875</b>
 29</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Pyramid</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for a height <code>h</code> and print a centered pyramid of <code>*</code>.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>On row <code>i</code> (1..h): <code>h - i</code> spaces, then <code>2*i - 1</code> stars.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 int main(void) {
-    int h; scanf(&quot;%d&quot;, &amp;h);
+    int h; scanf("%d", &amp;h);
     for (int i = 1; i &lt;= h; i++) {
         for (int s = 0; s &lt; h - i; s++) putchar(' ');
         for (int k = 0; k &lt; 2 * i - 1; k++) putchar('*');
@@ -684,20 +698,20 @@ int main(void) {
   ***
  *****
 *******</pre></details></div></div></div><div class="pager"><a class="pv" href="#conditions-at-switch"><small>← Previous</small><span>5. Conditions and switch</span></a><a class="nx" href="#arrays-at-strings"><small>Next →</small><span>7. Arrays and strings</span></a></div></section><section class="lesson" id="arrays-at-strings" data-part="part-easy"><h2><span class="secno">7.</span>Arrays and strings</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">int nums[5] = {5, 3, 9, 1, 7};
-int len = sizeof(nums) / sizeof(nums[0]);   // 5 (gumagana lang sa totoong array)
-for (int i = 0; i &lt; len; i++) printf(&quot;%d &quot;, nums[i]);
+int len = sizeof(nums) / sizeof(nums[0]);   // 5 (only works on a real array)
+for (int i = 0; i &lt; len; i++) printf("%d ", nums[i]);
 
 int grid[2][3] = {{1, 2, 3}, {4, 5, 6}};   // 2D array
-printf(&quot;%d\n&quot;, grid[1][2]);                // 6
+printf("%d\n", grid[1][2]);                // 6
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are statements: put them inside <code>int main() { ... }</code> (with <code>#include &lt;stdio.h&gt;</code> and any other needed headers at the top), then compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">5 3 9 1 7 6</pre></details></div></div>
 <p><strong>Strings</strong> are <code>char</code> arrays that end with <code>'\0'</code> (the null terminator).</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;string.h&gt;
-char name[20] = &quot;Ana&quot;;
-printf(&quot;%zu\n&quot;, strlen(name));       // 3
-strcpy(name, &quot;Benjamin&quot;);             // copy (ingat sa size!)
-strcat(name, &quot;!&quot;);                    // append
-if (strcmp(name, &quot;Benjamin!&quot;) == 0)   // compare: 0 = pareho
-    printf(&quot;same\n&quot;);
+char name[20] = "Ana";
+printf("%zu\n", strlen(name));       // 3
+strcpy(name, "Benjamin");             // copy (watch the size!)
+strcat(name, "!");                    // append
+if (strcmp(name, "Benjamin!") == 0)   // compare: 0 = equal
+    printf("same\n");
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are statements: put them inside <code>int main() { ... }</code> (with <code>#include &lt;stdio.h&gt;</code> and any other needed headers at the top), then compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3
 same</pre></details></div></div>
 <blockquote>
@@ -709,36 +723,36 @@ int main(void) {
     for (int i = 0, j = n - 1; i &lt; j; i++, j--) {
         int t = a[i]; a[i] = a[j]; a[j] = t;
     }
-    for (int i = 0; i &lt; n; i++) printf(&quot;%d &quot;, a[i]);
-    printf(&quot;\n&quot;);
+    for (int i = 0; i &lt; n; i++) printf("%d ", a[i]);
+    printf("\n");
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">5 4 3 2 1 </pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Count vowels</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Count the vowels in a string with a loop that runs until <code>'\0'</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;ctype.h&gt;
 int main(void) {
-    char s[] = &quot;Programming in C&quot;;
+    char s[] = "Programming in C";
     int count = 0;
     for (int i = 0; s[i] != '\0'; i++) {
         char c = tolower(s[i]);
         if (c=='a'||c=='e'||c=='i'||c=='o'||c=='u') count++;
     }
-    printf(&quot;%d\n&quot;, count);
+    printf("%d\n", count);
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">4</pre></details></div></div></div><div class="pager"><a class="pv" href="#loops"><small>← Previous</small><span>6. Loops</span></a><a class="nx" href="#functions"><small>Next →</small><span>8. Functions</span></a></div></section><section class="lesson" id="functions" data-part="part-easy"><h2><span class="secno">8.</span>Functions</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 
-int add(int a, int b);            // prototype (declaration) bago gamitin
+int add(int a, int b);            // prototype (declaration) before use
 
 int is_even(int n) {
     return n % 2 == 0;
 }
 
-void print_line(int width) {      // void = walang return value
+void print_line(int width) {      // void = no return value
     for (int i = 0; i &lt; width; i++) putchar('-');
     putchar('\n');
 }
 
-double average(const int arr[], int size) {   // arrays ay ipinapasa kasama ang size
+double average(const int arr[], int size) {   // arrays are passed together with their size
     int sum = 0;
     for (int i = 0; i &lt; size; i++) sum += arr[i];
     return (double)sum / size;
@@ -747,7 +761,7 @@ double average(const int arr[], int size) {   // arrays ay ipinapasa kasama ang 
 int main(void) {
     int g[] = {80, 90, 75};
     print_line(20);
-    printf(&quot;%d %d %.2f\n&quot;, add(2, 3), is_even(4), average(g, 3));
+    printf("%d %d %.2f\n", add(2, 3), is_even(4), average(g, 3));
     return 0;
 }
 
@@ -768,17 +782,17 @@ int gcd(int a, int b) {
     return a;
 }
 int main(void) {
-    for (int i = 1; i &lt;= 30; i++) if (is_prime(i)) printf(&quot;%d &quot;, i);
-    printf(&quot;\ngcd(48, 18) = %d\n&quot;, gcd(48, 18));
+    for (int i = 1; i &lt;= 30; i++) if (is_prime(i)) printf("%d ", i);
+    printf("\ngcd(48, 18) = %d\n", gcd(48, 18));
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">2 3 5 7 11 13 17 19 23 29 
 gcd(48, 18) = 6</pre></details></div></div></div><div class="pager"><a class="pv" href="#arrays-at-strings"><small>← Previous</small><span>7. Arrays and strings</span></a><a class="nx" href="#pointers"><small>Next →</small><span>9. Pointers</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="pointers" data-part="part-intermediate"><h2><span class="secno">9.</span>Pointers</h2><p>A <strong>pointer</strong> is a variable that holds the <strong>address</strong> of another variable.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">int x = 10;
 int *p = &amp;x;          // p = address ni x
-printf(&quot;%d\n&quot;, *p);  // 10   (*p = &quot;ang value sa address na p&quot;)
-*p = 20;              // binago si x sa pamamagitan ng p
-printf(&quot;%d\n&quot;, x);   // 20
+printf("%d\n", *p);  // 10   (*p = "the value at address p")
+*p = 20;              // x was changed through p
+printf("%d\n", x);   // 20
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are statements: put them inside <code>int main() { ... }</code> (with <code>#include &lt;stdio.h&gt;</code> and any other needed headers at the top), then compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">10
 20</pre></details></div></div>
 <p><strong>Swap using pointers</strong> (because C is pass-by-value):</p>
@@ -793,7 +807,7 @@ swap(&amp;m, &amp;n);   // m = 2, n = 1
 <p><strong>Pointers and arrays</strong> — an array's name turns into a pointer to its first element.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">int arr[] = {10, 20, 30};
 int *q = arr;
-printf(&quot;%d %d\n&quot;, *(q + 1), q[2]);   // 20 30  (pointer arithmetic)
+printf("%d %d\n", *(q + 1), q[2]);   // 20 30  (pointer arithmetic)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are statements: put them inside <code>int main() { ... }</code> (with <code>#include &lt;stdio.h&gt;</code> and any other needed headers at the top), then compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">20 30</pre></details></div></div>
 <p><strong>Mental model:</strong> think of memory as a long row of numbered boxes (addresses). A pointer is a piece of paper with a box number written on it.</p>
 <blockquote>
@@ -809,7 +823,7 @@ void min_max(const int arr[], int n, int *min, int *max) {
 int main(void) {
     int a[] = {4, 17, 9, 23, 5}, lo, hi;
     min_max(a, 5, &amp;lo, &amp;hi);
-    printf(&quot;min=%d max=%d\n&quot;, lo, hi);
+    printf("min=%d max=%d\n", lo, hi);
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">min=4 max=23</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>my_strlen</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write your own <code>strlen</code> using pointer arithmetic (no indexes).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stddef.h&gt;
@@ -824,12 +838,12 @@ size_t my_strlen(const char *s) {
 
 int main(void) {
     int n;
-    printf(&quot;How many? &quot;);
-    scanf(&quot;%d&quot;, &amp;n);
+    printf("How many? ");
+    scanf("%d", &amp;n);
 
     int *arr = malloc(n * sizeof *arr);
-    if (arr == NULL) {               // laging i-check!
-        fprintf(stderr, &quot;Out of memory\n&quot;);
+    if (arr == NULL) {               // always check!
+        fprintf(stderr, "Out of memory\n");
         return 1;
     }
     for (int i = 0; i &lt; n; i++) arr[i] = i * i;
@@ -838,8 +852,8 @@ int main(void) {
     int *bigger = realloc(arr, 2 * n * sizeof *arr);
     if (bigger) arr = bigger;
 
-    free(arr);                       // ibalik ang memory
-    arr = NULL;                      // iwas dangling pointer
+    free(arr);                       // free the memory
+    arr = NULL;                      // avoid a dangling pointer
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">How many? <b class="typed">5</b></pre></details></div></div>
@@ -875,15 +889,15 @@ int main(void) {
 #include &lt;stdlib.h&gt;
 int main(void) {
     int n;
-    if (scanf(&quot;%d&quot;, &amp;n) != 1 || n &lt;= 0) return 1;
+    if (scanf("%d", &amp;n) != 1 || n &lt;= 0) return 1;
     double *g = malloc(n * sizeof *g);
     if (!g) return 1;
     double sum = 0;
-    for (int i = 0; i &lt; n; i++) { scanf(&quot;%lf&quot;, &amp;g[i]); sum += g[i]; }
+    for (int i = 0; i &lt; n; i++) { scanf("%lf", &amp;g[i]); sum += g[i]; }
     double avg = sum / n;
-    printf(&quot;Average: %.2f\nAbove: &quot;, avg);
-    for (int i = 0; i &lt; n; i++) if (g[i] &gt; avg) printf(&quot;%.2f &quot;, g[i]);
-    printf(&quot;\n&quot;);
+    printf("Average: %.2f\nAbove: ", avg);
+    for (int i = 0; i &lt; n; i++) if (g[i] &gt; avg) printf("%.2f ", g[i]);
+    printf("\n");
     free(g);
     return 0;
 }
@@ -902,18 +916,18 @@ typedef struct {
     Status status;
 } Student;
 
-void print_student(const Student *s) {         // pointer para hindi makopya ang buong struct
-    printf(&quot;%d %-10s %.2f %s\n&quot;, s-&gt;id, s-&gt;name, s-&gt;gpa,
-           s-&gt;status == ACTIVE ? &quot;active&quot; : &quot;inactive&quot;);
+void print_student(const Student *s) {         // pointer so the whole struct isn't copied
+    printf("%d %-10s %.2f %s\n", s-&gt;id, s-&gt;name, s-&gt;gpa,
+           s-&gt;status == ACTIVE ? "active" : "inactive");
 }
 
 int main(void) {
     Student list[3] = {
-        {1, &quot;Ana&quot;, 1.50, ACTIVE},
-        {2, &quot;Ben&quot;, 2.25, ACTIVE},
-        {3, &quot;Cy&quot;,  1.75, INACTIVE},
+        {1, "Ana", 1.50, ACTIVE},
+        {2, "Ben", 2.25, ACTIVE},
+        {3, "Cy",  1.75, INACTIVE},
     };
-    strcpy(list[1].name, &quot;Benjie&quot;);
+    strcpy(list[1].name, "Benjie");
     for (int i = 0; i &lt; 3; i++) print_student(&amp;list[i]);
     return 0;
 }
@@ -929,17 +943,17 @@ int main(void) {
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/struct definitions: put them <b>above <code>main()</code></b> in your <code>main.c</code> (or in their own <code>.h/.c</code> file), then call them from <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#dynamic-memory-malloc-at-free"><small>← Previous</small><span>10. Dynamic memory: malloc and free</span></a><a class="nx" href="#file-i-o"><small>Next →</small><span>12. File I/O</span></a></div></section><section class="lesson" id="file-i-o" data-part="part-intermediate"><h2><span class="secno">12.</span>File I/O</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 
 int main(void) {
-    FILE *f = fopen(&quot;scores.txt&quot;, &quot;w&quot;);        // &quot;r&quot; read, &quot;w&quot; write, &quot;a&quot; append
-    if (!f) { perror(&quot;fopen&quot;); return 1; }
-    fprintf(f, &quot;Ana 90\nBen 85\n&quot;);
+    FILE *f = fopen("scores.txt", "w");        // "r" read, "w" write, "a" append
+    if (!f) { perror("fopen"); return 1; }
+    fprintf(f, "Ana 90\nBen 85\n");
     fclose(f);
 
-    f = fopen(&quot;scores.txt&quot;, &quot;r&quot;);
-    if (!f) { perror(&quot;fopen&quot;); return 1; }
+    f = fopen("scores.txt", "r");
+    if (!f) { perror("fopen"); return 1; }
     char name[50];
     int score;
-    while (fscanf(f, &quot;%49s %d&quot;, name, &amp;score) == 2) {
-        printf(&quot;%s -&gt; %d\n&quot;, name, score);
+    while (fscanf(f, "%49s %d", name, &amp;score) == 2) {
+        printf("%s -&gt; %d\n", name, score);
     }
     fclose(f);
     return 0;
@@ -950,9 +964,9 @@ Ben -&gt; 85</pre></details><div class="out-label">It also created: <code>scores
 Binary: <code>fwrite(&amp;student, sizeof student, 1, f)</code> and <code>fread(...)</code>.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Line, word, char counter</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write a mini <code>wc</code>: read a file and print the number of lines, words, and characters.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Read char by char with <code>fgetc</code>. A new word starts when you go from a space to a non-space.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;ctype.h&gt;
 int main(int argc, char *argv[]) {
-    if (argc &lt; 2) { fprintf(stderr, &quot;usage: %s file\n&quot;, argv[0]); return 1; }
-    FILE *f = fopen(argv[1], &quot;r&quot;);
-    if (!f) { perror(&quot;fopen&quot;); return 1; }
+    if (argc &lt; 2) { fprintf(stderr, "usage: %s file\n", argv[0]); return 1; }
+    FILE *f = fopen(argv[1], "r");
+    if (!f) { perror("fopen"); return 1; }
     long lines = 0, words = 0, chars = 0;
     int c, in_word = 0;
     while ((c = fgetc(f)) != EOF) {
@@ -962,7 +976,7 @@ int main(int argc, char *argv[]) {
         else if (!in_word) { in_word = 1; words++; }
     }
     fclose(f);
-    printf(&quot;%ld %ld %ld\n&quot;, lines, words, chars);
+    printf("%ld %ld %ld\n", lines, words, chars);
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog notes.txt</code> (Windows: <code>prog.exe notes.txt</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">2 4 14</pre></details></div></div></div><div class="pager"><a class="pv" href="#structs-typedef-at-enum"><small>← Previous</small><span>11. Structs, typedef and enum</span></a><a class="nx" href="#multi-file-programs-at-makefile"><small>Next →</small><span>13. Multi-file programs and Makefiles</span></a></div></section><section class="lesson" id="multi-file-programs-at-makefile" data-part="part-intermediate"><h2><span class="secno">13.</span>Multi-file programs and Makefiles</h2><p><strong>math_utils.h</strong></p>
@@ -973,14 +987,14 @@ int square(int x);
 #endif
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a header file: save it as <code>math_utils.h</code> in the same folder as the other source files. Other files include it with <code>#include &quot;math_utils.h&quot;</code>.</div></div></div>
 <p><strong>math_utils.c</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">math_utils.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &quot;math_utils.h&quot;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">math_utils.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include "math_utils.h"
 int add(int a, int b) { return a + b; }
 int square(int x) { return x * x; }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>math_utils.c</code> in the same folder, then compile it together with the main file: <code>gcc -Wall main.c math_utils.c -o app</code> → <code>./app</code>.</div></div></div>
 <p><strong>main.c</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &quot;math_utils.h&quot;
-int main(void) { printf(&quot;%d\n&quot;, square(add(2, 3))); return 0; }
+#include "math_utils.h"
+int main(void) { printf("%d\n", square(add(2, 3))); return 0; }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This goes together with the other files in this section. Compile them together: <code>gcc -Wall *.c -o app</code> → <code>./app</code>.</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gcc -Wall main.c math_utils.c -o app
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
@@ -1007,10 +1021,10 @@ Node *push_front(Node *head, int value) {
     if (!n) exit(1);
     n-&gt;data = value;
     n-&gt;next = head;
-    return n;                      // bagong head
+    return n;                      // new head
 }
 
-void push_back(Node **head, int value) {     // pointer-to-pointer para mabago ang head
+void push_back(Node **head, int value) {     // pointer-to-pointer so the head can be changed
     Node *n = malloc(sizeof *n);
     if (!n) exit(1);
     n-&gt;data = value; n-&gt;next = NULL;
@@ -1027,8 +1041,8 @@ void delete_value(Node **head, int value) {
 }
 
 void print_list(const Node *h) {
-    for (; h; h = h-&gt;next) printf(&quot;%d -&gt; &quot;, h-&gt;data);
-    printf(&quot;NULL\n&quot;);
+    for (; h; h = h-&gt;next) printf("%d -&gt; ", h-&gt;data);
+    printf("NULL\n");
 }
 
 void free_list(Node *h) {
@@ -1082,7 +1096,7 @@ Tree *insert(Tree *root, int key) {
 void inorder(const Tree *t) {           // sorted output
     if (!t) return;
     inorder(t-&gt;left);
-    printf(&quot;%d &quot;, t-&gt;key);
+    printf("%d ", t-&gt;key);
     inorder(t-&gt;right);
 }
 
@@ -1111,7 +1125,7 @@ int cmp_asc(const void *a, const void *b) {
     return (x &gt; y) - (x &lt; y);
 }
 
-void apply(int *arr, int n, int (*fn)(int)) {    // tumatanggap ng function
+void apply(int *arr, int n, int (*fn)(int)) {    // takes a function
     for (int i = 0; i &lt; n; i++) arr[i] = fn(arr[i]);
 }
 int dbl(int x) { return x * 2; }
@@ -1120,8 +1134,8 @@ int main(void) {
     int a[] = {5, 2, 9, 1, 3};
     qsort(a, 5, sizeof a[0], cmp_asc);
     apply(a, 5, dbl);
-    for (int i = 0; i &lt; 5; i++) printf(&quot;%d &quot;, a[i]);   // 2 4 6 10 18
-    printf(&quot;\n&quot;);
+    for (int i = 0; i &lt; 5; i++) printf("%d ", a[i]);   // 2 4 6 10 18
+    printf("\n");
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">2 4 6 10 18 </pre></details></div></div>
@@ -1157,12 +1171,12 @@ int count_bits(unsigned x) { int c = 0; while (x) { x &amp;= x - 1; c++; } retur
 <p><strong>Debugging with gdb:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gcc -g -Wall prog.c -o prog
 gdb ./prog
-(gdb) break main        # huminto sa main
+(gdb) break main        # stop at main
 (gdb) run
-(gdb) next              # susunod na line
-(gdb) step              # pumasok sa function
-(gdb) print x           # tingnan ang value
-(gdb) backtrace         # saan nag-crash
+(gdb) next              # next line
+(gdb) step              # step into the function
+(gdb) print x           # see the value
+(gdb) backtrace         # where it crashed
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Segmentation fault</strong> = you accessed memory that isn't yours (a NULL pointer, past the end of an array, freed memory). Use <code>-fsanitize=address -g</code> to find out exactly where.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Binary printer</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>print_binary(unsigned char x)</code> that prints 8 bits (e.g. 5 → <code>00000101</code>).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 void print_binary(unsigned char x) {
@@ -1173,41 +1187,41 @@ void print_binary(unsigned char x) {
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 #include &lt;ctype.h&gt;
-#include &lt;math.h&gt;      // kailangan ng -lm sa pag-compile: gcc prog.c -lm
+#include &lt;math.h&gt;      // needs -lm when compiling: gcc prog.c -lm
 #include &lt;time.h&gt;
 #include &lt;stdbool.h&gt;   // bool, true, false
 #include &lt;stdint.h&gt;    // int32_t, uint8_t (eksaktong laki)
 
 int main(void) {
     // String &lt;-&gt; number
-    int n = atoi(&quot;42&quot;);
-    long l = strtol(&quot;ff&quot;, NULL, 16);         // 255 (hex); mas ligtas kaysa atoi
-    double d = strtod(&quot;3.14&quot;, NULL);
+    int n = atoi("42");
+    long l = strtol("ff", NULL, 16);         // 255 (hex); safer than atoi
+    double d = strtod("3.14", NULL);
     char buf[32];
-    snprintf(buf, sizeof buf, &quot;%d-%s&quot;, 7, &quot;abc&quot;);   // ligtas na formatting sa string
+    snprintf(buf, sizeof buf, "%d-%s", 7, "abc");   // safe formatting into a string
 
     // Math
-    printf(&quot;%.2f %.2f %.2f\n&quot;, sqrt(16.0), pow(2, 10), fabs(-3.5));
+    printf("%.2f %.2f %.2f\n", sqrt(16.0), pow(2, 10), fabs(-3.5));
 
     // Random
     srand((unsigned)time(NULL));
     int dice = rand() % 6 + 1;
 
     // Characters
-    printf(&quot;%d %d %c\n&quot;, isdigit('5'), isalpha('x'), toupper('a'));
+    printf("%d %d %c\n", isdigit('5'), isalpha('x'), toupper('a'));
 
     // Memory helpers
     int arr[5];
-    memset(arr, 0, sizeof arr);              // punuin ng 0
+    memset(arr, 0, sizeof arr);              // fill with 0
     int copy[5];
     memcpy(copy, arr, sizeof arr);
 
     // Time
     time_t now = time(NULL);
-    printf(&quot;%s&quot;, ctime(&amp;now));
+    printf("%s", ctime(&amp;now));
 
     bool ok = true;
-    printf(&quot;%d %ld %f %d %s %d %d\n&quot;, n, l, d, dice, buf, ok, copy[0]);
+    printf("%d %ld %f %d %s %d %d\n", n, l, d, dice, buf, ok, copy[0]);
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -lm -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">4.00 1024.00 3.50
@@ -1217,7 +1231,7 @@ Tue Dec  1 22:11:30 2026
 <p><strong>Safe string input (avoids buffer overflow):</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">char line[100];
 if (fgets(line, sizeof line, stdin)) {
-    line[strcspn(line, &quot;\n&quot;)] = '\0';      // tanggalin ang newline
+    line[strcspn(line, "\n")] = '\0';      // remove the newline
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/struct definitions: put them <b>above <code>main()</code></b> in your <code>main.c</code> (or in their own <code>.h/.c</code> file), then call them from <code>main()</code>. Compile: <code>gcc -Wall main.c -o prog</code> → <code>./prog</code>.</div></div></div>
 <p>Avoid <code>gets()</code> (removed in C11) and be careful with <code>strcpy</code>/<code>strcat</code> — use <code>snprintf</code> or make sure the text fits.</p><div class="pager"><a class="pv" href="#bit-manipulation-macros-at-debugging"><small>← Previous</small><span>17. Bit manipulation, macros and debugging</span></a><a class="nx" href="#threads-posix-pthreads"><small>Next →</small><span>19. Threads (POSIX pthreads)</span></a></div></section><section class="lesson" id="threads-posix-pthreads" data-part="part-real-world"><h2><span class="secno">19.</span>Threads (POSIX pthreads)</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
@@ -1230,11 +1244,11 @@ pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 void *work(void *arg) {
     int id = *(int *)arg;
     for (int i = 0; i &lt; 100000; i++) {
-        pthread_mutex_lock(&amp;lock);       // isa lang ang papasok dito sa isang pagkakataon
+        pthread_mutex_lock(&amp;lock);       // only one thread enters here at a time
         counter++;
         pthread_mutex_unlock(&amp;lock);
     }
-    printf(&quot;thread %d done\n&quot;, id);
+    printf("thread %d done\n", id);
     return NULL;
 }
 
@@ -1246,7 +1260,7 @@ int main(void) {
         pthread_create(&amp;threads[i], NULL, work, &amp;ids[i]);
     }
     for (int i = 0; i &lt; N; i++) pthread_join(threads[i], NULL);
-    printf(&quot;counter = %ld\n&quot;, counter);   // 400000
+    printf("counter = %ld\n", counter);   // 400000
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.c</code>, compile: <code>gcc -Wall main.c -pthread -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">thread 1 done
@@ -1272,9 +1286,9 @@ int main(void) {
     addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);   // 127.0.0.1
     addr.sin_port = htons(9000);
 
-    if (bind(server, (struct sockaddr *)&amp;addr, sizeof addr) &lt; 0) { perror(&quot;bind&quot;); return 1; }
+    if (bind(server, (struct sockaddr *)&amp;addr, sizeof addr) &lt; 0) { perror("bind"); return 1; }
     listen(server, 5);
-    printf(&quot;Listening on 127.0.0.1:9000\n&quot;);
+    printf("Listening on 127.0.0.1:9000\n");
 
     for (;;) {
         int client = accept(server, NULL, NULL);
@@ -1282,26 +1296,26 @@ int main(void) {
         char buf[256];
         ssize_t n;
         while ((n = read(client, buf, sizeof buf)) &gt; 0) {
-            write(client, buf, (size_t)n);           // ibalik ang natanggap
+            write(client, buf, (size_t)n);           // send back what was received
         }
         close(client);
     }
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Compile: <code>gcc -Wall main.c -o server</code> → run: <code>./server</code>. It runs until you press Ctrl+C; from another terminal, connect with <code>nc 127.0.0.1 9000</code>.</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gcc -Wall server.c -o server &amp;&amp; ./server
-# sa ibang terminal:
-nc 127.0.0.1 9000        # mag-type, ibabalik ng server
+# in another terminal:
+nc 127.0.0.1 9000        # type something, the server sends it back
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Flow:</strong> server: <code>socket → bind → listen → accept → read/write → close</code>. Client: <code>socket → connect → write/read → close</code>. On Windows, Winsock (<code>winsock2.h</code>, <code>WSAStartup</code>) is used — the functions are almost the same.</p><div class="pager"><a class="pv" href="#threads-posix-pthreads"><small>← Previous</small><span>19. Threads (POSIX pthreads)</span></a><a class="nx" href="#testing-cmake-at-magandang-c-project-structure"><small>Next →</small><span>21. Testing, CMake and a good C project structure</span></a></div></section><section class="lesson" id="testing-cmake-at-magandang-c-project-structure" data-part="part-real-world"><h2><span class="secno">21.</span>Testing, CMake and a good C project structure</h2><p><strong>Simple tests with <code>assert</code>:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;assert.h&gt;
 #include &lt;string.h&gt;
-#include &quot;mystr.h&quot;
+#include "mystr.h"
 
 int main(void) {
-    assert(my_strlen(&quot;&quot;) == 0);
-    assert(my_strlen(&quot;abc&quot;) == 3);
-    assert(strcmp(reverse_copy(&quot;abc&quot;), &quot;cba&quot;) == 0);   // kung may ganitong function
-    return 0;     // kapag walang nag-fail, tahimik lang
+    assert(my_strlen("") == 0);
+    assert(my_strlen("abc") == 3);
+    assert(strcmp(reverse_copy("abc"), "cba") == 0);   // if this function exists
+    return 0;     // if nothing fails, it stays quiet
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This goes together with the other files in this section. Compile them together: <code>gcc -Wall *.c -o app</code> → <code>./app</code>.</div></div></div>
 <p>(For bigger projects: the <strong>Unity</strong> or <strong>Check</strong> testing frameworks.)</p>
@@ -1460,7 +1474,11 @@ cmake --build build
 <td>debug</td>
 </tr>
 </tbody>
-</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>23. Next steps: project ideas</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>23. Next steps: project ideas</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>25. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">25.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span>Forgetting <code>&amp;</code> in <code>scanf</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>Segmentation fault</code> or a garbage value</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>scanf</code> needs an address: <code>scanf(&quot;%d&quot;, &amp;x);</code>. (No <code>&amp;</code> for a char array/string.)</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span>The wrong format specifier</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Strange numbers in the output</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>%d</code> int, <code>%ld</code> long, <code>%f</code> float/double in printf, <code>%lf</code> double in scanf, <code>%c</code> char, <code>%s</code> string, <code>%zu</code> size_t. Compile with <code>-Wall</code> to get warnings.</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>Going past the end of an array</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Random values, a crash, or <code>stack smashing detected</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>int a[5]</code> only has indexes 0–4. Use <code>i &lt; 5</code>, not <code>&lt;=</code>. Use <code>-fsanitize=address</code> to catch it.</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span>No room for <code>&#x27;\0&#x27;</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Garbage characters at the end of a string</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>&quot;Juan&quot;</code> takes 5 bytes. Use <code>char name[5]</code> or larger, and use <code>snprintf</code>/<code>fgets</code> with a limit.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span>Missing or double <code>free</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Memory leak / <code>free(): double free detected</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>One <code>free</code> per <code>malloc</code>; afterwards set <code>p = NULL;</code>. Check with <code>valgrind</code>.</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span><code>=</code> inside <code>if</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The condition is always true</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>if (x == 5)</code>. <code>-Wall</code> will warn you.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span>A missing <code>#include</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>implicit declaration of function &#x27;printf&#x27;</code> / <code>undefined reference to &#x27;sqrt&#x27;</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Add the right header (<code>stdio.h</code>, <code>string.h</code>, <code>math.h</code>). For math, also link: <code>gcc prog.c -lm</code>.</div></div></div><div class="mist"><div class="mist-h"><b>8</b><span>Comparing strings with <code>==</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Always false</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>strcmp(a, b) == 0</code>.</div></div></div></div><div class="pager"><a class="pv" href="#c-quick-reference"><small>← Previous</small><span>24. C quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>26. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">26.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>Compiler</dt><dd>Turns source code into an executable (<code>gcc</code>).</dd></div><div class="gl-row"><dt>Header file</dt><dd>A file with declarations (<code>#include &lt;stdio.h&gt;</code>).</dd></div><div class="gl-row"><dt>Preprocessor</dt><dd>Runs before compiling: <code>#include</code>, <code>#define</code>.</dd></div><div class="gl-row"><dt>Pointer</dt><dd>A variable holding another variable&#x27;s address.</dd></div><div class="gl-row"><dt>Address (<code>&amp;</code>)</dt><dd>A variable&#x27;s location in memory.</dd></div><div class="gl-row"><dt>Dereference (<code>*</code>)</dt><dd>Getting the value at the address a pointer holds.</dd></div><div class="gl-row"><dt>Array</dt><dd>Consecutive elements of one type with a fixed size.</dd></div><div class="gl-row"><dt>String</dt><dd>An array of <code>char</code> ending in <code>&#x27;\0&#x27;</code>.</dd></div><div class="gl-row"><dt>Struct</dt><dd>A group of related variables.</dd></div><div class="gl-row"><dt>Stack / heap</dt><dd>Stack: automatic variables; heap: memory from <code>malloc</code>.</dd></div><div class="gl-row"><dt>Undefined behavior</dt><dd>Code with no guaranteed result (e.g. going past an array).</dd></div><div class="gl-row"><dt>Segmentation fault</dt><dd>A crash from accessing forbidden memory.</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>25. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
 <aside class="settings" id="settings" aria-label="Settings">
 <div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
 <div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>

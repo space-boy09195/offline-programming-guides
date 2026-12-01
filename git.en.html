@@ -57,6 +57,20 @@ pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d1
 .muted{color:var(--muted);font-weight:400}.small{font-size:13px}
 iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -398,11 +412,11 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <body data-lang="bash" data-page="git"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
 <div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🌿</span><span class="gs-name">Git &amp; GitHub</span><span class="tier t-easy">Easy</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item cur" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
-<div class="side-card"><span class="ic">🌿</span><div><b>Git &amp; GitHub</b><small><span class="tier t-easy">Easy</span> 17 sections</small></div>
+<div class="side-card"><span class="ic">🌿</span><div><b>Git &amp; GitHub</b><small><span class="tier t-easy">Easy</span> 19 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
 <div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
 <input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
-<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#ano-ang-git-at-bakit-kailangan-mo-ito"><b>01</b><span>What Git is and why you need it</span><i class="ck">✓</i></a><a href="#paano-mag-isip-sa-git-ang-3-lugar"><b>02</b><span>How to think in Git: the 3 places</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>4</em></summary><a href="#paggawa-ng-repository-at-unang-commit"><b>03</b><span>Creating a repository and your first commit</span><i class="ck">✓</i></a><a href="#gitignore-mga-file-na-hindi-dapat-i-commit"><b>04</b><span>.gitignore: files that shouldn&#x27;t be committed</span><i class="ck">✓</i></a><a href="#pagtingin-ng-mga-pagbabago-at-history"><b>05</b><span>Viewing changes and history</span><i class="ck">✓</i></a><a href="#pag-undo-ng-mga-pagkakamali"><b>06</b><span>Undoing mistakes</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>4</em></summary><a href="#branches"><b>07</b><span>Branches</span><i class="ck">✓</i></a><a href="#merge-conflicts"><b>08</b><span>Merge conflicts</span><i class="ck">✓</i></a><a href="#github-remote-push-pull"><b>09</b><span>GitHub: remote, push, pull</span><i class="ck">✓</i></a><a href="#group-workflow-fork-pull-request-code-review"><b>10</b><span>Group workflow: fork, pull request, code review</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>5</em></summary><a href="#rebase-cherry-pick-at-malinis-na-history"><b>11</b><span>Rebase, cherry-pick and a clean history</span><i class="ck">✓</i></a><a href="#tags-releases-at-semantic-versioning"><b>12</b><span>Tags, releases and semantic versioning</span><i class="ck">✓</i></a><a href="#debugging-gamit-ang-git-bisect"><b>13</b><span>Debugging with Git: bisect</span><i class="ck">✓</i></a><a href="#mga-karaniwang-problema-at-solusyon"><b>14</b><span>Common problems and solutions</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang"><b>15</b><span>Next steps</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#git-quick-reference"><b>16</b><span>Git quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="ano-ang-git-at-bakit-kailangan-mo-ito" data-part="part-start-here"><h2><span class="secno">1.</span>What Git is and why you need it</h2><p><strong>Git</strong> is a <em>version control system</em>: it records every change to your project as a <strong>snapshot</strong> (commit). You can go back to any snapshot, see who changed what, and a group can work at the same time without overwriting each other's code.</p>
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#ano-ang-git-at-bakit-kailangan-mo-ito"><b>01</b><span>What Git is and why you need it</span><i class="ck">✓</i></a><a href="#paano-mag-isip-sa-git-ang-3-lugar"><b>02</b><span>How to think in Git: the 3 places</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>4</em></summary><a href="#paggawa-ng-repository-at-unang-commit"><b>03</b><span>Creating a repository and your first commit</span><i class="ck">✓</i></a><a href="#gitignore-mga-file-na-hindi-dapat-i-commit"><b>04</b><span>.gitignore: files that shouldn&#x27;t be committed</span><i class="ck">✓</i></a><a href="#pagtingin-ng-mga-pagbabago-at-history"><b>05</b><span>Viewing changes and history</span><i class="ck">✓</i></a><a href="#pag-undo-ng-mga-pagkakamali"><b>06</b><span>Undoing mistakes</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>4</em></summary><a href="#branches"><b>07</b><span>Branches</span><i class="ck">✓</i></a><a href="#merge-conflicts"><b>08</b><span>Merge conflicts</span><i class="ck">✓</i></a><a href="#github-remote-push-pull"><b>09</b><span>GitHub: remote, push, pull</span><i class="ck">✓</i></a><a href="#group-workflow-fork-pull-request-code-review"><b>10</b><span>Group workflow: fork, pull request, code review</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>5</em></summary><a href="#rebase-cherry-pick-at-malinis-na-history"><b>11</b><span>Rebase, cherry-pick and a clean history</span><i class="ck">✓</i></a><a href="#tags-releases-at-semantic-versioning"><b>12</b><span>Tags, releases and semantic versioning</span><i class="ck">✓</i></a><a href="#debugging-gamit-ang-git-bisect"><b>13</b><span>Debugging with Git: bisect</span><i class="ck">✓</i></a><a href="#mga-karaniwang-problema-at-solusyon"><b>14</b><span>Common problems and solutions</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang"><b>15</b><span>Next steps</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#git-quick-reference"><b>16</b><span>Git quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>17</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>18</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="ano-ang-git-at-bakit-kailangan-mo-ito" data-part="part-start-here"><h2><span class="secno">1.</span>What Git is and why you need it</h2><p><strong>Git</strong> is a <em>version control system</em>: it records every change to your project as a <strong>snapshot</strong> (commit). You can go back to any snapshot, see who changed what, and a group can work at the same time without overwriting each other's code.</p>
 <table>
 <thead>
 <tr>
@@ -432,10 +446,10 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <p><strong>Git vs GitHub:</strong> <strong>Git</strong> is the tool on your computer (works offline!). <strong>GitHub</strong> (or GitLab, Bitbucket) is a website that hosts a copy of the repository for backup and collaboration.</p>
 <p><strong>Install:</strong> git-scm.com (Windows — <em>Git Bash</em> is included), <code>sudo apt install git</code> (Linux).</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git --version
-git config --global user.name &quot;Juan Dela Cruz&quot;
-git config --global user.email &quot;email@example.com&quot;
+git config --global user.name "Juan Dela Cruz"
+git config --global user.email "email@example.com"
 git config --global init.defaultBranch main
-git config --global core.editor &quot;code --wait&quot;     # VS Code bilang editor (optional)
+git config --global core.editor "code --wait"     # VS Code bilang editor (optional)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div><div class="pager"><span></span><a class="nx" href="#paano-mag-isip-sa-git-ang-3-lugar"><small>Next →</small><span>2. How to think in Git: the 3 places</span></a></div></section><section class="lesson" id="paano-mag-isip-sa-git-ang-3-lugar" data-part="part-start-here"><h2><span class="secno">2.</span>How to think in Git: the 3 places</h2><div class="codecard plain"><pre><code class="language-text"> Working directory  ──git add──►  Staging area  ──git commit──►  Repository (.git)
  (mga file na            (mga pagbabagong            (permanenteng history
   ine-edit mo)            isasama sa susunod           ng snapshots)
@@ -454,12 +468,12 @@ git config --global core.editor &quot;code --wait&quot;     # VS Code bilang edi
 <blockquote>
 <p><strong>Habit:</strong> commit often, small, with a clear message. One commit = one logical change ("Add login form validation"), not "updates".</p>
 </blockquote><div class="pager"><a class="pv" href="#ano-ang-git-at-bakit-kailangan-mo-ito"><small>← Previous</small><span>1. What Git is and why you need it</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#paggawa-ng-repository-at-unang-commit"><b>03</b><span>Creating a repository and your first commit</span></a><a class="rm-item" href="#gitignore-mga-file-na-hindi-dapat-i-commit"><b>04</b><span>.gitignore: files that shouldn&#x27;t be committed</span></a><a class="rm-item" href="#pagtingin-ng-mga-pagbabago-at-history"><b>05</b><span>Viewing changes and history</span></a><a class="rm-item" href="#pag-undo-ng-mga-pagkakamali"><b>06</b><span>Undoing mistakes</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#branches"><b>07</b><span>Branches</span></a><a class="rm-item" href="#merge-conflicts"><b>08</b><span>Merge conflicts</span></a><a class="rm-item" href="#github-remote-push-pull"><b>09</b><span>GitHub: remote, push, pull</span></a><a class="rm-item" href="#group-workflow-fork-pull-request-code-review"><b>10</b><span>Group workflow: fork, pull request, code review</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#rebase-cherry-pick-at-malinis-na-history"><b>11</b><span>Rebase, cherry-pick and a clean history</span></a><a class="rm-item" href="#tags-releases-at-semantic-versioning"><b>12</b><span>Tags, releases and semantic versioning</span></a><a class="rm-item" href="#debugging-gamit-ang-git-bisect"><b>13</b><span>Debugging with Git: bisect</span></a><a class="rm-item" href="#mga-karaniwang-problema-at-solusyon"><b>14</b><span>Common problems and solutions</span></a><a class="rm-item" href="#susunod-na-hakbang"><b>15</b><span>Next steps</span></a></div></div><a class="rm-cheat" href="#git-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-mag-isip-sa-git-ang-3-lugar"><small>← Previous</small><span>2. How to think in Git: the 3 places</span></a><a class="nx" href="#paggawa-ng-repository-at-unang-commit"><small>Next →</small><span>3. Creating a repository and your first commit</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="paggawa-ng-repository-at-unang-commit" data-part="part-easy"><h2><span class="secno">3.</span>Creating a repository and your first commit</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">mkdir my-project &amp;&amp; cd my-project
-git init                          # gawing Git repository (gumagawa ng .git/)
-echo &quot;# My Project&quot; &gt; README.md
-git status                        # ano ang nagbago? (laging tingnan ito)
-git add README.md                 # i-stage ang isang file
-git add .                         # i-stage LAHAT ng pagbabago sa folder
-git commit -m &quot;Initial commit&quot;    # i-save ang snapshot
+git init                          # make it a Git repository (creates .git/)
+echo "# My Project" &gt; README.md
+git status                        # what changed? (always check this)
+git add README.md                 # stage one file
+git add .                         # stage ALL changes in the folder
+git commit -m "Initial commit"    # save the snapshot
 git log --oneline                 # history
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Get an existing project from GitHub:</strong></p>
@@ -471,7 +485,7 @@ cd repo
 
 Search is case-insensitive and ignores leading spaces.   &lt;- (optional) detalye kung bakit
 </code></pre></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#gitignore-mga-file-na-hindi-dapat-i-commit"><small>Next →</small><span>4. .gitignore: files that shouldn&amp;#x27;t be committed</span></a></div></section><section class="lesson" id="gitignore-mga-file-na-hindi-dapat-i-commit" data-part="part-easy"><h2><span class="secno">4.</span>.gitignore: files that shouldn&#x27;t be committed</h2><p>Create a file named <code>.gitignore</code> in the root of the project:</p>
-<div class="codecard plain"><pre><code class="language-text"># Dependencies (puwedeng i-install ulit)
+<div class="codecard plain"><pre><code class="language-text"># Dependencies (can be reinstalled)
 node_modules/
 vendor/
 venv/
@@ -484,7 +498,7 @@ __pycache__/
 build/
 dist/
 
-# Secrets at local config — HUWAG I-COMMIT
+# Secrets and local config — DO NOT COMMIT
 .env
 config.local.php
 *.key
@@ -498,16 +512,16 @@ Thumbs.db
 <p><strong>Once you've committed a password or API key, treat it as compromised</strong> — change the password, even if you delete the file in the next commit (it's still in the history).</p>
 </blockquote>
 <p>If a file was committed before you added it to <code>.gitignore</code>:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git rm --cached secret.env      # tanggalin sa Git pero iwan ang file sa computer
-git commit -m &quot;Stop tracking secret.env&quot;
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div><div class="pager"><a class="pv" href="#paggawa-ng-repository-at-unang-commit"><small>← Previous</small><span>3. Creating a repository and your first commit</span></a><a class="nx" href="#pagtingin-ng-mga-pagbabago-at-history"><small>Next →</small><span>5. Viewing changes and history</span></a></div></section><section class="lesson" id="pagtingin-ng-mga-pagbabago-at-history" data-part="part-easy"><h2><span class="secno">5.</span>Viewing changes and history</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git status                     # buod: anong nabago, naka-stage, untracked
-git diff                       # pagbabagong HINDI pa naka-stage
-git diff --staged              # pagbabagong naka-stage na (isasama sa commit)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git rm --cached secret.env      # remove from Git but keep the file on your computer
+git commit -m "Stop tracking secret.env"
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div><div class="pager"><a class="pv" href="#paggawa-ng-repository-at-unang-commit"><small>← Previous</small><span>3. Creating a repository and your first commit</span></a><a class="nx" href="#pagtingin-ng-mga-pagbabago-at-history"><small>Next →</small><span>5. Viewing changes and history</span></a></div></section><section class="lesson" id="pagtingin-ng-mga-pagbabago-at-history" data-part="part-easy"><h2><span class="secno">5.</span>Viewing changes and history</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git status                     # summary: what changed, what's staged, what's untracked
+git diff                       # changes NOT staged yet
+git diff --staged              # changes already staged (will go into the commit)
 git log                        # buong history
-git log --oneline --graph --all   # maikling history na may branch diagram
-git log -p file.py             # history ng isang file, kasama ang diff
-git show a1b2c3d               # detalye ng isang commit
-git blame file.py              # sino at kailan binago ang bawat linya
+git log --oneline --graph --all   # short history with a branch diagram
+git log -p file.py             # history of one file, with the diff
+git show a1b2c3d               # details of one commit
+git blame file.py              # who changed each line and when
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p>Every commit has a <strong>hash</strong> (e.g. <code>a1b2c3d</code>) — its ID. The first 7 characters are enough.</p><div class="pager"><a class="pv" href="#gitignore-mga-file-na-hindi-dapat-i-commit"><small>← Previous</small><span>4. .gitignore: files that shouldn&amp;#x27;t be committed</span></a><a class="nx" href="#pag-undo-ng-mga-pagkakamali"><small>Next →</small><span>6. Undoing mistakes</span></a></div></section><section class="lesson" id="pag-undo-ng-mga-pagkakamali" data-part="part-easy"><h2><span class="secno">6.</span>Undoing mistakes</h2><table>
 <thead>
@@ -559,11 +573,11 @@ git blame file.py              # sino at kailan binago ang bawat linya
 feature:        C───D───
 </code></pre></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git branch                       # listahan (* = kasalukuyan)
-git switch -c feature/login      # gumawa at lumipat sa bagong branch
+git switch -c feature/login      # create and switch to a new branch
 # ... edit, add, commit ...
-git switch main                  # bumalik sa main
-git merge feature/login          # isama ang feature sa main
-git branch -d feature/login      # burahin ang branch (tapos na)
+git switch main                  # go back to main
+git merge feature/login          # merge the feature into main
+git branch -d feature/login      # delete the branch (it's done)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Naming:</strong> <code>feature/search</code>, <code>fix/login-crash</code>, <code>docs/readme</code>.</p>
 <p><strong>Rule for group projects:</strong> nobody commits directly to <code>main</code>. Everything goes through branch → Pull Request → review → merge.</p><div class="pager"><a class="pv" href="#pag-undo-ng-mga-pagkakamali"><small>← Previous</small><span>6. Undoing mistakes</span></a><a class="nx" href="#merge-conflicts"><small>Next →</small><span>8. Merge conflicts</span></a></div></section><section class="lesson" id="merge-conflicts" data-part="part-intermediate"><h2><span class="secno">8.</span>Merge conflicts</h2><p>A <strong>conflict</strong> happens when two branches changed the <strong>same line</strong>. Git doesn't know which one is right, so you decide.</p>
@@ -584,22 +598,22 @@ $price = $base + $tax;
 To back out: <code>git merge --abort</code>.</p>
 <blockquote>
 <p>Avoiding conflicts: <code>git pull</code> before you start, make small frequent commits, and split the group's work by files/features.</p>
-</blockquote><div class="pager"><a class="pv" href="#branches"><small>← Previous</small><span>7. Branches</span></a><a class="nx" href="#github-remote-push-pull"><small>Next →</small><span>9. GitHub: remote, push, pull</span></a></div></section><section class="lesson" id="github-remote-push-pull" data-part="part-intermediate"><h2><span class="secno">9.</span>GitHub: remote, push, pull</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash"># Ikonekta ang local repo sa bagong (empty) GitHub repo
+</blockquote><div class="pager"><a class="pv" href="#branches"><small>← Previous</small><span>7. Branches</span></a><a class="nx" href="#github-remote-push-pull"><small>Next →</small><span>9. GitHub: remote, push, pull</span></a></div></section><section class="lesson" id="github-remote-push-pull" data-part="part-intermediate"><h2><span class="secno">9.</span>GitHub: remote, push, pull</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash"># Connect the local repo to a new (empty) GitHub repo
 git remote add origin https://github.com/username/my-project.git
-git push -u origin main           # unang push; -u = tandaan ang upstream
-git push                          # mga susunod na push
+git push -u origin main           # first push; -u = remember the upstream
+git push                          # later pushes
 
-git pull                          # kunin at isama ang bagong commits mula sa remote
-git fetch                         # kunin lang, huwag pang isama (para tingnan muna)
-git remote -v                     # tingnan ang remotes
-git push -u origin feature/login  # i-push ang branch
+git pull                          # get and merge new commits from the remote
+git fetch                         # get only, don't merge yet (to look first)
+git remote -v                     # see the remotes
+git push -u origin feature/login  # push the branch
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Authentication:</strong> GitHub no longer accepts your password on the command line. Use:</p>
 <ul>
 <li>an <strong>SSH key</strong> (recommended):</li>
 </ul>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ssh-keygen -t ed25519 -C &quot;email@example.com&quot;
-cat ~/.ssh/id_ed25519.pub         # kopyahin, idikit sa GitHub → Settings → SSH keys
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ssh-keygen -t ed25519 -C "email@example.com"
+cat ~/.ssh/id_ed25519.pub         # copy it, paste it into GitHub → Settings → SSH keys
 git remote set-url origin git@github.com:username/my-project.git
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <ul>
@@ -619,9 +633,9 @@ git remote set-url origin git@github.com:username/my-project.git
 <p><strong>Other GitHub features:</strong> <em>Issues</em> (task/bug tracking), <em>Projects</em> (kanban board), <em>README.md</em> (the repo's front page, written in Markdown), <em>Releases</em>, <em>GitHub Pages</em> (free static website hosting).</p><div class="pager"><a class="pv" href="#github-remote-push-pull"><small>← Previous</small><span>9. GitHub: remote, push, pull</span></a><a class="nx" href="#rebase-cherry-pick-at-malinis-na-history"><small>Next →</small><span>11. Rebase, cherry-pick and a clean history</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="rebase-cherry-pick-at-malinis-na-history" data-part="part-hard"><h2><span class="secno">11.</span>Rebase, cherry-pick and a clean history</h2><p><strong>Rebase</strong> — move your commits on top of the latest <code>main</code> (a linear history instead of a merge commit):</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git switch feature/login
 git fetch origin
-git rebase origin/main            # i-replay ang commits mo sa ibabaw ng main
-# kapag may conflict: ayusin, git add, git rebase --continue (o --abort)
-git push --force-with-lease       # kailangan dahil nagbago ang history ng branch mo
+git rebase origin/main            # replay your commits on top of main
+# on conflict: fix it, git add, git rebase --continue (or --abort)
+git push --force-with-lease       # needed because your branch's history changed
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Interactive rebase</strong> — clean up your own commits before a PR (combine them, change messages, reorder):</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git rebase -i HEAD~3              # pick / squash / reword / drop
@@ -632,9 +646,9 @@ git push --force-with-lease       # kailangan dahil nagbago ang history ng branc
 <blockquote>
 <p><strong>Golden rule of rebasing:</strong> don't rebase commits other people already use (e.g. <code>main</code>). Only your own feature branch.</p>
 </blockquote><div class="pager"><a class="pv" href="#group-workflow-fork-pull-request-code-review"><small>← Previous</small><span>10. Group workflow: fork, pull request, code review</span></a><a class="nx" href="#tags-releases-at-semantic-versioning"><small>Next →</small><span>12. Tags, releases and semantic versioning</span></a></div></section><section class="lesson" id="tags-releases-at-semantic-versioning" data-part="part-hard"><h2><span class="secno">12.</span>Tags, releases and semantic versioning</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git tag v1.0.0                       # lightweight tag
-git tag -a v1.1.0 -m &quot;Add reports&quot;   # annotated tag (recommended)
+git tag -a v1.1.0 -m "Add reports"   # annotated tag (recommended)
 git push origin --tags
-git switch --detach v1.0.0           # tingnan ang code sa version na iyon
+git switch --detach v1.0.0           # look at the code in that version
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p><strong>Semantic versioning: <code>MAJOR.MINOR.PATCH</code></strong></p>
 <table>
@@ -660,12 +674,12 @@ git switch --detach v1.0.0           # tingnan ang code sa version na iyon
 </tbody>
 </table><div class="pager"><a class="pv" href="#rebase-cherry-pick-at-malinis-na-history"><small>← Previous</small><span>11. Rebase, cherry-pick and a clean history</span></a><a class="nx" href="#debugging-gamit-ang-git-bisect"><small>Next →</small><span>13. Debugging with Git: bisect</span></a></div></section><section class="lesson" id="debugging-gamit-ang-git-bisect" data-part="part-hard"><h2><span class="secno">13.</span>Debugging with Git: bisect</h2><p>It worked yesterday, it's broken today, and there are 40 commits in between? <code>git bisect</code> does a <strong>binary search</strong> through the history to find the commit that broke it.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">git bisect start
-git bisect bad                 # sira ang kasalukuyang version
-git bisect good v1.0.0         # gumagana ito noon
-# Ililipat ka ni Git sa commit sa gitna. I-test, tapos sabihin:
-git bisect good                # o: git bisect bad
-# ...ulitin hanggang ituro ang salarin...
-git bisect reset               # bumalik sa dati
+git bisect bad                 # the current version is broken
+git bisect good v1.0.0         # this one worked back then
+# Git moves you to a commit in the middle. Test it, then say:
+git bisect good                # or: git bisect bad
+# ...repeat until it points to the culprit...
+git bisect reset               # go back to the original state
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Git Bash on Windows) while inside the project folder. Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
 <p>40 commits → only about 6 tests (log₂ 40). This is the binary search you learned in algorithms!</p><div class="pager"><a class="pv" href="#tags-releases-at-semantic-versioning"><small>← Previous</small><span>12. Tags, releases and semantic versioning</span></a><a class="nx" href="#mga-karaniwang-problema-at-solusyon"><small>Next →</small><span>14. Common problems and solutions</span></a></div></section><section class="lesson" id="mga-karaniwang-problema-at-solusyon" data-part="part-hard"><h2><span class="secno">14.</span>Common problems and solutions</h2><table>
 <thead>
@@ -711,7 +725,7 @@ git bisect reset               # bumalik sa dati
 <li>Host your HTML/CSS site on <strong>GitHub Pages</strong> (Settings → Pages → choose the branch).</li>
 <li>Try <strong>GitHub Actions</strong> to run tests automatically on every push (see below).</li>
 </ol>
-<div class="codecard plain"><pre><code class="language-text"># .github/workflows/test.yml — halimbawa para sa Python project
+<div class="codecard plain"><pre><code class="language-text"># .github/workflows/test.yml — example for a Python project
 name: tests
 on: [push, pull_request]
 jobs:
@@ -720,7 +734,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: &quot;3.12&quot; }
+        with: { python-version: "3.12" }
       - run: pip install -r requirements.txt pytest
       - run: pytest
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a config/file: save it as <code>.github/workflows/test.yml</code> (see the path on the first line).</div></div></div><div class="pager"><a class="pv" href="#mga-karaniwang-problema-at-solusyon"><small>← Previous</small><span>14. Common problems and solutions</span></a><a class="nx" href="#git-quick-reference"><small>Next →</small><span>16. Git quick reference</span></a></div></section><div class="part-title" id="part-cheat-sheet">Cheat Sheet</div><section class="lesson cheat" id="git-quick-reference" data-part="part-cheat-sheet"><h2><span class="secno">16.</span>Git quick reference</h2><table>
@@ -816,7 +830,11 @@ jobs:
 <td>find the commit that broke things</td>
 </tr>
 </tbody>
-</table><div class="pager"><a class="pv" href="#susunod-na-hakbang"><small>← Previous</small><span>15. Next steps</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang"><small>← Previous</small><span>15. Next steps</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>17. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">17.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span>Committing to the wrong branch</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The commit landed on <code>main</code> instead of a feature branch</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>If not pushed yet: <code>git switch -c feature</code> (it keeps the commit), then <code>git switch main</code> and <code>git reset --hard HEAD~1</code>.</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span>Pushing a password or <code>.env</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The secret is now on GitHub</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Change the password/key IMMEDIATELY (it&#x27;s still in the history). Add the file to <code>.gitignore</code> and run <code>git rm --cached .env</code>.</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>Push rejected</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>! [rejected] main -&gt; main (fetch first)</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>The remote has new commits. <code>git pull</code> (or <code>git pull --rebase</code>), resolve any conflicts, then <code>git push</code> again.</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span>Leaving conflict markers in the file</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The code contains <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Pick the right version, delete every marker, test, then <code>git add</code> and <code>git commit</code>.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span><code>git add .</code> without looking</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The commit includes <code>node_modules/</code>, build output or personal files</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Always run <code>git status</code> and <code>git diff --staged</code> before committing. Create a <code>.gitignore</code> from the start.</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span><code>push --force</code> on a shared branch</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Teammates&#x27; commits disappear</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>If you really must, use <code>git push --force-with-lease</code>, and never on <code>main</code>.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span>Vague commit messages</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>A history full of <code>update</code>, <code>fix</code>, <code>asdf</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Describe WHAT changed, in the imperative: <code>Add login form validation</code>.</div></div></div></div><div class="pager"><a class="pv" href="#git-quick-reference"><small>← Previous</small><span>16. Git quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>18. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">18.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>Repository (repo)</dt><dd>A folder tracked by Git, with its full history.</dd></div><div class="gl-row"><dt>Commit</dt><dd>A saved snapshot of the project, with a message.</dd></div><div class="gl-row"><dt>Staging area</dt><dd>The list of changes going into the next commit (<code>git add</code>).</dd></div><div class="gl-row"><dt>Branch</dt><dd>A separate line of work.</dd></div><div class="gl-row"><dt>HEAD</dt><dd>The commit/branch you&#x27;re currently on.</dd></div><div class="gl-row"><dt>Merge</dt><dd>Combining one branch&#x27;s changes into another.</dd></div><div class="gl-row"><dt>Rebase</dt><dd>Moving your commits on top of another branch.</dd></div><div class="gl-row"><dt>Remote</dt><dd>A copy of the repo elsewhere (e.g. <code>origin</code> on GitHub).</dd></div><div class="gl-row"><dt>Clone</dt><dd>Copying a whole remote repo to your computer.</dd></div><div class="gl-row"><dt>Pull request</dt><dd>A request to merge your branch, with review.</dd></div><div class="gl-row"><dt>Conflict</dt><dd>When two branches change the same lines; you decide.</dd></div><div class="gl-row"><dt>.gitignore</dt><dd>A list of files Git should not track.</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>17. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
 <aside class="settings" id="settings" aria-label="Settings">
 <div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
 <div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>

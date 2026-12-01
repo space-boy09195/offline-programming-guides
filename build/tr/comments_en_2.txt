@@ -1,0 +1,428 @@
+@@ 220
+-- Students enrolled in Math 101
+@@ 221
+-- based on the old value
+@@ 222
+-- delete the whole table
+@@ 223
+-- composite key: no duplicate enrollment
+@@ 224
+-- filter the groups
+@@ 225
+-- filter the rows
+@@ 226
+-- save everything
+@@ 227
+-- go back to the previous state
+@@ 228
+-- how many have a phone (NULL is not counted)
+@@ 229
+-- count all
+@@ 230
+-- includes the end
+@@ 231
+-- all columns (fine for exploring)
+@@ 232
+-- starts with A
+@@ 233
+-- ends with
+@@ 234
+-- or if something went wrong:
+@@ 235
+-- page 3 with 10 per page (pagination)
+@@ 236
+-- second letter is e
+@@ 237
+-- first by course, then by name
+@@ 238
+-- first non-NULL value
+@@ 239
+-- no duplicates
+@@ 240
+-- empty
+@@ 241
+/* 1,1,0  -> beats everything above */
+@@ 242
+/* 1st, 3rd, 5th... (for zebra stripes) */
+@@ 243
+/* 3 equal columns */
+@@ 244
+/* <a> with class="button" */
+@@ 245
+/* <a> INSIDE a <nav> (descendant) */
+@@ 246
+/* <li> that is a DIRECT child of <ul> */
+@@ 247
+/* <p> right after an <h2> */
+@@ 248
+/* Dark theme: just change the values */
+@@ 249
+/* Navbar: logo on the left, links on the right */
+@@ 250
+/* Responsive without a media query: fit as many cards of min 220px as possible */
+@@ 251
+/* the element with id="header" */
+@@ 252
+/* auto on left/right = centered */
+@@ 253
+/* alignment on the CROSS axis */
+@@ 254
+/* alignment on the MAIN axis */
+@@ 255
+/* circle (if the box is square) */
+@@ 256
+/* round the corners */
+@@ 257
+/* wrap to the next line when space runs out */
+@@ 258
+/* full line, can have width/height */
+@@ 259
+/* default, follows the normal flow */
+@@ 260
+/* group: same style for all three */
+@@ 261
+/* split the remaining space equally */
+@@ 262
+/* won't grow, won't shrink, 250px */
+@@ 263
+/* invisible but still takes up space */
+@@ 264
+/* href that starts with https */
+@@ 265
+/* hue, saturation, lightness: easy to adjust */
+@@ 266
+/* taken out of the flow; positioned relative to the nearest positioned ancestor */
+@@ 267
+/* shifted from its normal position */
+@@ 268
+/* push to the end */
+@@ 269
+/* when the input is selected */
+@@ 270
+/* when the mouse hovers over it */
+@@ 271
+/* padding and border are included in the width */
+@@ 272
+/* everything */
+@@ 273
+/* every <p> (type selector) */
+@@ 274
+/* all sides */
+@@ 275
+/* everything with class="card" */
+@@ 276
+/* has BOTH the card and featured classes */
+@@ 277
+/* with transparency (0–1) */
+@@ 278
+/* about 65 characters per line: easy to read */
+@@ 279
+/* stays on screen even when scrolling */
+@@ 280
+/* normal until it reaches top: 0, then it sticks */
+@@ 281
+/* fill the box */
+@@ 282
+/* space between items */
+@@ 283
+/* line spacing: no unit = multiplier */
+@@ 284
+/* flows with text BUT width/height/padding work */
+@@ 285
+/* flows with text, width/height do NOT work */
+@@ 286
+/* removed from the page (no space) */
+@@ 287
+/* runs at least once */
+@@ 288
+// "init!" only once, 42 42
+@@ 289
+// %lf for double in scanf
+@@ 290
+// & = address of the variable
+@@ 291
+// & = by reference: changes the original
+@@ 292
+// & = reference: changes the original
+@@ 293
+// -> for methods/properties
+@@ 294
+// . = string concatenation (not +)
+@@ 295
+// 10   (*p = "the value at address p")
+@@ 296
+// 2 (false if not found)
+@@ 297
+// 3x4 filled with 0
+@@ 298
+// 5 (only works on a real array)
+@@ 299
+// 6  (string::npos if not found)
+@@ 300
+// Generic method with a bound
+@@ 301
+// Gmail: use an "App Password"
+@@ 302
+// Heredoc: long text with variables
+@@ 303
+// Higher-order: a function that takes or returns a function
+@@ 304
+// Linked list from scratch
+@@ 305
+// Add 7 days
+@@ 306
+// Multi-dimensional: a list of records (like database rows)
+@@ 307
+// PHP code starts with <?php
+@@ 308
+// Difference between two dates (in days)
+@@ 309
+// RAII: automatically unlocks at the end of the scope
+@@ 310
+// READ (one) using a named parameter
+@@ 311
+// Spread: copy / merge
+@@ 312
+// String is a class (capital S)
+@@ 313
+// Strings are immutable. In a loop with many concatenations, use StringBuilder:
+@@ 314
+// UTC (so the day/time may differ from the Philippines, UTC+8)
+@@ 315
+// XAMPP default: root, no password
+@@ 316
+// api/students.php — returns JSON for JavaScript (fetch)
+@@ 317
+// app.mjs  (or set "type": "module" in package.json)
+@@ 318
+// arrays are passed together with their size
+@@ 319
+// associative: by value / by key
+@@ 320
+// async: run in the background and get the result later
+@@ 321
+// auto: the compiler infers the type
+@@ 322
+// sort the values
+@@ 323
+// read it on another page (also calls session_start)
+@@ 324
+// x was changed through p
+@@ 325
+// whole line (with spaces)
+@@ 326
+// compare: 0 = equal
+@@ 327
+// component with props
+@@ 328
+// const = doesn't change the object
+@@ 329
+// constant (no $)
+@@ 330
+// copy (watch the size!)
+@@ 331
+// add to the end
+@@ 332
+// add to the start
+@@ 333
+// must come before any output
+@@ 334
+// everything is destroyed automatically here — no delete!
+@@ 335
+// echo = output (becomes part of the HTML)
+@@ 336
+// false (strict: types must match) — USE THIS one
+@@ 337
+// false if not found
+@@ 338
+// fatal error if missing
+@@ 339
+// float(1.75) — shows the type and value (for debugging)
+@@ 340
+// for...in: keys of an object
+@@ 341
+// for...of: values of an array/string
+@@ 342
+// cannot be changed
+@@ 343
+// cannot be reassigned (make this your default)
+@@ 344
+// variables are not replaced inside single quotes
+@@ 345
+// don't hardcode credentials
+@@ 346
+// don't mutate; create a new array
+@@ 347
+// never save a plain password
+@@ 348
+// don't say which one is wrong
+@@ 349
+// save
+@@ 350
+// free the memory
+@@ 351
+// send back what was received
+@@ 352
+// single owner
+@@ 353
+// includes/auth.php — require it on every page that needs a login
+@@ 354
+// ownership moved; a is now nullptr
+@@ 355
+// only one thread enters here at a time
+@@ 356
+// one of several types
+@@ 357
+// a single character (single quotes)
+@@ 358
+// one line to use all packages
+@@ 359
+// includes everything (GCC only; for contests, not production)
+@@ 360
+// needs -lm when compiling: gcc prog.c -lm
+@@ 361
+// consume the leftover newline before the next nextLine()
+@@ 362
+// if nothing fails, it stays quiet
+@@ 363
+// copy of a part
+@@ 364
+// if this function exists
+@@ 365
+// always check!
+@@ 366
+// always runs
+@@ 367
+// always use a virtual destructor in the base class!
+@@ 368
+// all 0
+@@ 369
+// all matches
+@@ 370
+// safe formatting into a string
+@@ 371
+// safe; avoid innerHTML with user input
+@@ 372
+// logout: remove everything
+@@ 373
+// may have no value
+@@ 374
+// faster I/O
+@@ 375
+// faster, not sorted
+@@ 376
+// match (PHP 8): shorter, strict comparison, returns a value
+@@ 377
+// is there a 9?
+@@ 378
+// mutable (unlike Python/Java)
+@@ 379
+// waits for the result
+@@ 380
+// becomes 0 first if missing, then +3
+@@ 381
+// null coalescing: default if missing
+@@ 382
+// optional chaining -> undefined, not an error
+@@ 383
+// processing:
+@@ 384
+// for debugging: show the whole array
+@@ 385
+// so it can be chained
+@@ 386
+// pattern matching with instanceof
+@@ 387
+// pattern matching in switch (Java 21)
+@@ 388
+// pointer so the whole struct isn't copied
+@@ 389
+// pointer-to-pointer so the head can be changed
+@@ 390
+// a property, not a method
+@@ 391
+// prototype (declaration) before use
+@@ 392
+// fill with 0
+@@ 393
+// random name
+@@ 394
+// register.php — saving a user
+@@ 395
+// shared by every Student
+@@ 396
+// remove from the end
+@@ 397
+// remove from the start
+@@ 398
+// remove 1 item at index 1
+@@ 399
+// remove one
+@@ 400
+// remove the newline
+@@ 401
+// remove the odd ones
+@@ 402
+// runs at least once
+@@ 403
+// calls toString()
+@@ 404
+// check the real type, not the filename
+@@ 405
+// true  (loose: converts the type)
+@@ 406
+// takes a function
+@@ 407
+// takes a string without copying
+@@ 408
+// a truly private field
+@@ 409
+// union of literal values
+@@ 410
+// v.at(10);                   // bounds-checked: throws an exception (safer than v[10])
+@@ 411
+// validation in the setter
+@@ 412
+// variables: always start with $
+@@ 413
+// view that uses $students
+@@ 414
+// void = no return value
+@@ 415
+// no & for arrays; limit to avoid overflow
+@@ 416
+// only a warning if missing
+@@ 417
+// {1, 2, 3}, no duplicates
+@@ 418
+// ⚠️ month is 0-based: 11 = December
+@@ 419
+// ❌ Error: 'name' is missing
+@@ 420
+//example.com">Go to Example</a>
+@@ 421
+//input"), true);   // read the JSON body
+@@ 422
+<!-- 1. External file (BEST: one CSS file for many pages) -->
+@@ 423
+<!-- 2. Internal, inside <head> -->
+@@ 424
+<!-- 3. Inline (avoid; hard to maintain) -->
+@@ 425
+<!-- Open in a new tab -->
+@@ 426
+<!-- JS at the end of body (or use defer in head) so the HTML is already loaded -->
+@@ 427
+<!-- Link to another site -->
+@@ 428
+<!-- Link to another file in the same folder -->
+@@ 429
+<!-- Link to a section on the same page -->
+@@ 430
+<!-- Embed another page (e.g. YouTube, Google Maps) -->
+@@ 431
+<!-- full width on phones, 1/2 on tablets, 1/3 on desktop -->
+@@ 432
+<!-- preview on Facebook/Messenger -->
+@@ 433
+<!-- templates/index.html (Jinja2 template; {{ }} is escaped automatically) -->

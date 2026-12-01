@@ -57,6 +57,20 @@ pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d1
 .muted{color:var(--muted);font-weight:400}.small{font-size:13px}
 iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -398,11 +412,11 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <body data-lang="bash" data-page="linux"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
 <div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🐧</span><span class="gs-name">Linux</span><span class="tier t-intermediate">Intermediate</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item cur" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
-<div class="side-card"><span class="ic">🐧</span><div><b>Linux</b><small><span class="tier t-intermediate">Intermediate</span> 28 sections</small></div>
+<div class="side-card"><span class="ic">🐧</span><div><b>Linux</b><small><span class="tier t-intermediate">Intermediate</span> 30 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
 <div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
 <input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
-<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-saan-magpa-practice"><b>01</b><span>Setup: where to practice</span><i class="ck">✓</i></a><a href="#paano-mag-isip-sa-terminal-at-paano-maghanap-ng-sa"><b>02</b><span>How to think in the terminal (and how to find answers offline)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#navigation-at-ang-file-system"><b>03</b><span>Navigation and the file system</span><i class="ck">✓</i></a><a href="#paggawa-pagkopya-paglipat-pagbura"><b>04</b><span>Creating, copying, moving, deleting</span><i class="ck">✓</i></a><a href="#pagbasa-ng-files"><b>05</b><span>Reading files</span><i class="ck">✓</i></a><a href="#permissions-basics"><b>06</b><span>Permissions basics</span><i class="ck">✓</i></a><a href="#sudo-at-package-management"><b>07</b><span>sudo and package management</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>6</em></summary><a href="#redirection-at-pipes"><b>08</b><span>Redirection and pipes</span><i class="ck">✓</i></a><a href="#text-processing-grep-cut-sort-uniq-sed-awk"><b>09</b><span>Text processing: grep, cut, sort, uniq, sed, awk</span><i class="ck">✓</i></a><a href="#paghahanap-ng-files"><b>10</b><span>Finding files</span><i class="ck">✓</i></a><a href="#processes-at-jobs"><b>11</b><span>Processes and jobs</span><i class="ck">✓</i></a><a href="#users-groups-at-ownership"><b>12</b><span>Users, groups and ownership</span><i class="ck">✓</i></a><a href="#archives-compression-at-environment"><b>13</b><span>Archives, compression and environment</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>6</em></summary><a href="#bash-scripting-basics"><b>14</b><span>Bash scripting: basics</span><i class="ck">✓</i></a><a href="#bash-scripting-loops-functions-arrays"><b>15</b><span>Bash scripting: loops, functions, arrays</span><i class="ck">✓</i></a><a href="#networking"><b>16</b><span>Networking</span><i class="ck">✓</i></a><a href="#services-scheduling-at-logs"><b>17</b><span>Services, scheduling and logs</span><i class="ck">✓</i></a><a href="#disks-at-storage"><b>18</b><span>Disks and storage</span><i class="ck">✓</i></a><a href="#security-hardening-basics"><b>19</b><span>Security hardening basics</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>7</em></summary><a href="#web-server-nginx-at-pag-host-ng-site"><b>20</b><span>Web server: Nginx and hosting a site</span><i class="ck">✓</i></a><a href="#paggawa-ng-sariling-systemd-service"><b>21</b><span>Creating your own systemd service</span><i class="ck">✓</i></a><a href="#docker-containers"><b>22</b><span>Docker: containers</span><i class="ck">✓</i></a><a href="#shell-scripting-advanced-na-techniques"><b>23</b><span>Shell scripting: advanced techniques</span><i class="ck">✓</i></a><a href="#performance-at-troubleshooting"><b>24</b><span>Performance and troubleshooting</span><i class="ck">✓</i></a><a href="#mga-karagdagang-security-tools"><b>25</b><span>More security tools</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>26</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#linux-quick-reference"><b>27</b><span>Linux quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-saan-magpa-practice" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: where to practice</h2><table>
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-saan-magpa-practice"><b>01</b><span>Setup: where to practice</span><i class="ck">✓</i></a><a href="#paano-mag-isip-sa-terminal-at-paano-maghanap-ng-sa"><b>02</b><span>How to think in the terminal (and how to find answers offline)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#navigation-at-ang-file-system"><b>03</b><span>Navigation and the file system</span><i class="ck">✓</i></a><a href="#paggawa-pagkopya-paglipat-pagbura"><b>04</b><span>Creating, copying, moving, deleting</span><i class="ck">✓</i></a><a href="#pagbasa-ng-files"><b>05</b><span>Reading files</span><i class="ck">✓</i></a><a href="#permissions-basics"><b>06</b><span>Permissions basics</span><i class="ck">✓</i></a><a href="#sudo-at-package-management"><b>07</b><span>sudo and package management</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>6</em></summary><a href="#redirection-at-pipes"><b>08</b><span>Redirection and pipes</span><i class="ck">✓</i></a><a href="#text-processing-grep-cut-sort-uniq-sed-awk"><b>09</b><span>Text processing: grep, cut, sort, uniq, sed, awk</span><i class="ck">✓</i></a><a href="#paghahanap-ng-files"><b>10</b><span>Finding files</span><i class="ck">✓</i></a><a href="#processes-at-jobs"><b>11</b><span>Processes and jobs</span><i class="ck">✓</i></a><a href="#users-groups-at-ownership"><b>12</b><span>Users, groups and ownership</span><i class="ck">✓</i></a><a href="#archives-compression-at-environment"><b>13</b><span>Archives, compression and environment</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>6</em></summary><a href="#bash-scripting-basics"><b>14</b><span>Bash scripting: basics</span><i class="ck">✓</i></a><a href="#bash-scripting-loops-functions-arrays"><b>15</b><span>Bash scripting: loops, functions, arrays</span><i class="ck">✓</i></a><a href="#networking"><b>16</b><span>Networking</span><i class="ck">✓</i></a><a href="#services-scheduling-at-logs"><b>17</b><span>Services, scheduling and logs</span><i class="ck">✓</i></a><a href="#disks-at-storage"><b>18</b><span>Disks and storage</span><i class="ck">✓</i></a><a href="#security-hardening-basics"><b>19</b><span>Security hardening basics</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>7</em></summary><a href="#web-server-nginx-at-pag-host-ng-site"><b>20</b><span>Web server: Nginx and hosting a site</span><i class="ck">✓</i></a><a href="#paggawa-ng-sariling-systemd-service"><b>21</b><span>Creating your own systemd service</span><i class="ck">✓</i></a><a href="#docker-containers"><b>22</b><span>Docker: containers</span><i class="ck">✓</i></a><a href="#shell-scripting-advanced-na-techniques"><b>23</b><span>Shell scripting: advanced techniques</span><i class="ck">✓</i></a><a href="#performance-at-troubleshooting"><b>24</b><span>Performance and troubleshooting</span><i class="ck">✓</i></a><a href="#mga-karagdagang-security-tools"><b>25</b><span>More security tools</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>26</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#linux-quick-reference"><b>27</b><span>Linux quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>28</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>29</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-saan-magpa-practice" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: where to practice</h2><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -443,11 +457,11 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <li>Try it on small/safe data first. When deleting, <strong>run <code>ls</code> with the same pattern first</strong>.</li>
 </ol>
 <p><strong>Built-in documentation (offline!):</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">man ls          # buong manual (q para lumabas, /word para maghanap)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">man ls          # full manual (q to quit, /word to search)
 ls --help       # maikling help
-whatis grep     # isang linyang description
-apropos copy    # hanapin ang command ayon sa keyword
-type cd         # builtin ba o program?
+whatis grep     # one-line description
+apropos copy    # find a command by keyword
+type cd         # builtin or program?
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Habits to build:</strong></p>
 <ul>
@@ -458,13 +472,13 @@ type cd         # builtin ba o program?
 </ul><div class="pager"><a class="pv" href="#setup-saan-magpa-practice"><small>← Previous</small><span>1. Setup: where to practice</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#navigation-at-ang-file-system"><b>03</b><span>Navigation and the file system</span></a><a class="rm-item" href="#paggawa-pagkopya-paglipat-pagbura"><b>04</b><span>Creating, copying, moving, deleting</span></a><a class="rm-item" href="#pagbasa-ng-files"><b>05</b><span>Reading files</span></a><a class="rm-item" href="#permissions-basics"><b>06</b><span>Permissions basics</span></a><a class="rm-item" href="#sudo-at-package-management"><b>07</b><span>sudo and package management</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#redirection-at-pipes"><b>08</b><span>Redirection and pipes</span></a><a class="rm-item" href="#text-processing-grep-cut-sort-uniq-sed-awk"><b>09</b><span>Text processing: grep, cut, sort, uniq, sed, awk</span></a><a class="rm-item" href="#paghahanap-ng-files"><b>10</b><span>Finding files</span></a><a class="rm-item" href="#processes-at-jobs"><b>11</b><span>Processes and jobs</span></a><a class="rm-item" href="#users-groups-at-ownership"><b>12</b><span>Users, groups and ownership</span></a><a class="rm-item" href="#archives-compression-at-environment"><b>13</b><span>Archives, compression and environment</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#bash-scripting-basics"><b>14</b><span>Bash scripting: basics</span></a><a class="rm-item" href="#bash-scripting-loops-functions-arrays"><b>15</b><span>Bash scripting: loops, functions, arrays</span></a><a class="rm-item" href="#networking"><b>16</b><span>Networking</span></a><a class="rm-item" href="#services-scheduling-at-logs"><b>17</b><span>Services, scheduling and logs</span></a><a class="rm-item" href="#disks-at-storage"><b>18</b><span>Disks and storage</span></a><a class="rm-item" href="#security-hardening-basics"><b>19</b><span>Security hardening basics</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">7 sections</span></div><div class="rm-grid"><a class="rm-item" href="#web-server-nginx-at-pag-host-ng-site"><b>20</b><span>Web server: Nginx and hosting a site</span></a><a class="rm-item" href="#paggawa-ng-sariling-systemd-service"><b>21</b><span>Creating your own systemd service</span></a><a class="rm-item" href="#docker-containers"><b>22</b><span>Docker: containers</span></a><a class="rm-item" href="#shell-scripting-advanced-na-techniques"><b>23</b><span>Shell scripting: advanced techniques</span></a><a class="rm-item" href="#performance-at-troubleshooting"><b>24</b><span>Performance and troubleshooting</span></a><a class="rm-item" href="#mga-karagdagang-security-tools"><b>25</b><span>More security tools</span></a><a class="rm-item" href="#susunod-na-hakbang-project-ideas"><b>26</b><span>Next steps: project ideas</span></a></div></div><a class="rm-cheat" href="#linux-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-mag-isip-sa-terminal-at-paano-maghanap-ng-sa"><small>← Previous</small><span>2. How to think in the terminal (and how to find answers offline)</span></a><a class="nx" href="#navigation-at-ang-file-system"><small>Next →</small><span>3. Navigation and the file system</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="navigation-at-ang-file-system" data-part="part-easy"><h2><span class="secno">3.</span>Navigation and the file system</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">pwd                 # nasaan ako? (print working directory)
 ls                  # list files
 ls -l               # long format (permissions, size, date)
-ls -la              # kasama ang hidden files (nagsisimula sa .)
+ls -la              # include hidden files (starting with .)
 ls -lh /var/log     # human-readable sizes
-cd Documents        # pumasok sa folder
-cd ..               # umakyat ng isa
-cd ~                # home directory (o &quot;cd&quot; lang)
-cd -                # bumalik sa dating directory
-cd /etc             # absolute path (mula sa root /)
+cd Documents        # enter a folder
+cd ..               # go up one level
+cd ~                # home directory (or just "cd")
+cd -                # go back to the previous directory
+cd /etc             # absolute path (from the root /)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Absolute vs relative path:</strong> <code>/home/juan/notes.txt</code> (from <code>/</code>) vs <code>notes.txt</code> or <code>../notes.txt</code> (from the current folder).</p>
 <table>
@@ -511,22 +525,22 @@ cd /etc             # absolute path (mula sa root /)
 </table><div class="example"><div class="ex-kicker">Example program</div><h3>Explore</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Go to <code>/etc</code>, list all files with details and human-readable sizes, then go back home with the shortest command.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">cd /etc
 ls -lh
 cd
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#paggawa-pagkopya-paglipat-pagbura"><small>Next →</small><span>4. Creating, copying, moving, deleting</span></a></div></section><section class="lesson" id="paggawa-pagkopya-paglipat-pagbura" data-part="part-easy"><h2><span class="secno">4.</span>Creating, copying, moving, deleting</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">mkdir practice                 # gumawa ng folder
-mkdir -p a/b/c                 # gumawa pati ng parents
-touch notes.txt                # gumawa ng empty file (o i-update ang timestamp)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#paggawa-pagkopya-paglipat-pagbura"><small>Next →</small><span>4. Creating, copying, moving, deleting</span></a></div></section><section class="lesson" id="paggawa-pagkopya-paglipat-pagbura" data-part="part-easy"><h2><span class="secno">4.</span>Creating, copying, moving, deleting</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">mkdir practice                 # create a folder
+mkdir -p a/b/c                 # create the parent folders too
+touch notes.txt                # create an empty file (or update its timestamp)
 cp notes.txt backup.txt        # copy
-cp -r folder1 folder2          # copy ng folder (recursive)
+cp -r folder1 folder2          # copy a folder (recursive)
 mv backup.txt old.txt          # rename
 mv old.txt practice/           # ilipat
-rm old.txt                     # burahin ang file (WALANG recycle bin!)
-rm -r practice                 # burahin ang folder at laman
-rm -i *.txt                    # magtatanong bago burahin ang bawat isa
-rmdir emptyfolder              # burahin ang empty folder lang
+rm old.txt                     # delete the file (NO recycle bin!)
+rm -r practice                 # delete the folder and its contents
+rm -i *.txt                    # asks before deleting each one
+rmdir emptyfolder              # delete an empty folder only
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Wildcards (globbing):</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ls *.txt          # lahat ng .txt
-ls file?.log      # file1.log, fileA.log (isang character)
-ls img[0-9].png   # img0.png hanggang img9.png
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ls *.txt          # all .txt files
+ls file?.log      # file1.log, fileA.log (one character)
+ls img[0-9].png   # img0.png to img9.png
 cp *.{jpg,png} pics/
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <blockquote>
@@ -535,13 +549,13 @@ cp *.{jpg,png} pics/
 touch school/notes/todo.txt
 cp school/notes/todo.txt school/math101/tasks.txt
 ls -R school
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#navigation-at-ang-file-system"><small>← Previous</small><span>3. Navigation and the file system</span></a><a class="nx" href="#pagbasa-ng-files"><small>Next →</small><span>5. Reading files</span></a></div></section><section class="lesson" id="pagbasa-ng-files" data-part="part-easy"><h2><span class="secno">5.</span>Reading files</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">cat file.txt            # i-print ang buong file
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#navigation-at-ang-file-system"><small>← Previous</small><span>3. Navigation and the file system</span></a><a class="nx" href="#pagbasa-ng-files"><small>Next →</small><span>5. Reading files</span></a></div></section><section class="lesson" id="pagbasa-ng-files" data-part="part-easy"><h2><span class="secno">5.</span>Reading files</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">cat file.txt            # print the whole file
 less bigfile.log        # page by page (Space=next, b=back, /word=search, q=quit)
-head -n 20 file.txt     # unang 20 lines
+head -n 20 file.txt     # first 20 lines
 tail -n 20 file.txt     # huling 20 lines
-tail -f app.log         # live na pagsunod sa file (Ctrl+C para tumigil)
-wc -l file.txt          # bilang ng lines (-w words, -c bytes)
-file mystery            # anong type ng file ito?
+tail -f app.log         # follow the file live (Ctrl+C to stop)
+wc -l file.txt          # number of lines (-w words, -c bytes)
+file mystery            # what type of file is this?
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Text editors in the terminal:</strong></p>
 <ul>
@@ -553,7 +567,7 @@ wc -l /etc/passwd
 │└┬┘└┬┘└┬┘     │    │
 │ │  │  │      │    └─ group
 │ │  │  │      └─ owner
-│ │  │  └─ others: r-- (read lang)
+│ │  │  └─ others: r-- (read only)
 │ │  └─ group:  r-x (read + execute)
 │ └─ owner:     rwx (read + write + execute)
 └─ type: - file, d directory, l link
@@ -588,15 +602,15 @@ wc -l /etc/passwd
 chmod u+w,g-w,o-r file      # u=user g=group o=others a=all
 chmod 755 script.sh         # rwx r-x r-x   (7=4+2+1, 5=4+1)
 chmod 644 notes.txt         # rw- r-- r--
-chmod 600 secret.key        # rw- --- ---   (owner lang)
+chmod 600 secret.key        # rw- --- ---   (owner only)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Numeric permissions</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>What is the numeric value of <code>rw-r-----</code>? Set it on <code>grades.txt</code>.</p></div></div><p>rw- = 4+2 = 6, r-- = 4, --- = 0 → <strong>640</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">chmod 640 grades.txt
 ls -l grades.txt
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#pagbasa-ng-files"><small>← Previous</small><span>5. Reading files</span></a><a class="nx" href="#sudo-at-package-management"><small>Next →</small><span>7. sudo and package management</span></a></div></section><section class="lesson" id="sudo-at-package-management" data-part="part-easy"><h2><span class="secno">7.</span>sudo and package management</h2><p><strong>root</strong> is the admin account. <code>sudo</code> runs a single command as root.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">whoami
-sudo apt update             # i-refresh ang listahan ng packages (Debian/Ubuntu)
-sudo apt upgrade            # i-update lahat
-sudo apt install htop tree  # mag-install
+sudo apt update             # refresh the package list (Debian/Ubuntu)
+sudo apt upgrade            # update everything
+sudo apt install htop tree  # install
 sudo apt remove htop
 apt search nmap
 apt show git
@@ -627,43 +641,43 @@ apt show git
 <blockquote>
 <p>Don't use <code>sudo</code> unless you need it. If you get "Permission denied", ask first: <em>should I really have access to this?</em></p>
 </blockquote><div class="pager"><a class="pv" href="#permissions-basics"><small>← Previous</small><span>6. Permissions basics</span></a><a class="nx" href="#redirection-at-pipes"><small>Next →</small><span>8. Redirection and pipes</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="redirection-at-pipes" data-part="part-intermediate"><h2><span class="secno">8.</span>Redirection and pipes</h2><p>Every command has 3 streams: <strong>stdin (0)</strong>, <strong>stdout (1)</strong>, <strong>stderr (2)</strong>.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ls &gt; files.txt              # stdout papunta sa file (overwrite)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ls &gt; files.txt              # stdout to a file (overwrite)
 ls &gt;&gt; files.txt             # append
-ls /nope 2&gt; errors.txt      # stderr lang
-cmd &gt; out.txt 2&gt;&amp;1          # parehong stdout at stderr
-cmd &amp;&gt; all.txt              # pareho (bash shortcut)
-cmd &gt; /dev/null             # itapon ang output
-sort &lt; names.txt            # stdin mula sa file
+ls /nope 2&gt; errors.txt      # stderr only
+cmd &gt; out.txt 2&gt;&amp;1          # both stdout and stderr
+cmd &amp;&gt; all.txt              # both (bash shortcut)
+cmd &gt; /dev/null             # throw away the output
+sort &lt; names.txt            # stdin from a file
 
-ls -l /etc | wc -l                  # pipe: output ng isa -&gt; input ng susunod
+ls -l /etc | wc -l                  # pipe: output of one -&gt; input of the next
 cat /etc/passwd | cut -d: -f1 | sort
-echo &quot;hello&quot; | tee copy.txt         # ipakita AT i-save
+echo "hello" | tee copy.txt         # show AND save
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Combining commands:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">mkdir x &amp;&amp; cd x        # tatakbo lang ang pangalawa kung nag-succeed ang una
-cd x || echo &quot;failed&quot;  # tatakbo lang kung nag-fail
-cmd1 ; cmd2            # sunod-sunod kahit ano ang mangyari
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">mkdir x &amp;&amp; cd x        # the second runs only if the first succeeded
+cd x || echo "failed"  # runs only if it failed
+cmd1 ; cmd2            # one after another no matter what
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Top 5 biggest</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>List the 5 biggest files in <code>/var/log</code> (human-readable).</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>ls -lS</code> sorts by size. Or <code>du -ah | sort -rh</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ls -lhS /var/log | head -n 6
-# o mas tumpak (kasama ang subfolders):
+# or more accurate (includes subfolders):
 sudo du -ah /var/log 2&gt;/dev/null | sort -rh | head -n 5
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#sudo-at-package-management"><small>← Previous</small><span>7. sudo and package management</span></a><a class="nx" href="#text-processing-grep-cut-sort-uniq-sed-awk"><small>Next →</small><span>9. Text processing: grep, cut, sort, uniq, sed, awk</span></a></div></section><section class="lesson" id="text-processing-grep-cut-sort-uniq-sed-awk" data-part="part-intermediate"><h2><span class="secno">9.</span>Text processing: grep, cut, sort, uniq, sed, awk</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">grep &quot;error&quot; app.log            # lines na may &quot;error&quot;
-grep -i &quot;error&quot; app.log         # case-insensitive
-grep -n -r &quot;TODO&quot; ./src         # recursive, may line numbers
-grep -v &quot;^#&quot; config.conf        # lines na HINDI nagsisimula sa #
-grep -c &quot;Failed&quot; auth.log       # bilang lang
-grep -E &quot;[0-9]{3}-[0-9]{4}&quot; f   # extended regex
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#sudo-at-package-management"><small>← Previous</small><span>7. sudo and package management</span></a><a class="nx" href="#text-processing-grep-cut-sort-uniq-sed-awk"><small>Next →</small><span>9. Text processing: grep, cut, sort, uniq, sed, awk</span></a></div></section><section class="lesson" id="text-processing-grep-cut-sort-uniq-sed-awk" data-part="part-intermediate"><h2><span class="secno">9.</span>Text processing: grep, cut, sort, uniq, sed, awk</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">grep "error" app.log            # lines containing "error"
+grep -i "error" app.log         # case-insensitive
+grep -n -r "TODO" ./src         # recursive, with line numbers
+grep -v "^#" config.conf        # lines that do NOT start with #
+grep -c "Failed" auth.log       # count only
+grep -E "[0-9]{3}-[0-9]{4}" f   # extended regex
 
-cut -d, -f1,3 data.csv          # columns 1 at 3, comma-delimited
+cut -d, -f1,3 data.csv          # columns 1 and 3, comma-delimited
 sort names.txt                  # alphabetical; -n numeric, -r reverse, -k2 by column 2
 sort -u names.txt               # sort + unique
-uniq -c                         # bilangin ang magkakasunod na duplicate (i-sort muna!)
+uniq -c                         # count consecutive duplicates (sort first!)
 tr 'a-z' 'A-Z' &lt; f.txt          # translate characters
 
-sed 's/old/new/g' file.txt      # palitan (ipinapakita lang)
-sed -i 's/old/new/g' file.txt   # palitan mismo sa file
+sed 's/old/new/g' file.txt      # replace (only displays the result)
+sed -i 's/old/new/g' file.txt   # replace inside the file itself
 sed -n '10,20p' file.txt        # lines 10-20
 
-awk '{print $1, $3}' file       # columns 1 at 3 (space-delimited)
+awk '{print $1, $3}' file       # columns 1 and 3 (space-delimited)
 awk -F, '$3 &gt; 80 {print $1}' grades.csv     # condition
 awk -F, '{sum += $3} END {print sum/NR}' grades.csv   # average
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
@@ -672,51 +686,51 @@ awk -F, '{sum += $3} END {print sum/NR}' grades.csv   # average
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Grades CSV</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Given <code>grades.csv</code> in the format <code>name,course,grade</code>: (1) list the names of those with a grade ≥ 90, (2) the average grade, (3) how many students per course.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">awk -F, '$3 &gt;= 90 {print $1}' grades.csv
 awk -F, '{s += $3} END {print s / NR}' grades.csv
 cut -d, -f2 grades.csv | sort | uniq -c
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Users with bash</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>From <code>/etc/passwd</code>, list the usernames whose shell is <code>/bin/bash</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">grep &quot;/bin/bash$&quot; /etc/passwd | cut -d: -f1
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Users with bash</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>From <code>/etc/passwd</code>, list the usernames whose shell is <code>/bin/bash</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">grep "/bin/bash$" /etc/passwd | cut -d: -f1
 # o
-awk -F: '$7 == &quot;/bin/bash&quot; {print $1}' /etc/passwd
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#redirection-at-pipes"><small>← Previous</small><span>8. Redirection and pipes</span></a><a class="nx" href="#paghahanap-ng-files"><small>Next →</small><span>10. Finding files</span></a></div></section><section class="lesson" id="paghahanap-ng-files" data-part="part-intermediate"><h2><span class="secno">10.</span>Finding files</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">find . -name &quot;*.txt&quot;                    # sa current folder pababa
-find /home -iname &quot;report*&quot;             # case-insensitive
-find . -type d -name &quot;node_modules&quot;     # directories lang
-find . -size +100M                      # mas malaki sa 100MB
-find . -mtime -7                        # binago sa huling 7 araw
-find . -name &quot;*.tmp&quot; -delete            # hanapin at burahin (ingat!)
-find . -name &quot;*.sh&quot; -exec chmod +x {} \;   # gawin ang command sa bawat isa
+awk -F: '$7 == "/bin/bash" {print $1}' /etc/passwd
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#redirection-at-pipes"><small>← Previous</small><span>8. Redirection and pipes</span></a><a class="nx" href="#paghahanap-ng-files"><small>Next →</small><span>10. Finding files</span></a></div></section><section class="lesson" id="paghahanap-ng-files" data-part="part-intermediate"><h2><span class="secno">10.</span>Finding files</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">find . -name "*.txt"                    # from the current folder down
+find /home -iname "report*"             # case-insensitive
+find . -type d -name "node_modules"     # directories only
+find . -size +100M                      # larger than 100MB
+find . -mtime -7                        # modified in the last 7 days
+find . -name "*.tmp" -delete            # find and delete (careful!)
+find . -name "*.sh" -exec chmod +x {} \;   # run the command on each one
 
-which python3                           # nasaan ang program
-locate nginx.conf                       # mabilis (gumagamit ng database; sudo updatedb)
-du -sh *                                # size ng bawat item dito
-df -h                                   # free space ng bawat disk
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Cleanup finder</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Find all <code>.log</code> files in your home that are larger than 10MB and older than 30 days. List them first (don't delete).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">find ~ -name &quot;*.log&quot; -size +10M -mtime +30 -exec ls -lh {} \;
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#text-processing-grep-cut-sort-uniq-sed-awk"><small>← Previous</small><span>9. Text processing: grep, cut, sort, uniq, sed, awk</span></a><a class="nx" href="#processes-at-jobs"><small>Next →</small><span>11. Processes and jobs</span></a></div></section><section class="lesson" id="processes-at-jobs" data-part="part-intermediate"><h2><span class="secno">11.</span>Processes and jobs</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ps aux                      # lahat ng running processes
+which python3                           # where the program is
+locate nginx.conf                       # fast (uses a database; sudo updatedb)
+du -sh *                                # size of each item here
+df -h                                   # free space on each disk
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Cleanup finder</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Find all <code>.log</code> files in your home that are larger than 10MB and older than 30 days. List them first (don't delete).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">find ~ -name "*.log" -size +10M -mtime +30 -exec ls -lh {} \;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#text-processing-grep-cut-sort-uniq-sed-awk"><small>← Previous</small><span>9. Text processing: grep, cut, sort, uniq, sed, awk</span></a><a class="nx" href="#processes-at-jobs"><small>Next →</small><span>11. Processes and jobs</span></a></div></section><section class="lesson" id="processes-at-jobs" data-part="part-intermediate"><h2><span class="secno">11.</span>Processes and jobs</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ps aux                      # all running processes
 ps aux | grep firefox
-top                         # live view (q para lumabas); mas maganda: htop
-pgrep -l ssh                # hanapin ang PID ayon sa pangalan
-kill 1234                   # magalang na pakiusap na tumigil (SIGTERM)
+top                         # live view (q to quit); even better: htop
+pgrep -l ssh                # find the PID by name
+kill 1234                   # a polite request to stop (SIGTERM)
 kill -9 1234                # pilitin (SIGKILL) — last resort
 pkill firefox
 killall python3
 
-sleep 100 &amp;                 # patakbuhin sa background
-jobs                        # background jobs ng shell na ito
-fg %1                       # ibalik sa foreground
-# Ctrl+Z = i-pause ang foreground job, tapos `bg` para ituloy sa background
-nohup ./long_task.sh &amp;      # tuloy kahit i-close ang terminal
+sleep 100 &amp;                 # run in the background
+jobs                        # background jobs of this shell
+fg %1                       # bring it back to the foreground
+# Ctrl+Z = pause the foreground job, then `bg` to continue it in the background
+nohup ./long_task.sh &amp;      # keeps running even if you close the terminal
 
 free -h                     # memory usage
-uptime                      # gaano katagal nang bukas, load average
+uptime                      # how long it's been running, load average
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Memory hog</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>List the top 5 processes by memory usage.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ps aux --sort=-%mem | head -n 6
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#paghahanap-ng-files"><small>← Previous</small><span>10. Finding files</span></a><a class="nx" href="#users-groups-at-ownership"><small>Next →</small><span>12. Users, groups and ownership</span></a></div></section><section class="lesson" id="users-groups-at-ownership" data-part="part-intermediate"><h2><span class="secno">12.</span>Users, groups and ownership</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">id                          # user ID, groups mo
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#paghahanap-ng-files"><small>← Previous</small><span>10. Finding files</span></a><a class="nx" href="#users-groups-at-ownership"><small>Next →</small><span>12. Users, groups and ownership</span></a></div></section><section class="lesson" id="users-groups-at-ownership" data-part="part-intermediate"><h2><span class="secno">12.</span>Users, groups and ownership</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">id                          # your user ID and groups
 whoami; groups
-sudo adduser juan           # gumawa ng user (interactive)
-sudo passwd juan            # palitan ang password
-sudo usermod -aG sudo juan  # idagdag sa group (-a append! kung wala, mabubura ang ibang groups)
+sudo adduser juan           # create a user (interactive)
+sudo passwd juan            # change the password
+sudo usermod -aG sudo juan  # add to a group (-a = append! without it, the other groups are removed)
 sudo groupadd devs
 sudo deluser juan
-su - juan                   # lumipat ng user
+su - juan                   # switch user
 
-sudo chown juan file.txt            # palitan ang owner
-sudo chown juan:devs file.txt       # owner at group
+sudo chown juan file.txt            # change the owner
+sudo chown juan:devs file.txt       # owner and group
 sudo chown -R juan:devs /srv/app    # recursive
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p>Important files: <code>/etc/passwd</code> (users), <code>/etc/group</code> (groups), <code>/etc/shadow</code> (hashed passwords, readable only by root), <code>/etc/sudoers</code> (edit it <strong>only</strong> with <code>sudo visudo</code>).</p><div class="example"><div class="ex-kicker">Example program</div><h3>Shared folder</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Create a group named <code>team</code> and a folder <code>/srv/team</code> owned by this group, where members can read and write but nobody else has access.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo groupadd team
@@ -724,42 +738,42 @@ sudo usermod -aG team $USER
 sudo mkdir -p /srv/team
 sudo chown root:team /srv/team
 sudo chmod 770 /srv/team
-# (bonus) setgid para ang bagong files ay mag-inherit ng group:
+# (bonus) setgid so new files inherit the group:
 sudo chmod g+s /srv/team
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#processes-at-jobs"><small>← Previous</small><span>11. Processes and jobs</span></a><a class="nx" href="#archives-compression-at-environment"><small>Next →</small><span>13. Archives, compression and environment</span></a></div></section><section class="lesson" id="archives-compression-at-environment" data-part="part-intermediate"><h2><span class="secno">13.</span>Archives, compression and environment</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">tar -czvf backup.tar.gz folder/     # create (c), gzip (z), verbose (v), file (f)
-tar -tzvf backup.tar.gz             # list ang laman
+tar -tzvf backup.tar.gz             # list the contents
 tar -xzvf backup.tar.gz             # extract
-tar -xzvf backup.tar.gz -C /tmp     # extract sa ibang lugar
+tar -xzvf backup.tar.gz -C /tmp     # extract somewhere else
 zip -r site.zip site/ ; unzip site.zip
 gzip big.log ; gunzip big.log.gz
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Environment variables and aliases:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">echo $HOME $USER $PATH
-export EDITOR=nano                  # para sa session na ito
+export EDITOR=nano                  # for this session
 alias ll='ls -lah'
-# Para permanente: idagdag sa ~/.bashrc, tapos:
+# To make it permanent: add it to ~/.bashrc, then:
 source ~/.bashrc
 history | tail -20
-!!                                  # ulitin ang huling command (sudo !! = may sudo)
+!!                                  # repeat the last command (sudo !! = with sudo)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="pager"><a class="pv" href="#users-groups-at-ownership"><small>← Previous</small><span>12. Users, groups and ownership</span></a><a class="nx" href="#bash-scripting-basics"><small>Next →</small><span>14. Bash scripting: basics</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="bash-scripting-basics" data-part="part-hard"><h2><span class="secno">14.</span>Bash scripting: basics</h2><p><strong>hello.sh</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-file">hello.sh</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
-set -euo pipefail        # tumigil sa error, sa undefined variable, at sa failed pipe
+set -euo pipefail        # stop on errors, undefined variables, and failed pipes
 
-name=&quot;${1:-World}&quot;       # unang argument, default &quot;World&quot;
-echo &quot;Hello, $name!&quot;
-echo &quot;Script: $0, args: $#, lahat: $@&quot;
+name="${1:-World}"       # first argument, default "World"
+echo "Hello, $name!"
+echo "Script: $0, args: $#, lahat: $@"
 
 today=$(date +%F)        # command substitution
 count=$((5 + 3))         # arithmetic
-echo &quot;Today is $today, count=$count&quot;
+echo "Today is $today, count=$count"
 
-read -rp &quot;Edad mo? &quot; age
-if [[ &quot;$age&quot; -ge 18 ]]; then
-    echo &quot;Adult&quot;
-elif [[ &quot;$age&quot; -ge 13 ]]; then
-    echo &quot;Teen&quot;
+read -rp "Edad mo? " age
+if [[ "$age" -ge 18 ]]; then
+    echo "Adult"
+elif [[ "$age" -ge 13 ]]; then
+    echo "Teen"
 else
-    echo &quot;Kid&quot;
+    echo "Kid"
 fi
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">chmod +x hello.sh
@@ -799,21 +813,21 @@ fi
 <blockquote>
 <p><strong>Always quote variables:</strong> <code>"$file"</code>. If a filename has a space, an unquoted <code>$file</code> breaks.</p>
 </blockquote><div class="example"><div class="ex-kicker">Example program</div><h3>File checker</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>check.sh &lt;path&gt;</code> that says whether it's a file, a directory, or doesn't exist — and if it's a file, how many lines it has.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
-path=&quot;${1:?Usage: $0 &lt;path&gt;}&quot;
-if [[ -f &quot;$path&quot; ]]; then
-    echo &quot;File, $(wc -l &lt; &quot;$path&quot;) lines&quot;
-elif [[ -d &quot;$path&quot; ]]; then
-    echo &quot;Directory, $(ls -1 &quot;$path&quot; | wc -l) items&quot;
+path="${1:?Usage: $0 &lt;path&gt;}"
+if [[ -f "$path" ]]; then
+    echo "File, $(wc -l &lt; "$path") lines"
+elif [[ -d "$path" ]]; then
+    echo "Directory, $(ls -1 "$path" | wc -l) items"
 else
-    echo &quot;Not found&quot;
+    echo "Not found"
     exit 1
 fi
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div></div><div class="pager"><a class="pv" href="#archives-compression-at-environment"><small>← Previous</small><span>13. Archives, compression and environment</span></a><a class="nx" href="#bash-scripting-loops-functions-arrays"><small>Next →</small><span>15. Bash scripting: loops, functions, arrays</span></a></div></section><section class="lesson" id="bash-scripting-loops-functions-arrays" data-part="part-hard"><h2><span class="secno">15.</span>Bash scripting: loops, functions, arrays</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
-for i in {1..5}; do echo &quot;Item $i&quot;; done
+for i in {1..5}; do echo "Item $i"; done
 
 for f in *.txt; do
-    [[ -e &quot;$f&quot; ]] || continue
-    echo &quot;$f has $(wc -l &lt; &quot;$f&quot;) lines&quot;
+    [[ -e "$f" ]] || continue
+    echo "$f has $(wc -l &lt; "$f") lines"
 done
 
 count=0
@@ -821,60 +835,60 @@ while [[ $count -lt 3 ]]; do
     ((count++))
 done
 
-while IFS=, read -r name course grade; do     # basahin ang CSV line by line
-    echo &quot;$name -&gt; $grade&quot;
+while IFS=, read -r name course grade; do     # read the CSV line by line
+    echo "$name -&gt; $grade"
 done &lt; grades.csv
 
-fruits=(&quot;apple&quot; &quot;banana&quot; &quot;mango&quot;)
-echo &quot;${fruits[1]} ${#fruits[@]}&quot;
-for f in &quot;${fruits[@]}&quot;; do echo &quot;$f&quot;; done
+fruits=("apple" "banana" "mango")
+echo "${fruits[1]} ${#fruits[@]}"
+for f in "${fruits[@]}"; do echo "$f"; done
 
 greet() {
-    local who=&quot;$1&quot;            # local variable
-    echo &quot;Hi $who&quot;
-    return 0                  # exit status lang (0 = success)
+    local who="$1"            # local variable
+    echo "Hi $who"
+    return 0                  # exit status only (0 = success)
 }
-result=$(greet &quot;Ana&quot;)         # para &quot;makuha&quot; ang output, i-echo sa function
+result=$(greet "Ana")         # to "capture" the output, echo it in the function
 
-case &quot;$1&quot; in
-    start)   echo &quot;Starting&quot; ;;
-    stop)    echo &quot;Stopping&quot; ;;
-    *)       echo &quot;Usage: $0 {start|stop}&quot; ;;
+case "$1" in
+    start)   echo "Starting" ;;
+    stop)    echo "Stopping" ;;
+    *)       echo "Usage: $0 {start|stop}" ;;
 esac
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div>
 <p><strong>Exit codes:</strong> <code>$?</code> = the status of the last command (0 = success). Use it with <code>if command; then ...</code>.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Backup script</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>backup.sh &lt;folder&gt;</code> that creates <code>~/backups/&lt;foldername&gt;-YYYY-MM-DD_HHMM.tar.gz</code>, and keeps only the 5 newest backups.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>date +%F_%H%M</code>, <code>basename</code>, and <code>ls -t ... | tail -n +6 | xargs rm</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
-src=&quot;${1:?Usage: $0 &lt;folder&gt;}&quot;
-[[ -d &quot;$src&quot; ]] || { echo &quot;Not a directory: $src&quot;; exit 1; }
-dest=&quot;$HOME/backups&quot;
-mkdir -p &quot;$dest&quot;
-name=$(basename &quot;$src&quot;)
-file=&quot;$dest/${name}-$(date +%F_%H%M).tar.gz&quot;
-tar -czf &quot;$file&quot; -C &quot;$(dirname &quot;$src&quot;)&quot; &quot;$name&quot;
-echo &quot;Created $file&quot;
+src="${1:?Usage: $0 &lt;folder&gt;}"
+[[ -d "$src" ]] || { echo "Not a directory: $src"; exit 1; }
+dest="$HOME/backups"
+mkdir -p "$dest"
+name=$(basename "$src")
+file="$dest/${name}-$(date +%F_%H%M).tar.gz"
+tar -czf "$file" -C "$(dirname "$src")" "$name"
+echo "Created $file"
 # Keep the 5 newest
-ls -1t &quot;$dest/${name}-&quot;*.tar.gz | tail -n +6 | xargs -r rm --
+ls -1t "$dest/${name}-"*.tar.gz | tail -n +6 | xargs -r rm --
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Bulk rename</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Rename every <code>*.jpeg</code> in a folder to <code>*.jpg</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">for f in *.jpeg; do
-    [[ -e &quot;$f&quot; ]] || continue
-    mv -- &quot;$f&quot; &quot;${f%.jpeg}.jpg&quot;     # ${var%pattern} = tanggalin ang dulo
+    [[ -e "$f" ]] || continue
+    mv -- "$f" "${f%.jpeg}.jpg"     # ${var%pattern} = remove from the end
 done
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#bash-scripting-basics"><small>← Previous</small><span>14. Bash scripting: basics</span></a><a class="nx" href="#networking"><small>Next →</small><span>16. Networking</span></a></div></section><section class="lesson" id="networking" data-part="part-hard"><h2><span class="secno">16.</span>Networking</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ip a                         # IP addresses ng interfaces (dating ifconfig)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#bash-scripting-basics"><small>← Previous</small><span>14. Bash scripting: basics</span></a><a class="nx" href="#networking"><small>Next →</small><span>16. Networking</span></a></div></section><section class="lesson" id="networking" data-part="part-hard"><h2><span class="secno">16.</span>Networking</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">ip a                         # IP addresses of the interfaces (formerly ifconfig)
 ip route                     # routing table / default gateway
-ping -c 4 8.8.8.8            # may connection ba?
-ping -c 4 google.com         # gumagana ba ang DNS?
-traceroute google.com        # dinadaanan ng packets
+ping -c 4 8.8.8.8            # is there a connection?
+ping -c 4 google.com         # does DNS work?
+traceroute google.com        # the route packets take
 dig google.com / nslookup    # DNS lookup
 cat /etc/resolv.conf         # DNS servers
 cat /etc/hosts               # local name overrides
-ss -tulpn                    # anong ports ang nakikinig at anong process (dating netstat)
+ss -tulpn                    # which ports are listening and by which process (formerly netstat)
 curl -I https://example.com  # HTTP headers
 wget URL                     # download
 
 ssh user@192.168.1.10        # remote login
-ssh-keygen -t ed25519        # gumawa ng key pair
-ssh-copy-id user@host        # i-copy ang public key (login na walang password)
-scp file.txt user@host:/tmp/ # copy papunta sa remote
-rsync -avz src/ user@host:dst/   # sync (mas efficient)
+ssh-keygen -t ed25519        # create a key pair
+ssh-copy-id user@host        # copy the public key (password-less login)
+scp file.txt user@host:/tmp/ # copy to the remote
+rsync -avz src/ user@host:dst/   # sync (more efficient)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Troubleshooting order:</strong> is there an IP (<code>ip a</code>)? → can you reach the gateway (<code>ping &lt;gateway&gt;</code>)? → can you reach the internet (<code>ping 8.8.8.8</code>)? → does DNS work (<code>ping google.com</code>)? → is the port/service open (<code>ss -tulpn</code>)?</p><div class="example"><div class="ex-kicker">Example program</div><h3>Port check</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Find out which services are listening on TCP ports on your machine and which process uses port 22.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo ss -tlpn
 sudo ss -tlpn | grep ':22 '
@@ -883,34 +897,34 @@ sudo ss -tlpn | grep ':22 '
 sudo systemctl start nginx
 sudo systemctl stop nginx
 sudo systemctl restart nginx
-sudo systemctl enable nginx      # auto-start sa boot
+sudo systemctl enable nginx      # auto-start at boot
 systemctl list-units --type=service --state=running
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Logs:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">journalctl -u ssh                # logs ng isang service
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">journalctl -u ssh                # logs of one service
 journalctl -f                    # live
-journalctl --since &quot;1 hour ago&quot; -p err
+journalctl --since "1 hour ago" -p err
 sudo tail -f /var/log/syslog     # Ubuntu
 sudo tail -f /var/log/auth.log   # logins, sudo usage
 dmesg | tail                     # kernel/hardware messages
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>cron (scheduled tasks):</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">crontab -e                       # i-edit ang schedule mo
-crontab -l                       # tingnan
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">crontab -e                       # edit your schedule
+crontab -l                       # view
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <div class="codecard plain"><pre><code class="language-text"># ┌ min (0-59)  ┌ hour (0-23)  ┌ day (1-31)  ┌ month  ┌ weekday (0=Sun)
 # │             │              │             │        │
   30            2              *             *        *     /home/juan/backup.sh ~/school &gt;&gt; /home/juan/backup.log 2&gt;&amp;1
   */15          *              *             *        1-5   /home/juan/check.sh
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run <code>crontab -e</code>, add the line (without the leading <code>#</code>) to the end of the file, then save and close.</div></div></div>
-<p>(First line: every day at 2:30 AM. Second: every 15 minutes, Monday–Friday.)</p><div class="example"><div class="ex-kicker">Example program</div><h3>Failed logins report</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write a one-liner that shows the top IP addresses with failed SSH login attempts.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo grep &quot;Failed password&quot; /var/log/auth.log | grep -oE &quot;from [0-9.]+&quot; | awk '{print $2}' | sort | uniq -c | sort -rn | head
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#networking"><small>← Previous</small><span>16. Networking</span></a><a class="nx" href="#disks-at-storage"><small>Next →</small><span>18. Disks and storage</span></a></div></section><section class="lesson" id="disks-at-storage" data-part="part-hard"><h2><span class="secno">18.</span>Disks and storage</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">lsblk                        # mga disk at partitions
-df -h                        # gamit na space
-du -sh /var/* | sort -rh     # alin ang malaki
+<p>(First line: every day at 2:30 AM. Second: every 15 minutes, Monday–Friday.)</p><div class="example"><div class="ex-kicker">Example program</div><h3>Failed logins report</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write a one-liner that shows the top IP addresses with failed SSH login attempts.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo grep "Failed password" /var/log/auth.log | grep -oE "from [0-9.]+" | awk '{print $2}' | sort | uniq -c | sort -rn | head
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#networking"><small>← Previous</small><span>16. Networking</span></a><a class="nx" href="#disks-at-storage"><small>Next →</small><span>18. Disks and storage</span></a></div></section><section class="lesson" id="disks-at-storage" data-part="part-hard"><h2><span class="secno">18.</span>Disks and storage</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">lsblk                        # disks and partitions
+df -h                        # used space
+du -sh /var/* | sort -rh     # which ones are big
 sudo fdisk -l                # partition details
 sudo mount /dev/sdb1 /mnt/usb
 sudo umount /mnt/usb
-cat /etc/fstab               # auto-mount sa boot
+cat /etc/fstab               # auto-mount at boot
 ln -s /long/path/file shortcut   # symbolic link (shortcut)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <blockquote>
@@ -923,22 +937,22 @@ sudo apt install unattended-upgrades    # automatic security updates
 <p><strong>2. Firewall (ufw)</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo ufw default deny incoming
 sudo ufw default allow outgoing
-sudo ufw allow ssh                      # o: sudo ufw allow 22/tcp
+sudo ufw allow ssh                      # or: sudo ufw allow 22/tcp
 sudo ufw enable
 sudo ufw status verbose
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>3. SSH hardening</strong> — in <code>/etc/ssh/sshd_config</code>:</p>
 <div class="codecard plain"><pre><code class="language-text">PermitRootLogin no
-PasswordAuthentication no      # key-based login lang (siguraduhing gumagana ang key mo BAGO ito i-set!)
+PasswordAuthentication no      # key-based login only (make sure your key works BEFORE setting this!)
 MaxAuthTries 3
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Edit <code>/etc/ssh/sshd_config</code> (e.g. <code>sudo nano /etc/ssh/sshd_config</code>), find/replace these lines, save, then <code>sudo systemctl restart ssh</code>.</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo systemctl restart ssh
-sudo apt install fail2ban              # auto-ban sa paulit-ulit na failed login
+sudo apt install fail2ban              # auto-bans repeated failed logins
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>4. Users and permissions audit</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">awk -F: '$3 == 0 {print $1}' /etc/passwd     # sino ang may UID 0 (dapat root lang)
-getent group sudo                             # sino ang may sudo
-sudo find / -perm -4000 -type f 2&gt;/dev/null   # SUID files (i-review)
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">awk -F: '$3 == 0 {print $1}' /etc/passwd     # who has UID 0 (should be root only)
+getent group sudo                             # who has sudo
+sudo find / -perm -4000 -type f 2&gt;/dev/null   # SUID files (review them)
 find / -xdev -perm -o+w -type f 2&gt;/dev/null   # world-writable files
 last                                          # login history
 sudo lastb | head                             # failed logins
@@ -948,20 +962,20 @@ sudo lastb | head                             # failed logins
 sudo systemctl disable --now &lt;service&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Checklist:</strong> updated • firewall on • no root SSH login • key-based SSH • least privilege (few people have sudo) • strong passwords • logs reviewed • backups tested.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Mini audit script</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>audit.sh</code> that prints: users with UID 0, members of the sudo group, listening ports, ufw status, and the last 5 failed logins.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
-echo &quot;== UID 0 accounts ==&quot;
+echo "== UID 0 accounts =="
 awk -F: '$3 == 0 {print $1}' /etc/passwd
-echo &quot;== sudo group ==&quot;
+echo "== sudo group =="
 getent group sudo | cut -d: -f4
-echo &quot;== Listening ports ==&quot;
+echo "== Listening ports =="
 ss -tulpn 2&gt;/dev/null | awk 'NR == 1 || /LISTEN/'
-echo &quot;== Firewall ==&quot;
+echo "== Firewall =="
 sudo ufw status 2&gt;/dev/null | head -n 1
-echo &quot;== Last 5 failed logins ==&quot;
+echo "== Last 5 failed logins =="
 sudo lastb 2&gt;/dev/null | head -n 5
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div>
 <p>Run it: <code>chmod +x audit.sh &amp;&amp; sudo ./audit.sh</code></p></div><div class="pager"><a class="pv" href="#disks-at-storage"><small>← Previous</small><span>18. Disks and storage</span></a><a class="nx" href="#web-server-nginx-at-pag-host-ng-site"><small>Next →</small><span>20. Web server: Nginx and hosting a site</span></a></div></section><div class="part-title" id="part-real-world">Part 4 · Real-world tools</div><section class="lesson" id="web-server-nginx-at-pag-host-ng-site" data-part="part-real-world"><h2><span class="secno">20.</span>Web server: Nginx and hosting a site</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo apt install nginx
 sudo systemctl enable --now nginx
-curl -I http://localhost           # dapat 200 OK
+curl -I http://localhost           # should be 200 OK
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Static site:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo mkdir -p /var/www/mysite
@@ -971,7 +985,7 @@ sudo chown -R www-data:www-data /var/www/mysite
 <div class="codecard plain"><pre><code class="language-text"># /etc/nginx/sites-available/mysite
 server {
     listen 80;
-    server_name mysite.local;          # o ang domain/IP mo
+    server_name mysite.local;          # or your domain/IP
     root /var/www/mysite;
     index index.html index.php;
 
@@ -979,13 +993,13 @@ server {
         try_files $uri $uri/ =404;
     }
 
-    # PHP (kailangan ng: sudo apt install php-fpm php-mysql)
+    # PHP (needs: sudo apt install php-fpm php-mysql)
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/run/php/php-fpm.sock;
     }
 
-    # Reverse proxy papunta sa Node/Flask app sa port 3000
+    # Reverse proxy to a Node/Flask app on port 3000
     location /api/ {
         proxy_pass http://127.0.0.1:3000/;
         proxy_set_header Host $host;
@@ -994,7 +1008,7 @@ server {
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a config file: save it at the path written in the comment at the top.</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo ln -s /etc/nginx/sites-available/mysite /etc/nginx/sites-enabled/
-sudo nginx -t                      # i-check ang config bago i-reload!
+sudo nginx -t                      # check the config before reloading!
 sudo systemctl reload nginx
 sudo tail -f /var/log/nginx/error.log
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
@@ -1023,15 +1037,15 @@ journalctl -u schoolapp -f
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>systemd timers</strong> — a modern alternative to cron (with logs, easier to monitor): create a <code>backup.service</code> + <code>backup.timer</code> with <code>OnCalendar=daily</code>.</p><div class="pager"><a class="pv" href="#web-server-nginx-at-pag-host-ng-site"><small>← Previous</small><span>20. Web server: Nginx and hosting a site</span></a><a class="nx" href="#docker-containers"><small>Next →</small><span>22. Docker: containers</span></a></div></section><section class="lesson" id="docker-containers" data-part="part-real-world"><h2><span class="secno">22.</span>Docker: containers</h2><p>A <strong>container</strong> is an app packaged with everything it needs (runtime, libraries, config) — it runs the same anywhere. No more "it works on my laptop but not on the server".</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo apt install docker.io docker-compose-v2
-sudo usermod -aG docker $USER          # para hindi na kailangan ng sudo (mag-logout/login)
+sudo usermod -aG docker $USER          # so you don't need sudo (log out/in)
 
 docker run hello-world
-docker run -d -p 8080:80 --name web nginx      # Nginx sa http://localhost:8080
+docker run -d -p 8080:80 --name web nginx      # Nginx at http://localhost:8080
 docker ps                    # tumatakbong containers
 docker logs web
-docker exec -it web bash     # pumasok sa loob ng container
+docker exec -it web bash     # get a shell inside the container
 docker stop web &amp;&amp; docker rm web
-docker images                # na-download na images (gagana offline pagkatapos)
+docker images                # downloaded images (work offline afterwards)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Dockerfile</strong> — the recipe for your own image (example: a Flask app):</p>
 <div class="codecard plain"><pre><code class="language-text">FROM python:3.12-slim
@@ -1040,7 +1054,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 EXPOSE 5000
-CMD [&quot;python&quot;, &quot;app.py&quot;]
+CMD ["python", "app.py"]
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save it as <code>Dockerfile</code> in the root of the project.</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">docker build -t schoolapp .
 docker run -d -p 5000:5000 schoolapp
@@ -1057,7 +1071,7 @@ docker run -d -p 5000:5000 schoolapp
   web:
     build: .
     ports:
-      - &quot;5000:5000&quot;
+      - "5000:5000"
     depends_on:
       - db
 volumes:
@@ -1095,40 +1109,40 @@ docker compose down
 </table><div class="pager"><a class="pv" href="#paggawa-ng-sariling-systemd-service"><small>← Previous</small><span>21. Creating your own systemd service</span></a><a class="nx" href="#shell-scripting-advanced-na-techniques"><small>Next →</small><span>23. Shell scripting: advanced techniques</span></a></div></section><section class="lesson" id="shell-scripting-advanced-na-techniques" data-part="part-real-world"><h2><span class="secno">23.</span>Shell scripting: advanced techniques</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 
-# Error handling at cleanup
+# Error handling and cleanup
 tmp=$(mktemp -d)
-trap 'rm -rf &quot;$tmp&quot;' EXIT            # laging lilinisin, kahit mag-error
-trap 'echo &quot;Error sa line $LINENO&quot; &gt;&amp;2' ERR
+trap 'rm -rf "$tmp"' EXIT            # always cleaned up, even on error
+trap 'echo "Error sa line $LINENO" &gt;&amp;2' ERR
 
 # Command-line options
-verbose=0; out=&quot;report.txt&quot;
-while getopts &quot;vo:h&quot; opt; do
+verbose=0; out="report.txt"
+while getopts "vo:h" opt; do
     case $opt in
         v) verbose=1 ;;
-        o) out=&quot;$OPTARG&quot; ;;
-        h) echo &quot;Usage: $0 [-v] [-o file]&quot;; exit 0 ;;
+        o) out="$OPTARG" ;;
+        h) echo "Usage: $0 [-v] [-o file]"; exit 0 ;;
         *) exit 1 ;;
     esac
 done
 
-log() { (( verbose )) &amp;&amp; echo &quot;[$(date +%T)] $*&quot; &gt;&amp;2 || true; }
+log() { (( verbose )) &amp;&amp; echo "[$(date +%T)] $*" &gt;&amp;2 || true; }
 
 # String manipulation
-file=&quot;report.final.tar.gz&quot;
-echo &quot;${file%%.*}&quot;      # report          (tanggalin mula sa unang .)
-echo &quot;${file#*.}&quot;       # final.tar.gz    (tanggalin hanggang unang .)
-echo &quot;${file^^}&quot;        # UPPERCASE
-echo &quot;${#file}&quot;         # haba
-name=&quot;${USER:-unknown}&quot; # default value
+file="report.final.tar.gz"
+echo "${file%%.*}"      # report          (remove from the first .)
+echo "${file#*.}"       # final.tar.gz    (remove up to the first .)
+echo "${file^^}"        # UPPERCASE
+echo "${#file}"         # haba
+name="${USER:-unknown}" # default value
 
 # Associative arrays
 declare -A stock=([pen]=10 [book]=3)
-for item in &quot;${!stock[@]}&quot;; do echo &quot;$item: ${stock[$item]}&quot;; done
+for item in "${!stock[@]}"; do echo "$item: ${stock[$item]}"; done
 
-# xargs: patakbuhin ang command sa bawat item (parallel: -P)
-find . -name &quot;*.png&quot; -print0 | xargs -0 -P 4 -I{} echo &quot;processing {}&quot;
+# xargs: run the command for each item (parallel: -P)
+find . -name "*.png" -print0 | xargs -0 -P 4 -I{} echo "processing {}"
 
-log &quot;done&quot;
+log "done"
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div>
 <p><strong>ShellCheck</strong> — a linter that catches bugs in Bash scripts: <code>sudo apt install shellcheck &amp;&amp; shellcheck script.sh</code>.</p><div class="pager"><a class="pv" href="#docker-containers"><small>← Previous</small><span>22. Docker: containers</span></a><a class="nx" href="#performance-at-troubleshooting"><small>Next →</small><span>24. Performance and troubleshooting</span></a></div></section><section class="lesson" id="performance-at-troubleshooting" data-part="part-real-world"><h2><span class="secno">24.</span>Performance and troubleshooting</h2><table>
 <thead>
@@ -1185,17 +1199,17 @@ log &quot;done&quot;
 <li>Write down what you found and the fix.</li>
 </ol><div class="pager"><a class="pv" href="#shell-scripting-advanced-na-techniques"><small>← Previous</small><span>23. Shell scripting: advanced techniques</span></a><a class="nx" href="#mga-karagdagang-security-tools"><small>Next →</small><span>25. More security tools</span></a></div></section><section class="lesson" id="mga-karagdagang-security-tools" data-part="part-real-world"><h2><span class="secno">25.</span>More security tools</h2><p><strong>Scanning and auditing your own system (only on your own machine or with permission):</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo apt install nmap lynis
-nmap -sV localhost                 # anong ports/services ang bukas
-sudo lynis audit system            # security audit na may recommendations
+nmap -sV localhost                 # which ports/services are open
+sudo lynis audit system            # security audit with recommendations
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>File integrity and permissions:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sha256sum file.iso                 # i-verify ang download laban sa published checksum
-sudo find /etc -mmin -60           # anong config ang binago sa huling oras
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sha256sum file.iso                 # verify the download against the published checksum
+sudo find /etc -mmin -60           # which config files changed in the last hour
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>AppArmor/SELinux</strong> — extra protection that limits what each program can do: <code>sudo aa-status</code>.</p>
 <p><strong>Encryption:</strong></p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gpg -c secret.txt                  # i-encrypt gamit ang password -&gt; secret.txt.gpg
-gpg secret.txt.gpg                 # i-decrypt
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gpg -c secret.txt                  # encrypt with a password -&gt; secret.txt.gpg
+gpg secret.txt.gpg                 # decrypt
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <p><strong>Backups (3-2-1 rule):</strong> 3 copies, on 2 different kinds of storage, 1 in another location. Tools: <code>rsync -a --delete src/ /mnt/backup/</code>, or <code>restic</code>/<code>borg</code> for encrypted, deduplicated backups.</p>
 <blockquote>
@@ -1315,7 +1329,11 @@ gpg secret.txt.gpg                 # i-decrypt
 <td>bash tests</td>
 </tr>
 </tbody>
-</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>26. Next steps: project ideas</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>26. Next steps: project ideas</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>28. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">28.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span>Spaces in a variable assignment</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>name: command not found</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>No spaces around <code>=</code>: <code>name=&quot;Juan&quot;</code>.</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span>An unquoted variable</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Breaks when a filename has a space</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Always write <code>&quot;$file&quot;</code> (in double quotes).</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>No execute permission</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>bash: ./script.sh: Permission denied</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>chmod +x script.sh</code>, then <code>./script.sh</code>. Or run <code>bash script.sh</code>.</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span>Leaving out <code>./</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>script.sh: command not found</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>The current folder isn&#x27;t in <code>PATH</code>. Write <code>./script.sh</code>.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span>Windows line endings</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>/bin/bash^M: bad interpreter</code> or <code>$&#x27;\r&#x27;: command not found</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Convert it: <code>sed -i &#x27;s/\r$//&#x27; script.sh</code> (or <code>dos2unix</code>). Set your editor to LF.</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span><code>&gt;</code> instead of <code>&gt;&gt;</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The file&#x27;s old contents are gone</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>&gt;</code> overwrites; <code>&gt;&gt;</code> appends.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span><code>rm -rf</code> with a bad variable</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The wrong folder gets deleted</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>set -u</code> and <code>&quot;${dir:?}&quot;</code> so it stops when empty. <code>ls</code> first, then <code>rm</code>.</div></div></div><div class="mist"><div class="mist-h"><b>8</b><span>Running everything with <code>sudo</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Root-owned files in your home folder</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>sudo</code> only when needed (installing, system config). Fix ownership with <code>sudo chown -R $USER: folder</code>.</div></div></div></div><div class="pager"><a class="pv" href="#linux-quick-reference"><small>← Previous</small><span>27. Linux quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>29. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">29.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>Shell</dt><dd>The program that takes your commands (e.g. Bash).</dd></div><div class="gl-row"><dt>Terminal</dt><dd>The window where you type commands.</dd></div><div class="gl-row"><dt>Path</dt><dd>A file&#x27;s location; absolute (<code>/home/juan</code>) or relative (<code>docs/</code>).</dd></div><div class="gl-row"><dt>Home (<code>~</code>)</dt><dd>Your personal folder.</dd></div><div class="gl-row"><dt>Root</dt><dd>The admin user, and <code>/</code>, the top folder.</dd></div><div class="gl-row"><dt>Permission</dt><dd>Who can read/write/execute (<code>rwx</code>).</dd></div><div class="gl-row"><dt>Process / PID</dt><dd>A running program and its ID.</dd></div><div class="gl-row"><dt>Pipe (<code>|</code>)</dt><dd>Sends one command&#x27;s output to the next.</dd></div><div class="gl-row"><dt>Redirect (<code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code>)</dt><dd>Sending output to a file or reading input from one.</dd></div><div class="gl-row"><dt>Environment variable</dt><dd>A setting programs can see (<code>PATH</code>, <code>HOME</code>).</dd></div><div class="gl-row"><dt>Package manager</dt><dd>A tool to install software (<code>apt</code>, <code>dnf</code>, <code>pacman</code>).</dd></div><div class="gl-row"><dt>Exit status</dt><dd>A result number; <code>0</code> means success (<code>$?</code>).</dd></div><div class="gl-row"><dt>Daemon / service</dt><dd>A program running in the background (<code>systemctl</code>).</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>28. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
 <aside class="settings" id="settings" aria-label="Settings">
 <div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
 <div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>

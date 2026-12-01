@@ -32,6 +32,8 @@ The guides are arranged by difficulty, from the easiest language to learn to the
 - **Lessons** — clear explanations and examples, progressing from the basics to more advanced topics.
 - **How to Run** — every example includes instructions for running it, along with the expected output.
 - **Cheat Sheet** — a quick reference of the most commonly used syntax.
+- **Common Mistakes** — the errors beginners encounter most often, what they look like, and how to fix them.
+- **Glossary** — short definitions of the key terms used in each guide.
 - **Settings** — options to change the language, color theme, and text size.
 
 ## Using the Guides Offline

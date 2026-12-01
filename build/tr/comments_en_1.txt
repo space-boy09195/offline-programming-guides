@@ -1,0 +1,440 @@
+@@ 0
+# ${var%pattern} = remove from the end
+@@ 1
+# (Java 11+) compile + run a single file
+@@ 2
+# (bonus) setgid so new files inherit the group:
+@@ 3
+# (needs internet)
+@@ 4
+# --windowed = no console window (for GUI apps)
+@@ 5
+# ...repeat until it points to the culprit...
+@@ 6
+# .github/workflows/test.yml — example for a Python project
+@@ 7
+# 1  -> used to check odd/even
+@@ 8
+# Ctrl+Z = pause the foreground job, then `bg` to continue it in the background
+@@ 9
+# Dependencies (can be reinstalled)
+@@ 10
+# Make it a service that runs automatically: systemd or pm2
+@@ 11
+# IP addresses of the interfaces (formerly ifconfig)
+@@ 12
+# Connect the local repo to a new (empty) GitHub repo
+@@ 13
+# Git moves you to a commit in the middle. Test it, then say:
+@@ 14
+# Are there two numbers whose sum is the target?
+@@ 15
+# Nested loop = O(n^2). Using a dict = O(n):
+@@ 16
+# Nginx at http://localhost:8080
+@@ 17
+# PHP (needs: sudo apt install php-fpm php-mysql)
+@@ 18
+# To make it permanent: add it to ~/.bashrc, then:
+@@ 19
+# Reverse proxy to a Node/Flask app on port 3000
+@@ 20
+# SUID files (review them)
+@@ 21
+# Secrets and local config — DO NOT COMMIT
+@@ 22
+# Windows: use ; instead of :
+@@ 23
+# absolute path (from the root /)
+@@ 24
+# which ones are big
+@@ 25
+# what changed? (always check this)
+@@ 26
+# which config files changed in the last hour
+@@ 27
+# which ports are listening and by which process (formerly netstat)
+@@ 28
+# which ports/services are open
+@@ 29
+# what type of file is this?
+@@ 30
+# apple  (indexes start at 0)
+@@ 31
+# arr must be sorted
+@@ 32
+# auto-bans repeated failed logins
+@@ 33
+# auto-mount at boot
+@@ 34
+# auto-start at boot
+@@ 35
+# background jobs of this shell
+@@ 36
+# backup of the whole database
+@@ 37
+# read the CSV line by line
+@@ 38
+# every row is a dict
+@@ 39
+# count only
+@@ 40
+# number of lines (-w words, -c bytes)
+@@ 41
+# count consecutive duplicates (sort first!)
+@@ 42
+# modified in the last 7 days
+@@ 43
+# built-in server in the current folder
+@@ 44
+# go back to the original state
+@@ 45
+# go back to the previous directory
+@@ 46
+# go back to main
+@@ 47
+# summary: what changed, what's staged, what's untracked
+@@ 48
+# full manual (q to quit, /word to search)
+@@ 49
+# delete the branch (it's done)
+@@ 50
+# delete an empty folder only
+@@ 51
+# delete the file (NO recycle bin!)
+@@ 52
+# delete the folder and its contents
+@@ 53
+# compile (with warnings and debug info)
+@@ 54
+# copy a folder (recursive)
+@@ 55
+# copy to the remote
+@@ 56
+# should be 200 OK
+@@ 57
+# dependency (needs internet to install)
+@@ 58
+# details of one commit
+@@ 59
+# dev dependency (only for development)
+@@ 60
+# the route packets take
+@@ 61
+# directories only
+@@ 62
+# exit status only (0 = success)
+@@ 63
+# extract somewhere else
+@@ 64
+# f-string: the easiest way to format
+@@ 65
+# file1.log, fileA.log (one character)
+@@ 66
+# float (has a decimal)
+@@ 67
+# free space on each disk
+@@ 68
+# how long it's been running, load average
+@@ 69
+# used space
+@@ 70
+# run the command on each one
+@@ 71
+# create the tables from the migrations
+@@ 72
+# make it a Git repository (creates .git/)
+@@ 73
+# does DNS work?
+@@ 74
+# this one worked back then
+@@ 75
+# builds optimized files in dist/ for deployment
+@@ 76
+# create (once per project)
+@@ 77
+# create and switch to a new branch
+@@ 78
+# create composer.json
+@@ 79
+# create an empty file (or update its timestamp)
+@@ 80
+# create a folder
+@@ 81
+# create a key pair
+@@ 82
+# create package.json
+@@ 83
+# create tsconfig.json
+@@ 84
+# create a user (interactive)
+@@ 85
+# create the parent folders too
+@@ 86
+# find the PID by name
+@@ 87
+# find a command by keyword
+@@ 88
+# find and delete (careful!)
+@@ 89
+# history of one file, with the diff
+@@ 90
+# home directory (or just "cd")
+@@ 91
+# stop at main
+@@ 92
+# check the config before reloading!
+@@ 93
+# copy the public key (password-less login)
+@@ 94
+# decrypt
+@@ 95
+# edit your schedule
+@@ 96
+# encrypt with a password -> secret.txt.gpg
+@@ 97
+# install exactly what package-lock.json says (exact versions)
+@@ 98
+# install everything from composer.lock
+@@ 99
+# install on another computer
+@@ 100
+# print the whole file
+@@ 101
+# push the branch
+@@ 102
+# refresh the package list (Debian/Ubuntu)
+@@ 103
+# replay your commits on top of main
+@@ 104
+# save the list of packages
+@@ 105
+# save the snapshot
+@@ 106
+# stage ALL changes in the folder
+@@ 107
+# stage one file
+@@ 108
+# test it
+@@ 109
+# update everything
+@@ 110
+# verify the download against the published checksum
+@@ 111
+# bring it back to the foreground
+@@ 112
+# add to CMakeLists.txt
+@@ 113
+# add to a group (-a = append! without it, the other groups are removed)
+@@ 114
+# show AND save
+@@ 115
+# merge the feature into main
+@@ 116
+# one-line description
+@@ 117
+# one table only
+@@ 118
+# throw away the output
+@@ 119
+# needed because your branch's history changed
+@@ 120
+# on conflict: fix it, git add, git rebase --continue (or --abort)
+@@ 121
+# include hidden files (starting with .)
+@@ 122
+# key-based login only (make sure your key works BEFORE setting this!)
+@@ 123
+# copy it, paste it into GitHub → Settings → SSH keys
+@@ 124
+# if the sqlite3 CLI is installed
+@@ 125
+# get and merge new commits from the remote
+@@ 126
+# get only, don't merge yet (to look first)
+@@ 127
+# always cleaned up, even on error
+@@ 128
+# all .txt files
+@@ 129
+# all running processes
+@@ 130
+# all matches
+@@ 131
+# lines that do NOT start with #
+@@ 132
+# lines containing "error"
+@@ 133
+# list the contents
+@@ 134
+# follow the file live (Ctrl+C to stop)
+@@ 135
+# live view (q to quit); even better: htop
+@@ 136
+# logs of one service
+@@ 137
+# switch user
+@@ 138
+# fast (uses a database; sudo updatedb)
+@@ 139
+# install
+@@ 140
+# install a package (needs internet)
+@@ 141
+# type something, the server sends it back
+@@ 142
+# a polite request to stop (SIGTERM)
+@@ 143
+# asks before deleting each one
+@@ 144
+# short history with a branch diagram
+@@ 145
+# mango  (negative = from the end)
+@@ 146
+# larger than 100MB
+@@ 147
+# is there a connection?
+@@ 148
+# memoization: save what was already computed
+@@ 149
+# disks and partitions
+@@ 150
+# later pushes
+@@ 151
+# downloaded images (work offline afterwards)
+@@ 152
+# where the program is
+@@ 153
+# or your domain/IP
+@@ 154
+# or more accurate (includes subfolders):
+@@ 155
+# changes NOT staged yet
+@@ 156
+# changes already staged (will go into the commit)
+@@ 157
+# replace (only displays the result)
+@@ 158
+# change the owner
+@@ 159
+# change the password
+@@ 160
+# replace inside the file itself
+@@ 161
+# to "capture" the output, echo it in the function
+@@ 162
+# so you don't need sudo (log out/in)
+@@ 163
+# for this session
+@@ 164
+# both (bash shortcut)
+@@ 165
+# run a script from package.json
+@@ 166
+# run in the background
+@@ 167
+# run in the terminal
+@@ 168
+# pipe: output of one -> input of the next
+@@ 169
+# enter a folder
+@@ 170
+# step into the function
+@@ 171
+# get a shell inside the container
+@@ 172
+# choose a template (vanilla, react, ...)
+@@ 173
+# recursion for nested data
+@@ 174
+# recursive, with line numbers
+@@ 175
+# report          (remove from the first .)
+@@ 176
+# return = give back the value
+@@ 177
+# rw- --- ---   (owner only)
+@@ 178
+# from the current folder down
+@@ 179
+# in another terminal:
+@@ 180
+# on the offline computer:
+@@ 181
+# where it crashed
+@@ 182
+# safe get, with a default
+@@ 183
+# security audit with recommendations
+@@ 184
+# who has UID 0 (should be root only)
+@@ 185
+# who has sudo
+@@ 186
+# who changed each line and when
+@@ 187
+# the current version is broken
+@@ 188
+# size of each item here
+@@ 189
+# start, stop (not included), step -> 1,3,5,7,9
+@@ 190
+# stderr only
+@@ 191
+# stdin from a file
+@@ 192
+# stdout to a file (overwrite)
+@@ 193
+# one after another no matter what
+@@ 194
+# next line
+@@ 195
+# remove from Git but keep the file on your computer
+@@ 196
+# the second runs only if the first succeeded
+@@ 197
+# runs only if it failed
+@@ 198
+# look at the code in that version
+@@ 199
+# see the remotes
+@@ 200
+# see the value
+@@ 201
+# keeps running even if you close the terminal
+@@ 202
+# stop on errors, undefined variables, and failed pipes
+@@ 203
+# repeat the last command (sudo !! = with sudo)
+@@ 204
+# go up one level
+@@ 205
+# first push; -u = remember the upstream
+@@ 206
+# your user ID and groups
+@@ 207
+# no error = you have it
+@@ 208
+# xargs: run the command for each item (parallel: -P)
+@@ 209
+-- 2. then delete
+@@ 210
+-- WHICH columns I want
+@@ 211
+-- WHICH rows only (filter)
+@@ 212
+-- EXISTS: is there at least one enrollment?
+@@ 213
+-- Find the ones with NO match (students without a course)
+@@ 214
+-- INNER JOIN: only rows that match in BOTH tables
+@@ 215
+-- LEFT JOIN: ALL students, even without a course (c.code is NULL)
+@@ 216
+-- FROM which table
+@@ 217
+-- Several rows at once
+@@ 218
+-- Sample database used by the examples in this guide
+@@ 219
+-- Students better than average (lower GPA)

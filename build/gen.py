@@ -198,12 +198,18 @@ if(nav){
 applyS();
 """
 
-import x_web, x_sys, runbox, theme
+import x_web, x_sys, x_mg, runbox, theme
 from i18n import L, T
 EXTRAS = {**x_web.EXTRA, **x_sys.EXTRA}
 
+def lt(les):
+    return les["title_en"] if (i18n.LANG == "en" and les.get("title_en")) else T(les["title"])
+
 def with_extras(m):
     panes = [dict(p) for p in m.PANES]
+    cs = next((p for p in panes if p["tab"] == "Cheat Sheet"), None)
+    if cs is not None:
+        cs["lessons"] = list(cs["lessons"]) + x_mg.lessons(m.FILE)
     extra = EXTRAS.get(m.FILE)
     if not extra:
         return panes
@@ -251,7 +257,7 @@ var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){{s.theme=ol
 var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){{location.replace(d.dataset.alt+location.hash);}}
 var t=s.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
 d.dataset.theme=t;d.dataset.fs=s.fs||'m';d.dataset.cs=s.cs||'m';d.dataset.fx=s.fx||'on';d.dataset.out=s.out||'auto';d.dataset.side=s.side||'show';}})();</script>
-<style>{CSS}{runbox.CSS}{theme.THEME}{theme.NAV2}</style></head>
+<style>{CSS}{runbox.CSS}{x_mg.CSS}{theme.THEME}{theme.NAV2}</style></head>
 <body data-page="{page}">"""
 
 def guide_menu(current):
@@ -329,8 +335,8 @@ def render_track(mod):
             counter += 1
             sid = slug(les["title"])
             secs.append((sid, les, counter))
-            all_secs.append((pane["tab"], sid, T(les["title"]), counter))
-        items = "".join(f'<a href="#{sid}"><b>{no:02d}</b><span>{html.escape(T(l["title"]))}</span><i class="ck">✓</i></a>' for sid, l, no in secs)
+            all_secs.append((pane["tab"], sid, lt(les), counter))
+        items = "".join(f'<a href="#{sid}"><b>{no:02d}</b><span>{html.escape(lt(l))}</span><i class="ck">✓</i></a>' for sid, l, no in secs)
         if pane["tab"] == "Start Here":
             items += f'<a href="#roadmap"><b>◆</b><span>{L("Roadmap: paano aralin", "Roadmap: how to study")}</span><i class="ck">✓</i></a>'
         groups.append(f'<details class="grp" open data-part="{pid}"><summary><span>{html.escape(part)}</span><em>{len(secs)}</em></summary>{items}</details>')
@@ -342,7 +348,7 @@ def render_track(mod):
                 + (f'<div class="ex-row"><span class="ex-k">{L("Paano isipin", "How to think")}</span><div>' + md(textwrap.dedent(e["hint"]).strip()) + '</div></div>' if e.get("hint") else "")
                 + md(e["sol"]) + '</div>' for e in les.get("ex", []))
             body.append(f'<section class="lesson{" cheat" if les.get("cheat") else ""}" id="{sid}" data-part="{pid}">'
-                        f'<h2><span class="secno">{no}.</span>{html.escape(T(les["title"]))}</h2>{md(les["body"])}{exs}</section>')
+                        f'<h2><span class="secno">{no}.</span>{html.escape(lt(les))}</h2>{les["raw"](i18n.LANG == "en") if les.get("raw") else md(les["body"])}{exs}</section>')
     # roadmap
     parts = {}
     for tab, sid, title, no in all_secs:
