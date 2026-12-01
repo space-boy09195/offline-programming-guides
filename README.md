@@ -51,6 +51,8 @@ Low-level: memory, pointers, and how the computer really works.
 
 **Cheat Sheet**
 - C quick reference
+- Common mistakes
+- Glossary
 
 ---
 
