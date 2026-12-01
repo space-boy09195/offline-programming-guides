@@ -296,7 +296,9 @@ def topbar(current, chips=""):
 {parts}<button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> {L("Settings", "Settings")}</span></button></header>"""
 
 def foot():
-    return f"{settings_panel()}<script>{JS}</script></body></html>"
+    credit = L("Ginawa ni <b>R. Nabong</b> para mas madaling matutunan ang basics ng programming.",
+               "Created by <b>R. Nabong</b> to make learning the basics of programming easier.")
+    return f'<footer class="site-foot">{credit}</footer>{settings_panel()}<script>{JS}</script></body></html>'
 
 # ---------------- pager ----------------
 def pager(body):

@@ -324,6 +324,10 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 .card p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.5}.meta{font-size:13px;color:var(--muted)}
 .wrap>.how{padding:18px 22px;margin-top:34px}.wrap>.how h3{margin:14px 0 8px}.wrap>.how li{margin:5px 0}
 
+/* ================= footer ================= */
+.site-foot{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);margin-top:10px}
+.site-foot b{color:var(--ink)}
+
 /* ================= mobile ================= */
 @media (max-width:860px){
  header.bar{flex-wrap:wrap;gap:8px;padding:8px 10px}

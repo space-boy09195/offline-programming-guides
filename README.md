@@ -1,115 +1,77 @@
 # 📚 Offline Programming Guides
 
-Isang guide kada language — mula setup at basic syntax hanggang advanced topics at real-world tools — na **gumagana kahit walang internet**. Available sa **Taglish** at **English**.
-
-*One guide per language — from setup and basic syntax to advanced topics and real-world tools — that **works without internet**. Available in **Taglish** and **English**.*
+Mga simpleng guide para matutunan ang basics ng programming — **kahit walang internet**.
+May **Taglish** at **English** version.
 
 **Created by R. Nabong**
 
-### 🌐 [Buksan online / Open online →](https://space-boy09195.github.io/offline-programming-guides/)
+### 👉 [Buksan dito](https://space-boy09195.github.io/offline-programming-guides/)
 
 ---
 
-## Mga guide / Guides
+## Mga guide
 
-Nakaayos ayon sa hirap aralin ang language. / Grouped by how hard the language is to learn.
+Nakaayos mula sa pinakamadaling aralin hanggang sa pinakamahirap.
 
-| Guide | Difficulty | Sections | Buksan / Open | Branch |
-|---|---|---|---|---|
-| 🧱 **HTML** | 🟢 Easy | 21 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/html.html) · [English](https://space-boy09195.github.io/offline-programming-guides/html.en.html) | [`html`](https://github.com/space-boy09195/offline-programming-guides/tree/html) |
-| 🎨 **CSS** | 🟢 Easy | 22 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/css.html) · [English](https://space-boy09195.github.io/offline-programming-guides/css.en.html) | [`css`](https://github.com/space-boy09195/offline-programming-guides/tree/css) |
-| 🐍 **Python** | 🟢 Easy | 27 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/python.html) · [English](https://space-boy09195.github.io/offline-programming-guides/python.en.html) | [`python`](https://github.com/space-boy09195/offline-programming-guides/tree/python) |
-| 🗄️ **SQL** | 🟢 Easy | 26 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/sql.html) · [English](https://space-boy09195.github.io/offline-programming-guides/sql.en.html) | [`sql`](https://github.com/space-boy09195/offline-programming-guides/tree/sql) |
-| 🌿 **Git & GitHub** | 🟢 Easy | 17 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/git.html) · [English](https://space-boy09195.github.io/offline-programming-guides/git.en.html) | [`git`](https://github.com/space-boy09195/offline-programming-guides/tree/git) |
-| 🟨 **JavaScript** | 🟠 Intermediate | 26 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/javascript.html) · [English](https://space-boy09195.github.io/offline-programming-guides/javascript.en.html) | [`javascript`](https://github.com/space-boy09195/offline-programming-guides/tree/javascript) |
-| 🐘 **PHP** | 🟠 Intermediate | 27 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/php.html) · [English](https://space-boy09195.github.io/offline-programming-guides/php.en.html) | [`php`](https://github.com/space-boy09195/offline-programming-guides/tree/php) |
-| ☕ **Java** | 🟠 Intermediate | 26 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/java.html) · [English](https://space-boy09195.github.io/offline-programming-guides/java.en.html) | [`java`](https://github.com/space-boy09195/offline-programming-guides/tree/java) |
-| 🐧 **Linux** | 🟠 Intermediate | 28 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/linux.html) · [English](https://space-boy09195.github.io/offline-programming-guides/linux.en.html) | [`linux`](https://github.com/space-boy09195/offline-programming-guides/tree/linux) |
-| 🔧 **C** | 🔴 Hard | 25 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/c.html) · [English](https://space-boy09195.github.io/offline-programming-guides/c.en.html) | [`c`](https://github.com/space-boy09195/offline-programming-guides/tree/c) |
-| ⚙️ **C++** | 🔴 Hard | 25 | [Taglish](https://space-boy09195.github.io/offline-programming-guides/cpp.html) · [English](https://space-boy09195.github.io/offline-programming-guides/cpp.en.html) | [`cpp`](https://github.com/space-boy09195/offline-programming-guides/tree/cpp) |
+| Guide | Hirap | Buksan |
+|---|---|---|
+| 🧱 **HTML** | 🟢 Madali | [Taglish](https://space-boy09195.github.io/offline-programming-guides/html.html) · [English](https://space-boy09195.github.io/offline-programming-guides/html.en.html) |
+| 🎨 **CSS** | 🟢 Madali | [Taglish](https://space-boy09195.github.io/offline-programming-guides/css.html) · [English](https://space-boy09195.github.io/offline-programming-guides/css.en.html) |
+| 🐍 **Python** | 🟢 Madali | [Taglish](https://space-boy09195.github.io/offline-programming-guides/python.html) · [English](https://space-boy09195.github.io/offline-programming-guides/python.en.html) |
+| 🗄️ **SQL** | 🟢 Madali | [Taglish](https://space-boy09195.github.io/offline-programming-guides/sql.html) · [English](https://space-boy09195.github.io/offline-programming-guides/sql.en.html) |
+| 🌿 **Git & GitHub** | 🟢 Madali | [Taglish](https://space-boy09195.github.io/offline-programming-guides/git.html) · [English](https://space-boy09195.github.io/offline-programming-guides/git.en.html) |
+| 🟨 **JavaScript** | 🟠 Katamtaman | [Taglish](https://space-boy09195.github.io/offline-programming-guides/javascript.html) · [English](https://space-boy09195.github.io/offline-programming-guides/javascript.en.html) |
+| 🐘 **PHP** | 🟠 Katamtaman | [Taglish](https://space-boy09195.github.io/offline-programming-guides/php.html) · [English](https://space-boy09195.github.io/offline-programming-guides/php.en.html) |
+| ☕ **Java** | 🟠 Katamtaman | [Taglish](https://space-boy09195.github.io/offline-programming-guides/java.html) · [English](https://space-boy09195.github.io/offline-programming-guides/java.en.html) |
+| 🐧 **Linux** | 🟠 Katamtaman | [Taglish](https://space-boy09195.github.io/offline-programming-guides/linux.html) · [English](https://space-boy09195.github.io/offline-programming-guides/linux.en.html) |
+| 🔧 **C** | 🔴 Mahirap | [Taglish](https://space-boy09195.github.io/offline-programming-guides/c.html) · [English](https://space-boy09195.github.io/offline-programming-guides/c.en.html) |
+| ⚙️ **C++** | 🔴 Mahirap | [Taglish](https://space-boy09195.github.io/offline-programming-guides/cpp.html) · [English](https://space-boy09195.github.io/offline-programming-guides/cpp.en.html) |
 
-## Laman ng bawat guide / What's inside each guide
+## Ano ang makikita sa bawat guide?
 
-- **Simula / Getting started** — setup (paano mag-install at mag-run offline) at paano mag-isip kapag nagco-code.
-- **Roadmap** — kung anong pagkakasunod aaralin ang mga section.
-- **Part 1–3** — Basics → Mas malalim → Advanced, may paliwanag, code examples at *Halimbawang program*.
-- **Part 4 · Real-world tools** — frameworks, databases, GUI, testing, deployment.
-- **Cheat Sheet** — quick reference ng syntax.
-- Sa ilalim ng bawat code example: **▶ Paano i-run / How to run** at ang **totoong output** (pinatakbo talaga ang mga program para makuha ito).
+- **Paano magsimula** — ano ang kailangang i-install at paano patakbuhin ang code.
+- **Mga lesson** — mula basics hanggang advanced, may paliwanag at halimbawa.
+- **Paano i-run** — sa ilalim ng bawat halimbawa, nakasulat kung paano ito patakbuhin at kung ano ang lalabas.
+- **Cheat Sheet** — mabilisang listahan ng syntax sa dulo.
+- **⚙ Settings** — palitan ang language, kulay (dark/light) at laki ng text.
 
-## Features
+## Paano gamitin kahit walang internet
 
-- ⚙️ **Settings:** Language (Taglish/English), Theme (Dark/Light/Auto), laki ng text at code, Effects on/off, Output boxes, Sidebar.
-- 🧭 Top nav na may guide switcher at part chips, sidebar na may search, progress (✓ sa nabasang sections) at collapsible parts.
-- 📱 Gumagana sa desktop at cellphone.
-- 🔌 **100% offline:** walang CDN, walang external fonts o scripts — bawat `.html` ay self-contained.
-
-## Paano gamitin offline / Using it offline
-
-1. I-click ang **Code → Download ZIP** sa itaas (o `git clone https://github.com/space-boy09195/offline-programming-guides.git`).
+1. I-click ang berdeng **Code** button sa itaas, tapos **Download ZIP**.
 2. I-extract ang ZIP.
 3. Buksan ang **`index.html`** sa browser.
 
-> Panatilihin sa iisang folder ang lahat ng `.html` files (pati ang `.en.html`) para gumana ang links at ang paglipat ng language.
+Iyon lang! Hindi na kailangan ng internet pagkatapos.
 
-## Branches
+## Isang guide lang ang kailangan mo?
 
-| Branch | Laman / Contents |
-|---|---|
-| `main` | Lahat ng guide + `index.html` + source code ng generator (`build/`) |
-| `html` | 🧱 HTML guide lang (Taglish + English) |
-| `css` | 🎨 CSS guide lang (Taglish + English) |
-| `python` | 🐍 Python guide lang (Taglish + English) |
-| `sql` | 🗄️ SQL guide lang (Taglish + English) |
-| `git` | 🌿 Git & GitHub guide lang (Taglish + English) |
-| `javascript` | 🟨 JavaScript guide lang (Taglish + English) |
-| `php` | 🐘 PHP guide lang (Taglish + English) |
-| `java` | ☕ Java guide lang (Taglish + English) |
-| `linux` | 🐧 Linux guide lang (Taglish + English) |
-| `c` | 🔧 C guide lang (Taglish + English) |
-| `cpp` | ⚙️ C++ guide lang (Taglish + English) |
+Bawat language ay may sariling **branch** na iyon lang ang laman. Piliin ito sa branch menu (kung saan nakasulat ang `main`), tapos **Code → Download ZIP**.
 
-## Folder structure
+[HTML](https://github.com/space-boy09195/offline-programming-guides/tree/html) · [CSS](https://github.com/space-boy09195/offline-programming-guides/tree/css) · [Python](https://github.com/space-boy09195/offline-programming-guides/tree/python) · [SQL](https://github.com/space-boy09195/offline-programming-guides/tree/sql) · [Git & GitHub](https://github.com/space-boy09195/offline-programming-guides/tree/git) · [JavaScript](https://github.com/space-boy09195/offline-programming-guides/tree/javascript) · [PHP](https://github.com/space-boy09195/offline-programming-guides/tree/php) · [Java](https://github.com/space-boy09195/offline-programming-guides/tree/java) · [Linux](https://github.com/space-boy09195/offline-programming-guides/tree/linux) · [C](https://github.com/space-boy09195/offline-programming-guides/tree/c) · [C++](https://github.com/space-boy09195/offline-programming-guides/tree/cpp)
 
-```text
-├── index.html / index.en.html      ← home page (Taglish / English)
-├── <guide>.html / <guide>.en.html  ← isang guide kada language
-├── .nojekyll                       ← para sa GitHub Pages
-└── build/                          ← generator (Python)
-    ├── gen.py          ← gumagawa ng lahat ng HTML
-    ├── c_*.py, x_*.py  ← laman ng mga guide (Taglish)
-    ├── tr/             ← English translations
-    ├── runner.py       ← pinapatakbo ang code examples para makuha ang output
-    ├── runbox*.py      ← "Paano i-run" instructions
-    ├── theme.py        ← design (glass theme, nav, settings)
-    └── runs.json       ← naka-save na outputs
-```
+## Tungkol dito
 
-## Pag-edit at pag-regenerate / Editing and regenerating
+Ginawa ni **R. Nabong** ang mga guide na ito base sa kaalamang alam niya, para mas madaling matutunan kahit papaano ang basics ng bawat language — lalo na kung nag-aaral ka nang mag-isa o walang internet.
 
-Kailangan: **Python 3.10+** at `pip install markdown`.
+Hindi nito kayang palitan ang official documentation, pero magandang simula ito. Kapag may nakita kang mali o gusto mong idagdag, puwede kang mag-open ng **Issue**.
 
-```bash
-# 1. I-edit ang content sa build/c_<guide>.py o build/x_*.py
-# 2. Gawin ulit ang HTML files (sa root ng repo):
-python3 build/gen.py .
-```
+---
 
-Kung binago mo ang code examples at gusto mong i-update ang outputs, patakbuhin muna ang runner (kailangan ng `gcc`, `g++`, `java`, `node`, `php` na naka-install):
+<details>
+<summary><b>English</b></summary>
 
-```bash
-python3 build/runner.py .      # ina-update ang build/runs.json
-python3 build/gen.py .
-```
+**Offline Programming Guides** — simple guides for learning the basics of programming, even without internet. Available in Taglish and English (switch in ⚙ Settings).
 
-Kung nagdagdag ka ng bagong text at gusto mo ng English version: `python3 build/dump.py` → isulat ang translation sa `build/tr/en_<guide>.txt` → `python3 build/gen.py .`
+- **Open online:** [space-boy09195.github.io/offline-programming-guides](https://space-boy09195.github.io/offline-programming-guides/)
+- **Use offline:** click **Code → Download ZIP**, extract it, and open `index.html` in your browser.
+- **Just one guide:** pick its branch from the branch menu, then download the ZIP.
 
-## Tungkol dito / About
+Created by **R. Nabong**, based on what he knows, to make learning at least the basics easier — especially for people studying on their own.
+</details>
 
-**Created by R. Nabong.**
+<details>
+<summary>Para sa gustong mag-edit ng guides</summary>
 
-Ginawa ang mga guide na ito base sa kaalamang alam ko, para mas madaling matutunan kahit papaano ang basics ng bawat language — lalo na kung nag-aaral ka nang mag-isa o walang internet.
-
-*These guides were made from what I know, to make learning at least the basics of each language easier — especially if you're studying on your own or offline.*
-
-> Hindi ito kapalit ng official documentation. Kapag may nakita kang mali o gustong idagdag, mag-open ng **Issue** o **Pull Request**.
+Nasa `build/` folder ang gumagawa ng mga HTML file. Kailangan ng Python at `pip install markdown`.
+I-edit ang lesson sa `build/c_<guide>.py`, tapos patakbuhin ang `python3 build/gen.py .` para gawin ulit ang mga page.
+</details>
