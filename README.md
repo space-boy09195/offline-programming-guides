@@ -51,6 +51,8 @@ C with OOP, the STL and modern features. Used for games, competitive programming
 
 **Cheat Sheet**
 - C++ quick reference
+- Common mistakes
+- Glossary
 
 ---
 
