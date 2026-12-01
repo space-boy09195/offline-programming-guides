@@ -57,6 +57,20 @@ pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d1
 .muted{color:var(--muted);font-weight:400}.small{font-size:13px}
 iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -398,11 +412,11 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <body data-lang="html" data-page="html"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
 <div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🧱</span><span class="gs-name">HTML</span><span class="tier t-easy">Easy</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item cur" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
-<div class="side-card"><span class="ic">🧱</span><div><b>HTML</b><small><span class="tier t-easy">Easy</span> 21 sections</small></div>
+<div class="side-card"><span class="ic">🧱</span><div><b>HTML</b><small><span class="tier t-easy">Easy</span> 23 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
 <div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
 <input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
-<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#ano-ang-html-at-paano-ito-gumagana"><b>01</b><span>What HTML is and how it works</span><i class="ck">✓</i></a><a href="#paano-basahin-ang-html-syntax"><b>02</b><span>How to read HTML syntax</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#ang-basic-na-skeleton-ng-page"><b>03</b><span>The basic page skeleton</span><i class="ck">✓</i></a><a href="#text-headings-paragraphs-formatting"><b>04</b><span>Text: headings, paragraphs, formatting</span><i class="ck">✓</i></a><a href="#links-at-images"><b>05</b><span>Links and images</span><i class="ck">✓</i></a><a href="#lists"><b>06</b><span>Lists</span><i class="ck">✓</i></a><a href="#tables"><b>07</b><span>Tables</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>4</em></summary><a href="#forms-at-inputs"><b>08</b><span>Forms and inputs</span><i class="ck">✓</i></a><a href="#semantic-html-at-page-layout"><b>09</b><span>Semantic HTML and page layout</span><i class="ck">✓</i></a><a href="#attributes-na-madalas-gamitin"><b>10</b><span>Commonly used attributes</span><i class="ck">✓</i></a><a href="#media-audio-video-iframe"><b>11</b><span>Media: audio, video, iframe</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>3</em></summary><a href="#pagsasama-ng-html-css-at-javascript"><b>12</b><span>Combining HTML, CSS and JavaScript</span><i class="ck">✓</i></a><a href="#accessibility-a11y-at-seo-basics"><b>13</b><span>Accessibility (a11y) and SEO basics</span><i class="ck">✓</i></a><a href="#paano-mag-debug-at-mag-validate-ng-html"><b>14</b><span>How to debug and validate HTML</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>5</em></summary><a href="#svg-vector-graphics-sa-loob-ng-html"><b>15</b><span>SVG: vector graphics inside HTML</span><i class="ck">✓</i></a><a href="#canvas-pagguhit-gamit-ang-javascript"><b>16</b><span>Canvas: drawing with JavaScript</span><i class="ck">✓</i></a><a href="#bootstrap-mabilis-na-layout-gamit-ang-framework"><b>17</b><span>Bootstrap: fast layouts with a framework</span><i class="ck">✓</i></a><a href="#paglalagay-ng-website-online-deployment"><b>18</b><span>Putting a website online (deployment)</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-mga-page-na-puwede-mong-gawin"><b>19</b><span>Next steps: pages you can build</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#html-quick-reference"><b>20</b><span>HTML quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="ano-ang-html-at-paano-ito-gumagana" data-part="part-start-here"><h2><span class="secno">1.</span>What HTML is and how it works</h2><p><strong>HTML (HyperText Markup Language)</strong> is not a programming language. It is a <strong>markup language</strong>: you put <em>labels</em> on content so the browser knows what each part is (a heading, a paragraph, a link, an image).</p>
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#ano-ang-html-at-paano-ito-gumagana"><b>01</b><span>What HTML is and how it works</span><i class="ck">✓</i></a><a href="#paano-basahin-ang-html-syntax"><b>02</b><span>How to read HTML syntax</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#ang-basic-na-skeleton-ng-page"><b>03</b><span>The basic page skeleton</span><i class="ck">✓</i></a><a href="#text-headings-paragraphs-formatting"><b>04</b><span>Text: headings, paragraphs, formatting</span><i class="ck">✓</i></a><a href="#links-at-images"><b>05</b><span>Links and images</span><i class="ck">✓</i></a><a href="#lists"><b>06</b><span>Lists</span><i class="ck">✓</i></a><a href="#tables"><b>07</b><span>Tables</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>4</em></summary><a href="#forms-at-inputs"><b>08</b><span>Forms and inputs</span><i class="ck">✓</i></a><a href="#semantic-html-at-page-layout"><b>09</b><span>Semantic HTML and page layout</span><i class="ck">✓</i></a><a href="#attributes-na-madalas-gamitin"><b>10</b><span>Commonly used attributes</span><i class="ck">✓</i></a><a href="#media-audio-video-iframe"><b>11</b><span>Media: audio, video, iframe</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>3</em></summary><a href="#pagsasama-ng-html-css-at-javascript"><b>12</b><span>Combining HTML, CSS and JavaScript</span><i class="ck">✓</i></a><a href="#accessibility-a11y-at-seo-basics"><b>13</b><span>Accessibility (a11y) and SEO basics</span><i class="ck">✓</i></a><a href="#paano-mag-debug-at-mag-validate-ng-html"><b>14</b><span>How to debug and validate HTML</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>5</em></summary><a href="#svg-vector-graphics-sa-loob-ng-html"><b>15</b><span>SVG: vector graphics inside HTML</span><i class="ck">✓</i></a><a href="#canvas-pagguhit-gamit-ang-javascript"><b>16</b><span>Canvas: drawing with JavaScript</span><i class="ck">✓</i></a><a href="#bootstrap-mabilis-na-layout-gamit-ang-framework"><b>17</b><span>Bootstrap: fast layouts with a framework</span><i class="ck">✓</i></a><a href="#paglalagay-ng-website-online-deployment"><b>18</b><span>Putting a website online (deployment)</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-mga-page-na-puwede-mong-gawin"><b>19</b><span>Next steps: pages you can build</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#html-quick-reference"><b>20</b><span>HTML quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>21</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>22</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="ano-ang-html-at-paano-ito-gumagana" data-part="part-start-here"><h2><span class="secno">1.</span>What HTML is and how it works</h2><p><strong>HTML (HyperText Markup Language)</strong> is not a programming language. It is a <strong>markup language</strong>: you put <em>labels</em> on content so the browser knows what each part is (a heading, a paragraph, a link, an image).</p>
 <table>
 <thead>
 <tr>
@@ -439,10 +453,10 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <blockquote>
 <p><strong>VS Code tips:</strong> type <code>!</code> then <code>Tab</code> to get an HTML skeleton automatically. Install the <strong>Live Server</strong> extension so the browser refreshes by itself.</p>
 </blockquote><div class="pager"><span></span><a class="nx" href="#paano-basahin-ang-html-syntax"><small>Next →</small><span>2. How to read HTML syntax</span></a></div></section><section class="lesson" id="paano-basahin-ang-html-syntax" data-part="part-start-here"><h2><span class="secno">2.</span>How to read HTML syntax</h2><p>Almost all HTML is made of <strong>elements</strong> that look like this:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;p class=&quot;intro&quot;&gt;Hello, world!&lt;/p&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;p class="intro"&gt;Hello, world!&lt;/p&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p class=&quot;intro&quot;&gt;Hello, world!&lt;/p&gt;
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div>
-<div class="codecard plain"><pre><code class="language-text">&lt;p class=&quot;intro&quot;&gt;Hello, world!&lt;/p&gt;
+<div class="codecard plain"><pre><code class="language-text">&lt;p class="intro"&gt;Hello, world!&lt;/p&gt;
  │   │      │         │        └─ closing tag (may /)
  │   │      │         └─ content
  │   │      └─ attribute value (laging naka-quote)
@@ -459,10 +473,10 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <p><strong>Comments</strong> don't show on the page: <code>&lt;!-- note to self --&gt;</code></p>
 <p><strong>How to learn HTML:</strong> you don't need to memorize 100+ tags. About 25 tags cover 95% of what you'll use. What matters is knowing <strong>which tag fits each kind of content</strong> (semantic HTML).</p><div class="pager"><a class="pv" href="#ano-ang-html-at-paano-ito-gumagana"><small>← Previous</small><span>1. What HTML is and how it works</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#ang-basic-na-skeleton-ng-page"><b>03</b><span>The basic page skeleton</span></a><a class="rm-item" href="#text-headings-paragraphs-formatting"><b>04</b><span>Text: headings, paragraphs, formatting</span></a><a class="rm-item" href="#links-at-images"><b>05</b><span>Links and images</span></a><a class="rm-item" href="#lists"><b>06</b><span>Lists</span></a><a class="rm-item" href="#tables"><b>07</b><span>Tables</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#forms-at-inputs"><b>08</b><span>Forms and inputs</span></a><a class="rm-item" href="#semantic-html-at-page-layout"><b>09</b><span>Semantic HTML and page layout</span></a><a class="rm-item" href="#attributes-na-madalas-gamitin"><b>10</b><span>Commonly used attributes</span></a><a class="rm-item" href="#media-audio-video-iframe"><b>11</b><span>Media: audio, video, iframe</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">3 sections</span></div><div class="rm-grid"><a class="rm-item" href="#pagsasama-ng-html-css-at-javascript"><b>12</b><span>Combining HTML, CSS and JavaScript</span></a><a class="rm-item" href="#accessibility-a11y-at-seo-basics"><b>13</b><span>Accessibility (a11y) and SEO basics</span></a><a class="rm-item" href="#paano-mag-debug-at-mag-validate-ng-html"><b>14</b><span>How to debug and validate HTML</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#svg-vector-graphics-sa-loob-ng-html"><b>15</b><span>SVG: vector graphics inside HTML</span></a><a class="rm-item" href="#canvas-pagguhit-gamit-ang-javascript"><b>16</b><span>Canvas: drawing with JavaScript</span></a><a class="rm-item" href="#bootstrap-mabilis-na-layout-gamit-ang-framework"><b>17</b><span>Bootstrap: fast layouts with a framework</span></a><a class="rm-item" href="#paglalagay-ng-website-online-deployment"><b>18</b><span>Putting a website online (deployment)</span></a><a class="rm-item" href="#susunod-na-hakbang-mga-page-na-puwede-mong-gawin"><b>19</b><span>Next steps: pages you can build</span></a></div></div><a class="rm-cheat" href="#html-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-basahin-ang-html-syntax"><small>← Previous</small><span>2. How to read HTML syntax</span></a><a class="nx" href="#ang-basic-na-skeleton-ng-page"><small>Next →</small><span>3. The basic page skeleton</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="ang-basic-na-skeleton-ng-page" data-part="part-easy"><h2><span class="secno">3.</span>The basic page skeleton</h2><p>Every HTML page starts like this:</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;en&quot;&gt;
+&lt;html lang="en"&gt;
 &lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
     &lt;title&gt;My First Page&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -523,7 +537,7 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 </table><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#text-headings-paragraphs-formatting"><small>Next →</small><span>4. Text: headings, paragraphs, formatting</span></a></div></section><section class="lesson" id="text-headings-paragraphs-formatting" data-part="part-easy"><h2><span class="secno">4.</span>Text: headings, paragraphs, formatting</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;h1&gt;Pinakamalaking heading (isa lang dapat kada page)&lt;/h1&gt;
 &lt;h2&gt;Section heading&lt;/h2&gt;
 &lt;h3&gt;Subsection&lt;/h3&gt;
-&lt;!-- hanggang h6 --&gt;
+&lt;!-- up to h6 --&gt;
 
 &lt;p&gt;Ang paragraph ay para sa block ng text.
    Ang mga extra spaces at newlines dito ay pinagsasama ng browser sa isang space.&lt;/p&gt;
@@ -543,7 +557,7 @@ Pinapanatili   ang   spaces
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;Pinakamalaking heading (isa lang dapat kada page)&lt;/h1&gt;
 &lt;h2&gt;Section heading&lt;/h2&gt;
 &lt;h3&gt;Subsection&lt;/h3&gt;
-&lt;!-- hanggang h6 --&gt;
+&lt;!-- up to h6 --&gt;
 
 &lt;p&gt;Ang paragraph ay para sa block ng text.
    Ang mga extra spaces at newlines dito ay pinagsasama ng browser sa isang space.&lt;/p&gt;
@@ -564,43 +578,43 @@ Pinapanatili   ang   spaces
 <blockquote>
 <p>Use headings for <strong>structure</strong>, not for size. Don't use <code>&lt;h4&gt;</code> just because you want smaller text — size is CSS's job.</p>
 </blockquote>
-<p><strong>Special characters (entities):</strong> <code>&amp;lt;</code> (&lt;), <code>&amp;gt;</code> (&gt;), <code>&amp;amp;</code> (&amp;), <code>&amp;nbsp;</code> (non-breaking space), <code>&amp;copy;</code> (©).</p><div class="pager"><a class="pv" href="#ang-basic-na-skeleton-ng-page"><small>← Previous</small><span>3. The basic page skeleton</span></a><a class="nx" href="#links-at-images"><small>Next →</small><span>5. Links and images</span></a></div></section><section class="lesson" id="links-at-images" data-part="part-easy"><h2><span class="secno">5.</span>Links and images</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;!-- Link papunta sa ibang site --&gt;
-&lt;a href=&quot;https://example.com&quot;&gt;Pumunta sa Example&lt;/a&gt;
+<p><strong>Special characters (entities):</strong> <code>&amp;lt;</code> (&lt;), <code>&amp;gt;</code> (&gt;), <code>&amp;amp;</code> (&amp;), <code>&amp;nbsp;</code> (non-breaking space), <code>&amp;copy;</code> (©).</p><div class="pager"><a class="pv" href="#ang-basic-na-skeleton-ng-page"><small>← Previous</small><span>3. The basic page skeleton</span></a><a class="nx" href="#links-at-images"><small>Next →</small><span>5. Links and images</span></a></div></section><section class="lesson" id="links-at-images" data-part="part-easy"><h2><span class="secno">5.</span>Links and images</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;!-- Link to another site --&gt;
+&lt;a href="https://example.com"&gt;Go to Example&lt;/a&gt;
 
-&lt;!-- Buksan sa bagong tab --&gt;
-&lt;a href=&quot;https://example.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Bagong tab&lt;/a&gt;
+&lt;!-- Open in a new tab --&gt;
+&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;Bagong tab&lt;/a&gt;
 
-&lt;!-- Link sa ibang file sa parehong folder --&gt;
-&lt;a href=&quot;about.html&quot;&gt;About&lt;/a&gt;
-&lt;a href=&quot;pages/contact.html&quot;&gt;Contact (nasa subfolder)&lt;/a&gt;
-&lt;a href=&quot;../index.html&quot;&gt;Bumalik (folder sa itaas)&lt;/a&gt;
+&lt;!-- Link to another file in the same folder --&gt;
+&lt;a href="about.html"&gt;About&lt;/a&gt;
+&lt;a href="pages/contact.html"&gt;Contact (nasa subfolder)&lt;/a&gt;
+&lt;a href="../index.html"&gt;Bumalik (folder sa itaas)&lt;/a&gt;
 
-&lt;!-- Link sa section sa parehong page --&gt;
-&lt;a href=&quot;#faq&quot;&gt;Pumunta sa FAQ&lt;/a&gt;
-&lt;h2 id=&quot;faq&quot;&gt;FAQ&lt;/h2&gt;
+&lt;!-- Link to a section on the same page --&gt;
+&lt;a href="#faq"&gt;Go to FAQ&lt;/a&gt;
+&lt;h2 id="faq"&gt;FAQ&lt;/h2&gt;
 
-&lt;!-- Email at phone --&gt;
-&lt;a href=&quot;mailto:ako@email.com&quot;&gt;Email me&lt;/a&gt;
-&lt;a href=&quot;tel:+639171234567&quot;&gt;Call&lt;/a&gt;
+&lt;!-- Email and phone --&gt;
+&lt;a href="mailto:ako@email.com"&gt;Email me&lt;/a&gt;
+&lt;a href="tel:+639171234567"&gt;Call&lt;/a&gt;
 
 &lt;!-- Image --&gt;
-&lt;img src=&quot;images/logo.png&quot; alt=&quot;Logo ng school&quot; width=&quot;200&quot;&gt;
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- Link papunta sa ibang site --&gt;
-&lt;a href=&quot;https://example.com&quot;&gt;Pumunta sa Example&lt;/a&gt;
+&lt;img src="images/logo.png" alt="Logo ng school" width="200"&gt;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- Link to another site --&gt;
+&lt;a href=&quot;https://example.com&quot;&gt;Go to Example&lt;/a&gt;
 
-&lt;!-- Buksan sa bagong tab --&gt;
+&lt;!-- Open in a new tab --&gt;
 &lt;a href=&quot;https://example.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Bagong tab&lt;/a&gt;
 
-&lt;!-- Link sa ibang file sa parehong folder --&gt;
+&lt;!-- Link to another file in the same folder --&gt;
 &lt;a href=&quot;about.html&quot;&gt;About&lt;/a&gt;
 &lt;a href=&quot;pages/contact.html&quot;&gt;Contact (nasa subfolder)&lt;/a&gt;
 &lt;a href=&quot;../index.html&quot;&gt;Bumalik (folder sa itaas)&lt;/a&gt;
 
-&lt;!-- Link sa section sa parehong page --&gt;
-&lt;a href=&quot;#faq&quot;&gt;Pumunta sa FAQ&lt;/a&gt;
+&lt;!-- Link to a section on the same page --&gt;
+&lt;a href=&quot;#faq&quot;&gt;Go to FAQ&lt;/a&gt;
 &lt;h2 id=&quot;faq&quot;&gt;FAQ&lt;/h2&gt;
 
-&lt;!-- Email at phone --&gt;
+&lt;!-- Email and phone --&gt;
 &lt;a href=&quot;mailto:ako@email.com&quot;&gt;Email me&lt;/a&gt;
 &lt;a href=&quot;tel:+639171234567&quot;&gt;Call&lt;/a&gt;
 
@@ -647,7 +661,7 @@ Pinapanatili   ang   spaces
     &lt;li&gt;Buksan ang laptop&lt;/li&gt;
     &lt;li&gt;Mag-code&lt;/li&gt;
 &lt;/ol&gt;
-&lt;ol start=&quot;5&quot; type=&quot;a&quot;&gt; ... &lt;/ol&gt;
+&lt;ol start="5" type="a"&gt; ... &lt;/ol&gt;
 
 &lt;!-- Nested list --&gt;
 &lt;ul&gt;
@@ -710,7 +724,7 @@ Pinapanatili   ang   spaces
             &lt;td&gt;1.50&lt;/td&gt;
         &lt;/tr&gt;
         &lt;tr&gt;
-            &lt;td colspan=&quot;2&quot;&gt;Merged na cell (2 columns)&lt;/td&gt;
+            &lt;td colspan="2"&gt;Merged na cell (2 columns)&lt;/td&gt;
         &lt;/tr&gt;
     &lt;/tbody&gt;
 &lt;/table&gt;
@@ -760,39 +774,39 @@ Pinapanatili   ang   spaces
 </tbody>
 </table>
 <p>There are no borders by default — add them with CSS (<code>border-collapse: collapse;</code>).</p><div class="pager"><a class="pv" href="#lists"><small>← Previous</small><span>6. Lists</span></a><a class="nx" href="#forms-at-inputs"><small>Next →</small><span>8. Forms and inputs</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="forms-at-inputs" data-part="part-intermediate"><h2><span class="secno">8.</span>Forms and inputs</h2><p>Forms are how users send data.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;form action=&quot;/register&quot; method=&quot;post&quot;&gt;
-    &lt;label for=&quot;name&quot;&gt;Pangalan&lt;/label&gt;
-    &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required placeholder=&quot;Juan Dela Cruz&quot;&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;form action="/register" method="post"&gt;
+    &lt;label for="name"&gt;Pangalan&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required placeholder="Juan Dela Cruz"&gt;
 
-    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
-    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+    &lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
 
-    &lt;label for=&quot;pw&quot;&gt;Password&lt;/label&gt;
-    &lt;input type=&quot;password&quot; id=&quot;pw&quot; name=&quot;password&quot; minlength=&quot;8&quot;&gt;
+    &lt;label for="pw"&gt;Password&lt;/label&gt;
+    &lt;input type="password" id="pw" name="password" minlength="8"&gt;
 
-    &lt;label for=&quot;age&quot;&gt;Edad&lt;/label&gt;
-    &lt;input type=&quot;number&quot; id=&quot;age&quot; name=&quot;age&quot; min=&quot;1&quot; max=&quot;120&quot;&gt;
+    &lt;label for="age"&gt;Edad&lt;/label&gt;
+    &lt;input type="number" id="age" name="age" min="1" max="120"&gt;
 
-    &lt;label for=&quot;bday&quot;&gt;Birthday&lt;/label&gt;
-    &lt;input type=&quot;date&quot; id=&quot;bday&quot; name=&quot;birthday&quot;&gt;
+    &lt;label for="bday"&gt;Birthday&lt;/label&gt;
+    &lt;input type="date" id="bday" name="birthday"&gt;
 
     &lt;p&gt;Gender:&lt;/p&gt;
-    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;m&quot;&gt; Male&lt;/label&gt;
-    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;f&quot;&gt; Female&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="gender" value="m"&gt; Male&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="gender" value="f"&gt; Female&lt;/label&gt;
 
-    &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;agree&quot; required&gt; Sang-ayon ako sa terms&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="agree" required&gt; Sang-ayon ako sa terms&lt;/label&gt;
 
-    &lt;label for=&quot;course&quot;&gt;Course&lt;/label&gt;
-    &lt;select id=&quot;course&quot; name=&quot;course&quot;&gt;
-        &lt;option value=&quot;&quot;&gt;-- Pumili --&lt;/option&gt;
-        &lt;option value=&quot;bsit&quot;&gt;BSIT&lt;/option&gt;
-        &lt;option value=&quot;bscs&quot;&gt;BSCS&lt;/option&gt;
+    &lt;label for="course"&gt;Course&lt;/label&gt;
+    &lt;select id="course" name="course"&gt;
+        &lt;option value=""&gt;-- Pumili --&lt;/option&gt;
+        &lt;option value="bsit"&gt;BSIT&lt;/option&gt;
+        &lt;option value="bscs"&gt;BSCS&lt;/option&gt;
     &lt;/select&gt;
 
-    &lt;label for=&quot;msg&quot;&gt;Mensahe&lt;/label&gt;
-    &lt;textarea id=&quot;msg&quot; name=&quot;message&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;
+    &lt;label for="msg"&gt;Mensahe&lt;/label&gt;
+    &lt;textarea id="msg" name="message" rows="4"&gt;&lt;/textarea&gt;
 
-    &lt;button type=&quot;submit&quot;&gt;Mag-register&lt;/button&gt;
+    &lt;button type="submit"&gt;Mag-register&lt;/button&gt;
 &lt;/form&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form action=&quot;/register&quot; method=&quot;post&quot;&gt;
     &lt;label for=&quot;name&quot;&gt;Pangalan&lt;/label&gt;
@@ -843,8 +857,8 @@ Pinapanatili   ang   spaces
         &lt;h1&gt;Sample Store&lt;/h1&gt;
         &lt;nav&gt;
             &lt;ul&gt;
-                &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
-                &lt;li&gt;&lt;a href=&quot;products.html&quot;&gt;Products&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="products.html"&gt;Products&lt;/a&gt;&lt;/li&gt;
             &lt;/ul&gt;
         &lt;/nav&gt;
     &lt;/header&gt;
@@ -990,23 +1004,23 @@ Pinapanatili   ang   spaces
 </tr>
 </tbody>
 </table>
-<p><strong><code>id</code> vs <code>class</code>:</strong> <code>id</code> is for one specific element (anchor link, JS target); <code>class</code> is for styles you reuse.</p><div class="pager"><a class="pv" href="#semantic-html-at-page-layout"><small>← Previous</small><span>9. Semantic HTML and page layout</span></a><a class="nx" href="#media-audio-video-iframe"><small>Next →</small><span>11. Media: audio, video, iframe</span></a></div></section><section class="lesson" id="media-audio-video-iframe" data-part="part-intermediate"><h2><span class="secno">11.</span>Media: audio, video, iframe</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;video src=&quot;videos/demo.mp4&quot; controls width=&quot;480&quot; poster=&quot;thumb.jpg&quot;&gt;
+<p><strong><code>id</code> vs <code>class</code>:</strong> <code>id</code> is for one specific element (anchor link, JS target); <code>class</code> is for styles you reuse.</p><div class="pager"><a class="pv" href="#semantic-html-at-page-layout"><small>← Previous</small><span>9. Semantic HTML and page layout</span></a><a class="nx" href="#media-audio-video-iframe"><small>Next →</small><span>11. Media: audio, video, iframe</span></a></div></section><section class="lesson" id="media-audio-video-iframe" data-part="part-intermediate"><h2><span class="secno">11.</span>Media: audio, video, iframe</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;video src="videos/demo.mp4" controls width="480" poster="thumb.jpg"&gt;
     Hindi suportado ng browser mo ang video.
 &lt;/video&gt;
 
 &lt;audio controls&gt;
-    &lt;source src=&quot;audio/song.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
-    &lt;source src=&quot;audio/song.ogg&quot; type=&quot;audio/ogg&quot;&gt;
+    &lt;source src="audio/song.mp3" type="audio/mpeg"&gt;
+    &lt;source src="audio/song.ogg" type="audio/ogg"&gt;
 &lt;/audio&gt;
 
-&lt;!-- Mag-embed ng ibang page (hal. YouTube, Google Maps) --&gt;
-&lt;iframe src=&quot;https://www.youtube.com/embed/VIDEO_ID&quot; width=&quot;560&quot; height=&quot;315&quot;
-        title=&quot;Video&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;!-- Embed another page (e.g. YouTube, Google Maps) --&gt;
+&lt;iframe src="https://www.youtube.com/embed/VIDEO_ID" width="560" height="315"
+        title="Video" allowfullscreen&gt;&lt;/iframe&gt;
 
 &lt;!-- Responsive images --&gt;
 &lt;picture&gt;
-    &lt;source media=&quot;(max-width: 600px)&quot; srcset=&quot;small.jpg&quot;&gt;
-    &lt;img src=&quot;large.jpg&quot; alt=&quot;Banner&quot;&gt;
+    &lt;source media="(max-width: 600px)" srcset="small.jpg"&gt;
+    &lt;img src="large.jpg" alt="Banner"&gt;
 &lt;/picture&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;video src=&quot;videos/demo.mp4&quot; controls width=&quot;480&quot; poster=&quot;thumb.jpg&quot;&gt;
     Hindi suportado ng browser mo ang video.
@@ -1017,7 +1031,7 @@ Pinapanatili   ang   spaces
     &lt;source src=&quot;audio/song.ogg&quot; type=&quot;audio/ogg&quot;&gt;
 &lt;/audio&gt;
 
-&lt;!-- Mag-embed ng ibang page (hal. YouTube, Google Maps) --&gt;
+&lt;!-- Embed another page (e.g. YouTube, Google Maps) --&gt;
 &lt;iframe src=&quot;https://www.youtube.com/embed/VIDEO_ID&quot; width=&quot;560&quot; height=&quot;315&quot;
         title=&quot;Video&quot; allowfullscreen&gt;&lt;/iframe&gt;
 
@@ -1030,26 +1044,26 @@ Pinapanatili   ang   spaces
 <blockquote>
 <p>For video/audio to work offline, the file must be inside your own folder. YouTube/Maps <code>iframe</code>s need internet.</p>
 </blockquote><div class="pager"><a class="pv" href="#attributes-na-madalas-gamitin"><small>← Previous</small><span>10. Commonly used attributes</span></a><a class="nx" href="#pagsasama-ng-html-css-at-javascript"><small>Next →</small><span>12. Combining HTML, CSS and JavaScript</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="pagsasama-ng-html-css-at-javascript" data-part="part-hard"><h2><span class="secno">12.</span>Combining HTML, CSS and JavaScript</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;en&quot;&gt;
+&lt;html lang="en"&gt;
 &lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
     &lt;title&gt;Counter&lt;/title&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;   &lt;!-- external CSS --&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;   &lt;!-- external CSS --&gt;
     &lt;style&gt;
-        /* internal CSS: ok para sa maliit na page */
+        /* internal CSS: fine for a small page */
         .big { font-size: 3rem; }
     &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-    &lt;p id=&quot;count&quot; class=&quot;big&quot;&gt;0&lt;/p&gt;
-    &lt;button id=&quot;add&quot;&gt;+1&lt;/button&gt;
+    &lt;p id="count" class="big"&gt;0&lt;/p&gt;
+    &lt;button id="add"&gt;+1&lt;/button&gt;
 
-    &lt;!-- JS sa dulo ng body (o gamit ang defer sa head) para loaded na ang HTML --&gt;
-    &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
+    &lt;!-- JS at the end of body (or use defer in head) so the HTML is already loaded --&gt;
+    &lt;script src="js/app.js"&gt;&lt;/script&gt;
     &lt;script&gt;
-        const el = document.getElementById(&quot;count&quot;);
-        document.getElementById(&quot;add&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+        const el = document.getElementById("count");
+        document.getElementById("add").addEventListener("click", () =&gt; {
             el.textContent = Number(el.textContent) + 1;
         });
     &lt;/script&gt;
@@ -1063,7 +1077,7 @@ Pinapanatili   ang   spaces
     &lt;title&gt;Counter&lt;/title&gt;
     &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;   &lt;!-- external CSS --&gt;
     &lt;style&gt;
-        /* internal CSS: ok para sa maliit na page */
+        /* internal CSS: fine for a small page */
         .big { font-size: 3rem; }
     &lt;/style&gt;
 &lt;/head&gt;
@@ -1071,7 +1085,7 @@ Pinapanatili   ang   spaces
     &lt;p id=&quot;count&quot; class=&quot;big&quot;&gt;0&lt;/p&gt;
     &lt;button id=&quot;add&quot;&gt;+1&lt;/button&gt;
 
-    &lt;!-- JS sa dulo ng body (o gamit ang defer sa head) para loaded na ang HTML --&gt;
+    &lt;!-- JS at the end of body (or use defer in head) so the HTML is already loaded --&gt;
     &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
     &lt;script&gt;
         const el = document.getElementById(&quot;count&quot;);
@@ -1105,13 +1119,13 @@ Pinapanatili   ang   spaces
 </ul>
 <p><strong>SEO (Search Engine Optimization) in the <code>&lt;head&gt;</code>:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;title&gt;Sample Store — School Supplies sa Tanauan&lt;/title&gt;
-&lt;meta name=&quot;description&quot; content=&quot;Murang school supplies at office items.&quot;&gt;
-&lt;meta property=&quot;og:title&quot; content=&quot;Sample Store&quot;&gt;          &lt;!-- preview sa Facebook/Messenger --&gt;
-&lt;meta property=&quot;og:image&quot; content=&quot;https://site.com/preview.jpg&quot;&gt;
-&lt;link rel=&quot;icon&quot; href=&quot;favicon.ico&quot;&gt;
+&lt;meta name="description" content="Murang school supplies at office items."&gt;
+&lt;meta property="og:title" content="Sample Store"&gt;          &lt;!-- preview on Facebook/Messenger --&gt;
+&lt;meta property="og:image" content="https://site.com/preview.jpg"&gt;
+&lt;link rel="icon" href="favicon.ico"&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;title&gt;Sample Store — School Supplies sa Tanauan&lt;/title&gt;
 &lt;meta name=&quot;description&quot; content=&quot;Murang school supplies at office items.&quot;&gt;
-&lt;meta property=&quot;og:title&quot; content=&quot;Sample Store&quot;&gt;          &lt;!-- preview sa Facebook/Messenger --&gt;
+&lt;meta property=&quot;og:title&quot; content=&quot;Sample Store&quot;&gt;          &lt;!-- preview on Facebook/Messenger --&gt;
 &lt;meta property=&quot;og:image&quot; content=&quot;https://site.com/preview.jpg&quot;&gt;
 &lt;link rel=&quot;icon&quot; href=&quot;favicon.ico&quot;&gt;
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div><div class="pager"><a class="pv" href="#pagsasama-ng-html-css-at-javascript"><small>← Previous</small><span>12. Combining HTML, CSS and JavaScript</span></a><a class="nx" href="#paano-mag-debug-at-mag-validate-ng-html"><small>Next →</small><span>14. How to debug and validate HTML</span></a></div></section><section class="lesson" id="paano-mag-debug-at-mag-validate-ng-html" data-part="part-hard"><h2><span class="secno">14.</span>How to debug and validate HTML</h2><p><strong>Browser DevTools (<code>F12</code> or right-click → Inspect):</strong></p>
@@ -1152,12 +1166,12 @@ Pinapanatili   ang   spaces
 </tbody>
 </table>
 <p><strong>Offline validation:</strong> in VS Code, install the <em>HTMLHint</em> extension. Format Document (<code>Shift+Alt+F</code>) fixes indentation — unclosed tags are easier to spot when the indentation is clean.</p><div class="pager"><a class="pv" href="#accessibility-a11y-at-seo-basics"><small>← Previous</small><span>13. Accessibility (a11y) and SEO basics</span></a><a class="nx" href="#svg-vector-graphics-sa-loob-ng-html"><small>Next →</small><span>15. SVG: vector graphics inside HTML</span></a></div></section><div class="part-title" id="part-real-world">Part 4 · Real-world tools</div><section class="lesson" id="svg-vector-graphics-sa-loob-ng-html" data-part="part-real-world"><h2><span class="secno">15.</span>SVG: vector graphics inside HTML</h2><p><strong>SVG</strong> images are made of code — they stay sharp at any zoom. Great for icons, logos, and simple charts.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;svg width=&quot;220&quot; height=&quot;120&quot; viewBox=&quot;0 0 220 120&quot;&gt;
-    &lt;rect x=&quot;10&quot; y=&quot;10&quot; width=&quot;80&quot; height=&quot;50&quot; rx=&quot;8&quot; fill=&quot;#2d6cdf&quot; /&gt;
-    &lt;circle cx=&quot;150&quot; cy=&quot;40&quot; r=&quot;30&quot; fill=&quot;tomato&quot; stroke=&quot;black&quot; stroke-width=&quot;2&quot; /&gt;
-    &lt;line x1=&quot;10&quot; y1=&quot;100&quot; x2=&quot;210&quot; y2=&quot;100&quot; stroke=&quot;gray&quot; /&gt;
-    &lt;text x=&quot;10&quot; y=&quot;90&quot; font-size=&quot;14&quot;&gt;Hello SVG&lt;/text&gt;
-    &lt;path d=&quot;M120 100 L150 75 L180 100 Z&quot; fill=&quot;seagreen&quot; /&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;svg width="220" height="120" viewBox="0 0 220 120"&gt;
+    &lt;rect x="10" y="10" width="80" height="50" rx="8" fill="#2d6cdf" /&gt;
+    &lt;circle cx="150" cy="40" r="30" fill="tomato" stroke="black" stroke-width="2" /&gt;
+    &lt;line x1="10" y1="100" x2="210" y2="100" stroke="gray" /&gt;
+    &lt;text x="10" y="90" font-size="14"&gt;Hello SVG&lt;/text&gt;
+    &lt;path d="M120 100 L150 75 L180 100 Z" fill="seagreen" /&gt;
 &lt;/svg&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;svg width=&quot;220&quot; height=&quot;120&quot; viewBox=&quot;0 0 220 120&quot;&gt;
     &lt;rect x=&quot;10&quot; y=&quot;10&quot; width=&quot;80&quot; height=&quot;50&quot; rx=&quot;8&quot; fill=&quot;#2d6cdf&quot; /&gt;
@@ -1172,21 +1186,21 @@ Pinapanatili   ang   spaces
 <li>Can be styled with CSS (<code>fill</code>, <code>stroke</code>) and changed with JavaScript — like other HTML elements.</li>
 <li>Can also be saved as <code>logo.svg</code> and used with <code>&lt;img src="logo.svg"&gt;</code>.</li>
 </ul><div class="pager"><a class="pv" href="#paano-mag-debug-at-mag-validate-ng-html"><small>← Previous</small><span>14. How to debug and validate HTML</span></a><a class="nx" href="#canvas-pagguhit-gamit-ang-javascript"><small>Next →</small><span>16. Canvas: drawing with JavaScript</span></a></div></section><section class="lesson" id="canvas-pagguhit-gamit-ang-javascript" data-part="part-real-world"><h2><span class="secno">16.</span>Canvas: drawing with JavaScript</h2><p><code>&lt;canvas&gt;</code> is a "whiteboard" that JavaScript draws on — used for games, charts, and animations.</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;canvas id=&quot;board&quot; width=&quot;300&quot; height=&quot;150&quot; style=&quot;border:1px solid #ccc&quot;&gt;&lt;/canvas&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;canvas id="board" width="300" height="150" style="border:1px solid #ccc"&gt;&lt;/canvas&gt;
 &lt;script&gt;
-    const ctx = document.getElementById(&quot;board&quot;).getContext(&quot;2d&quot;);
-    ctx.fillStyle = &quot;#2d6cdf&quot;;
+    const ctx = document.getElementById("board").getContext("2d");
+    ctx.fillStyle = "#2d6cdf";
     ctx.fillRect(20, 20, 100, 60);         // x, y, width, height
 
     ctx.beginPath();
     ctx.arc(200, 75, 40, 0, Math.PI * 2);  // bilog
-    ctx.strokeStyle = &quot;tomato&quot;;
+    ctx.strokeStyle = "tomato";
     ctx.lineWidth = 4;
     ctx.stroke();
 
-    ctx.font = &quot;16px sans-serif&quot;;
-    ctx.fillStyle = &quot;black&quot;;
-    ctx.fillText(&quot;Canvas!&quot;, 20, 130);
+    ctx.font = "16px sans-serif";
+    ctx.fillStyle = "black";
+    ctx.fillText("Canvas!", 20, 130);
 &lt;/script&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;canvas id=&quot;board&quot; width=&quot;300&quot; height=&quot;150&quot; style=&quot;border:1px solid #ccc&quot;&gt;&lt;/canvas&gt;
 &lt;script&gt;
@@ -1224,41 +1238,41 @@ Pinapanatili   ang   spaces
 </tbody>
 </table><div class="pager"><a class="pv" href="#svg-vector-graphics-sa-loob-ng-html"><small>← Previous</small><span>15. SVG: vector graphics inside HTML</span></a><a class="nx" href="#bootstrap-mabilis-na-layout-gamit-ang-framework"><small>Next →</small><span>17. Bootstrap: fast layouts with a framework</span></a></div></section><section class="lesson" id="bootstrap-mabilis-na-layout-gamit-ang-framework" data-part="part-real-world"><h2><span class="secno">17.</span>Bootstrap: fast layouts with a framework</h2><p><strong>Bootstrap</strong> is a CSS framework with ready-made classes for grids, buttons, forms, and navbars.</p>
 <p><strong>Offline setup:</strong> download Bootstrap (getbootstrap.com → Download) while you have internet, and put it in your project:</p>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;bootstrap/css/bootstrap.min.css&quot;&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;link rel="stylesheet" href="bootstrap/css/bootstrap.min.css"&gt;
 ...
-&lt;script src=&quot;bootstrap/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src="bootstrap/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;bootstrap/css/bootstrap.min.css&quot;&gt;
 ...
 &lt;script src=&quot;bootstrap/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div>
-<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;nav class=&quot;navbar navbar-expand-lg bg-dark navbar-dark&quot;&gt;
-    &lt;div class=&quot;container&quot;&gt;
-        &lt;a class=&quot;navbar-brand&quot; href=&quot;#&quot;&gt;Store&lt;/a&gt;
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;nav class="navbar navbar-expand-lg bg-dark navbar-dark"&gt;
+    &lt;div class="container"&gt;
+        &lt;a class="navbar-brand" href="#"&gt;Store&lt;/a&gt;
     &lt;/div&gt;
 &lt;/nav&gt;
 
-&lt;div class=&quot;container my-4&quot;&gt;
-    &lt;div class=&quot;row g-3&quot;&gt;                       &lt;!-- 12-column grid --&gt;
-        &lt;div class=&quot;col-12 col-md-6 col-lg-4&quot;&gt;  &lt;!-- buong lapad sa phone, 1/2 sa tablet, 1/3 sa desktop --&gt;
-            &lt;div class=&quot;card&quot;&gt;
-                &lt;div class=&quot;card-body&quot;&gt;
-                    &lt;h5 class=&quot;card-title&quot;&gt;Ballpen&lt;/h5&gt;
-                    &lt;p class=&quot;card-text&quot;&gt;₱12.00&lt;/p&gt;
-                    &lt;button class=&quot;btn btn-primary&quot;&gt;Add to cart&lt;/button&gt;
+&lt;div class="container my-4"&gt;
+    &lt;div class="row g-3"&gt;                       &lt;!-- 12-column grid --&gt;
+        &lt;div class="col-12 col-md-6 col-lg-4"&gt;  &lt;!-- full width on phones, 1/2 on tablets, 1/3 on desktop --&gt;
+            &lt;div class="card"&gt;
+                &lt;div class="card-body"&gt;
+                    &lt;h5 class="card-title"&gt;Ballpen&lt;/h5&gt;
+                    &lt;p class="card-text"&gt;₱12.00&lt;/p&gt;
+                    &lt;button class="btn btn-primary"&gt;Add to cart&lt;/button&gt;
                 &lt;/div&gt;
             &lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
 
-    &lt;form class=&quot;mt-4&quot;&gt;
-        &lt;div class=&quot;mb-3&quot;&gt;
-            &lt;label for=&quot;email&quot; class=&quot;form-label&quot;&gt;Email&lt;/label&gt;
-            &lt;input type=&quot;email&quot; class=&quot;form-control&quot; id=&quot;email&quot;&gt;
+    &lt;form class="mt-4"&gt;
+        &lt;div class="mb-3"&gt;
+            &lt;label for="email" class="form-label"&gt;Email&lt;/label&gt;
+            &lt;input type="email" class="form-control" id="email"&gt;
         &lt;/div&gt;
-        &lt;button class=&quot;btn btn-success&quot;&gt;Submit&lt;/button&gt;
+        &lt;button class="btn btn-success"&gt;Submit&lt;/button&gt;
     &lt;/form&gt;
 
-    &lt;table class=&quot;table table-striped table-hover&quot;&gt; ... &lt;/table&gt;
+    &lt;table class="table table-striped table-hover"&gt; ... &lt;/table&gt;
 &lt;/div&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;nav class=&quot;navbar navbar-expand-lg bg-dark navbar-dark&quot;&gt;
     &lt;div class=&quot;container&quot;&gt;
@@ -1268,7 +1282,7 @@ Pinapanatili   ang   spaces
 
 &lt;div class=&quot;container my-4&quot;&gt;
     &lt;div class=&quot;row g-3&quot;&gt;                       &lt;!-- 12-column grid --&gt;
-        &lt;div class=&quot;col-12 col-md-6 col-lg-4&quot;&gt;  &lt;!-- buong lapad sa phone, 1/2 sa tablet, 1/3 sa desktop --&gt;
+        &lt;div class=&quot;col-12 col-md-6 col-lg-4&quot;&gt;  &lt;!-- full width on phones, 1/2 on tablets, 1/3 on desktop --&gt;
             &lt;div class=&quot;card&quot;&gt;
                 &lt;div class=&quot;card-body&quot;&gt;
                     &lt;h5 class=&quot;card-title&quot;&gt;Ballpen&lt;/h5&gt;
@@ -1422,7 +1436,11 @@ Pinapanatili   ang   spaces
 <td>special characters</td>
 </tr>
 </tbody>
-</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-mga-page-na-puwede-mong-gawin"><small>← Previous</small><span>19. Next steps: pages you can build</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-mga-page-na-puwede-mong-gawin"><small>← Previous</small><span>19. Next steps: pages you can build</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>21. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">21.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span>Forgetting to close a tag</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The rest of the page suddenly becomes bold or a link</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Every <code>&lt;b&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code> needs its matching <code>&lt;/b&gt;</code>, <code>&lt;/a&gt;</code>... Use an editor with auto-close and keep the indentation tidy so it&#x27;s easy to spot.</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span>Wrong image or link path</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Broken image icon or 404 Not Found</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>The path is relative to the HTML file itself. If the picture is in an <code>images/</code> folder: <code>src=&quot;images/cat.jpg&quot;</code>. Servers are case-sensitive: <code>Cat.JPG</code> ≠ <code>cat.jpg</code>.</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>Missing <code>alt</code> on <code>&lt;img&gt;</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>No error, but screen readers can&#x27;t read it and nothing shows if it fails to load</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Always add a short description: <code>&lt;img src=&quot;cat.jpg&quot; alt=&quot;A sleeping cat&quot;&gt;</code>. If it&#x27;s purely decorative, use <code>alt=&quot;&quot;</code>.</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span>An <code>&lt;input&gt;</code> without a <code>name</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The value never reaches the server</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>The <code>name</code> is the key the form sends. <code>&lt;input name=&quot;email&quot;&gt;</code> → <code>$_POST[&#x27;email&#x27;]</code>.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span>Using <code>&lt;br&gt;</code> for spacing</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>A messy layout that&#x27;s hard to fix</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>HTML is for structure; spacing belongs in CSS (<code>margin</code>, <code>padding</code>, <code>gap</code>).</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span>Reusing the same <code>id</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Only one element is affected by <code>getElementById</code> or a <code>#id</code> link</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>An <code>id</code> must be unique on the page. For several elements, use a <code>class</code>.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span>Missing <code>&lt;meta name=&quot;viewport&quot;&gt;</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The page looks tiny on phones</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Put this in <code>&lt;head&gt;</code>: <code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code>.</div></div></div></div><div class="pager"><a class="pv" href="#html-quick-reference"><small>← Previous</small><span>20. HTML quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>22. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">22.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>Element</dt><dd>One piece of a page: an opening tag, content and a closing tag (<code>&lt;p&gt;Hi&lt;/p&gt;</code>).</dd></div><div class="gl-row"><dt>Tag</dt><dd>The name inside <code>&lt; &gt;</code> that says what kind of element it is.</dd></div><div class="gl-row"><dt>Attribute</dt><dd>Extra information in the opening tag: <code>href</code>, <code>src</code>, <code>class</code>, <code>id</code>.</dd></div><div class="gl-row"><dt>Void element</dt><dd>An element with no closing tag: <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>.</dd></div><div class="gl-row"><dt>Semantic HTML</dt><dd>Using tags for their meaning (<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>) instead of only <code>&lt;div&gt;</code>.</dd></div><div class="gl-row"><dt>DOM</dt><dd>The tree of elements the browser builds from HTML; JavaScript changes it.</dd></div><div class="gl-row"><dt>Relative path</dt><dd>A path based on the current file (<code>images/a.png</code>).</dd></div><div class="gl-row"><dt>Absolute URL</dt><dd>A full address including <code>https://</code>.</dd></div><div class="gl-row"><dt>Form</dt><dd>A group of inputs sent to a server (<code>action</code>, <code>method</code>).</dd></div><div class="gl-row"><dt>Accessibility (a11y)</dt><dd>Making a page usable by everyone, including screen-reader and keyboard users.</dd></div><div class="gl-row"><dt>Viewport</dt><dd>The visible area of the page on the screen.</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>21. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
 <aside class="settings" id="settings" aria-label="Settings">
 <div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
 <div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>

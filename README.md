@@ -47,6 +47,8 @@ The structure of every web page. Your first step into web development.
 
 **Cheat Sheet**
 - HTML quick reference
+- Common mistakes
+- Glossary
 
 ---
 
