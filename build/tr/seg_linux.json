@@ -1,0 +1,442 @@
+[
+{
+"hash": "32f347e4f277",
+"text": "Terminal commands → permissions at processes → Bash scripting, networking, sysadmin at security."
+},
+{
+"hash": "902673a37aa1",
+"text": "Setup: saan magpa-practice"
+},
+{
+"hash": "963035e4ae1f",
+"text": "| Option | Para kanino |\n|---|---|\n| **WSL2** (Windows Subsystem for Linux) | Windows user — sa PowerShell (admin): `wsl --install`, tapos restart. Ubuntu ang default. |\n| **VirtualBox + Ubuntu ISO** | Gusto ng buong Linux desktop na hindi ginagalaw ang Windows. Ligtas mag-experiment. |\n| **Dual boot / Live USB** | Mas advanced; gamit ang Rufus/Ventoy. |\n\nI-download ang mga installer habang may internet; pagkatapos, lahat ng lesson dito ay gumagana offline.\n\n> **Safety rule:** mag-practice sa VM o WSL. Ang mga command tulad ng `rm -rf` at `sudo` ay walang \"undo\".\n\n**Paano basahin ang prompt:**"
+},
+{
+"hash": "a03c4e4d4889",
+"text": "Paano mag-isip sa terminal (at paano maghanap ng sagot offline)"
+},
+{
+"hash": "594aab197f93",
+"text": "Ang Linux ay **maliliit na tools na pinagsasama**. Ang tanong lagi: *\"Anong maliit na command ang gagawa ng isang hakbang, at paano ko sila pagdudugtungin?\"*\n\n**Workflow kapag may gustong gawin:**\n1. Hatiin ang task: hal. \"Ilang beses nag-fail ang login ngayong araw?\" → *basahin ang log* → *salain ang \"Failed\"* → *bilangin*.\n2. Hanapin ang tool sa bawat hakbang: `cat` → `grep` → `wc -l`.\n3. Pagdugtungin gamit ang pipe `|`: `grep \"Failed\" /var/log/auth.log | wc -l`.\n4. Subukan muna sa maliit/ligtas na data. Kapag nagde-delete, **i-`ls` muna** ang parehong pattern.\n\n**Built-in na documentation (offline!):**"
+},
+{
+"hash": "b1f038668019",
+"text": "**Mga dapat ugaliin:**\n- `Tab` — auto-complete (pindutin nang 2x para makita ang options).\n- `↑` — nakaraang command. `Ctrl+R` — hanapin sa history.\n- `Ctrl+C` — itigil ang tumatakbo. `Ctrl+L` / `clear` — linisin ang screen.\n- Basahin ang error. `Permission denied` = kulang sa permiso; `No such file or directory` = mali ang path."
+},
+{
+"hash": "63ad25613bc8",
+"text": "Navigation at ang file system"
+},
+{
+"hash": "dfb9fd6a61fe",
+"text": "**Absolute vs relative path:** `/home/juan/notes.txt` (mula sa `/`) vs `notes.txt` o `../notes.txt` (mula sa kasalukuyang folder).\n\n| Directory | Laman |\n|---|---|\n| `/` | root ng lahat |\n| `/home/<user>` | files mo |\n| `/etc` | configuration files |\n| `/var/log` | logs |\n| `/bin`, `/usr/bin` | programs |\n| `/tmp` | temporary files |\n| `/root` | home ni root (admin) |\n| `/dev`, `/proc` | devices at running processes (special) |"
+},
+{
+"hash": "b965ae66fcc4",
+"text": "Explore"
+},
+{
+"hash": "9bafcb308603",
+"text": "Pumunta sa `/etc`, i-list ang lahat ng files na may detalye at human-readable size, tapos bumalik sa home gamit ang pinakamaikling command."
+},
+{
+"hash": "54ce6e1fca85",
+"text": "Paggawa, pagkopya, paglipat, pagbura"
+},
+{
+"hash": "ec314cea332f",
+"text": "**Wildcards (globbing):**"
+},
+{
+"hash": "d92de33f4b96",
+"text": "> **Bago mag-`rm` gamit ang wildcard, i-`ls` muna ang parehong pattern** para makita kung ano ang mabubura."
+},
+{
+"hash": "238b70eb838b",
+"text": "Project folders"
+},
+{
+"hash": "91a8c57696c8",
+"text": "Sa isang command, gumawa ng `school/math101`, `school/prog1`, at `school/notes`. Tapos gumawa ng `todo.txt` sa loob ng `school/notes`, kopyahin ito sa `math101`, at i-rename ang kopya sa `tasks.txt`."
+},
+{
+"hash": "09e08a364024",
+"text": "`mkdir -p` at brace expansion `{a,b,c}`."
+},
+{
+"hash": "8baec1e462ad",
+"text": "Pagbasa ng files"
+},
+{
+"hash": "9d312c7b9b0e",
+"text": "**Text editors sa terminal:**\n- `nano file.txt` — pinakamadali. `Ctrl+O` save, `Ctrl+X` exit.\n- `vim file.txt` — powerful pero may learning curve: `i` para mag-type, `Esc` para tumigil, `:wq` save at exit, `:q!` exit nang hindi nagse-save. (Practice: `vimtutor`)"
+},
+{
+"hash": "612ecf536c46",
+"text": "Log peek"
+},
+{
+"hash": "cf0652436841",
+"text": "I-display ang huling 5 lines ng `/etc/passwd` at bilangin kung ilan lahat ng lines nito."
+},
+{
+"hash": "e70362cec2fa",
+"text": "Permissions basics"
+},
+{
+"hash": "c0b3237d26c7",
+"text": "| Letter | File | Directory |\n|---|---|---|\n| r (4) | basahin | i-list ang laman |\n| w (2) | baguhin | gumawa/magbura sa loob |\n| x (1) | patakbuhin | pumasok (`cd`) |"
+},
+{
+"hash": "1369307fc919",
+"text": "Numeric permissions"
+},
+{
+"hash": "82036417d8d6",
+"text": "Ano ang numeric value ng `rw-r-----`? I-set ito sa `grades.txt`."
+},
+{
+"hash": "01c6998cde5f",
+"text": "rw- = 4+2 = 6, r-- = 4, --- = 0 → **640**"
+},
+{
+"hash": "da7f9d94b1bc",
+"text": "sudo at package management"
+},
+{
+"hash": "b96398fc8d4f",
+"text": "Ang **root** ang admin account. Ang `sudo` ay nagpapatakbo ng isang command bilang root."
+},
+{
+"hash": "6ff19648f0bd",
+"text": "| Distro | Package manager |\n|---|---|\n| Ubuntu / Debian / Mint | `apt` |\n| Fedora / RHEL / Rocky | `dnf` |\n| Arch | `pacman -S` |\n\n**Offline tip:** i-download ang `.deb` habang may internet at i-install gamit ang `sudo apt install ./package.deb`.\n> Huwag mag-`sudo` kung hindi kailangan. Kung \"Permission denied\", tanungin muna: *dapat ba talaga akong may access dito?*"
+},
+{
+"hash": "710e8b9917a6",
+"text": "Redirection at pipes"
+},
+{
+"hash": "2d322b98c8bd",
+"text": "Bawat command ay may 3 stream: **stdin (0)**, **stdout (1)**, **stderr (2)**."
+},
+{
+"hash": "7a47d6c276f6",
+"text": "**Pagsasama ng commands:**"
+},
+{
+"hash": "4f7c7b40a26d",
+"text": "Top 5 biggest"
+},
+{
+"hash": "335b5a3979ec",
+"text": "I-list ang 5 pinakamalaking files sa `/var/log` (human-readable)."
+},
+{
+"hash": "c870c066b987",
+"text": "`ls -lS` ay nag-so-sort ayon sa size. O `du -ah | sort -rh`."
+},
+{
+"hash": "b70b64f8bb07",
+"text": "Text processing: grep, cut, sort, uniq, sed, awk"
+},
+{
+"hash": "fdbbaec0bc6d",
+"text": "**Classic pattern — frequency count:**"
+},
+{
+"hash": "26b7ce232fd6",
+"text": "Grades CSV"
+},
+{
+"hash": "eeed4b5db798",
+"text": "Given `grades.csv` na may format `name,course,grade`: (1) i-list ang pangalan ng may grade ≥ 90, (2) average grade, (3) ilang students bawat course."
+},
+{
+"hash": "4f9f6870419f",
+"text": "Users na may bash"
+},
+{
+"hash": "ce9bfbb85a63",
+"text": "Mula sa `/etc/passwd`, i-list ang usernames na ang shell ay `/bin/bash`."
+},
+{
+"hash": "7c2f1e0af408",
+"text": "Paghahanap ng files"
+},
+{
+"hash": "cd5785b7db8a",
+"text": "Cleanup finder"
+},
+{
+"hash": "937fde7bedca",
+"text": "Hanapin lahat ng `.log` files sa home mo na mas malaki sa 10MB at mas luma sa 30 araw. I-list muna (huwag burahin)."
+},
+{
+"hash": "d7a972a5c28b",
+"text": "Processes at jobs"
+},
+{
+"hash": "6ddef50f05f1",
+"text": "Memory hog"
+},
+{
+"hash": "93e77a7dac01",
+"text": "I-list ang top 5 processes ayon sa memory usage."
+},
+{
+"hash": "712deb15ab17",
+"text": "Users, groups at ownership"
+},
+{
+"hash": "3b39970999ae",
+"text": "Mahahalagang files: `/etc/passwd` (users), `/etc/group` (groups), `/etc/shadow` (hashed passwords, root lang ang makakabasa), `/etc/sudoers` (i-edit **lang** gamit ang `sudo visudo`)."
+},
+{
+"hash": "afaab5dde719",
+"text": "Shared folder"
+},
+{
+"hash": "c30db114ccfe",
+"text": "Gumawa ng group na `team`, folder na `/srv/team` na pag-aari ng group na ito, kung saan makakabasa at makakasulat ang members pero walang access ang iba."
+},
+{
+"hash": "7df935bf6d07",
+"text": "Archives, compression at environment"
+},
+{
+"hash": "cb8882bd0e34",
+"text": "**Environment variables at aliases:**"
+},
+{
+"hash": "8369acc921e8",
+"text": "Bash scripting: basics"
+},
+{
+"hash": "cac94e8a443d",
+"text": "**hello.sh**"
+},
+{
+"hash": "18d3b8f14db6",
+"text": "**Tests:**\n| Test | Ibig sabihin |\n|---|---|\n| `-eq -ne -lt -le -gt -ge` | number compare |\n| `== !=` / `-z \"$s\"` / `-n \"$s\"` | string compare / empty / not empty |\n| `-f file` / `-d dir` / `-e path` | file exists / dir exists / any exists |\n| `-r -w -x` | readable / writable / executable |\n| `&& \\|\\| !` | and / or / not |\n\n> **Laging i-quote ang variables:** `\"$file\"`. Kung may space ang filename, masisira ang `$file` na walang quote."
+},
+{
+"hash": "299846b55fef",
+"text": "File checker"
+},
+{
+"hash": "2b7edba5b84c",
+"text": "Gumawa ng `check.sh <path>` na nagsasabi kung file, directory, o hindi exist — at kung file, ilang lines ito."
+},
+{
+"hash": "6c298fe37031",
+"text": "Bash scripting: loops, functions, arrays"
+},
+{
+"hash": "16c36d41938c",
+"text": "**Exit codes:** `$?` = status ng huling command (0 = success). Gamitin sa `if command; then ...`."
+},
+{
+"hash": "c962132a8bd2",
+"text": "Backup script"
+},
+{
+"hash": "5bdcb81c3680",
+"text": "Gumawa ng `backup.sh <folder>` na gumagawa ng `~/backups/<foldername>-YYYY-MM-DD_HHMM.tar.gz`, at nagtitira lang ng 5 pinakabagong backup."
+},
+{
+"hash": "d205df4c30c2",
+"text": "`date +%F_%H%M`, `basename`, at `ls -t ... | tail -n +6 | xargs rm`."
+},
+{
+"hash": "7dcaa6244e80",
+"text": "Bulk rename"
+},
+{
+"hash": "cc99864008f5",
+"text": "I-rename lahat ng `*.jpeg` sa folder bilang `*.jpg`."
+},
+{
+"hash": "1e9174855701",
+"text": "Networking"
+},
+{
+"hash": "0bb7af9676a4",
+"text": "**Troubleshooting order:** may IP ba (`ip a`)? → maabot ba ang gateway (`ping <gateway>`)? → maabot ba ang internet (`ping 8.8.8.8`)? → gumagana ba ang DNS (`ping google.com`)? → bukas ba ang port/service (`ss -tulpn`)?"
+},
+{
+"hash": "abca22e736e6",
+"text": "Port check"
+},
+{
+"hash": "4bef5cb176dd",
+"text": "Alamin kung anong services ang nakikinig sa TCP ports sa machine mo at kung anong process ang gumagamit ng port 22."
+},
+{
+"hash": "7011e25f45e9",
+"text": "Services, scheduling at logs"
+},
+{
+"hash": "7428af408e83",
+"text": "**systemd services:**"
+},
+{
+"hash": "0bc12060d99a",
+"text": "**Logs:**"
+},
+{
+"hash": "e740a56779ec",
+"text": "**cron (scheduled tasks):**"
+},
+{
+"hash": "e6474d16e114",
+"text": "(Unang linya: araw-araw 2:30 AM. Pangalawa: bawat 15 minutes, Lunes–Biyernes.)"
+},
+{
+"hash": "77742aeaee0d",
+"text": "Failed logins report"
+},
+{
+"hash": "a13adfb431ba",
+"text": "Gumawa ng one-liner na nagpapakita ng top IP addresses na may failed SSH login attempts."
+},
+{
+"hash": "fc317d760ec9",
+"text": "Disks at storage"
+},
+{
+"hash": "b3f69e21af80",
+"text": "> Kapag puno ang disk: `df -h` para makita kung aling partition, tapos `du -sh /* 2>/dev/null | sort -rh | head` at bumaba nang bumaba hanggang makita ang salarin (madalas ay logs o caches)."
+},
+{
+"hash": "bb2bad010d13",
+"text": "Security hardening basics"
+},
+{
+"hash": "389d86314a18",
+"text": "Mga karaniwang chine-check kapag sine-secure ang isang Linux server:\n\n**1. Updates**"
+},
+{
+"hash": "614f1fe16047",
+"text": "**2. Firewall (ufw)**"
+},
+{
+"hash": "03924ee0b1f8",
+"text": "**3. SSH hardening** — sa `/etc/ssh/sshd_config`:"
+},
+{
+"hash": "3ad9bd95273b",
+"text": "**4. Users at permissions audit**"
+},
+{
+"hash": "e44eb6c68f42",
+"text": "**5. Services** — patayin ang hindi ginagamit:"
+},
+{
+"hash": "f9f15f314139",
+"text": "**Checklist:** updated • firewall on • walang root SSH login • key-based SSH • least privilege (konti lang ang may sudo) • malakas na passwords • logs nire-review • backups na nate-test."
+},
+{
+"hash": "a4138b5d6fbc",
+"text": "Mini audit script"
+},
+{
+"hash": "76286b11e86d",
+"text": "Gumawa ng `audit.sh` na nagpi-print ng: users na may UID 0, members ng sudo group, listening ports, status ng ufw, at huling 5 failed logins."
+},
+{
+"hash": "dea3b380d6bf",
+"text": "Patakbuhin: `chmod +x audit.sh && sudo ./audit.sh`"
+},
+{
+"hash": "1fa44cfc70bc",
+"text": "Web server: Nginx at pag-host ng site"
+},
+{
+"hash": "a00956560bdd",
+"text": "**Static site:**"
+},
+{
+"hash": "dff2f678884d",
+"text": "**HTTPS (kapag may domain at internet):** `sudo apt install certbot python3-certbot-nginx && sudo certbot --nginx -d example.com`.\n\n**LAMP/LEMP stack:** Linux + Apache/Nginx + MySQL/MariaDB (`sudo apt install mariadb-server && sudo mysql_secure_installation`) + PHP."
+},
+{
+"hash": "d5b9c2147e55",
+"text": "Paggawa ng sariling systemd service"
+},
+{
+"hash": "02d30ed98eff",
+"text": "Para awtomatikong tumakbo ang app mo (Flask, Node, Java, script) sa boot at mag-restart kapag nag-crash:"
+},
+{
+"hash": "b83d8a15794f",
+"text": "**systemd timers** — modernong alternatibo sa cron (may logs at mas madaling i-monitor): gumawa ng `backup.service` + `backup.timer` na may `OnCalendar=daily`."
+},
+{
+"hash": "550de1e60b99",
+"text": "Docker: containers"
+},
+{
+"hash": "30257649f975",
+"text": "Ang **container** ay naka-package na app kasama ang lahat ng kailangan nito (runtime, libraries, config) — tumatakbo nang pareho saanman. Wala nang \"gumagana sa laptop ko pero hindi sa server\"."
+},
+{
+"hash": "7d2087ce90d3",
+"text": "**Dockerfile** — recipe ng sariling image (halimbawa: Flask app):"
+},
+{
+"hash": "b66d39a07e79",
+"text": "**docker-compose.yml** — maraming container nang sabay (app + database):"
+},
+{
+"hash": "5dee7cef524b",
+"text": "| Termino | Ibig sabihin |\n|---|---|\n| Image | template / recipe (read-only) |\n| Container | tumatakbong instance ng image |\n| Volume | data na nananatili kahit burahin ang container |\n| Port mapping `-p host:container` | buksan ang port ng container sa computer mo |"
+},
+{
+"hash": "471a06111c60",
+"text": "Shell scripting: advanced na techniques"
+},
+{
+"hash": "621765bd29ab",
+"text": "**ShellCheck** — linter na humuhuli ng bugs sa Bash scripts: `sudo apt install shellcheck && shellcheck script.sh`."
+},
+{
+"hash": "5a44b8454272",
+"text": "Performance at troubleshooting"
+},
+{
+"hash": "584ac3950559",
+"text": "| Sintomas | Mga command |\n|---|---|\n| Mabagal ang system | `htop` (CPU/RAM per process), `uptime` (load average), `vmstat 1` |\n| Puno ang disk | `df -h`, `du -sh /* 2>/dev/null \\| sort -rh \\| head`, `ncdu` |\n| Ubos ang memory | `free -h`, `ps aux --sort=-%mem \\| head` |\n| Mabagal ang disk | `iostat -x 1` (package: sysstat), `iotop` |\n| Network issue | `ip a`, `ping`, `ss -tulpn`, `traceroute`, `nload`/`iftop` |\n| Ayaw mag-start ng service | `systemctl status svc`, `journalctl -u svc -b --no-pager` |\n| Anong file ang bukas ng process | `lsof -p PID`, `lsof -i :80` |\n| Ano ang ginagawa ng process | `strace -p PID` |\n| Hardware/kernel errors | `dmesg -T \\| tail -50` |\n\n**Paraan ng troubleshooting:**\n1. Ano mismo ang sintomas at kailan nagsimula? Ano ang huling binago?\n2. Basahin ang **logs** (`journalctl`, `/var/log/`).\n3. I-check ang resources (CPU, memory, disk, network).\n4. Bumuo ng hypothesis, subukan ang **isang** pagbabago, i-verify.\n5. Isulat ang natuklasan at solusyon."
+},
+{
+"hash": "43e9262c8e73",
+"text": "Mga karagdagang security tools"
+},
+{
+"hash": "efd88f87d68a",
+"text": "**Scanning at auditing ng sariling system (sa sariling machine o may pahintulot lang):**"
+},
+{
+"hash": "fb5df0dd9ec9",
+"text": "**File integrity at permissions:**"
+},
+{
+"hash": "58a92ff33983",
+"text": "**AppArmor/SELinux** — dagdag na proteksyon na naglilimita sa kayang gawin ng bawat program: `sudo aa-status`.\n\n**Encryption:**"
+},
+{
+"hash": "b244e9c8c9e9",
+"text": "**Backups (3-2-1 rule):** 3 kopya, 2 magkaibang storage, 1 nasa ibang lugar. Tool: `rsync -a --delete src/ /mnt/backup/`, o `restic`/`borg` para sa encrypted at deduplicated na backups.\n\n> Gamitin lang ang scanning tools sa systems na pag-aari mo o may nakasulat na pahintulot — ilegal ang pag-scan ng systems ng iba nang walang permiso."
+},
+{
+"hash": "1a6fea3cb2d6",
+"text": "1. **System info dashboard script** — CPU, memory, disk, uptime, top processes, naka-format nang maganda; patakbuhin bawat oras gamit ang cron at i-save sa log.\n2. **Automated backup system** — rsync o tar, rotation (keep N), log file, email/notification kapag nag-fail.\n3. **Log analyzer** — basahin ang `auth.log`/web server log, report ng top IPs, failed logins, busiest hours.\n4. **Server setup script** — mag-install ng packages, gumawa ng users, mag-configure ng ufw at SSH nang awtomatiko (idempotent: puwedeng patakbuhin nang paulit-ulit nang walang sira).\n5. **LAMP/LEMP stack sa VM** — Linux + Nginx/Apache + MySQL + PHP/Python, tapos i-host ang sarili mong project sa local network."
+},
+{
+"hash": "98a6b43fe7fc",
+"text": "Linux quick reference"
+},
+{
+"hash": "5ef77bb342bd",
+"text": "| Command | Ibig sabihin |\n|---|---|\n| `pwd ls -la cd` | navigation |\n| `mkdir -p touch cp -r mv rm -r` | files |\n| `cat less head tail -f wc -l` | view |\n| `nano vim` | editors |\n| `chmod 755 / chmod +x` | permissions |\n| `chown user:group` | ownership |\n| `sudo apt update/install/remove` | packages |\n| `> >> 2> &> \\| tee` | redirect / pipe |\n| `grep -rin \"x\" dir` | search text |\n| `find . -name \"*.txt\"` | search files |\n| `cut sort uniq -c tr sed awk` | text processing |\n| `ps aux top htop kill pkill` | processes |\n| `& jobs fg bg nohup` | jobs |\n| `df -h du -sh free -h lsblk` | disk / memory |\n| `tar -czvf / -xzvf` | archives |\n| `id adduser usermod -aG passwd` | users |\n| `ip a ping ss -tulpn dig curl` | network |\n| `ssh scp rsync ssh-keygen` | remote |\n| `systemctl status/start/enable` | services |\n| `journalctl -u svc -f` | logs |\n| `crontab -e` | scheduling |\n| `ufw allow/enable/status` | firewall |\n| `man cmd / cmd --help` | help |\n| `$1 $# $@ $? $(cmd) $((x+1))` | bash variables |\n| `[[ -f f ]] [[ $a -gt $b ]]` | bash tests |"
+}
+]

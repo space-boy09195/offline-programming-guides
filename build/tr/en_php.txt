@@ -1,0 +1,216 @@
+@@ 0
+Server-side language: forms, login, and web apps that connect to a database.
+@@ 1
+What PHP is and how to set it up offline
+@@ 2
+**PHP** runs on the **server**, not in the browser. The server runs the PHP code and sends only the resulting **HTML** to the browser.
+@@ 3
+**Setup with XAMPP (Windows/Linux/Mac):**
+1. Install **XAMPP** (includes Apache, PHP, MySQL/MariaDB, phpMyAdmin).
+2. Open the XAMPP Control Panel → **Start** Apache and MySQL.
+3. Put your project folder in `C:\xampp\htdocs\myapp\`.
+4. Open it in the browser: `http://localhost/myapp/`.
+5. Database: `http://localhost/phpmyadmin`.
+
+**No XAMPP?** If PHP is installed:
+@@ 4
+> It **won't work** if you just double-click the `.php` file. It has to go through the server (`http://localhost/...`).
+@@ 5
+How to read PHP syntax
+@@ 6
+**Mixing PHP and HTML:**
+@@ 7
+- `<?= $x ?>` is a shortcut for `<?php echo $x; ?>`.
+- Every statement ends with `;`.
+- Comments: `// one line`, `# one line`, `/* several lines */`.
+- In a file that is pure PHP, you can leave out the closing `?>` at the end (avoids accidental whitespace).
+@@ 8
+**In PHP:**
+@@ 9
+Variables, types and operators
+@@ 10
+Strings
+@@ 11
+Logical: `&&`, `||`, `!`. **Falsy values:** `false`, `0`, `0.0`, `""`, `"0"`, `[]`, `null`.
+@@ 12
+Example — build an HTML table from a loop:
+@@ 13
+PHP arrays can be **indexed** (0, 1, 2...) or **associative** (key → value).
+@@ 14
+**Important array functions:**
+@@ 15
+Type hints (`string`, `int`, `: float`) are optional but help catch bugs. Put `declare(strict_types=1);` at the top of the file to make them stricter.
+
+**Splitting code into files:**
+@@ 16
+Forms: GET and POST
+@@ 17
+**form.html**
+@@ 18
+**process.php**
+@@ 19
+| Superglobal | Contains |
+|---|---|
+| `$_GET` | data from the URL (`page.php?id=5`) |
+| `$_POST` | data from a form with `method="post"` |
+| `$_SERVER` | info about the request (method, URI, IP) |
+| `$_SESSION` | data remembered between pages |
+| `$_COOKIE` | cookies |
+| `$_FILES` | uploaded files |
+
+> **Two golden rules:**
+>
+> 1. **Never trust input** — always validate on the server, even if the HTML already validates.
+> 2. **Always escape output** with `htmlspecialchars()` to prevent **XSS** (scripts injected into your page).
+@@ 20
+Sessions and cookies (login)
+@@ 21
+HTTP has "no memory" — every request is separate. A **session** is how the server remembers the user.
+@@ 22
+**Protecting a page (auth guard):**
+@@ 23
+**Cookies** — small data saved in the browser:
+@@ 24
+> Don't store sensitive data (password, role) in a cookie — the user can change it. Use the session.
+@@ 25
+Databases with PDO (MySQL)
+@@ 26
+**includes/db.php**
+@@ 27
+**CRUD with prepared statements:**
+@@ 28
+**Displaying in HTML:**
+@@ 29
+> **Never** paste `$_POST`/`$_GET` directly into an SQL string (`"... WHERE id = $id"`). Always use `prepare` + `execute` — that's your defense against SQL injection.
+@@ 30
+A secure login system
+@@ 31
+File uploads
+@@ 32
+OOP in PHP
+@@ 33
+**Inheritance, abstract classes and interfaces:**
+@@ 34
+`static` members: `self::$count`, `ClassName::method()`. Constants: `const MAX = 10;` → `self::MAX`.
+@@ 35
+Error handling
+@@ 36
+**Showing errors while developing** (at the top of the file or in `php.ini`):
+@@ 37
+> In **production** (a real site), turn `display_errors` off and just log the errors — error details can give information to an attacker.
+@@ 38
+Project structure and the MVC idea
+@@ 39
+As the app grows, don't put everything (HTML + SQL + logic) in one file.
+@@ 40
+**MVC (Model–View–Controller):**
+| Part | Job | Example |
+|---|---|---|
+| **Model** | data and database | `StudentRepository::findAll()` |
+| **View** | HTML only, a little PHP to echo | `templates/students.php` |
+| **Controller** | receives the request, calls the model, picks the view | `public/students.php` |
+@@ 41
+Frameworks like **Laravel** work the same way — you'll learn them faster once you understand this.
+@@ 42
+JSON and a simple API
+@@ 43
+In JavaScript:
+@@ 44
+Security checklist
+@@ 45
+| Threat | Defense |
+|---|---|
+| **SQL injection** | always PDO `prepare` + `execute` |
+| **XSS** (script injection) | `htmlspecialchars()` on every output of user data |
+| **CSRF** (forged form submissions from another site) | a CSRF token in every form (see below) |
+| **Weak passwords** | `password_hash()` / `password_verify()` |
+| **Session hijacking** | `session_regenerate_id(true)` after login, HTTPS, `HttpOnly` cookies |
+| **Dangerous uploads** | check MIME type and size, random filenames, never allow `.php` |
+| **Info leaks** | `display_errors` off in production |
+| **Broken access control** | check login *and* role on the server for every page/action |
+
+**CSRF token:**
+@@ 46
+Composer: PHP's package manager
+@@ 47
+**Composer** installs libraries (packages) and autoloads your classes.
+@@ 48
+**PSR-4 autoloading of your own classes** — in `composer.json`:
+@@ 49
+> Don't commit `vendor/` to Git; commit `composer.json` and `composer.lock`.
+@@ 50
+Sending email (PHPMailer)
+@@ 51
+The built-in `mail()` often doesn't work on localhost and lands in spam. **PHPMailer** over SMTP is more reliable.
+@@ 52
+For testing without real email: use *Mailpit* or *MailHog* (a local fake SMTP server with a web inbox).
+@@ 53
+Laravel: intro to a PHP framework
+@@ 54
+**Laravel** is a framework with ready-made routing, database access (Eloquent ORM), authentication, validation and templating (Blade).
+@@ 55
+**Route → Controller → Model → View:**
+@@ 56
+Everything you've learned (forms, sessions, PDO, MVC, security) Laravel does for you — which is why it's easier to understand once you know plain PHP.
+@@ 57
+Testing with PHPUnit
+@@ 58
+**Debugging:** `var_dump()` + `exit;`, `error_log()` (check the Apache/PHP error log in XAMPP), or **Xdebug** + VS Code for breakpoints.
+@@ 59
+Deployment: putting a PHP site online
+@@ 60
+**Option 1 — Shared hosting** (Hostinger, etc., or free hosting for practice):
+1. Export the database from phpMyAdmin (**Export → SQL**).
+2. In the hosting panel: create a MySQL database and user, then **Import** the `.sql`.
+3. Upload the files to `public_html/` (File Manager, or FTP with FileZilla).
+4. Change the database credentials in `db.php` (better: in a config file that isn't committed).
+5. Turn off `display_errors`; enable **HTTPS** (free SSL on most hosts).
+
+**Option 2 — Your own Linux server (VPS):** Nginx/Apache + PHP-FPM + MySQL (see the Linux guide).
+
+**Checklist:**
+- No hard-coded passwords in code that's on GitHub.
+- `includes/`, `vendor/`, `.env` can't be accessed directly from the browser (only `public/` is the document root, or add an `.htaccess` with `Deny from all`).
+- Correct file permissions (folders 755, files 644; only `uploads/` is writable).
+- Every form and the login have been tested on the live site.
+@@ 61
+Next steps: apps you can build
+@@ 62
+1. **Guestbook** — form → MySQL → list of messages (forms, PDO, `htmlspecialchars`).
+2. **Student CRUD** — list, add, edit, delete with search and pagination.
+3. **Login + roles** — admin vs user; only the admin can delete.
+4. **Inventory / POS** — products, sales, receipts, daily sales report.
+5. **REST API + JavaScript frontend** — a PHP JSON API and an HTML/JS page that uses `fetch`.
+
+After this: try **Composer** (PHP's package manager) and a framework like **Laravel**.
+@@ 63
+PHP quick reference
+@@ 64
+| Syntax | Purpose |
+|---|---|
+| `<?php ... ?>` / `<?= $x ?>` | PHP block / echo shortcut |
+| `$var = value;` | variable |
+| `echo print_r() var_dump()` | output / debug |
+| `.` / `.=` | string concat |
+| `=== !==` | strict compare |
+| `$a ?? "default"` | null coalescing |
+| `if / elseif / else`, `match`, `switch` | conditions |
+| `for while foreach ($arr as $k => $v)` | loops |
+| `[1, 2]` / `["k" => "v"]` | indexed / associative array |
+| `count in_array array_map array_filter usort` | array functions |
+| `strlen str_replace explode implode substr trim` | string functions |
+| `function f(int $a): int { }` | function |
+| `fn($x) => $x * 2` | arrow function |
+| `require_once "file.php"` | include a file |
+| `$_GET $_POST $_SESSION $_SERVER $_FILES` | superglobals |
+| `htmlspecialchars($s)` | escape output (XSS) |
+| `filter_var($e, FILTER_VALIDATE_EMAIL)` | validation |
+| `session_start(); $_SESSION["k"]` | sessions |
+| `header("Location: x.php"); exit;` | redirect |
+| `new PDO($dsn, $user, $pass)` | DB connect |
+| `$pdo->prepare($sql)->execute([$a])` | safe query |
+| `fetch() fetchAll() lastInsertId()` | results |
+| `password_hash() password_verify()` | passwords |
+| `json_encode() json_decode($s, true)` | JSON |
+| `class A extends B implements I` | OOP |
+| `try { } catch (Exception $e) { }` | errors |

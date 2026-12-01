@@ -1,0 +1,326 @@
+[
+{
+"hash": "b82fc9ae01dc",
+"text": "C na may OOP, STL at modern features. Gamit sa games, competitive programming, systems."
+},
+{
+"hash": "418e821ab81e",
+"text": "**Windows:** MSYS2/MinGW-w64 (`g++`), Code::Blocks, o Visual Studio Community. **Linux:** `sudo apt install build-essential`."
+},
+{
+"hash": "b48f4d501839",
+"text": "> Gagamit tayo ng **C++17**. Sa maliliit na program, puwede ang `using namespace std;` para maikli; sa malalaking project, iwasan ito sa header files."
+},
+{
+"hash": "4a738913c067",
+"text": "**Sa C++:**"
+},
+{
+"hash": "bda82df78985",
+"text": "Variables, cout at cin"
+},
+{
+"hash": "23f6512e88ab",
+"text": "Formatting ng decimals:"
+},
+{
+"hash": "235a0300f199",
+"text": "> Kapag naghalo ang `cin >> x` at `getline`, may naiiwang newline. Lagyan ng `cin.ignore();` bago ang `getline`."
+},
+{
+"hash": "b3003eae0bc4",
+"text": "Humingi ng seconds, i-print bilang `Xh Ym Zs`."
+},
+{
+"hash": "fa3f4b8eebd2",
+"text": "Conditions at loops"
+},
+{
+"hash": "c0f3de22e03c",
+"text": "1–30: Fizz (÷3), Buzz (÷5), FizzBuzz (pareho)."
+},
+{
+"hash": "25b6f923eae4",
+"text": "Random secret 1–100, sabihin kung too high/low, bilangin ang tries."
+},
+{
+"hash": "5738d8b94a25",
+"text": "`#include <random>`: `mt19937 rng(random_device{}()); uniform_int_distribution<int> d(1, 100); int secret = d(rng);`"
+},
+{
+"hash": "56db87bcca26",
+"text": "std::string"
+},
+{
+"hash": "5f2de9f68227",
+"text": "`isPalindrome(\"Race car\")` → true (ignore spaces at case)."
+},
+{
+"hash": "abd508239fe5",
+"text": "vector (dynamic array)"
+},
+{
+"hash": "d9ead82f40f6",
+"text": "Gamitin ang `vector` imbes na raw array halos lagi."
+},
+{
+"hash": "7e15a1e710aa",
+"text": "Grades"
+},
+{
+"hash": "155327861ff7",
+"text": "Basahin ang N grades sa vector, i-print ang average, highest, lowest, at ilan ang pumasa (≥75)."
+},
+{
+"hash": "20fe0fe3e884",
+"text": "Functions at references"
+},
+{
+"hash": "9a5f2711fdeb",
+"text": "**Kailan gagamit ng ano:**\n| Parameter | Gamit |\n|---|---|\n| `int x` | maliit na value, kopya lang |\n| `const string& s` | malaking object, read-only (walang kopya) |\n| `vector<int>& v` | gusto mong baguhin ang original |"
+},
+{
+"hash": "bdcd4f5af95f",
+"text": "swap at stats"
+},
+{
+"hash": "76f853def824",
+"text": "Gumawa ng sariling `void mySwap(int& a, int& b)` at `void stats(const vector<int>& v, double& avg, int& mx)`."
+},
+{
+"hash": "e5477abc5c80",
+"text": "`struct` = class na `public` by default. Gamitin ang `struct` para sa simpleng data, `class` kapag may invariants/rules."
+},
+{
+"hash": "8eb41fcc2dcb",
+"text": "Rectangle class"
+},
+{
+"hash": "6b83d006acd4",
+"text": "Gumawa ng `Rectangle` na may private width/height, constructor na nagre-reject ng negative, at `area()`, `perimeter()`, `isSquare()`."
+},
+{
+"hash": "f71c233bed27",
+"text": "STL containers: map, set, unordered_map, pair"
+},
+{
+"hash": "8ad955034eed",
+"text": "| Container | Gamit |\n|---|---|\n| `vector` | default na listahan |\n| `map` / `set` | sorted, O(log n) |\n| `unordered_map` / `unordered_set` | pinakamabilis na lookup, O(1) average |\n| `stack` / `queue` | LIFO / FIFO |\n| `priority_queue` | laging kunin ang max/min |"
+},
+{
+"hash": "64d4837ffd45",
+"text": "Basahin ang words mula sa input hanggang EOF, i-print ang bawat word at count, sorted alphabetically."
+},
+{
+"hash": "2c442e2e3b0c",
+"text": "`while (cin >> w)` ay tatakbo hanggang EOF (Ctrl+D sa Linux, Ctrl+Z+Enter sa Windows)."
+},
+{
+"hash": "2c8bf4ea8a80",
+"text": "Lambdas at algorithms"
+},
+{
+"hash": "c3233fdc9b3c",
+"text": "Top 3"
+},
+{
+"hash": "6591a8316674",
+"text": "Mula sa vector ng `Student`, i-print ang top 3 (pinakamababang GPA) gamit ang `sort` at lambda."
+},
+{
+"hash": "96c9c325b707",
+"text": "File streams at stringstream"
+},
+{
+"hash": "50bd710c118d",
+"text": "CSV average"
+},
+{
+"hash": "ce3fb46cbbc5",
+"text": "Basahin ang `scores.csv` (name,score), i-print ang average at ang pangalan ng may pinakamataas."
+},
+{
+"hash": "5cc6be92ade6",
+"text": "Inheritance at polymorphism"
+},
+{
+"hash": "8090f4c81339",
+"text": "`virtual` + pointer/reference sa base = tatawagin ang tamang version (dynamic dispatch)."
+},
+{
+"hash": "8c5b6be28fbd",
+"text": "Employees"
+},
+{
+"hash": "11ecfcfdc7d8",
+"text": "Base `Employee` (name, `virtual double pay()`), `FullTime` (monthly salary) at `PartTime` (hours × rate). I-compute ang total payroll."
+},
+{
+"hash": "2e8df74e2182",
+"text": "Memory, RAII at smart pointers"
+},
+{
+"hash": "79e2ef5bff41",
+"text": "**RAII** (Resource Acquisition Is Initialization): ang resource ay kinukuha sa constructor at ibinabalik sa destructor — awtomatiko."
+},
+{
+"hash": "db5189991592",
+"text": "| Gamit | Kailan |\n|---|---|\n| Value / `vector` | default — pinakasimple |\n| `unique_ptr` | isang may-ari, polymorphism |\n| `shared_ptr` | maraming may-ari (bihira talaga kailangan) |\n| raw `new/delete` | halos hindi na kailangan sa modern C++ |\n\n**Rule of zero:** kung gumagamit ka ng `vector`, `string`, smart pointers sa members, hindi mo na kailangang sumulat ng destructor/copy constructor."
+},
+{
+"hash": "4ab4dddb2664",
+"text": "Linked list gamit ang unique_ptr"
+},
+{
+"hash": "655a7ec524c7",
+"text": "Gumawa ng singly linked list na `push_front`, `print`, at walang manual `delete`."
+},
+{
+"hash": "5455e61a1871",
+"text": "Templates (generic programming)"
+},
+{
+"hash": "b57062513256",
+"text": "Ito mismo ang paraan kung paano ginawa ang `vector<T>`, `map<K,V>`, atbp."
+},
+{
+"hash": "cec129ef4440",
+"text": "Generic Pair at findMax"
+},
+{
+"hash": "2a3838d75968",
+"text": "Gumawa ng `template<typename T> T findMax(const vector<T>& v)` na nag-throw kapag empty."
+},
+{
+"hash": "9bf7c09224d4",
+"text": "Operator overloading"
+},
+{
+"hash": "3f623c44d333",
+"text": "Para magamit ang sariling type sa `sort`/`set`/`map`, i-define ang `operator<`."
+},
+{
+"hash": "9950329f7713",
+"text": "Fraction class"
+},
+{
+"hash": "fbd52d55cd31",
+"text": "Gumawa ng `Fraction` (num/den) na naka-simplify palagi (gumamit ng `std::gcd` mula `<numeric>`), may `+`, `*`, `==`, at `<<`."
+},
+{
+"hash": "dc48145582d8",
+"text": "Algorithms: recursion, sorting, graphs"
+},
+{
+"hash": "9cf9a9d64167",
+"text": "**Merge sort:**"
+},
+{
+"hash": "a33f136daaca",
+"text": "**Graph BFS (shortest path sa unweighted graph):**"
+},
+{
+"hash": "20ac7195455e",
+"text": "**DFS (recursive):**"
+},
+{
+"hash": "8609c8374b25",
+"text": "Count islands"
+},
+{
+"hash": "e19124f129ac",
+"text": "Given ang grid ng `'1'` (land) at `'0'` (water), bilangin ang islands (magkakadikit na `1` pataas/pababa/kaliwa/kanan)."
+},
+{
+"hash": "fb77c578dfaf",
+"text": "I-scan ang grid. Kapag nakakita ng `1` na hindi pa nabibisita: +1 island, tapos DFS para markahan lahat ng kadikit."
+},
+{
+"hash": "4fbb6a3f35e2",
+"text": "Dynamic programming: coin change"
+},
+{
+"hash": "7ff38b0a1eb6",
+"text": "Given coins `{1, 5, 10, 25}` at amount, ano ang minimum na bilang ng coins?"
+},
+{
+"hash": "24ceb938ff1e",
+"text": "`dp[x]` = min coins para sa x. `dp[0] = 0`. Para sa bawat x at coin c: `dp[x] = min(dp[x], dp[x-c] + 1)`."
+},
+{
+"hash": "0ab2b366be49",
+"text": "Modern C++ utilities: optional, variant, chrono, filesystem"
+},
+{
+"hash": "f71e325c0a30",
+"text": "**Structured bindings, `if` with initializer, `string_view`:**"
+},
+{
+"hash": "765231072f1d",
+"text": "Concurrency: threads, mutex, async"
+},
+{
+"hash": "509f3b41399b",
+"text": "Iba pang tools: `atomic<int>` (walang lock para sa simpleng counters), `condition_variable` (maghintay ng signal), `jthread` (C++20, awtomatikong nagja-join)."
+},
+{
+"hash": "1beeafddbc90",
+"text": "CMake at package managers"
+},
+{
+"hash": "bf47e5d2709d",
+"text": "**Package managers para sa C++ libraries:** **vcpkg** at **Conan** — nagda-download at nagbi-build ng libraries (fmt, nlohmann/json, SFML, Qt...). Halimbawa sa vcpkg:"
+},
+{
+"hash": "4d4d86f1785d",
+"text": "Ang **Visual Studio** at **CLion** ay direktang nagbubukas ng CMake projects."
+},
+{
+"hash": "b4e1d5173c91",
+"text": "Unit testing gamit ang GoogleTest o Catch2"
+},
+{
+"hash": "e2647033b20b",
+"text": "**Catch2** — mas simpleng syntax:"
+},
+{
+"hash": "5ba511816b79",
+"text": "**Debugging:** `g++ -g -O0` + `gdb ./app` (o ang debugger ng VS Code/Visual Studio/CLion), at `-fsanitize=address,undefined` para sa memory bugs."
+},
+{
+"hash": "3dfda30b36ac",
+"text": "GUI at games: Qt at SFML"
+},
+{
+"hash": "d4e354eef048",
+"text": "**Qt** — pinakaginagamit na C++ GUI framework (desktop at embedded). I-install ang **Qt Creator** (may visual designer)."
+},
+{
+"hash": "732eb3fd8441",
+"text": "**SFML** — simpleng library para sa 2D games at multimedia:"
+},
+{
+"hash": "9522990dfd49",
+"text": "(Ang SFML API ay nagbabago sa pagitan ng version 2 at 3 — tingnan ang docs ng version na na-install mo.)\n\n**Iba pang direksyon:** Unreal Engine (games), competitive programming (Codeforces, AtCoder), embedded (Arduino), high-performance computing."
+},
+{
+"hash": "4f652ecf078b",
+"text": "Competitive programming template at tips"
+},
+{
+"hash": "90a86f9f36c9",
+"text": "**Mga tip:**\n- Tantyahin ang complexity: mga 10⁸ simpleng operations kada segundo. Kung n = 10⁵, O(n²) = 10¹⁰ → masyadong mabagal; kailangan ng O(n log n).\n- Gumamit ng `long long` kapag puwedeng lumampas sa ~2×10⁹.\n- Mga topic na sunod-sunod na aaralin: sorting at binary search → prefix sums → two pointers → greedy → BFS/DFS → dynamic programming → Dijkstra → segment trees."
+},
+{
+"hash": "3ea1df2aa452",
+"text": "1. **Inventory/POS system** — classes (Product, Cart, Receipt), `map` para sa stock, save/load sa CSV.\n2. **Library management** — polymorphism (Book, Magazine, DVD), `unique_ptr`, search at sort gamit ang lambdas.\n3. **Console game (Snake/Tetris)** — game loop, 2D grid, collision.\n4. **Graph pathfinder** — basahin ang map mula sa file, BFS/Dijkstra (`priority_queue`) para sa shortest path.\n5. **Matrix class** — templates + operator overloading (`+`, `*`, `<<`).\n\nBefore submitting: walang warnings sa `-Wall -Wextra`, malinis sa `-fsanitize=address`, consistent na `const`, walang raw `new/delete`."
+},
+{
+"hash": "bb952de42e1d",
+"text": "C++ quick reference"
+},
+{
+"hash": "414aa0c6589d",
+"text": "| Syntax | Ibig sabihin |\n|---|---|\n| `#include <iostream> <string> <vector>` | common headers |\n| `cout << x << \"\\n\"; cin >> x;` | I/O |\n| `getline(cin, s)` | buong linya |\n| `auto x = ...;` | type inference |\n| `for (auto& x : v)` | range-based loop |\n| `vector<int> v; v.push_back(x); v.size()` | dynamic array |\n| `sort(v.begin(), v.end(), cmp)` | sort |\n| `map<K,V> m; m[k] = v; m.count(k)` | sorted map |\n| `unordered_map / set / unordered_set` | hash containers |\n| `stack queue priority_queue` | adapters |\n| `[&](int x){ return ...; }` | lambda |\n| `void f(const T& x)` / `void f(T& x)` | pass by reference |\n| `class A { public: A(int x) : x_(x) {} };` | class + init list |\n| `virtual ... override` / `= 0` | polymorphism / abstract |\n| `make_unique<T>() make_shared<T>()` | smart pointers |\n| `template <typename T>` | generic |\n| `try {} catch (const exception& e) { e.what(); }` | exceptions |\n| `ifstream ofstream stringstream` | streams |\n| `stoi stod to_string` | conversions |\n| `g++ -std=c++17 -Wall -Wextra -g` | compile |"
+}
+]

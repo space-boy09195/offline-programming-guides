@@ -1,0 +1,212 @@
+@@ 0
+C with OOP, the STL and modern features. Used for games, competitive programming, and systems.
+@@ 1
+**Windows:** MSYS2/MinGW-w64 (`g++`), Code::Blocks, or Visual Studio Community. **Linux:** `sudo apt install build-essential`.
+@@ 2
+> We'll use **C++17**. In small programs, `using namespace std;` is fine to keep things short; in big projects, avoid it in header files.
+@@ 3
+**In C++:**
+@@ 4
+Variables, cout and cin
+@@ 5
+Formatting decimals:
+@@ 6
+> When you mix `cin >> x` and `getline`, a newline is left behind. Add `cin.ignore();` before the `getline`.
+@@ 7
+Ask for seconds and print them as `Xh Ym Zs`.
+@@ 8
+Conditions and loops
+@@ 9
+1–30: Fizz (÷3), Buzz (÷5), FizzBuzz (both).
+@@ 10
+Random secret from 1–100, say whether the guess is too high/low, and count the tries.
+@@ 11
+`#include <random>`: `mt19937 rng(random_device{}()); uniform_int_distribution<int> d(1, 100); int secret = d(rng);`
+@@ 12
+std::string
+@@ 13
+`isPalindrome("Race car")` → true (ignore spaces and case).
+@@ 14
+vector (dynamic array)
+@@ 15
+Use `vector` instead of raw arrays almost always.
+@@ 16
+Grades
+@@ 17
+Read N grades into a vector, print the average, highest, lowest, and how many passed (≥75).
+@@ 18
+Functions and references
+@@ 19
+**When to use which:**
+| Parameter | Use |
+|---|---|
+| `int x` | small value, just a copy |
+| `const string& s` | big object, read-only (no copy) |
+| `vector<int>& v` | you want to change the original |
+@@ 20
+swap and stats
+@@ 21
+Write your own `void mySwap(int& a, int& b)` and `void stats(const vector<int>& v, double& avg, int& mx)`.
+@@ 22
+`struct` = a class that is `public` by default. Use `struct` for simple data, `class` when there are invariants/rules.
+@@ 23
+Rectangle class
+@@ 24
+Create a `Rectangle` with a private width/height, a constructor that rejects negatives, and `area()`, `perimeter()`, `isSquare()`.
+@@ 25
+STL containers: map, set, unordered_map, pair
+@@ 26
+| Container | Use |
+|---|---|
+| `vector` | the default list |
+| `map` / `set` | sorted, O(log n) |
+| `unordered_map` / `unordered_set` | fastest lookup, O(1) average |
+| `stack` / `queue` | LIFO / FIFO |
+| `priority_queue` | always take the max/min |
+@@ 27
+Read words from input until EOF, then print each word and its count, sorted alphabetically.
+@@ 28
+`while (cin >> w)` runs until EOF (Ctrl+D on Linux, Ctrl+Z+Enter on Windows).
+@@ 29
+Lambdas and algorithms
+@@ 30
+Top 3
+@@ 31
+From a vector of `Student`, print the top 3 (lowest GPA) using `sort` and a lambda.
+@@ 32
+File streams and stringstream
+@@ 33
+CSV average
+@@ 34
+Read `scores.csv` (name,score) and print the average and the name of the top scorer.
+@@ 35
+Inheritance and polymorphism
+@@ 36
+`virtual` + a pointer/reference to the base = the right version gets called (dynamic dispatch).
+@@ 37
+Employees
+@@ 38
+Base `Employee` (name, `virtual double pay()`), `FullTime` (monthly salary) and `PartTime` (hours × rate). Compute the total payroll.
+@@ 39
+Memory, RAII and smart pointers
+@@ 40
+**RAII** (Resource Acquisition Is Initialization): a resource is acquired in the constructor and released in the destructor — automatically.
+@@ 41
+| Use | When |
+|---|---|
+| Value / `vector` | the default — simplest |
+| `unique_ptr` | one owner, polymorphism |
+| `shared_ptr` | many owners (rarely really needed) |
+| raw `new/delete` | almost never needed in modern C++ |
+
+**Rule of zero:** if your members are `vector`, `string`, or smart pointers, you don't need to write a destructor/copy constructor.
+@@ 42
+A linked list with unique_ptr
+@@ 43
+Build a singly linked list with `push_front` and `print`, and no manual `delete`.
+@@ 44
+Templates (generic programming)
+@@ 45
+This is exactly how `vector<T>`, `map<K,V>`, etc. are built.
+@@ 46
+Generic Pair and findMax
+@@ 47
+Write `template<typename T> T findMax(const vector<T>& v)` that throws when the vector is empty.
+@@ 48
+Operator overloading
+@@ 49
+To use your own type with `sort`/`set`/`map`, define `operator<`.
+@@ 50
+Fraction class
+@@ 51
+Write a `Fraction` (num/den) that is always simplified (use `std::gcd` from `<numeric>`), with `+`, `*`, `==`, and `<<`.
+@@ 52
+Algorithms: recursion, sorting, graphs
+@@ 53
+**Merge sort:**
+@@ 54
+**Graph BFS (shortest path in an unweighted graph):**
+@@ 55
+**DFS (recursive):**
+@@ 56
+Count islands
+@@ 57
+Given a grid of `'1'` (land) and `'0'` (water), count the islands (connected `1`s up/down/left/right).
+@@ 58
+Scan the grid. When you find a `1` that hasn't been visited: +1 island, then DFS to mark everything connected to it.
+@@ 59
+Dynamic programming: coin change
+@@ 60
+Given coins `{1, 5, 10, 25}` and an amount, what is the minimum number of coins?
+@@ 61
+`dp[x]` = min coins for x. `dp[0] = 0`. For every x and coin c: `dp[x] = min(dp[x], dp[x-c] + 1)`.
+@@ 62
+Modern C++ utilities: optional, variant, chrono, filesystem
+@@ 63
+**Structured bindings, `if` with an initializer, `string_view`:**
+@@ 64
+Concurrency: threads, mutex, async
+@@ 65
+Other tools: `atomic<int>` (no lock for simple counters), `condition_variable` (wait for a signal), `jthread` (C++20, joins automatically).
+@@ 66
+CMake and package managers
+@@ 67
+**Package managers for C++ libraries:** **vcpkg** and **Conan** — download and build libraries (fmt, nlohmann/json, SFML, Qt...). Example with vcpkg:
+@@ 68
+**Visual Studio** and **CLion** open CMake projects directly.
+@@ 69
+Unit testing with GoogleTest or Catch2
+@@ 70
+**Catch2** — simpler syntax:
+@@ 71
+**Debugging:** `g++ -g -O0` + `gdb ./app` (or the debugger in VS Code/Visual Studio/CLion), and `-fsanitize=address,undefined` for memory bugs.
+@@ 72
+GUIs and games: Qt and SFML
+@@ 73
+**Qt** — the most widely used C++ GUI framework (desktop and embedded). Install **Qt Creator** (has a visual designer).
+@@ 74
+**SFML** — a simple library for 2D games and multimedia:
+@@ 75
+(The SFML API changed between versions 2 and 3 — check the docs for the version you installed.)
+
+**Other directions:** Unreal Engine (games), competitive programming (Codeforces, AtCoder), embedded (Arduino), high-performance computing.
+@@ 76
+Competitive programming template and tips
+@@ 77
+**Tips:**
+- Estimate the complexity: about 10⁸ simple operations per second. If n = 10⁵, O(n²) = 10¹⁰ → too slow; you need O(n log n).
+- Use `long long` when values can go past ~2×10⁹.
+- Topics to study in order: sorting and binary search → prefix sums → two pointers → greedy → BFS/DFS → dynamic programming → Dijkstra → segment trees.
+@@ 78
+1. **Inventory/POS system** — classes (Product, Cart, Receipt), a `map` for stock, save/load to CSV.
+2. **Library management** — polymorphism (Book, Magazine, DVD), `unique_ptr`, search and sort with lambdas.
+3. **Console game (Snake/Tetris)** — game loop, 2D grid, collision.
+4. **Graph pathfinder** — read a map from a file, BFS/Dijkstra (`priority_queue`) for the shortest path.
+5. **Matrix class** — templates + operator overloading (`+`, `*`, `<<`).
+
+Before submitting: no warnings with `-Wall -Wextra`, clean under `-fsanitize=address`, consistent `const`, no raw `new/delete`.
+@@ 79
+C++ quick reference
+@@ 80
+| Syntax | Meaning |
+|---|---|
+| `#include <iostream> <string> <vector>` | common headers |
+| `cout << x << "\n"; cin >> x;` | I/O |
+| `getline(cin, s)` | a whole line |
+| `auto x = ...;` | type inference |
+| `for (auto& x : v)` | range-based loop |
+| `vector<int> v; v.push_back(x); v.size()` | dynamic array |
+| `sort(v.begin(), v.end(), cmp)` | sort |
+| `map<K,V> m; m[k] = v; m.count(k)` | sorted map |
+| `unordered_map / set / unordered_set` | hash containers |
+| `stack queue priority_queue` | adapters |
+| `[&](int x){ return ...; }` | lambda |
+| `void f(const T& x)` / `void f(T& x)` | pass by reference |
+| `class A { public: A(int x) : x_(x) {} };` | class + init list |
+| `virtual ... override` / `= 0` | polymorphism / abstract |
+| `make_unique<T>() make_shared<T>()` | smart pointers |
+| `template <typename T>` | generic |
+| `try {} catch (const exception& e) { e.what(); }` | exceptions |
+| `ifstream ofstream stringstream` | streams |
+| `stoi stod to_string` | conversions |
+| `g++ -std=c++17 -Wall -Wextra -g` | compile |

@@ -1,0 +1,214 @@
+@@ 0
+Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.
+@@ 1
+Setup: the JDK and running code
+@@ 2
+Install **JDK 17 or 21** (Temurin / Oracle). IDE: **IntelliJ IDEA Community**, NetBeans, or VS Code + the Java Extension Pack.
+@@ 3
+> **Rule:** the name of the `public class` must **match the filename** (`Main` → `Main.java`). It's case-sensitive!
+@@ 4
+**In Java:**
+@@ 5
+Variables and data types
+@@ 6
+**Primitive types:** `byte short int long float double char boolean`. Everything else (String, arrays, objects) is a **reference type**.
+@@ 7
+`int total = 3725;` → `1h 2m 5s`.
+@@ 8
+Input with Scanner
+@@ 9
+> `nextInt()` doesn't consume the Enter key. So when `nextLine()` comes next, it looks like it was "skipped" — that's why there's an extra `sc.nextLine()`.
+@@ 10
+BMI calculator
+@@ 11
+Ask for weight (kg) and height (m), then print the BMI with 2 decimal places.
+@@ 12
+Conditions and switch
+@@ 13
+> **Strings are compared with `.equals()`**, not `==`. `==` checks whether it's the same object, not the same text.
+@@ 14
+Leap year checker.
+@@ 15
+Grade equivalent
+@@ 16
+Convert a percentage to a PH college grade: 97–100 → 1.00, 94–96 → 1.25, 91–93 → 1.50, 88–90 → 1.75, 85–87 → 2.00, 75–84 → 3.00 (simplified), <75 → 5.00.
+@@ 17
+Factorial and sum
+@@ 18
+Ask for N, then print N! (use `long`) and the sum 1..N.
+@@ 19
+Random 1–100 (`new Random().nextInt(100) + 1`), too high/low, count the tries.
+@@ 20
+> Arrays have a fixed size. Need a list that grows? `ArrayList` (in the Collections section). Out of range → `ArrayIndexOutOfBoundsException`.
+@@ 21
+Reverse and average
+@@ 22
+Read 5 integers into an array, print them in reverse, and print the average.
+@@ 23
+Methods
+@@ 24
+Why `static`? Because we call them from `main` without an object. You'll see non-static methods in the OOP lesson.
+@@ 25
+isPrime and reverse
+@@ 26
+Write `static boolean isPrime(int n)` and `static String reverse(String s)` (with a loop, not StringBuilder.reverse).
+@@ 27
+Classes and objects
+@@ 28
+**Student.java**
+@@ 29
+**Main.java**
+@@ 30
+**Records (Java 16+)** — for simple data classes:
+@@ 31
+BankAccount
+@@ 32
+Create a `BankAccount` (owner, private balance) with `deposit`, `withdraw` (throws when there isn't enough), and `getBalance`.
+@@ 33
+Strings and StringBuilder
+@@ 34
+Palindrome and vowels
+@@ 35
+Write `isPalindrome(String)` (ignoring spaces/case) and `countVowels(String)`.
+@@ 36
+Collections: ArrayList, HashMap, HashSet
+@@ 37
+> Collections only hold **objects**: `ArrayList<Integer>`, not `ArrayList<int>`. Conversion is automatic (autoboxing).
+
+`TreeMap` = sorted keys, `LinkedHashMap` = insertion order, `ArrayDeque` = stack/queue.
+@@ 38
+Count the words in a sentence with a `HashMap`, and print them sorted alphabetically (`TreeMap`).
+@@ 39
+Student list menu
+@@ 40
+Menu: [1] Add student [2] List [3] Search by name [4] Remove [0] Exit — using an `ArrayList<Student>`.
+@@ 41
+Exceptions
+@@ 42
+**Checked vs unchecked:** checked exceptions (e.g. `IOException`) *must* be caught or declared with `throws`. Unchecked ones (`RuntimeException` and its children) don't have to be.
+
+**Custom exception:**
+@@ 43
+Safe integer input
+@@ 44
+Write `static int readInt(Scanner sc, String prompt)` that keeps asking until it gets a valid integer.
+@@ 45
+File I/O
+@@ 46
+Save/load students
+@@ 47
+Add saving to `students.csv` on exit and loading at startup to the student menu.
+@@ 48
+Inheritance, abstract classes and interfaces
+@@ 49
+| | abstract class | interface |
+|---|---|---|
+| How many you can extend/implement | one | many |
+| Has fields/state | yes | constants only |
+| Use | "is-a" with shared code | a "can-do" ability |
+@@ 50
+Payroll
+@@ 51
+Create an `Employee` (abstract, name) that `implements Payable`, plus `FullTime` (salary) and `PartTime` (hours × rate). Compute the total payroll of a `List<Employee>`.
+@@ 52
+Generics
+@@ 53
+Generic Stack
+@@ 54
+Write a `Stack<T>` using an `ArrayList<T>` with `push`, `pop` (throws when empty), `peek`, `isEmpty`.
+@@ 55
+Lambdas, Comparator and Streams
+@@ 56
+Average per course
+@@ 57
+Using streams, get the average GPA per course: `Map<String, Double>`.
+@@ 58
+`Collectors.groupingBy(Student::course, Collectors.averagingDouble(Student::gpa))`
+@@ 59
+Algorithms and data structures
+@@ 60
+**Use the right collection:** `ArrayDeque` (stack/queue), `PriorityQueue` (min-heap), `TreeMap` (sorted + floor/ceiling), `HashMap` (O(1) lookup).
+@@ 61
+`isBalanced("{[()]}")` using an `ArrayDeque<Character>`.
+@@ 62
+First non-repeating char
+@@ 63
+Return the first character that appears only once (`"swiss"` → `w`). O(n).
+@@ 64
+Concurrency basics
+@@ 65
+> **Race condition:** when two threads change the same data at the same time. Fixes: `synchronized`, `Atomic*` classes, or `ConcurrentHashMap`.
+@@ 66
+Databases with JDBC
+@@ 67
+You need the database's **JDBC driver** (`.jar`): MySQL Connector/J, or `sqlite-jdbc`. Download it while you have internet and add it to the classpath (or use Maven — next section).
+@@ 68
+**DAO pattern** — one class per table holding all its SQL; the rest of the app doesn't touch SQL directly.
+@@ 69
+GUIs with Swing
+@@ 70
+**Swing** comes with the JDK — nothing to download.
+@@ 71
+**Concepts:** *components* (JLabel, JTextField, JButton, JTable), *containers* (JFrame, JPanel), *layout managers* (BorderLayout, FlowLayout, GridLayout), *event listeners* (`addActionListener`), and always update the UI on the *Event Dispatch Thread* (`SwingUtilities.invokeLater`).
+
+**NetBeans** has a drag-and-drop GUI builder for Swing. **JavaFX** is the more modern alternative (download OpenJFX separately).
+@@ 72
+Maven and Gradle: build tools
+@@ 73
+**Maven/Gradle** download libraries (dependencies), compile, run tests and build the `.jar`.
+@@ 74
+**Standard folder structure:**
+@@ 75
+**Adding a dependency in `pom.xml`:**
+@@ 76
+(The version numbers are only examples — check the latest on Maven Central when you have internet.) After the first download, they're cached in `~/.m2/`, so it works offline.
+
+IntelliJ IDEA and NetBeans have built-in Maven/Gradle support — **File → New Project → Maven**.
+@@ 77
+Unit testing with JUnit 5
+@@ 78
+(`@ParameterizedTest` needs `junit-jupiter-params`; it's included when you use the `junit-jupiter` dependency.)
+
+**Debugging in the IDE:** click left of a line number to set a breakpoint → **Debug** (not Run) → use Step Over (F8 in IntelliJ), Step Into (F7), and watch the Variables panel.
+@@ 79
+Packaging and running a Java app
+@@ 80
+**A runnable JAR without Maven:**
+@@ 81
+**Java records, sealed classes and other modern features (Java 17–21):**
+@@ 82
+**Where Java is used after this:** **Spring Boot** (web APIs and enterprise backends), **Android** (with Kotlin or Java in Android Studio), desktop apps (JavaFX).
+@@ 83
+1. **Student Information System** — classes + `ArrayList` + CSV save/load + search/sort with streams.
+2. **Inventory/POS** — Product, Cart, Receipt, custom exceptions (OutOfStock), sales report.
+3. **Library system** — abstract `Item` (Book, Magazine), interfaces (`Borrowable`), due dates with `java.time.LocalDate`.
+4. **Bank simulator** — accounts, transactions, threads for simultaneous transfers (synchronized).
+5. **Swing/JavaFX GUI** — turn any of the above into a GUI.
+
+Approach: design the **classes** first (UML on paper: fields, methods, relationships) before coding.
+@@ 84
+Java quick reference
+@@ 85
+| Syntax | Meaning |
+|---|---|
+| `public static void main(String[] args)` | entry point |
+| `int double char boolean long` | primitives |
+| `System.out.println / printf("%d %.2f %s%n")` | output |
+| `new Scanner(System.in).nextInt() nextLine()` | input |
+| `Integer.parseInt(s) Double.parseDouble(s)` | string → number |
+| `s.equals(t)` (not `==`) | string compare |
+| `int[] a = new int[n]; a.length` | array |
+| `Arrays.sort(a) Arrays.toString(a)` | array helpers |
+| `List<T> l = new ArrayList<>(); l.add get size remove` | list |
+| `Map<K,V> m = new HashMap<>(); put get getOrDefault merge` | map |
+| `for (T x : coll)` | enhanced for |
+| `class A extends B implements I` | inheritance |
+| `@Override` | override marker |
+| `private / protected / public` | access |
+| `record P(int x, int y) {}` | data class |
+| `x -> x * 2` / `Type::method` | lambda / method ref |
+| `list.stream().filter().map().collect(Collectors.toList())` | streams |
+| `try { } catch (E e) { } finally { }` | exceptions |
+| `try (var r = ...) { }` | try-with-resources |
+| `Files.readAllLines(Path.of(f))` | read a file |
+| `javac Main.java && java Main` | compile/run |

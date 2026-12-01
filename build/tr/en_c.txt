@@ -1,0 +1,261 @@
+@@ 0
+Low-level: memory, pointers, and how the computer really works.
+@@ 1
+Setup: the compiler and running code
+@@ 2
+C is **compiled** — the code is first translated into an executable before it runs.
+
+**Windows:** install **MSYS2** or **MinGW-w64** (gcc), or use **Code::Blocks** (comes with a compiler). **Linux:** `sudo apt install build-essential`.
+@@ 3
+**Hello World:**
+@@ 4
+> **Always use `-Wall -Wextra`.** Compiler warnings catch many C bugs before the program even runs.
+@@ 5
+**In C:**
+@@ 6
+Variables, types and printf
+@@ 7
+In C, **you must declare the type** of every variable.
+@@ 8
+| Format | Type |
+|---|---|
+| `%d` | int |
+| `%ld` | long |
+| `%f` / `%.2f` | double/float |
+| `%c` | char |
+| `%s` | string (char array) |
+| `%zu` | size_t (sizeof) |
+
+**Integer division:** `7 / 2` is `3` (both are ints). To get `3.5`: `7 / 2.0` or `(double)7 / 2`.
+@@ 9
+`int total = 3725;` → print `1h 2m 5s`.
+@@ 10
+Input with scanf
+@@ 11
+> Why `&age`? `scanf` needs the **address** where it should write the value. You'll understand this better in the Pointers lesson.
+
+For a whole line with spaces: `fgets(name, sizeof name, stdin);`
+@@ 12
+Rectangle
+@@ 13
+Ask for a length and width (double), then print the area and perimeter.
+@@ 14
+In C, `0` is **false** and anything non-zero is **true**. Operators: `&& || !`.
+> Classic bug: `if (x = 5)` (assignment!) instead of `if (x == 5)`. `-Wall` catches it.
+@@ 15
+Simple calculator
+@@ 16
+Ask for `a op b` (e.g. `5 * 3`) and compute it with a `switch`. Handle division by zero.
+@@ 17
+Ask for a positive integer and print the sum of its digits.
+@@ 18
+Pyramid
+@@ 19
+Ask for a height `h` and print a centered pyramid of `*`.
+@@ 20
+On row `i` (1..h): `h - i` spaces, then `2*i - 1` stars.
+@@ 21
+Arrays and strings
+@@ 22
+**Strings** are `char` arrays that end with `'\0'` (the null terminator).
+@@ 23
+> **C has no bounds checking.** `nums[10]` on a 5-element array won't error — it reads random memory (undefined behavior). You're responsible.
+@@ 24
+Reverse array
+@@ 25
+Reverse an array **in place** (no second array).
+@@ 26
+Two pointers: `i = 0`, `j = len - 1`, swap while `i < j`.
+@@ 27
+Count vowels
+@@ 28
+Count the vowels in a string with a loop that runs until `'\0'`.
+@@ 29
+> C is **pass by value** — a function receives a copy. To change the original, you need a pointer (see the Pointers section).
+@@ 30
+is_prime and gcd
+@@ 31
+Write `int is_prime(int n)` and `int gcd(int a, int b)` (Euclid: `gcd(a,b) = gcd(b, a % b)`, `gcd(a,0)=a`).
+@@ 32
+Pointers
+@@ 33
+A **pointer** is a variable that holds the **address** of another variable.
+@@ 34
+**Swap using pointers** (because C is pass-by-value):
+@@ 35
+**Pointers and arrays** — an array's name turns into a pointer to its first element.
+@@ 36
+**Mental model:** think of memory as a long row of numbered boxes (addresses). A pointer is a piece of paper with a box number written on it.
+
+> `NULL` = a pointer that points to nothing. **Always check before dereferencing.**
+@@ 37
+min_max via pointers
+@@ 38
+Write `void min_max(int arr[], int n, int *min, int *max)` that returns two values through pointers.
+@@ 39
+my_strlen
+@@ 40
+Write your own `strlen` using pointer arithmetic (no indexes).
+@@ 41
+Dynamic memory: malloc and free
+@@ 42
+When you don't know the size at compile time, ask for memory on the **heap**.
+@@ 43
+| Bug | Meaning |
+|---|---|
+| Memory leak | you `malloc`ed but never `free`d |
+| Dangling pointer | using a pointer after `free` |
+| Double free | calling `free` twice |
+| Buffer overflow | writing past the allocated size |
+
+> On Linux, use `valgrind ./program` to find memory bugs. Or compile with `-fsanitize=address`.
+@@ 44
+Dynamic grades
+@@ 45
+Ask for N, `malloc` N doubles, read the grades, print the average and all grades above it, then `free`.
+@@ 46
+Structs, typedef and enum
+@@ 47
+`.` for the struct itself, `->` for a pointer to a struct (`s->id` is the same as `(*s).id`).
+@@ 48
+Best student
+@@ 49
+From an array of `Student`, return a **pointer** to the one with the lowest (best) GPA.
+@@ 50
+Line by line: `char line[256]; while (fgets(line, sizeof line, f)) { ... }`.
+Binary: `fwrite(&student, sizeof student, 1, f)` and `fread(...)`.
+@@ 51
+Line, word, char counter
+@@ 52
+Write a mini `wc`: read a file and print the number of lines, words, and characters.
+@@ 53
+Read char by char with `fgetc`. A new word starts when you go from a space to a non-space.
+@@ 54
+Multi-file programs and Makefiles
+@@ 55
+**math_utils.h**
+@@ 56
+**math_utils.c**
+@@ 57
+**main.c**
+@@ 58
+**Makefile** (so you only have to type `make`):
+@@ 59
+> In a Makefile, indentation must be a **TAB**, not spaces.
+@@ 60
+Linked list
+@@ 61
+> Draw the boxes and arrows on paper before coding linked list operations. Seriously — this is how the pros do it.
+@@ 62
+Reverse linked list
+@@ 63
+Write `Node *reverse(Node *head)` that reverses the list in place.
+@@ 64
+Three pointers: `prev = NULL`, `cur = head`, `next`. At each step, flip `cur`'s arrow.
+@@ 65
+Stack, queue and binary search tree
+@@ 66
+**A stack using an array:**
+@@ 67
+**Binary Search Tree:**
+@@ 68
+Tree height and search
+@@ 69
+Write `int height(const Tree *t)` and `int contains(const Tree *t, int key)`.
+@@ 70
+Sorting and function pointers
+@@ 71
+**Function pointer** — a variable that points to a function. `qsort` uses them.
+@@ 72
+**Insertion sort (your own):**
+@@ 73
+Sort students
+@@ 74
+Using `qsort`, sort an array of `Student` (from the Structs section) by GPA, then by name when GPAs are equal.
+@@ 75
+Bit manipulation, macros and debugging
+@@ 76
+(Linux file permissions work the same way — `rwx` = 3 bits!)
+
+**Debugging with gdb:**
+@@ 77
+**Segmentation fault** = you accessed memory that isn't yours (a NULL pointer, past the end of an array, freed memory). Use `-fsanitize=address -g` to find out exactly where.
+@@ 78
+Binary printer
+@@ 79
+Write `print_binary(unsigned char x)` that prints 8 bits (e.g. 5 → `00000101`).
+@@ 80
+Common library functions
+@@ 81
+**Safe string input (avoids buffer overflow):**
+@@ 82
+Avoid `gets()` (removed in C11) and be careful with `strcpy`/`strcat` — use `snprintf` or make sure the text fits.
+@@ 83
+Threads (POSIX pthreads)
+@@ 84
+Try removing the lock/unlock — you'll see the result is lower than 400000 and changes every run: that's a **race condition**.
+@@ 85
+Networking: TCP sockets
+@@ 86
+**A simple echo server (Linux/POSIX):**
+@@ 87
+**Flow:** server: `socket → bind → listen → accept → read/write → close`. Client: `socket → connect → write/read → close`. On Windows, Winsock (`winsock2.h`, `WSAStartup`) is used — the functions are almost the same.
+@@ 88
+Testing, CMake and a good C project structure
+@@ 89
+**Simple tests with `assert`:**
+@@ 90
+(For bigger projects: the **Unity** or **Check** testing frameworks.)
+
+**CMake** — a cross-platform build system (generates a Makefile or a Visual Studio project):
+@@ 91
+**Structure:**
+@@ 92
+**Static analysis:** `gcc -fanalyzer`, `cppcheck src/`, `clang-tidy`. **Formatting:** `clang-format -i src/*.c`.
+@@ 93
+Where C is used after this
+@@ 94
+| Field | What to study |
+|---|---|
+| Embedded / IoT | Arduino (C/C++), microcontrollers (STM32, ESP32), registers, interrupts |
+| Operating systems | Linux kernel modules, system calls (`fork`, `exec`, `pipe`, `mmap`) |
+| Networking | sockets, protocols, `select`/`poll`/`epoll` |
+| Security | buffer overflows, memory safety, reverse engineering (to understand vulnerabilities) |
+| Performance libraries | Python, PHP and many databases are written in C |
+| GUI | GTK (C), or move to C++ (Qt) |
+
+**Books/references worth it (if you can get a copy):** *The C Programming Language* (K&R), *C Programming: A Modern Approach* (K. N. King), and the `man 3 <function>` pages on Linux (offline!) — e.g. `man 3 printf`.
+@@ 95
+1. **Student records system** — structs, a dynamic array (realloc), save/load to a binary file, search and sort.
+2. **Mini shell** — read a command, use `fork()` + `execvp()` + `wait()` (Linux).
+3. **Hash table** — string keys, chaining with linked lists, resize when full.
+4. **Text-based bank system** — accounts, a transactions log file, PIN validation.
+5. **Matrix calculator** — dynamic 2D arrays, add/multiply/transpose.
+
+Checklist before calling it done: no warnings with `-Wall -Wextra`, clean under `valgrind` / `-fsanitize=address`, every `malloc` has a `free`, every `fopen` has an `fclose`.
+@@ 96
+C quick reference
+@@ 97
+| Syntax | Meaning |
+|---|---|
+| `#include <stdio.h>` | standard I/O |
+| `int double char` / `long unsigned` | basic types |
+| `printf("%d %.2f %c %s\n", ...)` | output |
+| `scanf("%d", &x)` / `"%lf"` for double | input |
+| `fgets(buf, sizeof buf, stdin)` | a whole line |
+| `(double)x` | cast |
+| `if / else if / else`, `switch` | conditions |
+| `for(;;) while() do{}while();` | loops |
+| `int a[5]; sizeof a / sizeof a[0]` | array and its length |
+| `strlen strcpy strncpy strcat strcmp` | `<string.h>` |
+| `int *p = &x; *p = 5;` | pointer |
+| `p->field` = `(*p).field` | struct pointer |
+| `malloc calloc realloc free` | `<stdlib.h>` heap memory |
+| `typedef struct { ... } Name;` | struct type |
+| `FILE *f = fopen(p, "r"); fclose(f);` | files |
+| `fprintf fscanf fgets fgetc` | file I/O |
+| `int main(int argc, char *argv[])` | command-line args |
+| `#define NAME value` | macro |
+| `& \| ^ ~ << >>` | bitwise |
+| `gcc -Wall -Wextra -g f.c -o f` | compile |
+| `gdb ./f` / `valgrind ./f` | debug |

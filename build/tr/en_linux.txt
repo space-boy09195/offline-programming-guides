@@ -1,0 +1,335 @@
+@@ 0
+Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.
+@@ 1
+Setup: where to practice
+@@ 2
+| Option | Who it's for |
+|---|---|
+| **WSL2** (Windows Subsystem for Linux) | Windows users — in PowerShell (admin): `wsl --install`, then restart. Ubuntu is the default. |
+| **VirtualBox + Ubuntu ISO** | You want a full Linux desktop without touching Windows. Safe for experimenting. |
+| **Dual boot / Live USB** | More advanced; uses Rufus/Ventoy. |
+
+Download the installers while you have internet; after that, every lesson here works offline.
+
+> **Safety rule:** practice in a VM or WSL. Commands like `rm -rf` and `sudo` have no "undo".
+
+**How to read the prompt:**
+@@ 3
+How to think in the terminal (and how to find answers offline)
+@@ 4
+Linux is **small tools combined together**. The question is always: *"Which small command does one step, and how do I chain them?"*
+
+**Workflow when you want to do something:**
+1. Break the task down: e.g. "How many failed logins were there today?" → *read the log* → *filter "Failed"* → *count*.
+2. Find a tool for each step: `cat` → `grep` → `wc -l`.
+3. Chain them with a pipe `|`: `grep "Failed" /var/log/auth.log | wc -l`.
+4. Try it on small/safe data first. When deleting, **run `ls` with the same pattern first**.
+
+**Built-in documentation (offline!):**
+@@ 5
+**Habits to build:**
+- `Tab` — auto-complete (press twice to see the options).
+- `↑` — previous command. `Ctrl+R` — search the history.
+- `Ctrl+C` — stop what's running. `Ctrl+L` / `clear` — clear the screen.
+- Read the error. `Permission denied` = missing permission; `No such file or directory` = wrong path.
+@@ 6
+Navigation and the file system
+@@ 7
+**Absolute vs relative path:** `/home/juan/notes.txt` (from `/`) vs `notes.txt` or `../notes.txt` (from the current folder).
+
+| Directory | Contains |
+|---|---|
+| `/` | the root of everything |
+| `/home/<user>` | your files |
+| `/etc` | configuration files |
+| `/var/log` | logs |
+| `/bin`, `/usr/bin` | programs |
+| `/tmp` | temporary files |
+| `/root` | root's (the admin's) home |
+| `/dev`, `/proc` | devices and running processes (special) |
+@@ 8
+Explore
+@@ 9
+Go to `/etc`, list all files with details and human-readable sizes, then go back home with the shortest command.
+@@ 10
+Creating, copying, moving, deleting
+@@ 11
+**Wildcards (globbing):**
+@@ 12
+> **Before using `rm` with a wildcard, run `ls` with the same pattern** to see what will be deleted.
+@@ 13
+Project folders
+@@ 14
+In one command, create `school/math101`, `school/prog1`, and `school/notes`. Then create `todo.txt` inside `school/notes`, copy it into `math101`, and rename the copy to `tasks.txt`.
+@@ 15
+`mkdir -p` and brace expansion `{a,b,c}`.
+@@ 16
+Reading files
+@@ 17
+**Text editors in the terminal:**
+- `nano file.txt` — the easiest. `Ctrl+O` save, `Ctrl+X` exit.
+- `vim file.txt` — powerful but has a learning curve: `i` to type, `Esc` to stop, `:wq` save and exit, `:q!` exit without saving. (Practice: `vimtutor`)
+@@ 18
+Log peek
+@@ 19
+Show the last 5 lines of `/etc/passwd` and count how many lines it has in total.
+@@ 20
+Permissions basics
+@@ 21
+| Letter | File | Directory |
+|---|---|---|
+| r (4) | read | list the contents |
+| w (2) | modify | create/delete inside |
+| x (1) | run | enter (`cd`) |
+@@ 22
+Numeric permissions
+@@ 23
+What is the numeric value of `rw-r-----`? Set it on `grades.txt`.
+@@ 24
+rw- = 4+2 = 6, r-- = 4, --- = 0 → **640**
+@@ 25
+sudo and package management
+@@ 26
+**root** is the admin account. `sudo` runs a single command as root.
+@@ 27
+| Distro | Package manager |
+|---|---|
+| Ubuntu / Debian / Mint | `apt` |
+| Fedora / RHEL / Rocky | `dnf` |
+| Arch | `pacman -S` |
+
+**Offline tip:** download the `.deb` while you have internet and install it with `sudo apt install ./package.deb`.
+> Don't use `sudo` unless you need it. If you get "Permission denied", ask first: *should I really have access to this?*
+@@ 28
+Redirection and pipes
+@@ 29
+Every command has 3 streams: **stdin (0)**, **stdout (1)**, **stderr (2)**.
+@@ 30
+**Combining commands:**
+@@ 31
+Top 5 biggest
+@@ 32
+List the 5 biggest files in `/var/log` (human-readable).
+@@ 33
+`ls -lS` sorts by size. Or `du -ah | sort -rh`.
+@@ 34
+Text processing: grep, cut, sort, uniq, sed, awk
+@@ 35
+**Classic pattern — frequency count:**
+@@ 36
+Grades CSV
+@@ 37
+Given `grades.csv` in the format `name,course,grade`: (1) list the names of those with a grade ≥ 90, (2) the average grade, (3) how many students per course.
+@@ 38
+Users with bash
+@@ 39
+From `/etc/passwd`, list the usernames whose shell is `/bin/bash`.
+@@ 40
+Finding files
+@@ 41
+Cleanup finder
+@@ 42
+Find all `.log` files in your home that are larger than 10MB and older than 30 days. List them first (don't delete).
+@@ 43
+Processes and jobs
+@@ 44
+Memory hog
+@@ 45
+List the top 5 processes by memory usage.
+@@ 46
+Users, groups and ownership
+@@ 47
+Important files: `/etc/passwd` (users), `/etc/group` (groups), `/etc/shadow` (hashed passwords, readable only by root), `/etc/sudoers` (edit it **only** with `sudo visudo`).
+@@ 48
+Shared folder
+@@ 49
+Create a group named `team` and a folder `/srv/team` owned by this group, where members can read and write but nobody else has access.
+@@ 50
+Archives, compression and environment
+@@ 51
+**Environment variables and aliases:**
+@@ 52
+Bash scripting: basics
+@@ 53
+**hello.sh**
+@@ 54
+**Tests:**
+| Test | Meaning |
+|---|---|
+| `-eq -ne -lt -le -gt -ge` | number compare |
+| `== !=` / `-z "$s"` / `-n "$s"` | string compare / empty / not empty |
+| `-f file` / `-d dir` / `-e path` | file exists / dir exists / anything exists |
+| `-r -w -x` | readable / writable / executable |
+| `&& \|\| !` | and / or / not |
+
+> **Always quote variables:** `"$file"`. If a filename has a space, an unquoted `$file` breaks.
+@@ 55
+File checker
+@@ 56
+Write `check.sh <path>` that says whether it's a file, a directory, or doesn't exist — and if it's a file, how many lines it has.
+@@ 57
+Bash scripting: loops, functions, arrays
+@@ 58
+**Exit codes:** `$?` = the status of the last command (0 = success). Use it with `if command; then ...`.
+@@ 59
+Backup script
+@@ 60
+Write `backup.sh <folder>` that creates `~/backups/<foldername>-YYYY-MM-DD_HHMM.tar.gz`, and keeps only the 5 newest backups.
+@@ 61
+`date +%F_%H%M`, `basename`, and `ls -t ... | tail -n +6 | xargs rm`.
+@@ 62
+Bulk rename
+@@ 63
+Rename every `*.jpeg` in a folder to `*.jpg`.
+@@ 64
+Networking
+@@ 65
+**Troubleshooting order:** is there an IP (`ip a`)? → can you reach the gateway (`ping <gateway>`)? → can you reach the internet (`ping 8.8.8.8`)? → does DNS work (`ping google.com`)? → is the port/service open (`ss -tulpn`)?
+@@ 66
+Port check
+@@ 67
+Find out which services are listening on TCP ports on your machine and which process uses port 22.
+@@ 68
+Services, scheduling and logs
+@@ 69
+**systemd services:**
+@@ 70
+**Logs:**
+@@ 71
+**cron (scheduled tasks):**
+@@ 72
+(First line: every day at 2:30 AM. Second: every 15 minutes, Monday–Friday.)
+@@ 73
+Failed logins report
+@@ 74
+Write a one-liner that shows the top IP addresses with failed SSH login attempts.
+@@ 75
+Disks and storage
+@@ 76
+> When the disk is full: `df -h` to see which partition, then `du -sh /* 2>/dev/null | sort -rh | head` and keep drilling down until you find the culprit (usually logs or caches).
+@@ 77
+Security hardening basics
+@@ 78
+Common checks when securing a Linux server:
+
+**1. Updates**
+@@ 79
+**2. Firewall (ufw)**
+@@ 80
+**3. SSH hardening** — in `/etc/ssh/sshd_config`:
+@@ 81
+**4. Users and permissions audit**
+@@ 82
+**5. Services** — turn off the ones you don't use:
+@@ 83
+**Checklist:** updated • firewall on • no root SSH login • key-based SSH • least privilege (few people have sudo) • strong passwords • logs reviewed • backups tested.
+@@ 84
+Mini audit script
+@@ 85
+Write `audit.sh` that prints: users with UID 0, members of the sudo group, listening ports, ufw status, and the last 5 failed logins.
+@@ 86
+Run it: `chmod +x audit.sh && sudo ./audit.sh`
+@@ 87
+Web server: Nginx and hosting a site
+@@ 88
+**Static site:**
+@@ 89
+**HTTPS (when you have a domain and internet):** `sudo apt install certbot python3-certbot-nginx && sudo certbot --nginx -d example.com`.
+
+**LAMP/LEMP stack:** Linux + Apache/Nginx + MySQL/MariaDB (`sudo apt install mariadb-server && sudo mysql_secure_installation`) + PHP.
+@@ 90
+Creating your own systemd service
+@@ 91
+To make your app (Flask, Node, Java, a script) start automatically at boot and restart when it crashes:
+@@ 92
+**systemd timers** — a modern alternative to cron (with logs, easier to monitor): create a `backup.service` + `backup.timer` with `OnCalendar=daily`.
+@@ 93
+Docker: containers
+@@ 94
+A **container** is an app packaged with everything it needs (runtime, libraries, config) — it runs the same anywhere. No more "it works on my laptop but not on the server".
+@@ 95
+**Dockerfile** — the recipe for your own image (example: a Flask app):
+@@ 96
+**docker-compose.yml** — several containers at once (app + database):
+@@ 97
+| Term | Meaning |
+|---|---|
+| Image | template / recipe (read-only) |
+| Container | a running instance of an image |
+| Volume | data that survives even when the container is deleted |
+| Port mapping `-p host:container` | expose the container's port on your computer |
+@@ 98
+Shell scripting: advanced techniques
+@@ 99
+**ShellCheck** — a linter that catches bugs in Bash scripts: `sudo apt install shellcheck && shellcheck script.sh`.
+@@ 100
+Performance and troubleshooting
+@@ 101
+| Symptom | Commands |
+|---|---|
+| The system is slow | `htop` (CPU/RAM per process), `uptime` (load average), `vmstat 1` |
+| The disk is full | `df -h`, `du -sh /* 2>/dev/null \| sort -rh \| head`, `ncdu` |
+| Out of memory | `free -h`, `ps aux --sort=-%mem \| head` |
+| The disk is slow | `iostat -x 1` (package: sysstat), `iotop` |
+| Network issue | `ip a`, `ping`, `ss -tulpn`, `traceroute`, `nload`/`iftop` |
+| A service won't start | `systemctl status svc`, `journalctl -u svc -b --no-pager` |
+| Which files a process has open | `lsof -p PID`, `lsof -i :80` |
+| What a process is doing | `strace -p PID` |
+| Hardware/kernel errors | `dmesg -T \| tail -50` |
+
+**How to troubleshoot:**
+1. What exactly is the symptom and when did it start? What was changed last?
+2. Read the **logs** (`journalctl`, `/var/log/`).
+3. Check resources (CPU, memory, disk, network).
+4. Form a hypothesis, try **one** change, verify.
+5. Write down what you found and the fix.
+@@ 102
+More security tools
+@@ 103
+**Scanning and auditing your own system (only on your own machine or with permission):**
+@@ 104
+**File integrity and permissions:**
+@@ 105
+**AppArmor/SELinux** — extra protection that limits what each program can do: `sudo aa-status`.
+
+**Encryption:**
+@@ 106
+**Backups (3-2-1 rule):** 3 copies, on 2 different kinds of storage, 1 in another location. Tools: `rsync -a --delete src/ /mnt/backup/`, or `restic`/`borg` for encrypted, deduplicated backups.
+
+> Only use scanning tools on systems you own or have written permission for — scanning other people's systems without permission is illegal.
+@@ 107
+1. **System info dashboard script** — CPU, memory, disk, uptime, top processes, nicely formatted; run it every hour with cron and save to a log.
+2. **Automated backup system** — rsync or tar, rotation (keep N), a log file, an email/notification when it fails.
+3. **Log analyzer** — read `auth.log`/a web server log, report the top IPs, failed logins, busiest hours.
+4. **Server setup script** — install packages, create users, configure ufw and SSH automatically (idempotent: safe to run again and again).
+5. **LAMP/LEMP stack in a VM** — Linux + Nginx/Apache + MySQL + PHP/Python, then host your own project on your local network.
+@@ 108
+Linux quick reference
+@@ 109
+| Command | Meaning |
+|---|---|
+| `pwd ls -la cd` | navigation |
+| `mkdir -p touch cp -r mv rm -r` | files |
+| `cat less head tail -f wc -l` | view |
+| `nano vim` | editors |
+| `chmod 755 / chmod +x` | permissions |
+| `chown user:group` | ownership |
+| `sudo apt update/install/remove` | packages |
+| `> >> 2> &> \| tee` | redirect / pipe |
+| `grep -rin "x" dir` | search text |
+| `find . -name "*.txt"` | search files |
+| `cut sort uniq -c tr sed awk` | text processing |
+| `ps aux top htop kill pkill` | processes |
+| `& jobs fg bg nohup` | jobs |
+| `df -h du -sh free -h lsblk` | disk / memory |
+| `tar -czvf / -xzvf` | archives |
+| `id adduser usermod -aG passwd` | users |
+| `ip a ping ss -tulpn dig curl` | network |
+| `ssh scp rsync ssh-keygen` | remote |
+| `systemctl status/start/enable` | services |
+| `journalctl -u svc -f` | logs |
+| `crontab -e` | scheduling |
+| `ufw allow/enable/status` | firewall |
+| `man cmd / cmd --help` | help |
+| `$1 $# $@ $? $(cmd) $((x+1))` | bash variables |
+| `[[ -f f ]] [[ $a -gt $b ]]` | bash tests |

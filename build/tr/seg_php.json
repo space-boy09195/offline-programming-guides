@@ -1,0 +1,262 @@
+[
+{
+"hash": "7fb8cd5a749f",
+"text": "Server-side language: forms, login, at web apps na kumokonekta sa database."
+},
+{
+"hash": "f44fb206d0f4",
+"text": "Ano ang PHP at paano mag-setup offline"
+},
+{
+"hash": "31d678385298",
+"text": "Ang **PHP** ay tumatakbo sa **server**, hindi sa browser. Ang server ang nagpapatakbo ng PHP code at nagpapadala lang ng resultang **HTML** sa browser."
+},
+{
+"hash": "cf632e3035c0",
+"text": "**Setup gamit ang XAMPP (Windows/Linux/Mac):**\n1. I-install ang **XAMPP** (may kasamang Apache, PHP, MySQL/MariaDB, phpMyAdmin).\n2. Buksan ang XAMPP Control Panel → **Start** ang Apache at MySQL.\n3. Ilagay ang project folder mo sa `C:\\xampp\\htdocs\\myapp\\`.\n4. Buksan sa browser: `http://localhost/myapp/`.\n5. Database: `http://localhost/phpmyadmin`.\n\n**Walang XAMPP?** Kung naka-install ang PHP:"
+},
+{
+"hash": "9f3e068d6c42",
+"text": "> **Hindi gagana** kung i-double-click mo lang ang `.php` file. Dapat dumaan sa server (`http://localhost/...`)."
+},
+{
+"hash": "7d5cee76fcac",
+"text": "Paano basahin ang PHP syntax"
+},
+{
+"hash": "af7c17a45ec6",
+"text": "**Paghahalo ng PHP at HTML:**"
+},
+{
+"hash": "130267e05ef5",
+"text": "- Ang `<?= $x ?>` ay shortcut ng `<?php echo $x; ?>`.\n- Bawat statement ay nagtatapos sa `;`.\n- Comments: `// isang linya`, `# isang linya`, `/* marami */`.\n- Sa file na purong PHP lang, puwedeng huwag nang isara ang `?>` sa dulo (iwas sa aksidenteng whitespace)."
+},
+{
+"hash": "2d9b97b9e1d0",
+"text": "**Sa PHP:**"
+},
+{
+"hash": "c15fc3d512d1",
+"text": "Variables, types at operators"
+},
+{
+"hash": "3816c4beac47",
+"text": "Strings"
+},
+{
+"hash": "64f1a8b7f53e",
+"text": "Logical: `&&`, `||`, `!`. **Falsy values:** `false`, `0`, `0.0`, `\"\"`, `\"0\"`, `[]`, `null`."
+},
+{
+"hash": "f21b51bb7ba9",
+"text": "Halimbawa — gumawa ng HTML table mula sa loop:"
+},
+{
+"hash": "635bfbeef8eb",
+"text": "PHP arrays ay puwedeng **indexed** (0, 1, 2...) o **associative** (key → value)."
+},
+{
+"hash": "f0ed37b61128",
+"text": "**Mahahalagang array functions:**"
+},
+{
+"hash": "9d8ff4d89eca",
+"text": "Ang type hints (`string`, `int`, `: float`) ay opsyonal pero nakakatulong mahuli ang bugs. Ilagay sa itaas ng file ang `declare(strict_types=1);` para mas mahigpit.\n\n**Paghahati ng code sa files:**"
+},
+{
+"hash": "2dcd805b55d8",
+"text": "Forms: GET at POST"
+},
+{
+"hash": "b88d20879f58",
+"text": "**form.html**"
+},
+{
+"hash": "8e3dbca88b76",
+"text": "**process.php**"
+},
+{
+"hash": "9342bc116ca5",
+"text": "| Superglobal | Laman |\n|---|---|\n| `$_GET` | data mula sa URL (`page.php?id=5`) |\n| `$_POST` | data mula sa form na `method=\"post\"` |\n| `$_SERVER` | info tungkol sa request (method, URI, IP) |\n| `$_SESSION` | data na naaalala sa pagitan ng pages |\n| `$_COOKIE` | cookies |\n| `$_FILES` | uploaded files |\n\n> **Dalawang golden rule:**\n>\n> 1. **Huwag magtiwala sa input** — laging i-validate sa server, kahit may validation na sa HTML.\n> 2. **Laging i-escape ang output** gamit ang `htmlspecialchars()` para iwas **XSS** (pag-inject ng script sa page mo)."
+},
+{
+"hash": "f5285dc4caed",
+"text": "Sessions at cookies (login)"
+},
+{
+"hash": "2a56e5e70ed4",
+"text": "Ang HTTP ay \"walang alaala\" — bawat request ay hiwalay. Ang **session** ang paraan para maalala ang user."
+},
+{
+"hash": "ba08802e641c",
+"text": "**Pagprotekta ng page (auth guard):**"
+},
+{
+"hash": "515c7b9822c0",
+"text": "**Cookies** — maliit na data na naka-save sa browser:"
+},
+{
+"hash": "9d219c7867d0",
+"text": "> Huwag mag-imbak ng sensitibong data (password, role) sa cookie — kayang baguhin ng user. Gumamit ng session."
+},
+{
+"hash": "fd2b43c5801c",
+"text": "Database gamit ang PDO (MySQL)"
+},
+{
+"hash": "37fa1868ae9a",
+"text": "**includes/db.php**"
+},
+{
+"hash": "89fcf97dba04",
+"text": "**CRUD gamit ang prepared statements:**"
+},
+{
+"hash": "0d10821d3bae",
+"text": "**Pagpapakita sa HTML:**"
+},
+{
+"hash": "8feeee1e1a95",
+"text": "> **Hindi kailanman** idikit ang `$_POST`/`$_GET` nang direkta sa SQL string (`\"... WHERE id = $id\"`). Laging `prepare` + `execute` — ito ang depensa laban sa SQL injection."
+},
+{
+"hash": "7fafd285fcd4",
+"text": "Login system na ligtas"
+},
+{
+"hash": "1034ff014ad9",
+"text": "File uploads"
+},
+{
+"hash": "ff13a67f7e3c",
+"text": "OOP sa PHP"
+},
+{
+"hash": "8d5025f36824",
+"text": "**Inheritance, abstract at interface:**"
+},
+{
+"hash": "4275c6e3671c",
+"text": "`static` members: `self::$count`, `ClassName::method()`. Constants: `const MAX = 10;` → `self::MAX`."
+},
+{
+"hash": "73631d7f0356",
+"text": "Error handling"
+},
+{
+"hash": "cd086b733fa5",
+"text": "**Error display habang nagde-develop** (sa itaas ng file o sa `php.ini`):"
+},
+{
+"hash": "149d64753085",
+"text": "> Sa **production** (totoong site), i-off ang `display_errors` at i-log na lang ang errors — ang detalye ng error ay puwedeng magbigay ng impormasyon sa attacker."
+},
+{
+"hash": "071d38eab696",
+"text": "Project structure at MVC idea"
+},
+{
+"hash": "23d3eb5b1c21",
+"text": "Habang lumalaki ang app, huwag ilagay ang lahat (HTML + SQL + logic) sa iisang file."
+},
+{
+"hash": "c61cd9152b41",
+"text": "**MVC (Model–View–Controller):**\n| Bahagi | Trabaho | Halimbawa |\n|---|---|---|\n| **Model** | data at database | `StudentRepository::findAll()` |\n| **View** | HTML lang, kaunting PHP para mag-echo | `templates/students.php` |\n| **Controller** | tumatanggap ng request, tinatawag ang model, pinipili ang view | `public/students.php` |"
+},
+{
+"hash": "a6bbf38c7d5d",
+"text": "Ganito rin ang paraan ng frameworks tulad ng **Laravel** — mas madali mo silang matututunan kapag naiintindihan mo ito."
+},
+{
+"hash": "4a7bf086f242",
+"text": "JSON at simpleng API"
+},
+{
+"hash": "41b55a13e13d",
+"text": "Sa JavaScript:"
+},
+{
+"hash": "6c40431cdd5d",
+"text": "Security checklist"
+},
+{
+"hash": "436ce7add59a",
+"text": "| Banta | Depensa |\n|---|---|\n| **SQL injection** | laging PDO `prepare` + `execute` |\n| **XSS** (script injection) | `htmlspecialchars()` sa bawat output ng user data |\n| **CSRF** (pekeng form submission mula sa ibang site) | CSRF token sa bawat form (tingnan sa ibaba) |\n| **Mahinang passwords** | `password_hash()` / `password_verify()` |\n| **Session hijacking** | `session_regenerate_id(true)` pagka-login, HTTPS, `HttpOnly` cookies |\n| **Mapanganib na uploads** | i-check ang MIME at size, random na filename, huwag payagan ang `.php` |\n| **Info leak** | `display_errors` off sa production |\n| **Broken access control** | i-check sa server ang login *at* ang role sa bawat page/action |\n\n**CSRF token:**"
+},
+{
+"hash": "969a93f7ccc3",
+"text": "Composer: package manager ng PHP"
+},
+{
+"hash": "7da1e554ce0d",
+"text": "Ang **Composer** ang nag-i-install ng libraries (packages) at nag-a-autoload ng classes mo."
+},
+{
+"hash": "b4e5241c07f8",
+"text": "**PSR-4 autoloading ng sarili mong classes** — sa `composer.json`:"
+},
+{
+"hash": "0019b143f44d",
+"text": "> Ang `vendor/` ay huwag i-commit sa Git; i-commit ang `composer.json` at `composer.lock`."
+},
+{
+"hash": "17bc27fb23d0",
+"text": "Pagpapadala ng email (PHPMailer)"
+},
+{
+"hash": "7fd2a06dce1e",
+"text": "Ang built-in na `mail()` ay madalas hindi gumagana sa localhost at napupunta sa spam. Mas maaasahan ang **PHPMailer** gamit ang SMTP."
+},
+{
+"hash": "81d8c69c7cdd",
+"text": "Para sa testing nang walang totoong email: gumamit ng *Mailpit* o *MailHog* (local fake SMTP server na may web inbox)."
+},
+{
+"hash": "a93a703f3a4a",
+"text": "Laravel: intro sa PHP framework"
+},
+{
+"hash": "07f47839d8f2",
+"text": "Ang **Laravel** ay framework na may handang routing, database (Eloquent ORM), authentication, validation at templating (Blade)."
+},
+{
+"hash": "22cebc850949",
+"text": "**Route → Controller → Model → View:**"
+},
+{
+"hash": "235ad95f8312",
+"text": "Lahat ng natutunan mo (forms, sessions, PDO, MVC, security) ay ginagawa ng Laravel para sa iyo — kaya mas madali itong maintindihan kapag alam mo na ang plain PHP."
+},
+{
+"hash": "5eb615e84803",
+"text": "Testing gamit ang PHPUnit"
+},
+{
+"hash": "ae5d845be21a",
+"text": "**Debugging:** `var_dump()` + `exit;`, `error_log()` (tingnan ang Apache/PHP error log sa XAMPP), o **Xdebug** + VS Code para sa breakpoints."
+},
+{
+"hash": "3cb57ade2880",
+"text": "Deployment: paglalagay ng PHP site online"
+},
+{
+"hash": "be91cb83bf87",
+"text": "**Option 1 — Shared hosting** (Hostinger, etc. o libreng hosting para sa practice):\n1. I-export ang database mula phpMyAdmin (**Export → SQL**).\n2. Sa hosting panel: gumawa ng MySQL database at user, tapos **Import** ang `.sql`.\n3. I-upload ang files sa `public_html/` (File Manager o FTP gamit ang FileZilla).\n4. Palitan ang database credentials sa `db.php` (mas mabuti: sa config file na hindi naka-commit).\n5. I-off ang `display_errors`; i-enable ang **HTTPS** (libreng SSL sa karamihan ng hosting).\n\n**Option 2 — Sariling Linux server (VPS):** Nginx/Apache + PHP-FPM + MySQL (tingnan ang Linux guide).\n\n**Checklist:**\n- Walang hardcoded na password sa code na nasa GitHub.\n- Ang `includes/`, `vendor/`, `.env` ay hindi direktang ma-access mula sa browser (ang `public/` lang ang document root, o lagyan ng `.htaccess` na `Deny from all`).\n- Tama ang file permissions (folders 755, files 644; ang `uploads/` lang ang writable).\n- Na-test ang lahat ng forms at login sa live site."
+},
+{
+"hash": "0927009fab2e",
+"text": "Susunod na hakbang: mga app na puwede mong gawin"
+},
+{
+"hash": "a47be1122726",
+"text": "1. **Guestbook** — form → MySQL → listahan ng messages (forms, PDO, `htmlspecialchars`).\n2. **Student CRUD** — list, add, edit, delete na may search at pagination.\n3. **Login + roles** — admin vs user; ang admin lang ang makakapag-delete.\n4. **Inventory / POS** — products, sales, receipts, daily sales report.\n5. **REST API + JavaScript frontend** — PHP JSON API at HTML/JS page na gumagamit ng `fetch`.\n\nPagkatapos nito: subukan ang **Composer** (package manager ng PHP) at isang framework tulad ng **Laravel**."
+},
+{
+"hash": "26ffc934d889",
+"text": "PHP quick reference"
+},
+{
+"hash": "4e39378c71a1",
+"text": "| Syntax | Gamit |\n|---|---|\n| `<?php ... ?>` / `<?= $x ?>` | PHP block / echo shortcut |\n| `$var = value;` | variable |\n| `echo print_r() var_dump()` | output / debug |\n| `.` / `.=` | string concat |\n| `=== !==` | strict compare |\n| `$a ?? \"default\"` | null coalescing |\n| `if / elseif / else`, `match`, `switch` | conditions |\n| `for while foreach ($arr as $k => $v)` | loops |\n| `[1, 2]` / `[\"k\" => \"v\"]` | indexed / associative array |\n| `count in_array array_map array_filter usort` | array functions |\n| `strlen str_replace explode implode substr trim` | string functions |\n| `function f(int $a): int { }` | function |\n| `fn($x) => $x * 2` | arrow function |\n| `require_once \"file.php\"` | include file |\n| `$_GET $_POST $_SESSION $_SERVER $_FILES` | superglobals |\n| `htmlspecialchars($s)` | escape output (XSS) |\n| `filter_var($e, FILTER_VALIDATE_EMAIL)` | validation |\n| `session_start(); $_SESSION[\"k\"]` | sessions |\n| `header(\"Location: x.php\"); exit;` | redirect |\n| `new PDO($dsn, $user, $pass)` | DB connect |\n| `$pdo->prepare($sql)->execute([$a])` | safe query |\n| `fetch() fetchAll() lastInsertId()` | results |\n| `password_hash() password_verify()` | passwords |\n| `json_encode() json_decode($s, true)` | JSON |\n| `class A extends B implements I` | OOP |\n| `try { } catch (Exception $e) { }` | errors |"
+}
+]

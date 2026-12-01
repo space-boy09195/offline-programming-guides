@@ -1,0 +1,346 @@
+[
+{
+"hash": "fe5d5761b1c2",
+"text": "Strongly-typed at OOP-focused. Gamit sa Android, enterprise, at maraming school subjects."
+},
+{
+"hash": "49ca4c5c6a7b",
+"text": "Setup: JDK at pag-run"
+},
+{
+"hash": "043747302127",
+"text": "I-install ang **JDK 17 o 21** (Temurin / Oracle). IDE: **IntelliJ IDEA Community**, NetBeans, o VS Code + Java Extension Pack."
+},
+{
+"hash": "3ca945531c89",
+"text": "> **Rule:** ang pangalan ng `public class` ay dapat **kapareho ng filename** (`Main` → `Main.java`). Case-sensitive!"
+},
+{
+"hash": "b215b9f4ec19",
+"text": "**Sa Java:**"
+},
+{
+"hash": "a83012e9227d",
+"text": "Variables at data types"
+},
+{
+"hash": "67637458236a",
+"text": "**Primitive types:** `byte short int long float double char boolean`. Lahat ng iba (String, arrays, objects) ay **reference types**."
+},
+{
+"hash": "94b0fd81fa09",
+"text": "`int total = 3725;` → `1h 2m 5s`."
+},
+{
+"hash": "a35b3d3e38c1",
+"text": "Input gamit ang Scanner"
+},
+{
+"hash": "5356adec17b1",
+"text": "> Ang `nextInt()` ay hindi kinukuha ang Enter. Kaya kapag `nextLine()` ang kasunod, magmumukhang \"na-skip\" ito — kaya may dagdag na `sc.nextLine()`."
+},
+{
+"hash": "ec2b8d11d7a0",
+"text": "BMI calculator"
+},
+{
+"hash": "6f329aaa5775",
+"text": "Humingi ng weight (kg) at height (m), i-print ang BMI na 2 decimal places."
+},
+{
+"hash": "373e512e98d9",
+"text": "Conditions at switch"
+},
+{
+"hash": "a444d60b4b2c",
+"text": "> **Strings ay ikinukumpara gamit ang `.equals()`**, hindi `==`. Ang `==` ay nagche-check kung parehong object, hindi parehong text."
+},
+{
+"hash": "ee5498d781f8",
+"text": "Leap year checker."
+},
+{
+"hash": "8a59fdf256ed",
+"text": "Grade equivalent"
+},
+{
+"hash": "3d49ddd92925",
+"text": "Ipalit ang percentage sa PH college grade: 97–100 → 1.00, 94–96 → 1.25, 91–93 → 1.50, 88–90 → 1.75, 85–87 → 2.00, 75–84 → 3.00 (pinasimple), <75 → 5.00."
+},
+{
+"hash": "c9ca4e28bcc8",
+"text": "Factorial at sum"
+},
+{
+"hash": "2d882b7c4439",
+"text": "Humingi ng N, i-print ang N! (gumamit ng `long`) at ang sum 1..N."
+},
+{
+"hash": "c1cf8d949a9f",
+"text": "Random 1–100 (`new Random().nextInt(100) + 1`), too high/low, bilang ng tries."
+},
+{
+"hash": "8aab4695e370",
+"text": "> Fixed ang size ng array. Kailangan ng lumalaking listahan? `ArrayList` (nasa Collections section). Out of range → `ArrayIndexOutOfBoundsException`."
+},
+{
+"hash": "b5d5ed1e4490",
+"text": "Reverse at average"
+},
+{
+"hash": "4c3c87c1c4d3",
+"text": "Basahin ang 5 integers sa array, i-print nang baligtad, at ang average."
+},
+{
+"hash": "7e4ac6803c91",
+"text": "Methods"
+},
+{
+"hash": "27d9cbbb9dac",
+"text": "Bakit `static`? Dahil tinatawag natin ito mula sa `main` nang walang object. Sa OOP lesson, makikita mo ang non-static methods."
+},
+{
+"hash": "33b6816a7867",
+"text": "isPrime at reverse"
+},
+{
+"hash": "393c1de6ef9a",
+"text": "Gumawa ng `static boolean isPrime(int n)` at `static String reverse(String s)` (gamit ang loop, hindi StringBuilder.reverse)."
+},
+{
+"hash": "8912ef82677b",
+"text": "Classes at objects"
+},
+{
+"hash": "2f2a0ca692e7",
+"text": "**Student.java**"
+},
+{
+"hash": "76346b72b337",
+"text": "**Main.java**"
+},
+{
+"hash": "a4a07ec92e35",
+"text": "**Records (Java 16+)** — para sa simpleng data class:"
+},
+{
+"hash": "45672545b383",
+"text": "BankAccount"
+},
+{
+"hash": "e12f91914492",
+"text": "Gumawa ng `BankAccount` (owner, private balance) na may `deposit`, `withdraw` (throw kapag kulang), `getBalance`."
+},
+{
+"hash": "037dc567154c",
+"text": "Strings at StringBuilder"
+},
+{
+"hash": "bfcc2fb03f0b",
+"text": "Palindrome at vowels"
+},
+{
+"hash": "05d4e87ef811",
+"text": "Gumawa ng `isPalindrome(String)` (ignore spaces/case) at `countVowels(String)`."
+},
+{
+"hash": "5434704c6f63",
+"text": "Collections: ArrayList, HashMap, HashSet"
+},
+{
+"hash": "6ea365e6e168",
+"text": "> Collections ay para lang sa **objects**: `ArrayList<Integer>` hindi `ArrayList<int>`. Awtomatikong nagko-convert (autoboxing).\n\n`TreeMap` = sorted keys, `LinkedHashMap` = insertion order, `ArrayDeque` = stack/queue."
+},
+{
+"hash": "78b0c5a441e2",
+"text": "Bilangin ang words sa isang sentence gamit ang `HashMap`, i-print sorted alphabetically (`TreeMap`)."
+},
+{
+"hash": "e5f9fd401e8f",
+"text": "Student list menu"
+},
+{
+"hash": "6fc666e40979",
+"text": "Menu: [1] Add student [2] List [3] Search by name [4] Remove [0] Exit — gamit ang `ArrayList<Student>`."
+},
+{
+"hash": "cd3dfbe79fda",
+"text": "Exceptions"
+},
+{
+"hash": "48a6855994bb",
+"text": "**Checked vs unchecked:** ang checked exceptions (hal. `IOException`) ay *kailangang* i-catch o i-declare gamit ang `throws`. Ang unchecked (`RuntimeException` at mga anak nito) ay hindi.\n\n**Custom exception:**"
+},
+{
+"hash": "4002eb5680c3",
+"text": "Safe integer input"
+},
+{
+"hash": "33347f22e703",
+"text": "Gumawa ng `static int readInt(Scanner sc, String prompt)` na paulit-ulit na humihingi hanggang valid integer."
+},
+{
+"hash": "0b2ab472c98d",
+"text": "File I/O"
+},
+{
+"hash": "3cf8d8344428",
+"text": "Save/load students"
+},
+{
+"hash": "afd4cb276de3",
+"text": "Idagdag sa student menu ang save sa `students.csv` sa pag-exit at load sa simula."
+},
+{
+"hash": "89d386bed84c",
+"text": "Inheritance, abstract classes at interfaces"
+},
+{
+"hash": "41da6ea4effe",
+"text": "| | abstract class | interface |\n|---|---|---|\n| Ilan ang puwedeng i-extend/implement | isa | marami |\n| May fields/state | oo | constants lang |\n| Gamit | \"is-a\" na may shared code | \"can-do\" na kakayahan |"
+},
+{
+"hash": "d45987441aa0",
+"text": "Payroll"
+},
+{
+"hash": "30bdc480f6b7",
+"text": "Gumawa ng `Employee` (abstract, name) na `implements Payable`, at `FullTime` (salary) at `PartTime` (hours × rate). I-compute ang total payroll ng isang `List<Employee>`."
+},
+{
+"hash": "80dadd86173d",
+"text": "Generics"
+},
+{
+"hash": "8e38fad0bd77",
+"text": "Generic Stack"
+},
+{
+"hash": "17c38d659f7c",
+"text": "Gumawa ng `Stack<T>` gamit ang `ArrayList<T>` na may `push`, `pop` (throw kapag empty), `peek`, `isEmpty`."
+},
+{
+"hash": "388f00e28bff",
+"text": "Lambdas, Comparator at Streams"
+},
+{
+"hash": "312fd1363e78",
+"text": "Average per course"
+},
+{
+"hash": "faae404d5fe7",
+"text": "Gamit ang streams, kunin ang average GPA bawat course: `Map<String, Double>`."
+},
+{
+"hash": "671e9e330263",
+"text": "`Collectors.groupingBy(Student::course, Collectors.averagingDouble(Student::gpa))`"
+},
+{
+"hash": "cc17f3fe4768",
+"text": "Algorithms at data structures"
+},
+{
+"hash": "d31c0f8b65c2",
+"text": "**Gamitin ang tamang collection:** `ArrayDeque` (stack/queue), `PriorityQueue` (min-heap), `TreeMap` (sorted + floor/ceiling), `HashMap` (O(1) lookup)."
+},
+{
+"hash": "3480c854c118",
+"text": "`isBalanced(\"{[()]}\")` gamit ang `ArrayDeque<Character>`."
+},
+{
+"hash": "91ea87620c09",
+"text": "First non-repeating char"
+},
+{
+"hash": "1f17aeeaf99f",
+"text": "Ibalik ang unang character na isang beses lang lumabas (`\"swiss\"` → `w`). O(n)."
+},
+{
+"hash": "2c8f31e8cce0",
+"text": "Concurrency basics"
+},
+{
+"hash": "774f560d6e2f",
+"text": "> **Race condition:** kapag dalawang thread ay sabay na binabago ang parehong data. Solusyon: `synchronized`, `Atomic*` classes, o `ConcurrentHashMap`."
+},
+{
+"hash": "396cbab29d41",
+"text": "Database gamit ang JDBC"
+},
+{
+"hash": "742b28f24fd1",
+"text": "Kailangan ng **JDBC driver** (`.jar`) ng database: MySQL Connector/J, o `sqlite-jdbc`. I-download habang may internet at idagdag sa classpath (o gamitin ang Maven — sunod na section)."
+},
+{
+"hash": "9d0fc18872a1",
+"text": "**DAO pattern** — isang class kada table na may lahat ng SQL; ang ibang bahagi ng app ay hindi na direktang gumagamit ng SQL."
+},
+{
+"hash": "80762c88466b",
+"text": "GUI gamit ang Swing"
+},
+{
+"hash": "985edfdd8c51",
+"text": "Kasama ang **Swing** sa JDK — walang kailangang i-download."
+},
+{
+"hash": "cda8741409e4",
+"text": "**Mga konsepto:** *components* (JLabel, JTextField, JButton, JTable), *containers* (JFrame, JPanel), *layout managers* (BorderLayout, FlowLayout, GridLayout), *event listeners* (`addActionListener`), at laging i-update ang UI sa *Event Dispatch Thread* (`SwingUtilities.invokeLater`).\n\nMay drag-and-drop GUI builder ang **NetBeans** para sa Swing. **JavaFX** ang mas modernong alternatibo (hiwalay na i-download ang OpenJFX)."
+},
+{
+"hash": "d8c6cfcf5426",
+"text": "Maven at Gradle: build tools"
+},
+{
+"hash": "9ffc7fec858e",
+"text": "Ang **Maven/Gradle** ang nagda-download ng libraries (dependencies), nagco-compile, nagpapatakbo ng tests at gumagawa ng `.jar`."
+},
+{
+"hash": "704fe177fe94",
+"text": "**Standard na folder structure:**"
+},
+{
+"hash": "bb0dfa2b29c0",
+"text": "**Pagdagdag ng dependency sa `pom.xml`:**"
+},
+{
+"hash": "189b4c8683eb",
+"text": "(Ang version numbers ay halimbawa lang — tingnan ang pinakabago sa Maven Central kapag may internet.) Pagkatapos ng unang download, naka-cache ito sa `~/.m2/` kaya gagana na offline.\n\nAng IntelliJ IDEA at NetBeans ay may built-in na Maven/Gradle support — **File → New Project → Maven**."
+},
+{
+"hash": "573f8e7e3f9d",
+"text": "Unit testing gamit ang JUnit 5"
+},
+{
+"hash": "6f705431d19e",
+"text": "(Ang `@ParameterizedTest` ay nangangailangan ng `junit-jupiter-params`; kasama na ito kapag ginamit ang `junit-jupiter` dependency.)\n\n**Debugging sa IDE:** i-click ang gilid ng line number para sa breakpoint → **Debug** (hindi Run) → gamitin ang Step Over (F8 sa IntelliJ), Step Into (F7), at tingnan ang Variables panel."
+},
+{
+"hash": "9392e42686db",
+"text": "Pag-package at pagpapatakbo ng Java app"
+},
+{
+"hash": "b1f6d70ac1f5",
+"text": "**Runnable JAR nang walang Maven:**"
+},
+{
+"hash": "8d4105359db3",
+"text": "**Java Records, sealed classes at iba pang modern features (Java 17–21):**"
+},
+{
+"hash": "123b3897ea77",
+"text": "**Saan ginagamit ang Java pagkatapos nito:** **Spring Boot** (web APIs at enterprise backend), **Android** (gamit ang Kotlin o Java sa Android Studio), desktop apps (JavaFX)."
+},
+{
+"hash": "36c1886009a7",
+"text": "1. **Student Information System** — classes + `ArrayList` + CSV save/load + search/sort gamit ang streams.\n2. **Inventory/POS** — Product, Cart, Receipt, custom exceptions (OutOfStock), sales report.\n3. **Library system** — abstract `Item` (Book, Magazine), interfaces (`Borrowable`), due dates gamit ang `java.time.LocalDate`.\n4. **Bank simulator** — accounts, transactions, threads para sa sabay na transfers (synchronized).\n5. **Swing/JavaFX GUI** — gawing GUI ang kahit isa sa taas.\n\nApproach: idisenyo muna ang **classes** (UML sa papel: fields, methods, relationships) bago mag-code."
+},
+{
+"hash": "6fdfb356f144",
+"text": "Java quick reference"
+},
+{
+"hash": "17d334afbb41",
+"text": "| Syntax | Ibig sabihin |\n|---|---|\n| `public static void main(String[] args)` | entry point |\n| `int double char boolean long` | primitives |\n| `System.out.println / printf(\"%d %.2f %s%n\")` | output |\n| `new Scanner(System.in).nextInt() nextLine()` | input |\n| `Integer.parseInt(s) Double.parseDouble(s)` | string → number |\n| `s.equals(t)` (hindi `==`) | string compare |\n| `int[] a = new int[n]; a.length` | array |\n| `Arrays.sort(a) Arrays.toString(a)` | array helpers |\n| `List<T> l = new ArrayList<>(); l.add get size remove` | list |\n| `Map<K,V> m = new HashMap<>(); put get getOrDefault merge` | map |\n| `for (T x : coll)` | enhanced for |\n| `class A extends B implements I` | inheritance |\n| `@Override` | override marker |\n| `private / protected / public` | access |\n| `record P(int x, int y) {}` | data class |\n| `x -> x * 2` / `Type::method` | lambda / method ref |\n| `list.stream().filter().map().collect(Collectors.toList())` | streams |\n| `try { } catch (E e) { } finally { }` | exceptions |\n| `try (var r = ...) { }` | try-with-resources |\n| `Files.readAllLines(Path.of(f))` | read file |\n| `javac Main.java && java Main` | compile/run |"
+}
+]

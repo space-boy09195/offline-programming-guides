@@ -1,0 +1,298 @@
+[
+{
+"hash": "f32bc216d342",
+"text": "Wika ng databases: pag-imbak, paghahanap, at pag-uugnay ng data."
+},
+{
+"hash": "c79a6dff6ed2",
+"text": "Ano ang SQL at paano mag-setup offline"
+},
+{
+"hash": "e473048a620b",
+"text": "Ang **SQL (Structured Query Language)** ay ginagamit para makipag-usap sa **relational database** — data na nakaayos sa mga **tables** (parang spreadsheet) na magkakaugnay."
+},
+{
+"hash": "45991ca138b1",
+"text": "**Mga database na puwedeng gamitin offline:**\n| Tool | Bakit |\n|---|---|\n| **SQLite** + *DB Browser for SQLite* | pinakamadali: isang file lang ang database, walang server |\n| **XAMPP** (MySQL/MariaDB + phpMyAdmin) | karaniwan sa school projects na may PHP |\n| **MySQL Workbench** / **PostgreSQL + pgAdmin** | mas pang-professional |\n\nMabilis na paraan: may built-in na SQLite ang Python:"
+},
+{
+"hash": "6ee4a3bce07e",
+"text": "> Ang mga example dito ay standard SQL na gumagana sa SQLite at MySQL. Kapag may pagkakaiba, nakasulat ito."
+},
+{
+"hash": "453b7475dd41",
+"text": "Paano basahin ang SQL at paano mag-isip sa SQL"
+},
+{
+"hash": "c10287893348",
+"text": "- Ang SQL keywords ay hindi case-sensitive (`select` = `SELECT`), pero kaugalian na naka-UPPERCASE ang keywords para madaling basahin.\n- Ang text ay naka-**single quotes**: `'BSIT'`.\n- Nagtatapos ang bawat statement sa `;`.\n- Comments: `-- isang linya` at `/* marami */`.\n\n**Ang SQL ay *declarative*:** sinasabi mo kung **ANO** ang gusto mo, hindi kung **PAANO** ito kukunin. Kaya ang paraan ng pag-iisip:\n1. **Anong output ang gusto ko?** Iguhit ang result table: anong columns, ilang rows humigit-kumulang.\n2. **Saang table(s) galing ang data?** → `FROM` / `JOIN`.\n3. **Anong rows ang kasama?** → `WHERE`.\n4. **Kailangan bang pagsama-samahin (bawat course, bawat buwan)?** → `GROUP BY` + `COUNT/SUM/AVG`.\n5. **Filter sa resulta ng grupo?** → `HAVING`.\n6. **Ayos at limit?** → `ORDER BY`, `LIMIT`.\n\n**Pagkakasunod kung paano talaga pinoproseso ng database ang query** (iba sa pagkakasulat!):\n`FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT`\n\nKaya hindi mo magagamit sa `WHERE` ang alias na ginawa mo sa `SELECT` — hindi pa ito umiiral sa puntong iyon."
+},
+{
+"hash": "9012603baa11",
+"text": "Sample database na gagamitin sa guide"
+},
+{
+"hash": "21301ba60788",
+"text": "Lahat ng example sa guide na ito ay pinatakbo sa sample database na ito, kaya **pareho ang makikita mong resulta** kung gagamitin mo rin ito.\n\n**Paano i-setup (SQLite):**\n1. Buksan ang **DB Browser for SQLite** → **New Database** → i-save bilang `school.db`.\n2. Pumunta sa tab na **Execute SQL**, i-paste ang buong script sa ibaba, at pindutin ang ▶ (Execute all).\n3. **Write Changes** (Ctrl+S).\n\nO sa terminal: i-save ang script bilang `sample.sql`, tapos `sqlite3 school.db < sample.sql`.\n\n**MySQL/phpMyAdmin:** gumawa ng database na `school`, buksan ang **SQL** tab, i-paste ang script, pero palitan muna ang `AUTOINCREMENT` ng `AUTO_INCREMENT`."
+},
+{
+"hash": "4a97a73f409d",
+"text": "> Kung masira mo ang data habang nag-e-experiment, burahin lang ang `school.db` at ulitin ang setup. Iyan ang ganda ng sample database — walang mawawala."
+},
+{
+"hash": "efab48c735a7",
+"text": "Paggawa ng table (CREATE TABLE) at data types"
+},
+{
+"hash": "51c15ce94776",
+"text": "| Type | Para sa |\n|---|---|\n| `INT` / `INTEGER` | buong numero |\n| `DECIMAL(p,s)` | eksaktong decimal (pera, grades) — `DECIMAL(10,2)` = hanggang 99999999.99 |\n| `FLOAT` / `REAL` | approximate decimal (scientific) |\n| `VARCHAR(n)` | text na may max length |\n| `TEXT` | mahabang text |\n| `DATE` / `DATETIME` | petsa / petsa at oras (`'2026-12-01'`) |\n| `BOOLEAN` | true/false (sa MySQL ay `TINYINT(1)`) |\n\n**Constraints (rules ng data):**\n| Constraint | Ibig sabihin |\n|---|---|\n| `PRIMARY KEY` | natatanging ID ng bawat row |\n| `NOT NULL` | bawal walang laman |\n| `UNIQUE` | bawal ang duplicate |\n| `DEFAULT x` | value kapag hindi binigay |\n| `CHECK (gpa BETWEEN 1 AND 5)` | dapat totoo ang condition |\n| `FOREIGN KEY` | dapat umiiral sa ibang table (makikita sa Relationships) |"
+},
+{
+"hash": "41da360dc66c",
+"text": "Paglalagay ng data (INSERT)"
+},
+{
+"hash": "7a621413dd15",
+"text": "- Ilista ang columns para malinaw at hindi masira kapag nagdagdag ng column sa table.\n- Ang `id` ay kusang napupunan dahil sa AUTOINCREMENT.\n- Ang hindi nabanggit na columns ay magiging `DEFAULT` o `NULL`."
+},
+{
+"hash": "816838de2294",
+"text": "Pagkuha ng data (SELECT, WHERE)"
+},
+{
+"hash": "f3ca1afc1c53",
+"text": "**WHERE — pag-filter ng rows:**"
+},
+{
+"hash": "575865763419",
+"text": "| Operator | Ibig sabihin |\n|---|---|\n| `= <> != < > <= >=` | paghahambing |\n| `AND OR NOT` | pagsasama ng conditions |\n| `LIKE` | pattern: `%` = kahit ilang characters, `_` = isang character |\n| `IN (...)` | kasama sa listahan |\n| `BETWEEN a AND b` | nasa range |\n| `IS NULL` | walang value (**hindi** `= NULL`) |\n\n> Ang `NULL` ay \"hindi alam\", hindi zero at hindi empty string. Kaya ang `phone = NULL` ay laging hindi totoo — gamitin ang `IS NULL`."
+},
+{
+"hash": "df998d466981",
+"text": "Pag-aayos at paglilimita (ORDER BY, LIMIT)"
+},
+{
+"hash": "8cdea585c73e",
+"text": "(SQL Server: `SELECT TOP 3 ...` ang katumbas ng `LIMIT`.)"
+},
+{
+"hash": "b896f2a86370",
+"text": "Pagbabago at pagbura (UPDATE, DELETE)"
+},
+{
+"hash": "9451f5660ae1",
+"text": "> ⚠️ **Ang `UPDATE` o `DELETE` na walang `WHERE` ay tatama sa LAHAT ng rows.**\n> Ugali ng mga pro: isulat muna bilang `SELECT` gamit ang parehong `WHERE`, tingnan kung tama ang rows, saka palitan ng `UPDATE`/`DELETE`."
+},
+{
+"hash": "b9c8b67ed0a7",
+"text": "Aggregate functions at GROUP BY"
+},
+{
+"hash": "e881fd3d957a",
+"text": "Ang aggregate functions ay nagbubuod ng maraming rows sa isang value."
+},
+{
+"hash": "f9413df7bbe8",
+"text": "**GROUP BY — buod kada grupo:**"
+},
+{
+"hash": "9f9324723436",
+"text": "**HAVING — filter pagkatapos mag-group** (ang `WHERE` ay bago mag-group):"
+},
+{
+"hash": "b9fdb9d6d0b0",
+"text": "> **Rule:** bawat column sa `SELECT` na hindi naka-aggregate (`COUNT`, `AVG`...) ay dapat nasa `GROUP BY`."
+},
+{
+"hash": "59f9a7b7f9e6",
+"text": "Relationships, primary keys at foreign keys"
+},
+{
+"hash": "de5496b0bf9a",
+"text": "Hindi inilalagay ang lahat sa iisang table. Hinahati ito para walang paulit-ulit na data, at pinag-uugnay gamit ang **keys**.\n\n| Relationship | Halimbawa | Paano gawin |\n|---|---|---|\n| One-to-many | isang course → maraming students | foreign key sa \"many\" side (`students.course_id`) |\n| Many-to-many | maraming students ↔ maraming subjects | **junction table** (`enrollments`) na may dalawang foreign key |\n| One-to-one | isang user → isang profile | foreign key na `UNIQUE` |"
+},
+{
+"hash": "b27e1eb957c7",
+"text": "`ON DELETE CASCADE` — kapag binura ang student, kusang mabubura ang enrollments niya.\n(Sa SQLite, i-on ang foreign keys gamit ang `PRAGMA foreign_keys = ON;`.)"
+},
+{
+"hash": "19178b0887eb",
+"text": "JOINs: pagsasama ng tables"
+},
+{
+"hash": "37560587f51e",
+"text": "**Paano mag-isip sa JOIN:** *\"Anong column ang nagdudugtong sa dalawang table?\"* Halos lagi ito ay `foreign_key = primary_key`. Gumamit ng maikling alias (`s`, `c`) para hindi humaba ang query."
+},
+{
+"hash": "57be306e4a8c",
+"text": "Subqueries at CASE"
+},
+{
+"hash": "a21f1efb2887",
+"text": "**Subquery** — query sa loob ng query."
+},
+{
+"hash": "af82c966de85",
+"text": "**CASE** — parang if/else sa loob ng SQL:"
+},
+{
+"hash": "4afb77a687f2",
+"text": "Mga madalas na functions"
+},
+{
+"hash": "ffd7d9f1a98c",
+"text": "Normalization: paano magdisenyo ng database"
+},
+{
+"hash": "6131967aee20",
+"text": "Ang **normalization** ay paghahati ng data sa tamang tables para walang paulit-ulit at walang inconsistent na data.\n\n**Masamang design:**"
+},
+{
+"hash": "eb8f447b1d10",
+"text": "**1NF** — isang value lang kada cell, walang paulit-ulit na column groups.\n**2NF** — bawat column ay nakadepende sa *buong* primary key (mahalaga kapag composite key).\n**3NF** — walang column na nakadepende sa ibang non-key column (hal. `customer_phone` ay nakadepende sa customer, hindi sa order).\n\n**Maayos na design:**"
+},
+{
+"hash": "d98087c439bf",
+"text": "**Proseso ng pagdidisenyo:**\n1. Ilista ang mga **nouns** sa system (customer, order, product) → candidate tables.\n2. Ilista ang attributes ng bawat isa → columns.\n3. Tukuyin ang relationships (1-to-many? many-to-many?) → foreign keys / junction tables.\n4. Iguhit ang **ERD** (Entity Relationship Diagram) bago mag-`CREATE TABLE`.\n5. Subukan: *\"Kung magbago ang phone ng customer, ilang rows ang kailangang baguhin?\"* Dapat **isa** lang."
+},
+{
+"hash": "f18187928084",
+"text": "Indexes at performance"
+},
+{
+"hash": "284726e7da7a",
+"text": "Ang **index** ay parang index sa dulo ng libro — mabilis na hanapin ang rows nang hindi binabasa ang buong table."
+},
+{
+"hash": "7f92ac030f7b",
+"text": "**Kailan maglalagay ng index:** columns na madalas sa `WHERE`, `JOIN ... ON`, at `ORDER BY`. Ang primary keys ay may index na awtomatiko.\n\n**Trade-off:** mas mabilis ang `SELECT`, pero mas mabagal nang kaunti ang `INSERT/UPDATE/DELETE` at gumagamit ng storage.\n\n**Tingnan kung paano tatakbo ang query:**"
+},
+{
+"hash": "4f5c584b8d2c",
+"text": "Kapag nakita mong \"SCAN\" (binabasa lahat) sa malaking table, kandidato iyon para sa index.\n\n**Mga tip:** iwasan ang `SELECT *` sa production; ang `WHERE LOWER(name) = 'ana'` ay hindi makakagamit ng index sa `name`; ang `LIKE '%ana'` (may `%` sa simula) ay hindi rin."
+},
+{
+"hash": "1e3281a962e6",
+"text": "Transactions"
+},
+{
+"hash": "2a27e81b8a9c",
+"text": "Ang **transaction** ay grupo ng statements na **lahat-o-wala**: kung may isang pumalya, ibabalik sa dati ang lahat."
+},
+{
+"hash": "89172a087ffb",
+"text": "**ACID** — mga pangako ng transaction:\n| | Ibig sabihin |\n|---|---|\n| **A**tomicity | lahat o wala |\n| **C**onsistency | sumusunod sa lahat ng rules/constraints |\n| **I**solation | hindi nagbabanggaan ang sabay-sabay na transactions |\n| **D**urability | kapag na-commit, permanente na kahit mag-brownout |\n\nGamitin ito sa pera, inventory, enrollment — anumang operasyon na maraming hakbang."
+},
+{
+"hash": "f187402b4148",
+"text": "Views, window functions at CTEs"
+},
+{
+"hash": "5d523f997f0c",
+"text": "**View** — naka-save na query na parang table:"
+},
+{
+"hash": "173b531692b7",
+"text": "**CTE (WITH)** — pangalanan ang subquery para mas madaling basahin:"
+},
+{
+"hash": "ac7eff16dfc1",
+"text": "**Window functions** — kalkulasyon sa bawat row habang tinitingnan ang ibang rows (MySQL 8+, SQLite 3.25+):"
+},
+{
+"hash": "b253dd52b0aa",
+"text": "Hindi tulad ng `GROUP BY`, hindi nito pinagsasama ang rows — nananatili ang bawat student pero may dagdag na impormasyon."
+},
+{
+"hash": "083b97ea019d",
+"text": "Security: SQL injection at users"
+},
+{
+"hash": "b0c157a1e283",
+"text": "**SQL injection** — kapag idinikit ang input ng user nang direkta sa query:"
+},
+{
+"hash": "c45431b80172",
+"text": "**Solusyon: prepared statements / parameterized queries** — hiwalay ang SQL at ang data. Ganito sa Python at PHP:"
+},
+{
+"hash": "8c792ef511b1",
+"text": "**Iba pang security practices:**\n- Huwag mag-imbak ng plain-text passwords — i-hash (hal. `password_hash()` sa PHP, bcrypt).\n- Gumawa ng hiwalay na database user para sa app na may **pinakakaunting permissions** na kailangan:"
+},
+{
+"hash": "c64c9161b0e8",
+"text": "- Regular na **backups** (`mysqldump school > backup.sql`, o kopyahin lang ang `.db` file sa SQLite)."
+},
+{
+"hash": "b6ffa18b873d",
+"text": "Stored procedures at functions (MySQL)"
+},
+{
+"hash": "00fd498883e0",
+"text": "Ang **stored procedure** ay naka-save na grupo ng SQL statements sa loob ng database — tinatawag na parang function."
+},
+{
+"hash": "677af9a94509",
+"text": "- Ang `DELIMITER //` ay kailangan para hindi maputol ang procedure sa unang `;`.\n- Hindi sinusuportahan ng **SQLite** ang stored procedures — doon, sa application code (Python/PHP) ginagawa ang logic."
+},
+{
+"hash": "047708b21883",
+"text": "Triggers"
+},
+{
+"hash": "8c0ba6a5bf1f",
+"text": "Ang **trigger** ay awtomatikong tumatakbo kapag may `INSERT`, `UPDATE` o `DELETE` sa isang table — magandang gamitin sa audit logs at automatic na pag-update."
+},
+{
+"hash": "3f0fb2a8200d",
+"text": "`OLD` = value bago ang pagbabago, `NEW` = value pagkatapos. Ingat: ang triggers ay \"nakatagong\" logic — idokumento ito para hindi malito ang ibang developer."
+},
+{
+"hash": "6c6f28dcc4e4",
+"text": "Pagkonekta ng SQL sa mga programming language"
+},
+{
+"hash": "2f2d934a6b52",
+"text": "Ang parehong pattern sa lahat ng language: **connect → prepare (may placeholders) → execute → fetch → close**.\n\n| Language | Library | Placeholder |\n|---|---|---|\n| Python | `sqlite3`, `mysql-connector-python`, `psycopg` | `?` (sqlite) / `%s` (mysql) |\n| PHP | PDO | `?` o `:name` |\n| Java | JDBC (`PreparedStatement`) | `?` |\n| JavaScript (Node) | `better-sqlite3`, `mysql2` | `?` |\n| C/C++ | `sqlite3.h` C API | `?` |"
+},
+{
+"hash": "c518a4be4cc4",
+"text": "Tingnan ang PHP guide (PDO) at Java guide (JDBC) para sa buong halimbawa.\n\n**ORMs** — nagma-map ng tables sa classes para hindi na magsulat ng raw SQL: SQLAlchemy (Python), Eloquent (Laravel), Hibernate/JPA (Java), Prisma (Node). Matuto muna ng SQL — lahat ng ORM ay gumagawa ng SQL sa ilalim, at kakailanganin mo ito sa debugging."
+},
+{
+"hash": "433c470e32ff",
+"text": "Backup, restore at import/export"
+},
+{
+"hash": "8eed96bc190a",
+"text": "Sa phpMyAdmin: **Export** / **Import** tabs. Sa DB Browser for SQLite: **File → Export / Import**.\n\n> Ang backup na hindi pa na-test i-restore ay hindi pa tunay na backup. Subukan paminsan-minsan na i-restore sa ibang database."
+},
+{
+"hash": "39aa4fcccd0e",
+"text": "NoSQL: kailan hindi SQL ang sagot"
+},
+{
+"hash": "123fb755b64c",
+"text": "| | Relational (SQL) | Document (MongoDB) | Key-value (Redis) |\n|---|---|---|---|\n| Istruktura | tables, fixed columns | JSON-like documents, flexible | key → value |\n| Relationships | JOINs, foreign keys | naka-embed o references | wala |\n| Lakas | consistency, complex queries, transactions | mabilis magbago ng schema | sobrang bilis (cache, sessions) |\n| Halimbawa ng gamit | enrollment, POS, banking | content, logs, catalogs | cache, leaderboards |"
+},
+{
+"hash": "1f4240d2bce9",
+"text": "Para sa karamihan ng school at business systems, **SQL ang tamang default**. Matutunan ang NoSQL kapag may partikular na pangangailangan."
+},
+{
+"hash": "067f8cc7450a",
+"text": "Susunod na hakbang: mga database na puwede mong idisenyo"
+},
+{
+"hash": "4905c37ba706",
+"text": "1. **Library system** — books, authors (many-to-many), members, loans na may due date.\n2. **Sari-sari store / POS** — products, sales, sale_items; report ng benta kada araw at top-selling products.\n3. **Enrollment system** — students, courses, subjects, sections, enrollments, grades; compute ng GWA gamit ang view.\n4. **Fleet/vehicle tracker** — vehicles, drivers, trips, maintenance logs; ilang trips kada driver ngayong buwan.\n5. **Personal expense tracker** — categories, expenses; buwanang buod gamit ang `GROUP BY` at date functions.\n\nSa bawat isa: ERD sa papel → `CREATE TABLE` → sample `INSERT`s → isulat ang 10 tanong na gusto mong sagutin, at sagutin ang bawat isa gamit ang query.\n\nPagkatapos: ikonekta ang database sa **PHP** o **Python** para makagawa ng totoong app."
+},
+{
+"hash": "d5a17ce79355",
+"text": "SQL quick reference"
+},
+{
+"hash": "cb24ea4d65c1",
+"text": "| Syntax | Gamit |\n|---|---|\n| `CREATE TABLE t (id INTEGER PRIMARY KEY, ...)` | gumawa ng table |\n| `ALTER TABLE t ADD COLUMN c TYPE` | dagdag column |\n| `DROP TABLE IF EXISTS t` | burahin ang table |\n| `INSERT INTO t (a, b) VALUES (1, 'x')` | dagdag row |\n| `SELECT a, b FROM t WHERE ... ORDER BY ... LIMIT n` | kunin ang data |\n| `SELECT DISTINCT a FROM t` | walang duplicate |\n| `UPDATE t SET a = 1 WHERE id = 5` | baguhin (huwag kalimutan ang WHERE!) |\n| `DELETE FROM t WHERE id = 5` | burahin (huwag kalimutan ang WHERE!) |\n| `= <> < > IN BETWEEN LIKE IS NULL` | conditions |\n| `% _` | LIKE wildcards |\n| `COUNT SUM AVG MIN MAX` | aggregates |\n| `GROUP BY a HAVING COUNT(*) > 1` | grupo at filter ng grupo |\n| `JOIN t2 ON t1.fk = t2.id` | inner join |\n| `LEFT JOIN` | lahat sa kaliwa |\n| `WHERE x IN (SELECT ...)` | subquery |\n| `CASE WHEN ... THEN ... ELSE ... END` | if/else |\n| `COALESCE(a, 'default')` | palitan ang NULL |\n| `FOREIGN KEY (a) REFERENCES t(id)` | relationship |\n| `CREATE INDEX idx ON t(col)` | index |\n| `BEGIN; ... COMMIT; / ROLLBACK;` | transaction |\n| `CREATE VIEW v AS SELECT ...` | view |\n| `WITH x AS (SELECT ...) SELECT ...` | CTE |\n| `RANK() OVER (PARTITION BY a ORDER BY b)` | window function |"
+}
+]

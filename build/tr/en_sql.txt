@@ -1,0 +1,294 @@
+@@ 0
+The language of databases: storing, searching, and connecting data.
+@@ 1
+What SQL is and how to set it up offline
+@@ 2
+**SQL (Structured Query Language)** is used to talk to a **relational database** — data organized into related **tables** (like spreadsheets).
+@@ 3
+**Databases you can use offline:**
+| Tool | Why |
+|---|---|
+| **SQLite** + *DB Browser for SQLite* | easiest: the whole database is one file, no server |
+| **XAMPP** (MySQL/MariaDB + phpMyAdmin) | common in school projects with PHP |
+| **MySQL Workbench** / **PostgreSQL + pgAdmin** | more professional |
+
+Quick way: Python has SQLite built in:
+@@ 4
+> The examples here are standard SQL that works in SQLite and MySQL. Where they differ, it's noted.
+@@ 5
+How to read SQL and how to think in SQL
+@@ 6
+- SQL keywords are not case-sensitive (`select` = `SELECT`), but by convention keywords are UPPERCASE so they're easy to read.
+- Text goes in **single quotes**: `'BSIT'`.
+- Every statement ends with `;`.
+- Comments: `-- one line` and `/* several lines */`.
+
+**SQL is *declarative*:** you say **WHAT** you want, not **HOW** to get it. So the way to think is:
+1. **What output do I want?** Sketch the result table: which columns, roughly how many rows.
+2. **Which table(s) does the data come from?** → `FROM` / `JOIN`.
+3. **Which rows are included?** → `WHERE`.
+4. **Does it need grouping (per course, per month)?** → `GROUP BY` + `COUNT/SUM/AVG`.
+5. **Filter on the group results?** → `HAVING`.
+6. **Order and limit?** → `ORDER BY`, `LIMIT`.
+
+**The order the database actually processes a query** (different from how it's written!):
+`FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT`
+
+That's why you can't use an alias from `SELECT` inside `WHERE` — it doesn't exist yet at that point.
+@@ 7
+The sample database used in this guide
+@@ 8
+Every example in this guide was run against this sample database, so **you'll see the same results** if you use it too.
+
+**How to set it up (SQLite):**
+1. Open **DB Browser for SQLite** → **New Database** → save it as `school.db`.
+2. Go to the **Execute SQL** tab, paste the whole script below, and press ▶ (Execute all).
+3. **Write Changes** (Ctrl+S).
+
+Or in a terminal: save the script as `sample.sql`, then `sqlite3 school.db < sample.sql`.
+
+**MySQL/phpMyAdmin:** create a database named `school`, open the **SQL** tab, paste the script, but first replace `AUTOINCREMENT` with `AUTO_INCREMENT`.
+@@ 9
+> If you mess up the data while experimenting, just delete `school.db` and repeat the setup. That's the beauty of a sample database — nothing is lost.
+@@ 10
+Creating a table (CREATE TABLE) and data types
+@@ 11
+| Type | For |
+|---|---|
+| `INT` / `INTEGER` | whole numbers |
+| `DECIMAL(p,s)` | exact decimals (money, grades) — `DECIMAL(10,2)` = up to 99999999.99 |
+| `FLOAT` / `REAL` | approximate decimals (scientific) |
+| `VARCHAR(n)` | text with a max length |
+| `TEXT` | long text |
+| `DATE` / `DATETIME` | date / date and time (`'2026-12-01'`) |
+| `BOOLEAN` | true/false (in MySQL it's `TINYINT(1)`) |
+
+**Constraints (data rules):**
+| Constraint | Meaning |
+|---|---|
+| `PRIMARY KEY` | unique ID of each row |
+| `NOT NULL` | can't be empty |
+| `UNIQUE` | no duplicates allowed |
+| `DEFAULT x` | value used when none is given |
+| `CHECK (gpa BETWEEN 1 AND 5)` | the condition must be true |
+| `FOREIGN KEY` | must exist in another table (see Relationships) |
+@@ 12
+Inserting data (INSERT)
+@@ 13
+- List the columns so it's clear and doesn't break when a column is added to the table.
+- `id` fills itself in because of AUTOINCREMENT.
+- Columns you don't mention become `DEFAULT` or `NULL`.
+@@ 14
+Getting data (SELECT, WHERE)
+@@ 15
+**WHERE — filtering rows:**
+@@ 16
+| Operator | Meaning |
+|---|---|
+| `= <> != < > <= >=` | comparison |
+| `AND OR NOT` | combining conditions |
+| `LIKE` | pattern: `%` = any number of characters, `_` = exactly one character |
+| `IN (...)` | is in the list |
+| `BETWEEN a AND b` | within a range |
+| `IS NULL` | has no value (**not** `= NULL`) |
+
+> `NULL` means "unknown" — not zero and not an empty string. That's why `phone = NULL` is never true — use `IS NULL`.
+@@ 17
+Sorting and limiting (ORDER BY, LIMIT)
+@@ 18
+(SQL Server: `SELECT TOP 3 ...` is the equivalent of `LIMIT`.)
+@@ 19
+Changing and deleting (UPDATE, DELETE)
+@@ 20
+> ⚠️ **An `UPDATE` or `DELETE` without `WHERE` hits EVERY row.**
+> A pro habit: write it as a `SELECT` with the same `WHERE` first, check that the rows are right, then change it to `UPDATE`/`DELETE`.
+@@ 21
+Aggregate functions and GROUP BY
+@@ 22
+Aggregate functions summarize many rows into one value.
+@@ 23
+**GROUP BY — a summary per group:**
+@@ 24
+**HAVING — filter after grouping** (`WHERE` filters before grouping):
+@@ 25
+> **Rule:** every column in `SELECT` that isn't aggregated (`COUNT`, `AVG`...) must be in the `GROUP BY`.
+@@ 26
+Relationships, primary keys and foreign keys
+@@ 27
+You don't put everything in one table. You split it so no data is repeated, and connect the tables with **keys**.
+
+| Relationship | Example | How to build it |
+|---|---|---|
+| One-to-many | one course → many students | foreign key on the "many" side (`students.course_id`) |
+| Many-to-many | many students ↔ many subjects | a **junction table** (`enrollments`) with two foreign keys |
+| One-to-one | one user → one profile | a `UNIQUE` foreign key |
+@@ 28
+`ON DELETE CASCADE` — when a student is deleted, their enrollments are deleted automatically.
+(In SQLite, turn foreign keys on with `PRAGMA foreign_keys = ON;`.)
+@@ 29
+JOINs: combining tables
+@@ 30
+**How to think about a JOIN:** *"Which column connects the two tables?"* Almost always it's `foreign_key = primary_key`. Use short aliases (`s`, `c`) so the query doesn't get long.
+@@ 31
+Subqueries and CASE
+@@ 32
+**Subquery** — a query inside a query.
+@@ 33
+**CASE** — like if/else inside SQL:
+@@ 34
+Commonly used functions
+@@ 35
+Normalization: how to design a database
+@@ 36
+**Normalization** means splitting data into the right tables so nothing is repeated and nothing is inconsistent.
+
+**Bad design:**
+@@ 37
+**1NF** — one value per cell, no repeating groups of columns.
+**2NF** — every column depends on the *whole* primary key (matters with composite keys).
+**3NF** — no column depends on another non-key column (e.g. `customer_phone` depends on the customer, not on the order).
+
+**Good design:**
+@@ 38
+**Design process:**
+1. List the **nouns** in the system (customer, order, product) → candidate tables.
+2. List each one's attributes → columns.
+3. Identify the relationships (1-to-many? many-to-many?) → foreign keys / junction tables.
+4. Draw an **ERD** (Entity Relationship Diagram) before writing `CREATE TABLE`.
+5. Test it: *"If a customer's phone changes, how many rows must change?"* It should be **one**.
+@@ 39
+Indexes and performance
+@@ 40
+An **index** is like the index at the back of a book — it finds rows quickly without reading the whole table.
+@@ 41
+**When to add an index:** columns often used in `WHERE`, `JOIN ... ON`, and `ORDER BY`. Primary keys are indexed automatically.
+
+**Trade-off:** `SELECT` gets faster, but `INSERT/UPDATE/DELETE` get a little slower and use more storage.
+
+**See how a query will run:**
+@@ 42
+If you see "SCAN" (reading everything) on a big table, that's a candidate for an index.
+
+**Tips:** avoid `SELECT *` in production; `WHERE LOWER(name) = 'ana'` can't use an index on `name`; neither can `LIKE '%ana'` (with `%` at the start).
+@@ 43
+Transactions
+@@ 44
+A **transaction** is a group of statements that is **all-or-nothing**: if one fails, everything is rolled back.
+@@ 45
+**ACID** — the promises of a transaction:
+| | Meaning |
+|---|---|
+| **A**tomicity | all or nothing |
+| **C**onsistency | follows every rule/constraint |
+| **I**solation | concurrent transactions don't interfere |
+| **D**urability | once committed, it's permanent even if the power goes out |
+
+Use it for money, inventory, enrollment — any operation with several steps.
+@@ 46
+Views, window functions and CTEs
+@@ 47
+**View** — a saved query that acts like a table:
+@@ 48
+**CTE (WITH)** — name a subquery so it's easier to read:
+@@ 49
+**Window functions** — compute something for each row while looking at other rows (MySQL 8+, SQLite 3.25+):
+@@ 50
+Unlike `GROUP BY`, this doesn't merge rows — each student stays, but with extra information.
+@@ 51
+Security: SQL injection and users
+@@ 52
+**SQL injection** — when user input is pasted directly into a query:
+@@ 53
+**The fix: prepared statements / parameterized queries** — the SQL and the data are kept separate. Here's how in Python and PHP:
+@@ 54
+**Other security practices:**
+- Never store plain-text passwords — hash them (e.g. `password_hash()` in PHP, bcrypt).
+- Create a separate database user for the app with the **fewest permissions** it needs:
+@@ 55
+- Regular **backups** (`mysqldump school > backup.sql`, or just copy the `.db` file in SQLite).
+@@ 56
+Stored procedures and functions (MySQL)
+@@ 57
+A **stored procedure** is a saved group of SQL statements inside the database — you call it like a function.
+@@ 58
+- `DELIMITER //` is needed so the procedure isn't cut off at the first `;`.
+- **SQLite** doesn't support stored procedures — there, the logic goes in the application code (Python/PHP).
+@@ 59
+Triggers
+@@ 60
+A **trigger** runs automatically when an `INSERT`, `UPDATE` or `DELETE` happens on a table — useful for audit logs and automatic updates.
+@@ 61
+`OLD` = the value before the change, `NEW` = the value after. Careful: triggers are "hidden" logic — document them so other developers aren't confused.
+@@ 62
+Connecting SQL to programming languages
+@@ 63
+The same pattern in every language: **connect → prepare (with placeholders) → execute → fetch → close**.
+
+| Language | Library | Placeholder |
+|---|---|---|
+| Python | `sqlite3`, `mysql-connector-python`, `psycopg` | `?` (sqlite) / `%s` (mysql) |
+| PHP | PDO | `?` or `:name` |
+| Java | JDBC (`PreparedStatement`) | `?` |
+| JavaScript (Node) | `better-sqlite3`, `mysql2` | `?` |
+| C/C++ | `sqlite3.h` C API | `?` |
+@@ 64
+See the PHP guide (PDO) and the Java guide (JDBC) for complete examples.
+
+**ORMs** map tables to classes so you don't write raw SQL: SQLAlchemy (Python), Eloquent (Laravel), Hibernate/JPA (Java), Prisma (Node). Learn SQL first — every ORM generates SQL underneath, and you'll need it for debugging.
+@@ 65
+Backup, restore and import/export
+@@ 66
+In phpMyAdmin: the **Export** / **Import** tabs. In DB Browser for SQLite: **File → Export / Import**.
+
+> A backup you've never tested restoring isn't a real backup yet. Try restoring into another database once in a while.
+@@ 67
+NoSQL: when SQL isn't the answer
+@@ 68
+| | Relational (SQL) | Document (MongoDB) | Key-value (Redis) |
+|---|---|---|---|
+| Structure | tables, fixed columns | JSON-like documents, flexible | key → value |
+| Relationships | JOINs, foreign keys | embedded or references | none |
+| Strength | consistency, complex queries, transactions | schema changes easily | extremely fast (cache, sessions) |
+| Example uses | enrollment, POS, banking | content, logs, catalogs | cache, leaderboards |
+@@ 69
+For most school and business systems, **SQL is the right default**. Learn NoSQL when you have a specific need.
+@@ 70
+Next steps: databases you can design
+@@ 71
+1. **Library system** — books, authors (many-to-many), members, loans with due dates.
+2. **Sari-sari store / POS** — products, sales, sale_items; daily sales report and top-selling products.
+3. **Enrollment system** — students, courses, subjects, sections, enrollments, grades; compute the GWA with a view.
+4. **Fleet/vehicle tracker** — vehicles, drivers, trips, maintenance logs; trips per driver this month.
+5. **Personal expense tracker** — categories, expenses; monthly summary with `GROUP BY` and date functions.
+
+For each: ERD on paper → `CREATE TABLE` → sample `INSERT`s → write 10 questions you want answered, and answer each one with a query.
+
+After that: connect the database to **PHP** or **Python** to build a real app.
+@@ 72
+SQL quick reference
+@@ 73
+| Syntax | Purpose |
+|---|---|
+| `CREATE TABLE t (id INTEGER PRIMARY KEY, ...)` | create a table |
+| `ALTER TABLE t ADD COLUMN c TYPE` | add a column |
+| `DROP TABLE IF EXISTS t` | delete the table |
+| `INSERT INTO t (a, b) VALUES (1, 'x')` | add a row |
+| `SELECT a, b FROM t WHERE ... ORDER BY ... LIMIT n` | get data |
+| `SELECT DISTINCT a FROM t` | no duplicates |
+| `UPDATE t SET a = 1 WHERE id = 5` | change (don't forget the WHERE!) |
+| `DELETE FROM t WHERE id = 5` | delete (don't forget the WHERE!) |
+| `= <> < > IN BETWEEN LIKE IS NULL` | conditions |
+| `% _` | LIKE wildcards |
+| `COUNT SUM AVG MIN MAX` | aggregates |
+| `GROUP BY a HAVING COUNT(*) > 1` | group and filter groups |
+| `JOIN t2 ON t1.fk = t2.id` | inner join |
+| `LEFT JOIN` | everything from the left |
+| `WHERE x IN (SELECT ...)` | subquery |
+| `CASE WHEN ... THEN ... ELSE ... END` | if/else |
+| `COALESCE(a, 'default')` | replace NULL |
+| `FOREIGN KEY (a) REFERENCES t(id)` | relationship |
+| `CREATE INDEX idx ON t(col)` | index |
+| `BEGIN; ... COMMIT; / ROLLBACK;` | transaction |
+| `CREATE VIEW v AS SELECT ...` | view |
+| `WITH x AS (SELECT ...) SELECT ...` | CTE |
+| `RANK() OVER (PARTITION BY a ORDER BY b)` | window function |

@@ -1,0 +1,262 @@
+[
+{
+"hash": "0a13fbbd5519",
+"text": "Itsura at layout ng web pages: kulay, fonts, spacing, Flexbox, Grid, responsive design."
+},
+{
+"hash": "669a73f31ce4",
+"text": "Ano ang CSS at paano ito ikinakabit"
+},
+{
+"hash": "9cf82a7ea082",
+"text": "Ang **CSS (Cascading Style Sheets)** ang nagsasabi sa browser kung *paano ipapakita* ang HTML: kulay, laki, spacing, posisyon, animation.\n\n**3 paraan ng paglalagay ng CSS:**"
+},
+{
+"hash": "89d3e395d14f",
+"text": "**Setup:** gumawa ng `index.html` at `css/style.css`, i-link gamit ang `<link>`, buksan sa browser. Bawat pagbabago: save → refresh.\n\n> **DevTools ang pinakamahalagang tool sa pag-aaral ng CSS.** Pindutin ang `F12`, piliin ang element, at baguhin ang CSS sa **Styles** panel nang live. Makikita mo rin kung aling rule ang nananalo at alin ang naka-strikethrough."
+},
+{
+"hash": "51ea38460e43",
+"text": "Paano basahin ang CSS syntax"
+},
+{
+"hash": "20e15a7dbc87",
+"text": "**Comments:** `/* ganito */`\n\n**Paano aralin ang CSS:** ang CSS ay maraming properties, pero ilang *konsepto* lang ang talagang mahalaga:\n1. **Selectors** — paano piliin ang element.\n2. **Box model** — bawat element ay kahon na may content, padding, border, margin.\n3. **Cascade at specificity** — aling rule ang mananalo kapag nagbanggaan.\n4. **Layout** — Flexbox at Grid.\n5. **Responsive** — media queries.\n\nKapag naintindihan mo ang limang ito, ang iba ay hahanapin mo na lang sa cheat sheet."
+},
+{
+"hash": "4df28d2cb8a7",
+"text": "Selectors"
+},
+{
+"hash": "64520213e383",
+"text": "**Pseudo-classes (state):**"
+},
+{
+"hash": "465c4a3dd897",
+"text": "**Pseudo-elements:**"
+},
+{
+"hash": "f8b6d0571f42",
+"text": "Colors, units at text"
+},
+{
+"hash": "5864dbb2fc4f",
+"text": "**Colors:**"
+},
+{
+"hash": "f11a97ea372c",
+"text": "**Units:**\n| Unit | Ibig sabihin | Kailan gagamitin |\n|---|---|---|\n| `px` | pixels | borders, maliliit na detalye |\n| `rem` | relative sa font-size ng root (default 16px) | font sizes, spacing (recommended) |\n| `em` | relative sa font-size ng parent | padding na dapat lumaki kasama ng text |\n| `%` | percent ng parent | widths |\n| `vw` / `vh` | 1% ng lapad/taas ng screen | full-screen sections |\n| `fr` | fraction ng natitirang space (Grid lang) | grid columns |\n\n**Text at fonts:**"
+},
+{
+"hash": "101f464976fc",
+"text": "Ang Box Model"
+},
+{
+"hash": "e2bcc559d578",
+"text": "**Bawat element ay isang kahon.** Ito ang pinakamahalagang konsepto sa CSS."
+},
+{
+"hash": "8c681211a217",
+"text": "**Ilagay ito sa simula ng BAWAT CSS file mo:**"
+},
+{
+"hash": "1eb17a91db46",
+"text": "Kung wala ang `border-box`, ang `width: 300px` + `padding: 16px` ay magiging 332px na lapad — nakakalito.\n\n> **Debug trick:** `* { outline: 1px solid red; }` — makikita mo ang lahat ng kahon at kung alin ang lumalampas."
+},
+{
+"hash": "e4afed85a12e",
+"text": "Backgrounds, borders at shadows"
+},
+{
+"hash": "1eebc2d9ad2e",
+"text": "> Ang `url()` sa CSS ay relative sa **CSS file**, hindi sa HTML. Kaya `../images/bg.jpg` kung nasa `css/` folder ang style.css."
+},
+{
+"hash": "f99023ad61f6",
+"text": "Display: block, inline, inline-block, none"
+},
+{
+"hash": "0a9fd5d9529b",
+"text": "Halimbawa — gawing pahalang ang `<ul>` na menu:"
+},
+{
+"hash": "8566bc2ac186",
+"text": "(Mas maganda pa ito gamit ang Flexbox — sunod na section.)"
+},
+{
+"hash": "e9364ea67a11",
+"text": "Flexbox (1-dimensional layout)"
+},
+{
+"hash": "e111c53d4601",
+"text": "Ang Flexbox ay para sa pag-aayos ng items sa **isang hanay** (row o column)."
+},
+{
+"hash": "4034fcb1099a",
+"text": "| `justify-content` | Resulta |\n|---|---|\n| `flex-start` | lahat sa simula |\n| `center` | lahat sa gitna |\n| `space-between` | una sa simula, huli sa dulo, pantay ang pagitan |\n| `space-around` / `space-evenly` | pantay na space sa paligid |\n\n**Main axis vs cross axis:** kung `row`, ang main axis ay pahalang (←→) at cross axis ay patayo (↑↓). Kung `column`, baligtad.\n\n**Sa mga anak (items):**"
+},
+{
+"hash": "730a56a46d94",
+"text": "**Mga karaniwang gamit:**"
+},
+{
+"hash": "c601f93ddc51",
+"text": "CSS Grid (2-dimensional layout)"
+},
+{
+"hash": "8663a1add594",
+"text": "Ang Grid ay para sa **rows at columns nang sabay** — page layouts, galleries, dashboards."
+},
+{
+"hash": "c170e429828c",
+"text": "**Page layout gamit ang named areas:**"
+},
+{
+"hash": "dc9092f3cdaa",
+"text": "**Pagsakop ng maraming cell:**"
+},
+{
+"hash": "3a8d0a30afa4",
+"text": "| Flexbox | Grid |\n|---|---|\n| isang direksyon | rows + columns |\n| content ang nagdidikta ng laki | layout ang nagdidikta |\n| navbars, button groups, centering | page layout, cards, galleries |\n\nMadalas gamitin nang **magkasama**: Grid para sa page, Flexbox sa loob ng bawat card."
+},
+{
+"hash": "53adb72f926a",
+"text": "Positioning at z-index"
+},
+{
+"hash": "0b98d54fe277",
+"text": "**Karaniwang pattern — badge sa kanto ng card:**"
+},
+{
+"hash": "f805d0666afb",
+"text": "**z-index** — sino ang nasa ibabaw kapag nag-overlap (mas malaki = mas nasa ibabaw). Gumagana lang sa elements na may `position` na hindi `static` (o flex/grid items)."
+},
+{
+"hash": "3cd9c0a750b5",
+"text": "Cascade, specificity at inheritance"
+},
+{
+"hash": "038df514d4ae",
+"text": "Kapag dalawang rule ang tumatama sa parehong element, alin ang mananalo?\n\n**1. Specificity** (mas tiyak, mas malakas):\n| Selector | Puntos (a, b, c) |\n|---|---|\n| `style=\"...\"` (inline) | pinakamalakas |\n| `#id` | (1, 0, 0) |\n| `.class`, `:hover`, `[attr]` | (0, 1, 0) |\n| `p`, `::before` | (0, 0, 1) |"
+},
+{
+"hash": "bef6cdb847f7",
+"text": "**2. Order** — kapag parehong specificity, ang **huling isinulat** ang mananalo.\n\n**3. `!important`** — tinatalo ang lahat. **Iwasan**; senyales ito na magulo ang CSS mo.\n\n**Inheritance** — may properties na namamana ng mga anak (`color`, `font-*`, `line-height`), at may hindi (`margin`, `padding`, `border`, `background`). Kaya ang `font-family` sa `body` ay umaabot sa lahat.\n\n> **Kapag \"ayaw gumana\" ng CSS mo:** buksan ang DevTools → piliin ang element → tingnan sa Styles kung naka-strikethrough ang rule mo at kung anong rule ang tumalo rito."
+},
+{
+"hash": "bd069a1daa97",
+"text": "Responsive design at media queries"
+},
+{
+"hash": "f3a7d2a72097",
+"text": "Ang page ay dapat maayos sa cellphone, tablet at desktop.\n\n**1. Siguraduhing may viewport meta sa HTML:**"
+},
+{
+"hash": "73ea53128ef3",
+"text": "**2. Mobile-first:** isulat muna ang style para sa maliit na screen, tapos dagdagan para sa malaki."
+},
+{
+"hash": "df1904703136",
+"text": "**3. Flexible na images at containers:**"
+},
+{
+"hash": "a3ce8e082bea",
+"text": "**Iba pang media features:**"
+},
+{
+"hash": "0737ccc831f9",
+"text": "CSS variables (custom properties)"
+},
+{
+"hash": "078f3110395d",
+"text": "Sa JavaScript: `document.documentElement.dataset.theme = \"dark\";` — at magbabago agad ang lahat ng kulay. Ganito gumagana ang dark mode toggle ng guide na ito."
+},
+{
+"hash": "d4f2af890c30",
+"text": "Transitions, transforms at animations"
+},
+{
+"hash": "440faf59ef92",
+"text": "> Para sa smooth na animation, i-animate ang `transform` at `opacity` lang — mabigat sa browser ang pag-animate ng `width`, `height`, `top`, `margin`."
+},
+{
+"hash": "b5cc54282314",
+"text": "Paano mag-organize ng CSS sa totoong project"
+},
+{
+"hash": "448d6fdb8887",
+"text": "**Pagkakasunod sa loob ng `style.css`:**"
+},
+{
+"hash": "33221a8956bb",
+"text": "**BEM naming** (Block__Element--Modifier) — malinaw kung saan galing ang bawat class:"
+},
+{
+"hash": "bbfb3655900a",
+"text": "**Mga gawi ng maayos na CSS:**\n- Gumamit ng **classes**, hindi IDs, para sa styling.\n- Iwasan ang sobrang haba ng selectors (`.page .main .list ul li a span`).\n- Isang lugar lang ang kulay at spacing values — CSS variables.\n- Kapag gumagamit ka ng framework (Bootstrap, Tailwind), siguraduhing naiintindihan mo muna ang plain CSS — ang frameworks ay CSS rin sa ilalim."
+},
+{
+"hash": "ee2f17b54154",
+"text": "Paano mag-debug ng layout"
+},
+{
+"hash": "8ea9570ff00b",
+"text": "| Problema | Saan titingin |\n|---|---|\n| May horizontal scrollbar sa cellphone | may element na lampas sa 100% (gamitin ang `* { outline: 1px solid red }`), kulang ng `max-width: 100%` ang image |\n| Hindi gumagana ang `width` sa `<span>`/`<a>` | inline ito; gawing `inline-block` o `block` |\n| Hindi gumagana ang `z-index` | walang `position` ang element |\n| Hindi naka-center | `margin: auto` kailangan ng `width`; o gamitin ang flex centering |\n| Nag-collapse ang margins (nawala ang space) | **margin collapse** ng magkatabing vertical margins; gumamit ng `padding` o `gap` |\n| Hindi nag-a-apply ang style | specificity / typo / hindi na-link ang CSS → DevTools |\n| Iba ang itsura sa ibang browser | magdagdag ng reset (`box-sizing`, `margin: 0`) |\n\nSa DevTools, may **Flexbox at Grid overlay** — i-click ang maliit na `flex`/`grid` badge sa Elements panel para makita ang mga linya at gaps."
+},
+{
+"hash": "21e320548d69",
+"text": "Tailwind CSS: utility-first na framework"
+},
+{
+"hash": "677057399383",
+"text": "Sa **Tailwind**, sa HTML mo isinusulat ang styles gamit ang maliliit na utility classes:"
+},
+{
+"hash": "07be8b0c37c7",
+"text": "| Class | Katumbas na CSS |\n|---|---|\n| `p-6` / `px-4` / `mt-2` | padding 1.5rem / padding-inline 1rem / margin-top .5rem |\n| `flex items-center gap-4` | display:flex; align-items:center; gap:1rem |\n| `grid grid-cols-3` | grid na 3 columns |\n| `text-lg font-semibold` | font-size / font-weight |\n| `bg-blue-600 text-white` | kulay |\n| `rounded-xl shadow-md` | border-radius / box-shadow |\n| `md:grid-cols-2` | media query (≥768px) |\n| `hover:bg-blue-700` | `:hover` state |\n\n**Setup (kailangan ng Node.js at internet sa unang install):**"
+},
+{
+"hash": "5e9be2e44e21",
+"text": "Sa `src/input.css`: `@import \"tailwindcss\";` — tapos i-link ang `dist/output.css` sa HTML. (Tingnan ang docs ng version na ii-install mo; nagbabago ang setup steps.)\n\n**Bootstrap vs Tailwind:** Bootstrap = handang components (mabilis, pare-pareho ang itsura). Tailwind = building blocks (mas flexible, sarili mong design). Pareho silang CSS sa ilalim — kaya mahalaga ang basics."
+},
+{
+"hash": "0d2152c9be66",
+"text": "Sass/SCSS: CSS na may superpowers"
+},
+{
+"hash": "8731662796ce",
+"text": "Ang **Sass** ay CSS na may nesting, variables, mixins at partials; kino-compile ito sa normal na CSS."
+},
+{
+"hash": "48e7cf840bda",
+"text": "Ngayon na may native CSS variables at CSS nesting na ang modern browsers, mas kaunti na ang kailangan sa Sass — pero makikita mo pa rin ito sa maraming existing na project."
+},
+{
+"hash": "bd2bbaebca15",
+"text": "Accessibility at magandang design basics"
+},
+{
+"hash": "27e885ca2e9e",
+"text": "**Kulay at contrast:** ang text ay dapat may contrast ratio na kahit **4.5:1** sa background (DevTools → piliin ang text → makikita ang contrast sa color picker).\n\n**Focus styles:** huwag tanggalin ang outline nang walang kapalit:"
+},
+{
+"hash": "8e4f5282c0f5",
+"text": "**Spacing system:** gumamit ng iisang scale (hal. 4, 8, 12, 16, 24, 32, 48px) imbes na random na numero — mas mukhang maayos ang design.\n\n**Typography:** 1–2 fonts lang; body text 16px pataas; `line-height` 1.5–1.7; headings na malinaw ang laki ng pagkakaiba.\n\n**Layout:** may sapat na whitespace; i-align ang mga bagay sa iisang grid; 60-30-10 na kulay (60% neutral na background, 30% secondary, 10% accent para sa buttons/highlights).\n\n**Reduced motion:** igalang ang user na ayaw ng animation:"
+},
+{
+"hash": "6490d7f2cc08",
+"text": "Susunod na hakbang: mga design na puwede mong gawin"
+},
+{
+"hash": "d9570fe4d747",
+"text": "1. **I-style ang HTML pages** na ginawa mo (profile, recipe, org site).\n2. **Responsive navbar** — logo + links, nagiging vertical sa cellphone.\n3. **Product card grid** — `auto-fill` + `minmax`, hover effect, badge sa kanto.\n4. **Landing page** — hero section na may background image, features sa Grid, footer.\n5. **Dashboard layout** — sidebar + header + main gamit ang `grid-template-areas`, may dark mode gamit ang CSS variables.\n\nPagkatapos: **JavaScript guide** para gawing interactive ang mga ito."
+},
+{
+"hash": "d450d1fbb5f0",
+"text": "CSS quick reference"
+},
+{
+"hash": "c12a05fb4497",
+"text": "| Property / Syntax | Gamit |\n|---|---|\n| `.class #id el el > child :hover ::after` | selectors |\n| `color background-color opacity` | kulay |\n| `font-family font-size font-weight line-height` | text |\n| `text-align text-decoration text-transform` | text format |\n| `width height max-width min-height` | laki |\n| `margin padding` (taas kanan baba kaliwa) | spacing |\n| `border border-radius box-shadow` | gilid at anino |\n| `box-sizing: border-box` | laging gamitin |\n| `display: block / inline / inline-block / none / flex / grid` | display |\n| `flex-direction justify-content align-items gap flex-wrap` | flex container |\n| `flex: 1` | flex item |\n| `grid-template-columns: repeat(3, 1fr)` | grid columns |\n| `repeat(auto-fill, minmax(200px, 1fr))` | responsive grid |\n| `grid-template-areas grid-area grid-column: span 2` | grid placement |\n| `position: relative / absolute / fixed / sticky` | positioning |\n| `top right bottom left inset z-index` | position offsets |\n| `@media (min-width: 600px) { }` | responsive |\n| `--name: value; var(--name)` | variables |\n| `calc() min() max() clamp()` | math |\n| `transition: prop 0.2s ease` | transition |\n| `transform: translate() scale() rotate()` | transform |\n| `@keyframes name { from {} to {} }` | animation |\n| `overflow: hidden / auto` | sobrang content |\n| `cursor: pointer` | mouse cursor |\n| `object-fit: cover` | image fit |"
+}
+]

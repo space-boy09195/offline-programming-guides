@@ -1,0 +1,178 @@
+@@ 0
+Version control: save your code's history, go back to earlier versions, and collaborate with a group.
+@@ 1
+What Git is and why you need it
+@@ 2
+**Git** is a *version control system*: it records every change to your project as a **snapshot** (commit). You can go back to any snapshot, see who changed what, and a group can work at the same time without overwriting each other's code.
+
+| Without Git | With Git |
+|---|---|
+| `final.zip`, `final2.zip`, `final_really.zip` | one folder, the whole history inside |
+| "Who deleted my function?!" | `git log` / `git blame` |
+| passing files around in Messenger | `git push` / `git pull` |
+| the code broke and you can't get it back | `git restore` / `git revert` |
+
+**Git vs GitHub:** **Git** is the tool on your computer (works offline!). **GitHub** (or GitLab, Bitbucket) is a website that hosts a copy of the repository for backup and collaboration.
+
+**Install:** git-scm.com (Windows — *Git Bash* is included), `sudo apt install git` (Linux).
+@@ 3
+How to think in Git: the 3 places
+@@ 4
+- **Working directory** — the files you see and edit.
+- **Staging area** — a "shopping cart": you choose which changes go into the next snapshot.
+- **Repository** — the history, stored in the `.git/` folder.
+- **Remote** — a copy somewhere else (GitHub).
+
+**The daily cycle:** `edit` → `git status` → `git add` → `git commit` → (`git push`). That's 90% of using Git.
+
+> **Habit:** commit often, small, with a clear message. One commit = one logical change ("Add login form validation"), not "updates".
+@@ 5
+Creating a repository and your first commit
+@@ 6
+**Get an existing project from GitHub:**
+@@ 7
+**A good commit message:**
+@@ 8
+.gitignore: files that shouldn't be committed
+@@ 9
+Create a file named `.gitignore` in the root of the project:
+@@ 10
+> **Once you've committed a password or API key, treat it as compromised** — change the password, even if you delete the file in the next commit (it's still in the history).
+
+If a file was committed before you added it to `.gitignore`:
+@@ 11
+Viewing changes and history
+@@ 12
+Every commit has a **hash** (e.g. `a1b2c3d`) — its ID. The first 7 characters are enough.
+@@ 13
+Undoing mistakes
+@@ 14
+| Situation | Command |
+|---|---|
+| I want to throw away changes to a file (not staged yet) | `git restore file.py` |
+| I staged it but don't want it in the commit yet | `git restore --staged file.py` |
+| Wrong message on the last commit / forgot a file | `git add forgotten.py` then `git commit --amend` |
+| Undo the last commit but keep the changes | `git reset --soft HEAD~1` |
+| Undo a commit that's already pushed (safe) | `git revert a1b2c3d` (creates a new commit that reverses it) |
+| Temporarily go back to an old version to look | `git switch --detach a1b2c3d`, then `git switch main` |
+| Put unfinished work aside | `git stash`, then `git stash pop` |
+| My commit "disappeared" | `git reflog` — a list of everywhere HEAD has been |
+
+> **Warning:** `git reset --hard` deletes uncommitted changes with no undo. And **don't** `reset`/`--amend` commits that are already pushed to a shared branch — use `revert`.
+@@ 15
+Branches
+@@ 16
+A **branch** is a separate line of development. Build a feature on its own branch without touching the working `main`.
+@@ 17
+**Naming:** `feature/search`, `fix/login-crash`, `docs/readme`.
+
+**Rule for group projects:** nobody commits directly to `main`. Everything goes through branch → Pull Request → review → merge.
+@@ 18
+Merge conflicts
+@@ 19
+A **conflict** happens when two branches changed the **same line**. Git doesn't know which one is right, so you decide.
+@@ 20
+**How to fix it:**
+1. `git status` — shows which files have conflicts.
+2. Open the file and find `<<<<<<<`. The top part is from your branch (`HEAD`), the bottom from the incoming branch.
+3. Edit it so the correct code remains, and **delete the `<<<<<<<`, `=======`, `>>>>>>>` markers**.
+4. `git add file.php` → `git commit`.
+
+VS Code has a good conflict tool ("Accept Current / Incoming / Both").
+To back out: `git merge --abort`.
+
+> Avoiding conflicts: `git pull` before you start, make small frequent commits, and split the group's work by files/features.
+@@ 21
+GitHub: remote, push, pull
+@@ 22
+**Authentication:** GitHub no longer accepts your password on the command line. Use:
+- an **SSH key** (recommended):
+@@ 23
+- or a **Personal Access Token** as the password, or **GitHub Desktop** / the **GitHub CLI** (`gh auth login`).
+@@ 24
+Group workflow: fork, pull request, code review
+@@ 25
+**Workflow for a group project (one repo, many collaborators):**
+1. The leader creates the repo and adds the members (Settings → Collaborators).
+2. Each member: `git clone` the repo.
+3. Before starting: `git switch main && git pull`.
+4. Create a branch: `git switch -c feature/inventory-page`.
+5. Commit little by little, then `git push -u origin feature/inventory-page`.
+6. On GitHub: **Compare & pull request** → describe what you did → request a reviewer.
+7. The reviewer reads, comments, and approves.
+8. **Merge** on GitHub → everyone runs `git pull` on main.
+
+**Fork workflow** (open source / no write access): Fork on GitHub → clone your fork → branch → push to your fork → Pull Request to the original.
+
+**Other GitHub features:** *Issues* (task/bug tracking), *Projects* (kanban board), *README.md* (the repo's front page, written in Markdown), *Releases*, *GitHub Pages* (free static website hosting).
+@@ 26
+Rebase, cherry-pick and a clean history
+@@ 27
+**Rebase** — move your commits on top of the latest `main` (a linear history instead of a merge commit):
+@@ 28
+**Interactive rebase** — clean up your own commits before a PR (combine them, change messages, reorder):
+@@ 29
+**Cherry-pick** — copy one specific commit onto the current branch:
+@@ 30
+> **Golden rule of rebasing:** don't rebase commits other people already use (e.g. `main`). Only your own feature branch.
+@@ 31
+Tags, releases and semantic versioning
+@@ 32
+**Semantic versioning: `MAJOR.MINOR.PATCH`**
+| Bump | When... |
+|---|---|
+| MAJOR (2.0.0) | there's a breaking change (not compatible with the old version) |
+| MINOR (1.1.0) | there's a new feature, still compatible |
+| PATCH (1.0.1) | bug fix only |
+@@ 33
+Debugging with Git: bisect
+@@ 34
+It worked yesterday, it's broken today, and there are 40 commits in between? `git bisect` does a **binary search** through the history to find the commit that broke it.
+@@ 35
+40 commits → only about 6 tests (log₂ 40). This is the binary search you learned in algorithms!
+@@ 36
+Common problems and solutions
+@@ 37
+| Problem | Solution |
+|---|---|
+| `rejected ... fetch first` when pushing | the remote has new commits: `git pull` (fix any conflict), then `git push` |
+| `not a git repository` | you're not in the project folder, or you haven't run `git init` |
+| Committed on `main` instead of a branch | `git switch -c feature/x` (takes the commits along), then `git switch main && git reset --hard origin/main` |
+| A huge file / `node_modules` got committed | add it to `.gitignore`, `git rm -r --cached node_modules`, commit |
+| `detached HEAD` | `git switch main` (or `git switch -c new-branch` to keep what you did there) |
+| Line endings keep changing on Windows | `git config --global core.autocrlf true` |
+| Lost track of where you are | `git status` and `git log --oneline --graph --all` |
+@@ 38
+Next steps
+@@ 39
+1. Put **all** your projects in Git from now on — even solo ones.
+2. Create a **GitHub profile** with a README and tidy repos (it's your portfolio for OJT/jobs).
+3. In your next group project, use the branch → Pull Request → review workflow.
+4. Host your HTML/CSS site on **GitHub Pages** (Settings → Pages → choose the branch).
+5. Try **GitHub Actions** to run tests automatically on every push (see below).
+@@ 40
+Git quick reference
+@@ 41
+| Command | Purpose |
+|---|---|
+| `git init` / `git clone URL` | create / copy a repo |
+| `git status` | what changed |
+| `git add file` / `git add .` | stage |
+| `git commit -m "msg"` | save a snapshot |
+| `git log --oneline --graph --all` | history |
+| `git diff` / `git diff --staged` | see changes |
+| `git restore file` | throw away changes |
+| `git restore --staged file` | unstage |
+| `git commit --amend` | fix the last commit |
+| `git revert HASH` | safely undo a commit |
+| `git reset --soft HEAD~1` | undo the last commit, keep the changes |
+| `git stash` / `git stash pop` | set aside / bring back unfinished work |
+| `git branch` / `git switch -c name` | branches |
+| `git merge branch` | combine |
+| `git rebase main` | move on top of main |
+| `git remote add origin URL` | connect to GitHub |
+| `git push -u origin branch` / `git push` | upload |
+| `git pull` / `git fetch` | get new changes |
+| `git tag -a v1.0.0 -m ""` | version tag |
+| `git reflog` | find a "lost" commit |
+| `git bisect` | find the commit that broke things |

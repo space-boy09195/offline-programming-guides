@@ -1,0 +1,434 @@
+[
+{
+"hash": "a2b92c4cc380",
+"text": "Language ng web. Tumatakbo sa browser at sa server (Node.js)."
+},
+{
+"hash": "5eec7fa78af3",
+"text": "Setup: paano mag-run ng JavaScript offline"
+},
+{
+"hash": "030da5ea9e8d",
+"text": "**Option A — Browser lang (walang install):** Buksan ang kahit anong page, pindutin ang `F12` → **Console** tab. I-type ang code doon.\n\n**Option B — HTML file:** Gumawa ng `practice.html`:"
+},
+{
+"hash": "5483fb15d6e4",
+"text": "Ilagay ang code sa `app.js`, buksan ang HTML sa browser, tingnan ang output sa Console (`F12`).\n\n**Option C — Node.js (recommended para sa pag-aaral):** I-install mula sa nodejs.org (LTS). Tapos:"
+},
+{
+"hash": "2de053d1f9c8",
+"text": "> Para sa `prompt()` (input) — gumagana lang ito sa browser. Sa Node, gagamitin natin ang `readline` (nasa section na \"Error handling at input sa Node\"). Sa mga unang section, puwede kang mag-hardcode ng values o gumamit ng browser console."
+},
+{
+"hash": "5b5f89d4bac5",
+"text": "**Sa JavaScript:**"
+},
+{
+"hash": "6271bff06c0b",
+"text": "Variables, types at console.log"
+},
+{
+"hash": "ff6aec95d49d",
+"text": "**Types:** `number` (integer at decimal, iisa lang), `string`, `boolean`, `undefined` (walang value pa), `null` (sadyang walang value), `object`, `array` (object din talaga).\n\n**Operators:** `+ - * / % **`, at `++`/`--`."
+},
+{
+"hash": "56d1995dd282",
+"text": "> **Laging gumamit ng `===`** (strict equality) hindi `==`. `\"5\" == 5` ay `true` pero `\"5\" === 5` ay `false`."
+},
+{
+"hash": "91024cc3dc9a",
+"text": "Given `const total = 3725;`, i-log ang `1h 2m 5s`."
+},
+{
+"hash": "5506eb6161a0",
+"text": "Conditions"
+},
+{
+"hash": "79051b02be81",
+"text": "Logical: `&&` (and), `||` (or), `!` (not).\n**Truthy/Falsy:** falsy ang `0`, `\"\"`, `null`, `undefined`, `NaN`, `false`. Lahat ng iba ay truthy."
+},
+{
+"hash": "26cbe82611da",
+"text": "Gumawa ng logic para sa leap year (div by 4, hindi by 100, maliban kung by 400)."
+},
+{
+"hash": "ade6ca13781d",
+"text": "FizzBuzz"
+},
+{
+"hash": "071ef90116f2",
+"text": "Para sa 1–30: i-log ang `Fizz` kung divisible by 3, `Buzz` kung by 5, `FizzBuzz` kung pareho, kung hindi ay ang number."
+},
+{
+"hash": "284c98a2f19d",
+"text": "Unahin ang check para sa **pareho** (divisible by 15). Bakit?"
+},
+{
+"hash": "02720f9d38bf",
+"text": "Loops"
+},
+{
+"hash": "c6dd9779a6f9",
+"text": "`break` at `continue` — pareho ng sa ibang language."
+},
+{
+"hash": "09e1cc2c778e",
+"text": "Sum ng digits"
+},
+{
+"hash": "5275e9200b47",
+"text": "Given `n = 9875`, kunin ang sum ng digits (29) gamit ang `while` at `%`."
+},
+{
+"hash": "6f90ec965eca",
+"text": "`n % 10` = huling digit. `Math.floor(n / 10)` = tanggalin ang huling digit."
+},
+{
+"hash": "32547b031d40",
+"text": "Triangle pattern"
+},
+{
+"hash": "921cb32c3b7f",
+"text": "I-print ang:"
+},
+{
+"hash": "b90cc9bfd235",
+"text": "Arrays"
+},
+{
+"hash": "600f6bdcc861",
+"text": "> **Gotcha:** `[10, 9, 1].sort()` → `[1, 10, 9]` dahil string sort ang default. Laging magbigay ng `(a, b) => a - b` para sa numbers."
+},
+{
+"hash": "548d11b9a88c",
+"text": "Average, max, min"
+},
+{
+"hash": "a13257fa5863",
+"text": "Given `const grades = [88, 92, 75, 64, 99];`, kunin ang average, max at min **gamit ang loop** (walang Math.max)."
+},
+{
+"hash": "74ec5a1f9303",
+"text": "**Scope:** ang `let`/`const` sa loob ng `{ }` ay makikita lang sa loob ng block na iyon."
+},
+{
+"hash": "dcd091c45670",
+"text": "isPrime"
+},
+{
+"hash": "f8bb2d0f0218",
+"text": "Gumawa ng `isPrime(n)` at i-log ang lahat ng prime 1–50."
+},
+{
+"hash": "bd1a917ac2e8",
+"text": "`isPalindrome(\"Race car\")` → `true`."
+},
+{
+"hash": "d29c3409b853",
+"text": "`.toLowerCase()`, `.replaceAll(\" \", \"\")`, `.split(\"\").reverse().join(\"\")`"
+},
+{
+"hash": "01b57d24a719",
+"text": "Objects at JSON"
+},
+{
+"hash": "a878dd3ec7d8",
+"text": "Bilangin ang bawat word sa `\"the cat and the dog and the bird\"` gamit ang object."
+},
+{
+"hash": "e2978d937228",
+"text": "Array methods: map, filter, reduce, find"
+},
+{
+"hash": "0259483382d1",
+"text": "Ito ang pinaka-gagamitin mo sa totoong JavaScript."
+},
+{
+"hash": "78ff048cb0c1",
+"text": "Class report"
+},
+{
+"hash": "86805cfa27bf",
+"text": "Given `const s = [{n:\"Ana\",g:90},{n:\"Ben\",g:70},{n:\"Cy\",g:85}]`: (1) names ng pumasa (≥75), (2) average, (3) top student."
+},
+{
+"hash": "e61bbe6cd5e5",
+"text": "DOM at events (browser)"
+},
+{
+"hash": "25c0e0386d6d",
+"text": "Ang **DOM** ay ang HTML page bilang objects na kayang baguhin ng JavaScript."
+},
+{
+"hash": "d08612355665",
+"text": "Iba pang madalas: `.style.color = \"red\"`, `.classList.add()`, `.setAttribute()`, `.remove()`, events: `input`, `submit`, `keydown`, `change`.\n\n**localStorage** (pang-save sa browser): `localStorage.setItem(\"k\", JSON.stringify(obj))` at `JSON.parse(localStorage.getItem(\"k\"))`."
+},
+{
+"hash": "b279203e2c7e",
+"text": "Counter app"
+},
+{
+"hash": "7f1f384e89d2",
+"text": "Gumawa ng HTML page na may number display at buttons na `+`, `-`, `Reset`. Hindi dapat bumaba sa 0."
+},
+{
+"hash": "106d60d650d2",
+"text": "To-do na naka-save"
+},
+{
+"hash": "0b9d0c3db2ce",
+"text": "Dagdagan ang to-do example sa taas: i-save sa `localStorage` para hindi mawala kapag ni-refresh."
+},
+{
+"hash": "8a1b97ef7b89",
+"text": "Mag-keep ng array `todos`. Gumawa ng `render()` na binubuo ang `<ul>` mula sa array, at `save()` na tinatawag pagkatapos ng bawat pagbabago."
+},
+{
+"hash": "dca27febf56c",
+"text": "Error handling at input sa Node"
+},
+{
+"hash": "4124ca307770",
+"text": "**User input sa Node.js:**"
+},
+{
+"hash": "f1dc6e82addc",
+"text": "Number guessing (Node)"
+},
+{
+"hash": "511822df2855",
+"text": "Gumawa ng number guessing game sa Node na random ang secret (1–100) at binibilang ang tries."
+},
+{
+"hash": "aeb10e9fc79f",
+"text": "Scope, closures at higher-order functions"
+},
+{
+"hash": "ae62ed7a9a2e",
+"text": "**Closure** — naaalala ng function ang variables sa lugar kung saan ito ginawa."
+},
+{
+"hash": "526ef5ade515",
+"text": "**`this`** — depende kung paano tinawag ang function. Ang arrow function ay walang sariling `this` (kinukuha sa labas) — kaya maganda ito sa callbacks."
+},
+{
+"hash": "c5a851f1e8e2",
+"text": "once()"
+},
+{
+"hash": "6c9ff30f41d2",
+"text": "Gumawa ng `once(fn)` na nagbabalik ng function na tatakbo lang **isang beses**; sa mga susunod na tawag, ibabalik lang ang unang result."
+},
+{
+"hash": "01c8f14d2a87",
+"text": "Asynchronous JS: callbacks, Promises, async/await"
+},
+{
+"hash": "14b0328e094d",
+"text": "Ang JS ay **single-threaded** — hindi ito naghihintay sa mabagal na task (timer, network, file). Ginagamit ang **event loop**."
+},
+{
+"hash": "44fae97a737c",
+"text": "**Promise** — \"pangako\" ng value sa hinaharap."
+},
+{
+"hash": "663f9e59f470",
+"text": "**async/await** — mas madaling basahin:"
+},
+{
+"hash": "5a33c5d3a95d",
+"text": "`fetch(url)` (kapag may internet) ay nagbabalik din ng Promise: `const data = await (await fetch(url)).json();`"
+},
+{
+"hash": "6cf1b2e0c988",
+"text": "Sequential vs parallel"
+},
+{
+"hash": "cdc11e317cb6",
+"text": "Gumawa ng `task(name, ms)` na nagre-resolve pagkatapos ng `ms`. Patakbuhin ang 3 tasks (1000, 1000, 1000ms) nang **sunod-sunod** at nang **sabay**, at i-log kung gaano katagal bawat isa."
+},
+{
+"hash": "8038206335b1",
+"text": "Classes at OOP"
+},
+{
+"hash": "b51bd8f30e4d",
+"text": "Sa ilalim, ang classes ay **prototypes** — bawat object ay may link sa prototype kung saan hinahanap ang methods."
+},
+{
+"hash": "b1985e387405",
+"text": "Shapes"
+},
+{
+"hash": "b740e1150258",
+"text": "Gumawa ng base class `Shape` na may `area()`, at `Circle`, `Rect` na nag-o-override. Gumawa ng array ng shapes at kunin ang total area gamit ang `reduce`."
+},
+{
+"hash": "0b33306b2994",
+"text": "Data structures at algorithms"
+},
+{
+"hash": "bc45ad53e4da",
+"text": "**Map at Set** — mas angkop kaysa plain object para sa lookups:"
+},
+{
+"hash": "7c77f9d3ef06",
+"text": "**Stack at Queue:**"
+},
+{
+"hash": "5c6a7ddb260e",
+"text": "**Binary search at recursion:**"
+},
+{
+"hash": "63bbbc59ded5",
+"text": "Balanced brackets"
+},
+{
+"hash": "b961be09195e",
+"text": "`isBalanced(\"{[()]}\")` → true, `isBalanced(\"([)]\")` → false."
+},
+{
+"hash": "a36bcc2695ae",
+"text": "Gumamit ng stack. Opening bracket → push. Closing → dapat tugma sa pop."
+},
+{
+"hash": "3426bcfa8bee",
+"text": "Two sum (O(n))"
+},
+{
+"hash": "8e41e09fe121",
+"text": "Given `nums` at `target`, ibalik ang indexes ng dalawang number na ang sum ay target, sa isang pass lang."
+},
+{
+"hash": "0107fb5539fb",
+"text": "Node.js: files, modules at simpleng server"
+},
+{
+"hash": "54ac09ed3015",
+"text": "**Files:**"
+},
+{
+"hash": "ccc510e1c3c3",
+"text": "**Simpleng HTTP server (walang install, gumagana offline sa localhost):**"
+},
+{
+"hash": "7eedccad0f38",
+"text": "`npm init -y` para gumawa ng project; `npm install <pkg>` kapag may internet."
+},
+{
+"hash": "847533fd48f5",
+"text": "JSON notes CLI"
+},
+{
+"hash": "75171d1bacde",
+"text": "Gumawa ng `notes.js` na: `node notes.js add \"text\"` ay nagdadagdag sa `notes.json`, at `node notes.js list` ay nagli-list."
+},
+{
+"hash": "b9f36716edb3",
+"text": "`process.argv` ay array: `[node, file, ...args]`."
+},
+{
+"hash": "584899d67c8d",
+"text": "Modules, npm at project setup"
+},
+{
+"hash": "1dc6fad4aefd",
+"text": "**ES Modules** — hatiin ang code sa files:"
+},
+{
+"hash": "50e86eeabe15",
+"text": "Sa browser: `<script type=\"module\" src=\"main.js\"></script>` (kailangan ng local server, hal. VS Code Live Server — hindi gagana sa `file://`).\n\n**npm (Node Package Manager):**"
+},
+{
+"hash": "0a136e88506e",
+"text": "**Vite** — mabilis na dev server at build tool:"
+},
+{
+"hash": "0b1f1af16a04",
+"text": "> Ang `node_modules/` ay huwag i-commit sa Git; ang `package.json` at `package-lock.json` ang i-commit."
+},
+{
+"hash": "59b147d1e4a1",
+"text": "Regular expressions (regex)"
+},
+{
+"hash": "9ea02143c575",
+"text": "Ang **regex** ay pattern para maghanap/mag-validate ng text."
+},
+{
+"hash": "d9f9edae1be3",
+"text": "| Pattern | Ibig sabihin |\n|---|---|\n| `.` | kahit anong character |\n| `\\d` `\\w` `\\s` | digit, word char (a-z0-9_), whitespace |\n| `[abc]` `[^abc]` `[a-z]` | isa sa mga ito / hindi ito / range |\n| `*` `+` `?` `{3}` `{2,5}` | 0+, 1+, 0 o 1, eksaktong 3, 2 hanggang 5 |\n| `^` `$` | simula / dulo ng string |\n| `( )` | group / capture |\n| `a\\|b` | a o b |\n| flags `g` `i` `m` | global, case-insensitive, multiline |\n\nPareho ang regex syntax sa Python (`re`), PHP (`preg_match`), Java at iba pa — isang beses mo lang itong aaralin."
+},
+{
+"hash": "a42c32ce5743",
+"text": "Dates at numbers"
+},
+{
+"hash": "35eaac38da8f",
+"text": "> Para sa pera, mas ligtas mag-compute sa **centavos bilang integer** (`12345` = ₱123.45) para iwas floating-point errors."
+},
+{
+"hash": "08127c79aea8",
+"text": "TypeScript: JavaScript na may types"
+},
+{
+"hash": "a30cfd96d654",
+"text": "Ang **TypeScript** ay JavaScript na may type annotations; nahuhuli nito ang maraming bug bago pa tumakbo ang code. Kino-compile ito sa normal na JS."
+},
+{
+"hash": "fe37469cc213",
+"text": "Kapag marunong ka na ng JavaScript at Java/C++, mabilis mo nang matututunan ang TypeScript — pinagsama nito ang dalawa."
+},
+{
+"hash": "f62801d4e612",
+"text": "React: intro sa frontend framework"
+},
+{
+"hash": "0b014be4b033",
+"text": "Ang **React** ay library para gumawa ng UI mula sa **components** — mga function na nagbabalik ng itsura base sa **state**."
+},
+{
+"hash": "1e8b2f9c7efd",
+"text": "**Mga pangunahing konsepto:** *component*, *props* (input mula sa parent), *state* (`useState`), *effects* (`useEffect` para sa fetch/timers), *JSX* (HTML-like syntax sa JS). Ang ideya ay pareho sa natutunan mo: **state → render**. Ang Vue, Svelte at Angular ay parehong ideya, ibang syntax.\n\n> Aralin muna nang mabuti ang plain JavaScript (arrays, objects, functions, async) bago mag-React — doon nanggagaling ang 90% ng hirap."
+},
+{
+"hash": "caf56693a96e",
+"text": "Testing at debugging"
+},
+{
+"hash": "c062fcc14a57",
+"text": "**Debugger sa browser:** DevTools → **Sources** → i-click ang line number para maglagay ng *breakpoint*. Kapag huminto, makikita mo ang values ng lahat ng variables; gamitin ang *Step over* / *Step into*. Puwede ring isulat ang `debugger;` sa code.\n\n**Console tricks:**"
+},
+{
+"hash": "80d0575d383e",
+"text": "**Unit testing gamit ang Vitest** (o Jest):"
+},
+{
+"hash": "f2c7c924ae84",
+"text": "**Ano ang ite-test:** normal na input, edge cases (empty, 0, negative, sobrang laki), at mga input na dapat mag-error."
+},
+{
+"hash": "66938c0d92bf",
+"text": "Deployment ng JS apps"
+},
+{
+"hash": "546ff76f443b",
+"text": "| Uri ng app | Saan ide-deploy |\n|---|---|\n| Static (HTML/CSS/JS, React/Vite build) | GitHub Pages, Netlify, Vercel, Cloudflare Pages |\n| Node.js server/API | Render, Railway, Fly.io, o sariling Linux server (VPS) |\n\n**Vite/React → Netlify:** `npm run build` → i-upload ang `dist/` folder (o ikonekta ang GitHub repo, build command `npm run build`, publish directory `dist`).\n\n**Node server sa Linux VPS (buod):**"
+},
+{
+"hash": "e0d8077ba0f3",
+"text": "Tapos ilagay sa likod ng Nginx bilang reverse proxy (tingnan ang Linux guide → Nginx).\n\n**Environment variables para sa secrets:** huwag i-hardcode ang API keys; gamitin ang `process.env.API_KEY` at i-set sa hosting dashboard o `.env` file (na nasa `.gitignore`)."
+},
+{
+"hash": "f021d1158afa",
+"text": "1. **Expense tracker (browser)** — form, table, filters by category, total, localStorage, at chart gamit ang `<canvas>`.\n2. **Quiz/flashcard app** — sariling data sa JSON, random order, score.\n3. **REST API sa Node** — CRUD sa `/api/items` gamit ang `http` module at JSON file storage.\n4. **Snake o Tic-tac-toe game** — `<canvas>` o grid ng buttons, game loop gamit ang `setInterval`.\n5. **Markdown previewer** — textarea → live HTML preview (gawin ang sariling mini-parser para sa `#`, `**bold**`).\n\nApproach: data muna (anong itsura ng state?) → `render(state)` function → event handlers na nagbabago ng state at tumatawag ng render."
+},
+{
+"hash": "13c739679f9a",
+"text": "JavaScript quick reference"
+},
+{
+"hash": "39b0a4d7a866",
+"text": "| Syntax | Ibig sabihin |\n|---|---|\n| `let x = 1; const y = 2;` | variables |\n| `` `Hi ${name}` `` | template literal |\n| `=== !==` | strict compare (laging gamitin) |\n| `a ?? b` | b kung null/undefined ang a |\n| `obj?.prop` | optional chaining |\n| `cond ? a : b` | ternary |\n| `for (const x of arr)` | loop values |\n| `for (const k in obj)` | loop keys |\n| `arr.push pop shift unshift splice slice` | array edit |\n| `arr.map filter reduce find some every forEach` | array methods |\n| `arr.sort((a,b) => a - b)` | numeric sort |\n| `[...arr] {...obj}` | spread copy |\n| `const {a, b} = obj; const [x, y] = arr;` | destructuring |\n| `(a, b) => a + b` | arrow function |\n| `JSON.stringify(o) / JSON.parse(s)` | JSON |\n| `Number(s) String(n) parseInt(s, 10)` | conversion |\n| `Math.floor round random max min` | math |\n| `try {} catch (e) {} finally {}` | errors |\n| `throw new Error(\"msg\")` | sariling error |\n| `class A extends B { constructor(){ super(); } }` | class |\n| `new Promise((res, rej) => ...)` | promise |\n| `async function f(){ await p; }` | async/await |\n| `document.querySelector(sel)` | DOM select |\n| `el.addEventListener(\"click\", fn)` | event |\n| `localStorage.setItem/getItem` | browser storage |"
+}
+]

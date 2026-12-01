@@ -1,0 +1,202 @@
+[
+{
+"hash": "827bb422d245",
+"text": "Ang istruktura ng bawat web page. Unang hakbang sa web development."
+},
+{
+"hash": "e6b09d36f806",
+"text": "Ano ang HTML at paano ito gumagana"
+},
+{
+"hash": "407be5971408",
+"text": "Ang **HTML (HyperText Markup Language)** ay hindi programming language. Isa itong **markup language**: nilalagyan mo ng *label* ang content para malaman ng browser kung ano ito (heading ba, paragraph, link, larawan).\n\n| Language | Trabaho | Kung bahay |\n|---|---|---|\n| **HTML** | istruktura at content | pader, pinto, kwarto |\n| **CSS** | itsura at layout | pintura, dekorasyon |\n| **JavaScript** | behavior at interactivity | kuryente, ilaw na bumubukas |\n\n**Kailangan mo lang:** text editor (VS Code, Notepad++, o kahit Notepad) at browser.\n\n1. Gumawa ng folder, hal. `my-site/`.\n2. Sa loob, gumawa ng file na `index.html`.\n3. I-type ang code, i-save, tapos i-double-click ang file para buksan sa browser.\n4. Bawat pagbabago: **save → refresh (F5)**.\n\n> **VS Code tips:** i-type ang `!` tapos `Tab` para awtomatikong magkaroon ng HTML skeleton. I-install ang extension na **Live Server** para kusang nagre-refresh ang browser."
+},
+{
+"hash": "96cd6d168d0c",
+"text": "Paano basahin ang HTML syntax"
+},
+{
+"hash": "1dd8ef3a678a",
+"text": "Halos lahat ng HTML ay **element** na binubuo ng ganito:"
+},
+{
+"hash": "75b680a2ac25",
+"text": "**Void elements** — walang content at walang closing tag: `<img>`, `<br>`, `<hr>`, `<input>`, `<meta>`, `<link>`.\n\n**Nesting** — puwedeng maglagay ng element sa loob ng element, pero isara ito sa tamang pagkakasunod (*huling binuksan, unang isasara*):"
+},
+{
+"hash": "11680833b072",
+"text": "**Comments** — hindi lumalabas sa page: `<!-- note para sa sarili -->`\n\n**Paano aralin ang HTML:** hindi mo kailangang kabisaduhin ang 100+ tags. Mga 25 tags ang gagamitin mo 95% ng oras. Ang mahalaga ay alam mo **kung anong tag ang angkop sa bawat uri ng content** (semantic HTML)."
+},
+{
+"hash": "1b464b80c47a",
+"text": "Ang basic na skeleton ng page"
+},
+{
+"hash": "e47cae608969",
+"text": "Bawat HTML page ay nagsisimula sa ganito:"
+},
+{
+"hash": "347d6b167243",
+"text": "| Bahagi | Gamit |\n|---|---|\n| `<!DOCTYPE html>` | sinasabi sa browser na modern HTML ito |\n| `<html lang=\"en\">` | root ng page; `lang` para sa screen readers at search engines |\n| `<head>` | impormasyon **tungkol** sa page (hindi nakikita): title, CSS links, meta |\n| `<meta charset=\"UTF-8\">` | para tama ang special characters (ñ, é, ₱) |\n| `<meta name=\"viewport\" ...>` | para maayos sa cellphone |\n| `<title>` | text sa browser tab |\n| `<body>` | lahat ng **nakikita** sa page |"
+},
+{
+"hash": "125ed27424a3",
+"text": "Text: headings, paragraphs, formatting"
+},
+{
+"hash": "f4d02f0ff104",
+"text": "> Gamitin ang headings ayon sa **istruktura**, hindi ayon sa laki. Hindi tamang gumamit ng `<h4>` dahil lang gusto mo ng maliit na text — CSS ang bahala sa laki.\n\n**Special characters (entities):** `&lt;` (<), `&gt;` (>), `&amp;` (&), `&nbsp;` (space na hindi nababali), `&copy;` (©)."
+},
+{
+"hash": "aba74656b71f",
+"text": "Links at images"
+},
+{
+"hash": "b5154a25d3f4",
+"text": "**Paths:**\n| Path | Ibig sabihin |\n|---|---|\n| `photo.jpg` | parehong folder |\n| `images/photo.jpg` | sa subfolder na images |\n| `../photo.jpg` | isang folder pataas |\n| `/photo.jpg` | mula sa root ng website |\n\n> **Laging lagyan ng `alt` ang `<img>`** — binabasa ito ng screen readers at lumalabas kapag hindi nag-load ang image."
+},
+{
+"hash": "57c9502a7d7d",
+"text": "Lists"
+},
+{
+"hash": "7882b2619a86",
+"text": "Ang `<li>` ay dapat **direktang anak** ng `<ul>` o `<ol>`. Ang navigation menus ay kadalasang `<ul>` ng mga link."
+},
+{
+"hash": "193daf137ed8",
+"text": "Tables"
+},
+{
+"hash": "fe08c2e6bd91",
+"text": "Gumamit ng table para sa **tabular data** lang (hindi para sa layout ng page)."
+},
+{
+"hash": "3e2cfa260886",
+"text": "| Tag | Ibig sabihin |\n|---|---|\n| `<tr>` | table row |\n| `<th>` | header cell (bold at naka-center by default) |\n| `<td>` | data cell |\n| `colspan` / `rowspan` | pagsamahin ang cells pahalang / pababa |\n\nWalang borders by default — sa CSS mo lalagyan (`border-collapse: collapse;`)."
+},
+{
+"hash": "882fd182e450",
+"text": "Forms at inputs"
+},
+{
+"hash": "df88540b0c29",
+"text": "Ang forms ang paraan ng user para magpadala ng data."
+},
+{
+"hash": "b637b84da77a",
+"text": "**Mahahalagang konsepto:**\n- **`name`** — ito ang key na ipapadala sa server (`name=Juan`). Kapag walang `name`, hindi ipapadala ang input.\n- **`<label for=\"id\">`** — ikinokonekta ang label sa input (clickable, at para sa accessibility).\n- **`method`** — `get` (data sa URL, pang-search) o `post` (data sa body, pang-login/register).\n- **`action`** — kung saan ipapadala (PHP file, API). Kung wala pang backend, puwedeng iwanan muna.\n- **Validation attributes:** `required`, `min`, `max`, `minlength`, `maxlength`, `pattern=\"[0-9]{11}\"`.\n\nIba pang input types: `tel`, `url`, `color`, `range`, `file`, `time`, `search`, `hidden`."
+},
+{
+"hash": "17a2e5f05062",
+"text": "Semantic HTML at page layout"
+},
+{
+"hash": "cb768e0eb014",
+"text": "Ang **semantic tags** ay nagsasabi kung *ano ang papel* ng isang bahagi ng page. Mas madaling basahin ng tao, ng search engines, at ng screen readers."
+},
+{
+"hash": "455709576ff5",
+"text": "| Tag | Gamit |\n|---|---|\n| `<header>` | itaas na bahagi (logo, title, nav) |\n| `<nav>` | grupo ng navigation links |\n| `<main>` | pangunahing content (isa lang kada page) |\n| `<section>` | thematic na grupo, kadalasang may heading |\n| `<article>` | content na buo kahit mag-isa (post, product card, news) |\n| `<aside>` | side content (sidebar, ads, related links) |\n| `<footer>` | ibabang bahagi |\n| `<figure>` + `<figcaption>` | image na may caption |\n\n**`<div>` at `<span>`** — walang ibig sabihin; gamit lang kapag kailangan ng lalagyan para sa CSS. `div` = block (buong linya), `span` = inline (sa loob ng text).\n\n**Block vs inline:** ang block elements (`div`, `p`, `h1`, `section`) ay nagsisimula sa bagong linya at sinasakop ang buong lapad. Ang inline (`span`, `a`, `strong`, `img`) ay sumasabay sa text."
+},
+{
+"hash": "eeb383204c8f",
+"text": "Attributes na madalas gamitin"
+},
+{
+"hash": "cf53f576e62b",
+"text": "| Attribute | Gamit | Halimbawa |\n|---|---|---|\n| `id` | natatanging pangalan (isa lang sa page) | `<div id=\"cart\">` |\n| `class` | grupo para sa CSS/JS (puwedeng marami) | `<p class=\"note warning\">` |\n| `style` | inline CSS (iwasan, mas magandang sa CSS file) | `style=\"color:red\"` |\n| `title` | tooltip kapag tinutukan ng mouse | `<abbr title=\"HyperText...\">HTML</abbr>` |\n| `hidden` | itago | `<p hidden>` |\n| `data-*` | sariling data para sa JavaScript | `<button data-id=\"42\">` |\n| `disabled` | hindi magagamit | `<button disabled>` |\n| `tabindex` | pagkakasunod kapag nag-Tab | `tabindex=\"0\"` |\n| `aria-label` | label para sa screen reader | `<button aria-label=\"Close\">×</button>` |\n\n**`id` vs `class`:** `id` para sa isang partikular na element (anchor link, JS target); `class` para sa estilo na ginagamit nang paulit-ulit."
+},
+{
+"hash": "eb33759a73ec",
+"text": "Media: audio, video, iframe"
+},
+{
+"hash": "4a097f7597d0",
+"text": "> Para gumana offline ang video/audio, dapat nasa folder mo mismo ang file. Ang `iframe` ng YouTube/Maps ay kailangan ng internet."
+},
+{
+"hash": "6e6a0ba013b2",
+"text": "Pagsasama ng HTML, CSS at JavaScript"
+},
+{
+"hash": "1bf3025aab02",
+"text": "**Karaniwang folder structure:**"
+},
+{
+"hash": "eb83f707658a",
+"text": "Accessibility (a11y) at SEO basics"
+},
+{
+"hash": "5d5d2bc95ace",
+"text": "Gawing magagamit ng lahat ang page — kasama ang gumagamit ng screen reader o keyboard lang.\n\n**Accessibility checklist:**\n- Bawat `<img>` ay may makabuluhang `alt` (o `alt=\"\"` kung dekorasyon lang).\n- Bawat input ay may `<label>`.\n- Isang `<h1>`, tapos sunod-sunod na `h2`, `h3` (huwag lumaktaw).\n- Gumamit ng `<button>` para sa actions at `<a>` para sa navigation — hindi `<div onclick>`.\n- Malinaw na link text: \"Basahin ang policy\" hindi \"Click here\".\n- Sapat na contrast ng kulay ng text at background.\n- Subukang gamitin ang buong page gamit lang ang `Tab`, `Enter` at `Space`.\n\n**SEO (Search Engine Optimization) sa `<head>`:**"
+},
+{
+"hash": "5ef48a68dd83",
+"text": "Paano mag-debug at mag-validate ng HTML"
+},
+{
+"hash": "da5edd4ddd4a",
+"text": "**Browser DevTools (`F12` o right-click → Inspect):**\n- **Elements tab** — tingnan ang aktwal na HTML na binasa ng browser; puwede mong i-edit nang live para mag-experiment.\n- **Console tab** — errors (hal. hindi makita ang image o script file).\n- **Device toolbar** (`Ctrl+Shift+M`) — tingnan ang itsura sa cellphone.\n\n**Karaniwang problema:**\n| Sintomas | Malamang na dahilan |\n|---|---|\n| Hindi lumalabas ang image | mali ang path o filename (case-sensitive sa servers!) |\n| Buong page ay naging bold/link | may tag na hindi naisara |\n| Walang epekto ang CSS | mali ang `href` ng `<link>`, o hindi na-save/refresh |\n| Weird na characters (Ã±) | walang `<meta charset=\"UTF-8\">` |\n| Hindi nagse-send ang form input | walang `name` attribute |\n\n**Offline validation:** sa VS Code, i-install ang extension na *HTMLHint*. Ang format document (`Shift+Alt+F`) ay nag-aayos ng indentation — mas madaling makita ang hindi naisarang tags kapag maayos ang indentation."
+},
+{
+"hash": "410652e80f41",
+"text": "SVG: vector graphics sa loob ng HTML"
+},
+{
+"hash": "7d1290537c0d",
+"text": "Ang **SVG** ay images na gawa sa code — hindi lumalabo kahit i-zoom. Magandang gamitin sa icons, logos, at simpleng charts."
+},
+{
+"hash": "7f5b77789c99",
+"text": "- `viewBox` = coordinate system; pinapalaki/pinapaliit ang drawing para kumasya sa `width/height`.\n- Puwedeng i-style ng CSS (`fill`, `stroke`) at baguhin ng JavaScript — parang ibang HTML elements.\n- Puwede ring i-save bilang `logo.svg` at gamitin sa `<img src=\"logo.svg\">`."
+},
+{
+"hash": "dca9b7a1bbd5",
+"text": "Canvas: pagguhit gamit ang JavaScript"
+},
+{
+"hash": "54552af08d2c",
+"text": "Ang `<canvas>` ay \"pisara\" na ginuguhitan ng JavaScript — gamit sa games, charts, at animations."
+},
+{
+"hash": "d02c246d90a7",
+"text": "| SVG | Canvas |\n|---|---|\n| bawat hugis ay element (may events, CSS) | pixels lang; kailangang iguhit ulit para gumalaw |\n| maganda sa icons, diagrams | maganda sa games, maraming gumagalaw na bagay |"
+},
+{
+"hash": "c4f06f9288b1",
+"text": "Bootstrap: mabilis na layout gamit ang framework"
+},
+{
+"hash": "0580eb4b55f0",
+"text": "Ang **Bootstrap** ay CSS framework — may handang classes para sa grid, buttons, forms, navbar.\n\n**Offline setup:** i-download ang Bootstrap (getbootstrap.com → Download) habang may internet, ilagay sa project:"
+},
+{
+"hash": "2d97418f0741",
+"text": "**Paano aralin ang framework:** huwag kabisaduhin — buksan ang docs sa tabi, kopyahin ang component na kailangan, at baguhin. Pero alamin muna ang plain HTML/CSS para alam mo kung ano ang ginagawa ng bawat class."
+},
+{
+"hash": "448aae6f5449",
+"text": "Paglalagay ng website online (deployment)"
+},
+{
+"hash": "c2d57c6ec0ea",
+"text": "Ang static site (HTML/CSS/JS lang, walang PHP/database) ay puwedeng i-host nang libre:\n\n| Serbisyo | Paano |\n|---|---|\n| **GitHub Pages** | i-push sa GitHub → Settings → Pages → piliin ang `main` branch. URL: `username.github.io/repo` |\n| **Netlify** / **Vercel** | i-drag-and-drop ang folder sa website nila, o ikonekta ang GitHub repo |\n| **Cloudflare Pages** | ikonekta ang GitHub repo |\n\n**Checklist bago mag-deploy:**\n- Ang homepage ay `index.html` (lowercase).\n- Lahat ng paths ay **relative** at tama ang **case** (`Images/Logo.PNG` ≠ `images/logo.png` sa servers).\n- Walang `C:\\Users\\...` na path.\n- May `<title>`, `<meta name=\"description\">`, favicon.\n- Na-test sa cellphone (DevTools device mode).\n\nPara sa sites na may PHP at database: tingnan ang PHP guide (shared hosting) o Linux guide (sariling server)."
+},
+{
+"hash": "545602eedec4",
+"text": "Susunod na hakbang: mga page na puwede mong gawin"
+},
+{
+"hash": "7c36453dad36",
+"text": "Gamitin lang ang HTML na natutunan mo, tapos ayusin ang itsura kapag nag-aral ka na ng CSS:\n1. **Personal profile / resume page** — headings, image, lists, links.\n2. **Recipe page** — ordered list ng steps, table ng ingredients.\n3. **Multi-page school org site** — Home, About, Events, Contact (form), na may parehong `<nav>` sa bawat page.\n4. **Product catalog** — `<article>` cards, `<figure>` images.\n5. **Registration form** — lahat ng input types at validation attributes.\n\nPagkatapos nito: **CSS guide** para sa design, tapos **JavaScript** para sa interactivity."
+},
+{
+"hash": "7847f2b877dd",
+"text": "HTML quick reference"
+},
+{
+"hash": "0d3ffc60f5d4",
+"text": "| Tag | Gamit |\n|---|---|\n| `<h1>`–`<h6>` | headings |\n| `<p>` `<br>` `<hr>` | paragraph, line break, divider |\n| `<strong>` `<em>` `<mark>` `<code>` | bold, italic, highlight, code |\n| `<a href=\"\">` | link |\n| `<img src=\"\" alt=\"\">` | image |\n| `<ul>` `<ol>` `<li>` | lists |\n| `<table>` `<tr>` `<th>` `<td>` | table |\n| `<thead>` `<tbody>` `<caption>` | table parts |\n| `<form action=\"\" method=\"\">` | form |\n| `<input type=\"text/email/password/number/date/checkbox/radio\">` | inputs |\n| `<label for=\"\">` | label ng input |\n| `<select>` `<option>` `<textarea>` `<button>` | iba pang controls |\n| `<header>` `<nav>` `<main>` `<footer>` | page layout |\n| `<section>` `<article>` `<aside>` | content grouping |\n| `<div>` `<span>` | generic block / inline |\n| `<video controls>` `<audio controls>` `<iframe>` | media |\n| `<link rel=\"stylesheet\" href=\"\">` | CSS file |\n| `<script src=\"\">` | JavaScript file |\n| `<meta charset=\"UTF-8\">` | encoding |\n| `<!-- -->` | comment |\n| `&lt; &gt; &amp; &nbsp; &copy;` | special characters |"
+}
+]

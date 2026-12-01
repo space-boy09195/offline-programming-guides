@@ -1,0 +1,394 @@
+[
+{
+"hash": "624e370fd090",
+"text": "Low-level: memory, pointers, at kung paano talaga gumagana ang computer."
+},
+{
+"hash": "e1c6fe26c052",
+"text": "Setup: compiler at pag-run"
+},
+{
+"hash": "463bb7a82143",
+"text": "Ang C ay **compiled** — isasalin muna ang code sa executable bago patakbuhin.\n\n**Windows:** i-install ang **MSYS2** o **MinGW-w64** (gcc), o gumamit ng **Code::Blocks** (may kasamang compiler). **Linux:** `sudo apt install build-essential`."
+},
+{
+"hash": "556cd6f79ff7",
+"text": "**Hello World:**"
+},
+{
+"hash": "08621f83fc14",
+"text": "> **Laging gamitin ang `-Wall -Wextra`.** Maraming bug sa C ang nahuhuli ng compiler warnings bago pa tumakbo."
+},
+{
+"hash": "1b2b6cddf8ec",
+"text": "**Sa C:**"
+},
+{
+"hash": "867690d2aa39",
+"text": "Variables, types at printf"
+},
+{
+"hash": "e8e35b33e8e1",
+"text": "Sa C, **kailangan mong sabihin ang type** ng bawat variable."
+},
+{
+"hash": "79cbc4070ac2",
+"text": "| Format | Type |\n|---|---|\n| `%d` | int |\n| `%ld` | long |\n| `%f` / `%.2f` | double/float |\n| `%c` | char |\n| `%s` | string (char array) |\n| `%zu` | size_t (sizeof) |\n\n**Integer division:** `7 / 2` ay `3` (parehong int). Para makakuha ng `3.5`: `7 / 2.0` o `(double)7 / 2`."
+},
+{
+"hash": "8ac2d4c7bbf9",
+"text": "`int total = 3725;` → i-print `1h 2m 5s`."
+},
+{
+"hash": "857e95befebf",
+"text": "Input gamit ang scanf"
+},
+{
+"hash": "b8067dec3cfd",
+"text": "> Bakit `&age`? Kailangan ng `scanf` ang **address** kung saan isusulat ang value. Mas maiintindihan mo ito sa Pointers lesson.\n\nPara sa buong linya na may spaces: `fgets(name, sizeof name, stdin);`"
+},
+{
+"hash": "c158695a64ad",
+"text": "Rectangle"
+},
+{
+"hash": "dcf1e1943c60",
+"text": "Humingi ng length at width (double), i-print ang area at perimeter."
+},
+{
+"hash": "dcbe69ca194c",
+"text": "Sa C, ang `0` ay **false** at lahat ng hindi zero ay **true**. Operators: `&& || !`.\n> Classic bug: `if (x = 5)` (assignment!) imbes na `if (x == 5)`. Huhulihin ito ng `-Wall`."
+},
+{
+"hash": "8d4e5f3c5008",
+"text": "Simple calculator"
+},
+{
+"hash": "3f4bed22288c",
+"text": "Humingi ng `a op b` (hal. `5 * 3`), i-compute gamit ang `switch`. I-handle ang division by zero."
+},
+{
+"hash": "c3f3ca91566b",
+"text": "Humingi ng positive integer, i-print ang sum ng digits nito."
+},
+{
+"hash": "38d1f195f5e8",
+"text": "Pyramid"
+},
+{
+"hash": "7484ea687301",
+"text": "Humingi ng height `h`, i-print ang centered pyramid ng `*`."
+},
+{
+"hash": "9fef090cc7e2",
+"text": "Sa row `i` (1..h): `h - i` spaces, tapos `2*i - 1` stars."
+},
+{
+"hash": "7a8d65925c91",
+"text": "Arrays at strings"
+},
+{
+"hash": "9c3335f4d9df",
+"text": "**Strings** ay `char` arrays na nagtatapos sa `'\\0'` (null terminator)."
+},
+{
+"hash": "ddd0050aa8f9",
+"text": "> **Walang bounds checking ang C.** Ang `nums[10]` sa 5-element array ay hindi mag-e-error — babasahin nito ang random memory (undefined behavior). Ikaw ang responsable."
+},
+{
+"hash": "121ec352439a",
+"text": "Reverse array"
+},
+{
+"hash": "1b32a9581358",
+"text": "I-reverse ang array **in place** (walang ibang array)."
+},
+{
+"hash": "ae51449c524d",
+"text": "Two pointers: `i = 0`, `j = len - 1`, i-swap habang `i < j`."
+},
+{
+"hash": "ba7694620caf",
+"text": "Count vowels"
+},
+{
+"hash": "373cb58981af",
+"text": "Bilangin ang vowels sa isang string gamit ang loop hanggang `'\\0'`."
+},
+{
+"hash": "5c49c84d6e33",
+"text": "> Ang C ay **pass by value** — kopya ang natatanggap ng function. Para baguhin ang original, kailangan ng pointer (tingnan ang Pointers section)."
+},
+{
+"hash": "16ef6ac9b634",
+"text": "is_prime at gcd"
+},
+{
+"hash": "b025bed11f51",
+"text": "Gumawa ng `int is_prime(int n)` at `int gcd(int a, int b)` (Euclid: `gcd(a,b) = gcd(b, a % b)`, `gcd(a,0)=a`)."
+},
+{
+"hash": "c5b722fc5ad9",
+"text": "Pointers"
+},
+{
+"hash": "76ebdc42a724",
+"text": "Ang **pointer** ay variable na naglalaman ng **address** ng ibang variable."
+},
+{
+"hash": "6c00c5fd104a",
+"text": "**Swap gamit ang pointers** (dahil pass-by-value ang C):"
+},
+{
+"hash": "c0b3eb1c185c",
+"text": "**Pointers at arrays** — ang pangalan ng array ay nagiging pointer sa unang element."
+},
+{
+"hash": "8daf6875f23e",
+"text": "**Mental model:** isipin ang memory bilang mahabang hanay ng mga kahon na may numero (address). Ang pointer ay papel na may nakasulat na numero ng kahon.\n\n> `NULL` = pointer na walang tinuturo. **Laging i-check bago i-dereference.**"
+},
+{
+"hash": "a1f763418903",
+"text": "min_max via pointers"
+},
+{
+"hash": "3e187d6a945f",
+"text": "Gumawa ng `void min_max(int arr[], int n, int *min, int *max)` na ibinabalik ang dalawang value sa pamamagitan ng pointers."
+},
+{
+"hash": "a0da429ea9ff",
+"text": "my_strlen"
+},
+{
+"hash": "0796817150f8",
+"text": "Isulat ang sariling `strlen` gamit ang pointer arithmetic (walang index)."
+},
+{
+"hash": "66b6c2b9c460",
+"text": "Dynamic memory: malloc at free"
+},
+{
+"hash": "dc345af9fee6",
+"text": "Kapag hindi mo alam ang size sa compile time, humingi ng memory sa **heap**."
+},
+{
+"hash": "e06cd9e0a201",
+"text": "| Bug | Ibig sabihin |\n|---|---|\n| Memory leak | nag-`malloc` pero hindi nag-`free` |\n| Dangling pointer | gumamit ng pointer pagkatapos i-`free` |\n| Double free | dalawang beses nag-`free` |\n| Buffer overflow | sumulat lampas sa allocated size |\n\n> Sa Linux, gamitin ang `valgrind ./program` para mahanap ang memory bugs. O i-compile gamit ang `-fsanitize=address`."
+},
+{
+"hash": "2b54b8f63c30",
+"text": "Dynamic grades"
+},
+{
+"hash": "68122c07fd1d",
+"text": "Humingi ng N, mag-`malloc` ng N doubles, basahin ang grades, i-print ang average at lahat ng above average, tapos `free`."
+},
+{
+"hash": "a82461941156",
+"text": "Structs, typedef at enum"
+},
+{
+"hash": "5dde65ba5c90",
+"text": "`.` para sa struct mismo, `->` para sa pointer to struct (`s->id` ay pareho ng `(*s).id`)."
+},
+{
+"hash": "2ce5cf9d95d8",
+"text": "Best student"
+},
+{
+"hash": "f6ee9acd3de5",
+"text": "Mula sa array ng `Student`, ibalik ang **pointer** sa may pinakamababang (pinakamagaling) GPA."
+},
+{
+"hash": "ee5987e978ac",
+"text": "Line by line: `char line[256]; while (fgets(line, sizeof line, f)) { ... }`.\nBinary: `fwrite(&student, sizeof student, 1, f)` at `fread(...)`."
+},
+{
+"hash": "6eda8921c6a8",
+"text": "Line, word, char counter"
+},
+{
+"hash": "d87aaef0bdd9",
+"text": "Gumawa ng mini `wc`: basahin ang file at i-print ang bilang ng lines, words, at characters."
+},
+{
+"hash": "0a972dd902af",
+"text": "Basahin char by char gamit ang `fgetc`. Bagong word kapag galing sa space at ngayon ay non-space."
+},
+{
+"hash": "4b266b67a5b8",
+"text": "Multi-file programs at Makefile"
+},
+{
+"hash": "a93c4929621c",
+"text": "**math_utils.h**"
+},
+{
+"hash": "e866c72c743f",
+"text": "**math_utils.c**"
+},
+{
+"hash": "12a482f12e6f",
+"text": "**main.c**"
+},
+{
+"hash": "52ca034068bb",
+"text": "**Makefile** (para `make` na lang ang i-type):"
+},
+{
+"hash": "070f41497cfa",
+"text": "> Sa Makefile, ang indentation ay dapat **TAB**, hindi spaces."
+},
+{
+"hash": "b7a33b2a495a",
+"text": "Linked list"
+},
+{
+"hash": "1835b71c1bad",
+"text": "> Iguhit sa papel ang mga box at arrow bago mag-code ng linked list operations. Seryoso — ito ang paraan ng mga pro."
+},
+{
+"hash": "37cab224b70d",
+"text": "Reverse linked list"
+},
+{
+"hash": "0f59f550fa95",
+"text": "Gumawa ng `Node *reverse(Node *head)` na nire-reverse ang list in place."
+},
+{
+"hash": "1a39d98c79f4",
+"text": "Tatlong pointer: `prev = NULL`, `cur = head`, `next`. Sa bawat hakbang, ibaligtad ang arrow ni `cur`."
+},
+{
+"hash": "f0acd18846f8",
+"text": "Stack, queue at binary search tree"
+},
+{
+"hash": "22040dc72361",
+"text": "**Stack gamit ang array:**"
+},
+{
+"hash": "d36d67daf059",
+"text": "**Binary Search Tree:**"
+},
+{
+"hash": "6020998d528b",
+"text": "Tree height at search"
+},
+{
+"hash": "6ee2bbbc94e6",
+"text": "Gumawa ng `int height(const Tree *t)` at `int contains(const Tree *t, int key)`."
+},
+{
+"hash": "4d732a89ad62",
+"text": "Sorting at function pointers"
+},
+{
+"hash": "eaf47cfde07d",
+"text": "**Function pointer** — variable na tumuturo sa function. Ginagamit ito ng `qsort`."
+},
+{
+"hash": "6fb3499dabe5",
+"text": "**Insertion sort (sarili mong gawa):**"
+},
+{
+"hash": "2e81348724fd",
+"text": "Sort students"
+},
+{
+"hash": "bd4668a32994",
+"text": "Gamit ang `qsort`, i-sort ang array ng `Student` (mula sa Intermediate) ayon sa GPA, tapos ayon sa name kung pareho."
+},
+{
+"hash": "be09a53b1b40",
+"text": "Bit manipulation, macros at debugging"
+},
+{
+"hash": "caa6769aedb6",
+"text": "(Ganito rin gumagana ang Linux file permissions — `rwx` = 3 bits!)\n\n**Debugging gamit ang gdb:**"
+},
+{
+"hash": "4b9f48214b67",
+"text": "**Segmentation fault** = nag-access ng memory na hindi sa iyo (NULL pointer, lampas sa array, freed memory). Gamitin ang `-fsanitize=address -g` para malaman agad kung saan."
+},
+{
+"hash": "e36f9574c092",
+"text": "Binary printer"
+},
+{
+"hash": "ff2cae414ea4",
+"text": "Gumawa ng `print_binary(unsigned char x)` na nagpi-print ng 8 bits (hal. 5 → `00000101`)."
+},
+{
+"hash": "b4b8d1699e49",
+"text": "Mga karaniwang library functions"
+},
+{
+"hash": "ce0f8048d06b",
+"text": "**Ligtas na string input (iwas buffer overflow):**"
+},
+{
+"hash": "5d71f6e39c85",
+"text": "Iwasan ang `gets()` (tinanggal na sa C11) at mag-ingat sa `strcpy`/`strcat` — gamitin ang `snprintf` o siguraduhing kasya."
+},
+{
+"hash": "f91c8f185a62",
+"text": "Threads (POSIX pthreads)"
+},
+{
+"hash": "c80b1189e393",
+"text": "Subukang tanggalin ang lock/unlock — makikita mong mas mababa sa 400000 ang resulta at nag-iiba-iba: iyan ang **race condition**."
+},
+{
+"hash": "027afad892cb",
+"text": "Networking: TCP sockets"
+},
+{
+"hash": "e697410be996",
+"text": "**Simpleng echo server (Linux/POSIX):**"
+},
+{
+"hash": "d2d4745cd107",
+"text": "**Flow:** server: `socket → bind → listen → accept → read/write → close`. Client: `socket → connect → write/read → close`. Sa Windows, Winsock (`winsock2.h`, `WSAStartup`) ang ginagamit — halos pareho ang functions."
+},
+{
+"hash": "191bbe0067fe",
+"text": "Testing, CMake at magandang C project structure"
+},
+{
+"hash": "cbfda06c83e8",
+"text": "**Simpleng tests gamit ang `assert`:**"
+},
+{
+"hash": "6375e9f36b27",
+"text": "(Para sa mas malalaking project: **Unity** o **Check** testing frameworks.)\n\n**CMake** — cross-platform build system (gumagawa ng Makefile o Visual Studio project):"
+},
+{
+"hash": "4e12ba13f9d7",
+"text": "**Structure:**"
+},
+{
+"hash": "f2287a5ab0b4",
+"text": "**Static analysis:** `gcc -fanalyzer`, `cppcheck src/`, `clang-tidy`. **Format:** `clang-format -i src/*.c`."
+},
+{
+"hash": "e617c04f243e",
+"text": "Saan ginagamit ang C pagkatapos nito"
+},
+{
+"hash": "e9c53b989976",
+"text": "| Larangan | Ano ang aaralin |\n|---|---|\n| Embedded / IoT | Arduino (C/C++), microcontrollers (STM32, ESP32), registers, interrupts |\n| Operating systems | Linux kernel modules, system calls (`fork`, `exec`, `pipe`, `mmap`) |\n| Networking | sockets, protocols, `select`/`poll`/`epoll` |\n| Security | buffer overflows, memory safety, reverse engineering (para maintindihan ang vulnerabilities) |\n| Performance libraries | ang Python, PHP at maraming database ay nakasulat sa C |\n| GUI | GTK (C), o lumipat sa C++ (Qt) |\n\n**Libro/references na sulit (kung makakakuha ka ng kopya):** *The C Programming Language* (K&R), *C Programming: A Modern Approach* (K. N. King), at ang `man 3 <function>` pages sa Linux (offline!) — hal. `man 3 printf`."
+},
+{
+"hash": "0162cef85fd2",
+"text": "1. **Student records system** — structs, dynamic array (realloc), save/load sa binary file, search at sort.\n2. **Mini shell** — basahin ang command, gamitin ang `fork()` + `execvp()` + `wait()` (Linux).\n3. **Hash table** — string keys, chaining gamit ang linked lists, resize kapag puno.\n4. **Text-based bank system** — accounts, transactions log file, PIN validation.\n5. **Matrix calculator** — dynamic 2D arrays, add/multiply/transpose.\n\nChecklist bago sabihing tapos: walang warning sa `-Wall -Wextra`, malinis sa `valgrind` / `-fsanitize=address`, lahat ng `malloc` may `free`, lahat ng `fopen` may `fclose`."
+},
+{
+"hash": "ab15990e57be",
+"text": "C quick reference"
+},
+{
+"hash": "2ee7ecdaba83",
+"text": "| Syntax | Ibig sabihin |\n|---|---|\n| `#include <stdio.h>` | standard I/O |\n| `int double char` / `long unsigned` | basic types |\n| `printf(\"%d %.2f %c %s\\n\", ...)` | output |\n| `scanf(\"%d\", &x)` / `\"%lf\"` para double | input |\n| `fgets(buf, sizeof buf, stdin)` | buong linya |\n| `(double)x` | cast |\n| `if / else if / else`, `switch` | conditions |\n| `for(;;) while() do{}while();` | loops |\n| `int a[5]; sizeof a / sizeof a[0]` | array at length |\n| `strlen strcpy strncpy strcat strcmp` | `<string.h>` |\n| `int *p = &x; *p = 5;` | pointer |\n| `p->field` = `(*p).field` | struct pointer |\n| `malloc calloc realloc free` | `<stdlib.h>` heap memory |\n| `typedef struct { ... } Name;` | struct type |\n| `FILE *f = fopen(p, \"r\"); fclose(f);` | files |\n| `fprintf fscanf fgets fgetc` | file I/O |\n| `int main(int argc, char *argv[])` | command-line args |\n| `#define NAME value` | macro |\n| `& \\| ^ ~ << >>` | bitwise |\n| `gcc -Wall -Wextra -g f.c -o f` | compile |\n| `gdb ./f` / `valgrind ./f` | debug |"
+}
+]

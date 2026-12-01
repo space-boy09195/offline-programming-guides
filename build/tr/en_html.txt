@@ -1,0 +1,252 @@
+@@ 0
+The structure of every web page. Your first step into web development.
+@@ 1
+What HTML is and how it works
+@@ 2
+**HTML (HyperText Markup Language)** is not a programming language. It is a **markup language**: you put *labels* on content so the browser knows what each part is (a heading, a paragraph, a link, an image).
+
+| Language | Job | If it were a house |
+|---|---|---|
+| **HTML** | structure and content | walls, doors, rooms |
+| **CSS** | look and layout | paint, decoration |
+| **JavaScript** | behavior and interactivity | electricity, lights that turn on |
+
+**All you need:** a text editor (VS Code, Notepad++, or even Notepad) and a browser.
+
+1. Create a folder, e.g. `my-site/`.
+2. Inside it, create a file named `index.html`.
+3. Type the code, save, then double-click the file to open it in the browser.
+4. After every change: **save → refresh (F5)**.
+
+> **VS Code tips:** type `!` then `Tab` to get an HTML skeleton automatically. Install the **Live Server** extension so the browser refreshes by itself.
+@@ 3
+How to read HTML syntax
+@@ 4
+Almost all HTML is made of **elements** that look like this:
+@@ 5
+**Void elements** have no content and no closing tag: `<img>`, `<br>`, `<hr>`, `<input>`, `<meta>`, `<link>`.
+
+**Nesting**: you can put an element inside another element, but close them in the right order (*last opened, first closed*):
+@@ 6
+**Comments** don't show on the page: `<!-- note to self -->`
+
+**How to learn HTML:** you don't need to memorize 100+ tags. About 25 tags cover 95% of what you'll use. What matters is knowing **which tag fits each kind of content** (semantic HTML).
+@@ 7
+The basic page skeleton
+@@ 8
+Every HTML page starts like this:
+@@ 9
+| Part | Purpose |
+|---|---|
+| `<!DOCTYPE html>` | tells the browser this is modern HTML |
+| `<html lang="en">` | root of the page; `lang` helps screen readers and search engines |
+| `<head>` | information **about** the page (not visible): title, CSS links, meta |
+| `<meta charset="UTF-8">` | makes special characters display correctly (ñ, é, ₱) |
+| `<meta name="viewport" ...>` | makes the page work well on phones |
+| `<title>` | text shown on the browser tab |
+| `<body>` | everything **visible** on the page |
+@@ 10
+Text: headings, paragraphs, formatting
+@@ 11
+> Use headings for **structure**, not for size. Don't use `<h4>` just because you want smaller text — size is CSS's job.
+
+**Special characters (entities):** `&lt;` (<), `&gt;` (>), `&amp;` (&), `&nbsp;` (non-breaking space), `&copy;` (©).
+@@ 12
+Links and images
+@@ 13
+**Paths:**
+| Path | Meaning |
+|---|---|
+| `photo.jpg` | same folder |
+| `images/photo.jpg` | inside the images subfolder |
+| `../photo.jpg` | one folder up |
+| `/photo.jpg` | from the website's root |
+
+> **Always give `<img>` an `alt`** — screen readers read it, and it shows when the image fails to load.
+@@ 14
+Lists
+@@ 15
+An `<li>` must be a **direct child** of a `<ul>` or `<ol>`. Navigation menus are usually a `<ul>` of links.
+@@ 16
+Tables
+@@ 17
+Use tables for **tabular data** only (not for page layout).
+@@ 18
+| Tag | Meaning |
+|---|---|
+| `<tr>` | table row |
+| `<th>` | header cell (bold and centered by default) |
+| `<td>` | data cell |
+| `colspan` / `rowspan` | merge cells horizontally / vertically |
+
+There are no borders by default — add them with CSS (`border-collapse: collapse;`).
+@@ 19
+Forms and inputs
+@@ 20
+Forms are how users send data.
+@@ 21
+**Key concepts:**
+- **`name`** — the key sent to the server (`name=Juan`). An input without a `name` is not sent.
+- **`<label for="id">`** — connects the label to the input (clickable, and needed for accessibility).
+- **`method`** — `get` (data in the URL, for searches) or `post` (data in the body, for login/register).
+- **`action`** — where the data is sent (a PHP file, an API). You can leave it out while you have no backend yet.
+- **Validation attributes:** `required`, `min`, `max`, `minlength`, `maxlength`, `pattern="[0-9]{11}"`.
+
+Other input types: `tel`, `url`, `color`, `range`, `file`, `time`, `search`, `hidden`.
+@@ 22
+Semantic HTML and page layout
+@@ 23
+**Semantic tags** say *what role* a part of the page plays. They're easier to read for people, search engines, and screen readers.
+@@ 24
+| Tag | Purpose |
+|---|---|
+| `<header>` | top area (logo, title, nav) |
+| `<nav>` | a group of navigation links |
+| `<main>` | the main content (only one per page) |
+| `<section>` | a thematic group, usually with a heading |
+| `<article>` | content that stands on its own (post, product card, news) |
+| `<aside>` | side content (sidebar, ads, related links) |
+| `<footer>` | bottom area |
+| `<figure>` + `<figcaption>` | an image with a caption |
+
+**`<div>` and `<span>`** have no meaning; use them only when you need a container for CSS. `div` = block (full line), `span` = inline (inside text).
+
+**Block vs inline:** block elements (`div`, `p`, `h1`, `section`) start on a new line and take the full width. Inline elements (`span`, `a`, `strong`, `img`) flow with the text.
+@@ 25
+Commonly used attributes
+@@ 26
+| Attribute | Purpose | Example |
+|---|---|---|
+| `id` | unique name (only one per page) | `<div id="cart">` |
+| `class` | group for CSS/JS (can have several) | `<p class="note warning">` |
+| `style` | inline CSS (avoid; a CSS file is better) | `style="color:red"` |
+| `title` | tooltip on mouse hover | `<abbr title="HyperText...">HTML</abbr>` |
+| `hidden` | hide | `<p hidden>` |
+| `data-*` | your own data for JavaScript | `<button data-id="42">` |
+| `disabled` | can't be used | `<button disabled>` |
+| `tabindex` | order when pressing Tab | `tabindex="0"` |
+| `aria-label` | label for screen readers | `<button aria-label="Close">×</button>` |
+
+**`id` vs `class`:** `id` is for one specific element (anchor link, JS target); `class` is for styles you reuse.
+@@ 27
+Media: audio, video, iframe
+@@ 28
+> For video/audio to work offline, the file must be inside your own folder. YouTube/Maps `iframe`s need internet.
+@@ 29
+Combining HTML, CSS and JavaScript
+@@ 30
+**Typical folder structure:**
+@@ 31
+Accessibility (a11y) and SEO basics
+@@ 32
+Make the page usable by everyone — including people using a screen reader or only a keyboard.
+
+**Accessibility checklist:**
+- Every `<img>` has a meaningful `alt` (or `alt=""` if it's only decoration).
+- Every input has a `<label>`.
+- One `<h1>`, then `h2`, `h3` in order (don't skip levels).
+- Use `<button>` for actions and `<a>` for navigation — not `<div onclick>`.
+- Clear link text: "Read the policy", not "Click here".
+- Enough color contrast between text and background.
+- Try using the whole page with only `Tab`, `Enter` and `Space`.
+
+**SEO (Search Engine Optimization) in the `<head>`:**
+@@ 33
+How to debug and validate HTML
+@@ 34
+**Browser DevTools (`F12` or right-click → Inspect):**
+- **Elements tab** — see the actual HTML the browser read; you can edit it live to experiment.
+- **Console tab** — errors (e.g. an image or script file that can't be found).
+- **Device toolbar** (`Ctrl+Shift+M`) — see how it looks on a phone.
+
+**Common problems:**
+| Symptom | Likely cause |
+|---|---|
+| Image doesn't show | wrong path or filename (case-sensitive on servers!) |
+| The whole page turned bold/a link | a tag wasn't closed |
+| CSS has no effect | wrong `href` in `<link>`, or you didn't save/refresh |
+| Weird characters (Ã±) | missing `<meta charset="UTF-8">` |
+| Form input isn't sent | missing `name` attribute |
+
+**Offline validation:** in VS Code, install the *HTMLHint* extension. Format Document (`Shift+Alt+F`) fixes indentation — unclosed tags are easier to spot when the indentation is clean.
+@@ 35
+SVG: vector graphics inside HTML
+@@ 36
+**SVG** images are made of code — they stay sharp at any zoom. Great for icons, logos, and simple charts.
+@@ 37
+- `viewBox` = the coordinate system; scales the drawing to fit `width/height`.
+- Can be styled with CSS (`fill`, `stroke`) and changed with JavaScript — like other HTML elements.
+- Can also be saved as `logo.svg` and used with `<img src="logo.svg">`.
+@@ 38
+Canvas: drawing with JavaScript
+@@ 39
+`<canvas>` is a "whiteboard" that JavaScript draws on — used for games, charts, and animations.
+@@ 40
+| SVG | Canvas |
+|---|---|
+| every shape is an element (has events, CSS) | just pixels; must be redrawn to move |
+| good for icons, diagrams | good for games, many moving things |
+@@ 41
+Bootstrap: fast layouts with a framework
+@@ 42
+**Bootstrap** is a CSS framework with ready-made classes for grids, buttons, forms, and navbars.
+
+**Offline setup:** download Bootstrap (getbootstrap.com → Download) while you have internet, and put it in your project:
+@@ 43
+**How to learn a framework:** don't memorize — keep the docs open, copy the component you need, and adapt it. But learn plain HTML/CSS first so you understand what each class does.
+@@ 44
+Putting a website online (deployment)
+@@ 45
+A static site (only HTML/CSS/JS, no PHP/database) can be hosted for free:
+
+| Service | How |
+|---|---|
+| **GitHub Pages** | push to GitHub → Settings → Pages → choose the `main` branch. URL: `username.github.io/repo` |
+| **Netlify** / **Vercel** | drag and drop the folder on their website, or connect the GitHub repo |
+| **Cloudflare Pages** | connect the GitHub repo |
+
+**Checklist before deploying:**
+- The homepage is `index.html` (lowercase).
+- All paths are **relative** and use the correct **case** (`Images/Logo.PNG` ≠ `images/logo.png` on servers).
+- No `C:\Users\...` paths.
+- Has a `<title>`, `<meta name="description">`, and favicon.
+- Tested on a phone (DevTools device mode).
+
+For sites with PHP and a database: see the PHP guide (shared hosting) or the Linux guide (your own server).
+@@ 46
+Next steps: pages you can build
+@@ 47
+Use only the HTML you've learned, then improve the look once you study CSS:
+1. **Personal profile / resume page** — headings, image, lists, links.
+2. **Recipe page** — ordered list of steps, table of ingredients.
+3. **Multi-page school org site** — Home, About, Events, Contact (form), with the same `<nav>` on every page.
+4. **Product catalog** — `<article>` cards, `<figure>` images.
+5. **Registration form** — every input type and validation attribute.
+
+After this: the **CSS guide** for design, then **JavaScript** for interactivity.
+@@ 48
+HTML quick reference
+@@ 49
+| Tag | Purpose |
+|---|---|
+| `<h1>`–`<h6>` | headings |
+| `<p>` `<br>` `<hr>` | paragraph, line break, divider |
+| `<strong>` `<em>` `<mark>` `<code>` | bold, italic, highlight, code |
+| `<a href="">` | link |
+| `<img src="" alt="">` | image |
+| `<ul>` `<ol>` `<li>` | lists |
+| `<table>` `<tr>` `<th>` `<td>` | table |
+| `<thead>` `<tbody>` `<caption>` | table parts |
+| `<form action="" method="">` | form |
+| `<input type="text/email/password/number/date/checkbox/radio">` | inputs |
+| `<label for="">` | input label |
+| `<select>` `<option>` `<textarea>` `<button>` | other controls |
+| `<header>` `<nav>` `<main>` `<footer>` | page layout |
+| `<section>` `<article>` `<aside>` | content grouping |
+| `<div>` `<span>` | generic block / inline |
+| `<video controls>` `<audio controls>` `<iframe>` | media |
+| `<link rel="stylesheet" href="">` | CSS file |
+| `<script src="">` | JavaScript file |
+| `<meta charset="UTF-8">` | encoding |
+| `<!-- -->` | comment |
+| `&lt; &gt; &amp; &nbsp; &copy;` | special characters |

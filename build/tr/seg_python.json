@@ -1,0 +1,566 @@
+[
+{
+"hash": "58d9e7f94524",
+"text": "Pinaka-beginner-friendly. Magandang unang language para matutunan ang logic."
+},
+{
+"hash": "071e9507990c",
+"text": "Setup: paano mag-install at mag-run"
+},
+{
+"hash": "5dcbdf84e45d",
+"text": "**Install (Windows):** i-download ang installer sa python.org (gawin habang may internet), tapos **i-check ang \"Add Python to PATH\"** bago i-click ang Install.\n**Linux:** kadalasan naka-install na. I-check: `python3 --version`.\n\n**Editor:** VS Code + Python extension, o kahit IDLE (kasama na sa Python).\n\n**Pag-run ng file:**"
+},
+{
+"hash": "914ce0b0e154",
+"text": "**Interactive mode (REPL)** — magandang pang-experiment:"
+},
+{
+"hash": "85a9c56f4294",
+"text": "> Tip: Gumawa ng isang folder na `practice/` at doon i-save ang mga sinusubukan mo, isang file kada topic (`01_variables.py`, `02_input.py`, atbp.)."
+},
+{
+"hash": "0a6587710af1",
+"text": "Paano mag-isip kapag nagco-code (Problem-solving)"
+},
+{
+"hash": "7b956553408c",
+"text": "Ang programming ay **hindi pagmememorize ng syntax** — pag-iisip ito ng *steps*. Ang syntax ay hahanapin mo lang sa cheat sheet. Ito ang workflow na gamitin mo sa **bawat** problem na sosolusyonan mo:\n\n| Step | Gagawin | Tanong sa sarili |\n|---|---|---|\n| 1. Intindihin | Basahin ang problem nang 2x. Isulat ang **input** at **output**. | \"Ano ang ibinibigay sa akin? Ano ang dapat kong ilabas?\" |\n| 2. Example by hand | Gumawa ng 2–3 sample input at solve **sa papel**. | \"Kung ako ang computer, ano ang gagawin ko step by step?\" |\n| 3. Pseudocode | Isulat ang steps sa Tagalog/English, hindi pa code. | \"Anong mga hakbang ang inuulit? Anong desisyon ang ginagawa?\" |\n| 4. Code nang paunti-unti | I-code ang isang step, **i-run**, i-check, saka sunod. | \"Gumagana na ba itong maliit na piraso?\" |\n| 5. Test | Subukan ang normal, empty/zero, negative, at malaking input. | \"Saan ito pwedeng masira?\" |\n| 6. Linisin | Ayusin ang variable names, alisin ang duplicate code. | \"Maiintindihan ba ito ng ibang tao?\" |\n\n### Ang 4 na building blocks ng lahat ng program\n1. **Sequence** — sunod-sunod na utos.\n2. **Selection** — `if / else` (pagdedesisyon).\n3. **Repetition** — `loop` (pag-uulit).\n4. **Abstraction** — `function` (pagbibigay ng pangalan sa isang grupo ng steps).\n\nHalos lahat ng problem ay kombinasyon lang nito. Kapag na-stuck ka, itanong: *\"Saan dito ang desisyon? Saan ang inuulit?\"*\n\n### Halimbawa: \"Hanapin ang pinakamalaking number sa listahan\"\n**Pseudocode:**"
+},
+{
+"hash": "648ad3e6935e",
+"text": "**Sa Python:**"
+},
+{
+"hash": "f3e824b25b26",
+"text": "### Common patterns na paulit-ulit mong gagamitin\n- **Accumulator** — `total = 0`, tapos sa loop `total = total + x` (sum, count, product).\n- **Max/Min tracker** — tulad ng nasa taas.\n- **Counter / frequency map** — bilangin kung ilang beses lumabas ang bawat item.\n- **Flag** — `found = false`, gawing `true` kapag may nahanap.\n- **Two pointers** — isang index sa simula, isa sa dulo, palapitin (hal. palindrome check).\n- **Divide the problem** — hatiin sa maliliit na functions.\n\n### Kapag may error (debugging)\n1. **Basahin ang error message** — sinasabi nito ang *line number* at uri ng error.\n2. **Print debugging** — mag-print ng values sa gitna ng code para makita kung saan nag-iba sa inaasahan mo.\n3. **Rubber duck** — ipaliwanag ang code line by line nang malakas. Madalas makikita mo ang mali habang nagpapaliwanag.\n4. **Bawasan ang problem** — i-comment out ang parts hanggang mahanap kung aling line ang may problema.\n5. Kung 30+ minutes ka nang stuck, magpahinga muna. Seryoso — gumagana ito.\n\n> **Golden rule:** Mag-code araw-araw kahit 30 minutes. Mas mabuti ang consistent kaysa sa isang mahabang session kada linggo."
+},
+{
+"hash": "337df3e47ffc",
+"text": "Print, variables at data types"
+},
+{
+"hash": "9838a97d24a1",
+"text": "Ang **variable** ay pangalan na tumuturo sa isang value. Hindi mo kailangang sabihin ang type — si Python na ang bahala."
+},
+{
+"hash": "e737a8b9faaa",
+"text": "**Operators:** `+ - * /` (division laging float), `//` (floor division), `%` (remainder/modulo), `**` (power)."
+},
+{
+"hash": "59f154bcc468",
+"text": "> Naming rule: gumamit ng `snake_case`, malinaw na pangalan (`total_price`, hindi `tp`)."
+},
+{
+"hash": "6276e197378a",
+"text": "Personal card"
+},
+{
+"hash": "4ef2c397abf4",
+"text": "Gumawa ng variables para sa pangalan, edad, at course mo, tapos i-print sa isang linya gamit ang f-string."
+},
+{
+"hash": "59f9377867eb",
+"text": "Seconds converter"
+},
+{
+"hash": "b548f81a4629",
+"text": "Given `total = 3725` seconds, i-print kung ilang hours, minutes, at seconds iyon. Expected: `1h 2m 5s`."
+},
+{
+"hash": "f98d620dfa1e",
+"text": "Gamitin ang `//` at `%`. Ilang seconds ang 1 hour? Ano ang matitira pagkatapos kunin ang hours?"
+},
+{
+"hash": "953244739304",
+"text": "Input at type conversion"
+},
+{
+"hash": "2969106f2c85",
+"text": "Ang `input()` ay **laging nagbabalik ng string**. Kailangan mong i-convert kung number ang kailangan."
+},
+{
+"hash": "7c4ed080561f",
+"text": "Common error: `\"5\" + 3` → **TypeError**. Kaya `int(\"5\") + 3`.\nConversions: `int()`, `float()`, `str()`, `bool()`."
+},
+{
+"hash": "845d129b7d78",
+"text": "Area ng rectangle"
+},
+{
+"hash": "ba521a1751e4",
+"text": "Humingi ng length at width (puwedeng may decimal), i-print ang area at perimeter."
+},
+{
+"hash": "b0928511d353",
+"text": "Conditions: if / elif / else"
+},
+{
+"hash": "659c68bb494d",
+"text": "- Ang **indentation (4 spaces)** ang nagsasabi kung ano ang nasa loob ng `if`. Mahalaga ito sa Python!\n- Comparison: `== != < > <= >=`\n- Logical: `and`, `or`, `not`"
+},
+{
+"hash": "0f2eaa9feb88",
+"text": "Odd or even"
+},
+{
+"hash": "7570545156c7",
+"text": "Humingi ng number, i-print kung `Even` o `Odd`."
+},
+{
+"hash": "03b21207c12c",
+"text": "Ano ang `n % 2` kapag even?"
+},
+{
+"hash": "4ad71ad64f03",
+"text": "Leap year"
+},
+{
+"hash": "e035f7f9c6ed",
+"text": "Ang year ay leap year kung divisible by 4, **pero hindi** by 100, **maliban** kung divisible by 400. (2000 = leap, 1900 = hindi, 2024 = leap)"
+},
+{
+"hash": "4442d1b4f1df",
+"text": "Isulat muna ang condition sa salita, tapos isalin sa `and`/`or`."
+},
+{
+"hash": "1bd50f73bb2c",
+"text": "Loops: for at while"
+},
+{
+"hash": "76efcc4fdc22",
+"text": "**for** — kapag alam mo kung ilang beses o may listahang iikutin."
+},
+{
+"hash": "4f9795ae9f8f",
+"text": "**while** — kapag uulit *habang* totoo ang condition (hindi mo alam kung ilan)."
+},
+{
+"hash": "f8218e425c70",
+"text": "`break` — lumabas agad sa loop. `continue` — laktawan ang natitira at pumunta sa susunod na ikot.\n\n> Ingat sa **infinite loop**: siguraduhing nagbabago ang variable sa condition. Pindutin ang `Ctrl+C` para itigil."
+},
+{
+"hash": "f685a9ca7978",
+"text": "Sum 1 to N"
+},
+{
+"hash": "20d40f94bfb0",
+"text": "Humingi ng N, i-print ang 1 + 2 + ... + N gamit ang loop."
+},
+{
+"hash": "95ea6e3560d8",
+"text": "Accumulator pattern: `total = 0` bago ang loop."
+},
+{
+"hash": "a0c9f9081107",
+"text": "Multiplication table"
+},
+{
+"hash": "0e2cc030187c",
+"text": "I-print ang 1–10 multiplication table ng isang number (hal. `7 x 3 = 21`)."
+},
+{
+"hash": "0e6048fdd1db",
+"text": "Number guessing"
+},
+{
+"hash": "e6ab16feaed5",
+"text": "Ang secret number ay 7. Paulit-ulit na humingi ng hula hanggang tama. Sabihin kung `Too high` o `Too low`. Sa dulo, i-print kung ilang tries."
+},
+{
+"hash": "cc9cb9e69aca",
+"text": "Ang **list** ay ordered collection na puwedeng baguhin."
+},
+{
+"hash": "2b1b2c0c7c26",
+"text": "Kailangan ang index habang umiikot? Gamitin ang `enumerate`:"
+},
+{
+"hash": "bcb7b734ed7d",
+"text": "Average ng grades"
+},
+{
+"hash": "9f1d68d8da8d",
+"text": "Mag-input ng 5 grades sa loop, i-store sa list, tapos i-print ang average, highest, at lowest."
+},
+{
+"hash": "446267e3d7f3",
+"text": "Bilangin ang even"
+},
+{
+"hash": "59897f3d86bf",
+"text": "Given `nums = [3, 8, 12, 5, 6, 7]`, bilangin kung ilan ang even **nang hindi gumagamit ng built-in na count**."
+},
+{
+"hash": "2b961dea1dc0",
+"text": "Functions"
+},
+{
+"hash": "f565264afae8",
+"text": "Ang **function** ay pinangalanang grupo ng steps na puwedeng gamitin nang paulit-ulit."
+},
+{
+"hash": "301fc49d0579",
+"text": "- **Parameter** — variable sa definition (`name`). **Argument** — ang aktwal na value na ipinasa (`\"Ana\"`).\n- `print` ≠ `return`. Ang `print` ay nagpapakita lang; ang `return` ay nagbibigay ng value na magagamit mo ulit.\n- Variables sa loob ng function ay **local** — hindi makikita sa labas.\n\n> Rule of thumb: kung kinopya mo ang parehong code nang 2+ beses, gawing function."
+},
+{
+"hash": "3db516e75f8f",
+"text": "is_prime"
+},
+{
+"hash": "0a4c1095699b",
+"text": "Gumawa ng `is_prime(n)` na nagre-return ng `True`/`False`. I-print lahat ng prime mula 1 hanggang 50."
+},
+{
+"hash": "0daa2aa7a2e1",
+"text": "Ang prime ay > 1 at walang divisor mula 2 hanggang √n. Kapag may nakitang divisor, `return False` agad."
+},
+{
+"hash": "34e9fc6c5f3c",
+"text": "Celsius ↔ Fahrenheit"
+},
+{
+"hash": "352e527998e8",
+"text": "Gumawa ng `c_to_f(c)` at `f_to_c(f)`. F = C × 9/5 + 32."
+},
+{
+"hash": "43eb4a5a281c",
+"text": "Strings nang mas malalim"
+},
+{
+"hash": "eac09efad0c8",
+"text": "Strings ay **immutable** — hindi mo mababago ang isang character; gagawa ka ng bago."
+},
+{
+"hash": "ccd02caf5ce6",
+"text": "Palindrome"
+},
+{
+"hash": "29d5fce159b7",
+"text": "Gumawa ng `is_palindrome(s)` na hindi pinapansin ang spaces at capitalization. `\"Race car\"` → True."
+},
+{
+"hash": "89ef0f96d866",
+"text": "Vowel counter"
+},
+{
+"hash": "668af8b6eaeb",
+"text": "Bilangin ang vowels sa isang sentence."
+},
+{
+"hash": "cd826476d47d",
+"text": "Dictionaries, tuples at sets"
+},
+{
+"hash": "31978971dc4a",
+"text": "**Dictionary** — key → value. Pinakamabilis na paraan maghanap gamit ang pangalan/ID."
+},
+{
+"hash": "7751b80b5263",
+"text": "**Tuple** — parang list pero hindi nababago: `point = (3, 4)`; `x, y = point` (unpacking).\n\n**Set** — walang duplicate, walang order:"
+},
+{
+"hash": "86f9ec4b6ee3",
+"text": "| Kailangan mo... | Gamitin |\n|---|---|\n| Ordered, nababago | list |\n| Hindi nagbabago, pang-return ng maraming value | tuple |\n| Hanapin gamit ang key | dict |\n| Walang duplicate / mabilis na `in` check | set |"
+},
+{
+"hash": "305e539c895d",
+"text": "Word frequency"
+},
+{
+"hash": "112d18c04843",
+"text": "Given ang isang sentence, bilangin kung ilang beses lumabas ang bawat word (dict). I-print mula pinakamarami."
+},
+{
+"hash": "4b6c12fb1abe",
+"text": "Frequency map pattern: `counts[w] = counts.get(w, 0) + 1`. Para mag-sort: `sorted(counts.items(), key=lambda kv: kv[1], reverse=True)`."
+},
+{
+"hash": "e32a679ed631",
+"text": "Phonebook"
+},
+{
+"hash": "4107c5e81028",
+"text": "Gumawa ng simpleng menu: [1] Add contact [2] Search [3] List all [4] Exit, gamit ang dict."
+},
+{
+"hash": "8616c99ce542",
+"text": "List comprehension, lambda at built-ins"
+},
+{
+"hash": "521dd1343728",
+"text": "> Huwag gawing sobrang haba ang comprehension. Kung mahirap basahin, gumamit ng normal na loop."
+},
+{
+"hash": "7ba5cd8bd602",
+"text": "Filter at transform"
+},
+{
+"hash": "4705146218e1",
+"text": "Mula sa `[1..30]`, gumawa ng list ng squares ng mga number na divisible by 3, gamit ang **isang** comprehension."
+},
+{
+"hash": "70e1894346e0",
+"text": "Error handling (try/except)"
+},
+{
+"hash": "16b1e4a58f92",
+"text": "Sariling error: `raise ValueError(\"Negative age\")`.\n\nPattern para sa **validated input**:"
+},
+{
+"hash": "c703829b50dc",
+"text": "Safe calculator"
+},
+{
+"hash": "4579f975a277",
+"text": "Gumawa ng calculator (+ - * /) na hindi nag-crash kahit mali ang input o division by zero."
+},
+{
+"hash": "5021491e3c0c",
+"text": "Files at modules"
+},
+{
+"hash": "14ed9d762e41",
+"text": "Ang `with` ay awtomatikong nagsasara ng file.\n\n**CSV at JSON:**"
+},
+{
+"hash": "466e78127aa3",
+"text": "**Modules:** `import math`, `import random`, `from datetime import date`. Ang sarili mong file na `utils.py` ay puwedeng `import utils`."
+},
+{
+"hash": "a585b0562097",
+"text": "To-do app na naka-save"
+},
+{
+"hash": "babc191d3bf8",
+"text": "Gumawa ng to-do list (add, list, remove) na naka-save sa `todo.json` para hindi mawala pag sinara ang program."
+},
+{
+"hash": "b4b5a1eadb2c",
+"text": "Sa simula, i-load ang file kung meron (`try/except FileNotFoundError`). Pagkatapos ng bawat pagbabago, i-save."
+},
+{
+"hash": "2d3bd4d61559",
+"text": "Object-Oriented Programming (OOP)"
+},
+{
+"hash": "4eaf06bb3217",
+"text": "Ang **class** ay blueprint; ang **object** ay ginawa mula rito."
+},
+{
+"hash": "3bfb68e91608",
+"text": "**Inheritance at polymorphism:**"
+},
+{
+"hash": "36d312f75726",
+"text": "**4 pillars:** Encapsulation (itago ang data), Inheritance (magmana), Polymorphism (parehong interface, ibang behavior), Abstraction (ipakita lang ang kailangan)."
+},
+{
+"hash": "c082e9f5a7fb",
+"text": "Library system"
+},
+{
+"hash": "d66004018e63",
+"text": "Gumawa ng `Book` (title, author, is_borrowed) at `Library` (list ng books) na may `add_book`, `borrow(title)`, `return_book(title)`, at `available()`."
+},
+{
+"hash": "8f1975a7def4",
+"text": "Recursion"
+},
+{
+"hash": "c7a992e1afb4",
+"text": "Ang **recursive function** ay tumatawag sa sarili. Kailangan ng dalawa:\n1. **Base case** — kailan titigil.\n2. **Recursive case** — paliitin ang problem at tawagin ulit."
+},
+{
+"hash": "f14b3ecf17b2",
+"text": "> Paano mag-isip: *\"Kung alam ko na ang sagot para sa mas maliit na version, paano ko makukuha ang sagot para sa buong problem?\"*"
+},
+{
+"hash": "526f881cd960",
+"text": "Power at reverse"
+},
+{
+"hash": "ff074db1db6a",
+"text": "Gumawa ng recursive `power(b, e)` at recursive `reverse(s)` (string)."
+},
+{
+"hash": "62828b0602b0",
+"text": "Permutations"
+},
+{
+"hash": "a14790dfa3b8",
+"text": "I-print lahat ng permutations ng `\"abc\"` nang walang `itertools`."
+},
+{
+"hash": "ffbbdbcfb160",
+"text": "Para sa bawat character: kunin ito bilang una, tapos i-permute ang natitira."
+},
+{
+"hash": "00aa68c0912a",
+"text": "Algorithms: searching, sorting, Big-O"
+},
+{
+"hash": "100ea594c6e5",
+"text": "**Big-O** — gaano bumabagal ang algorithm habang lumalaki ang input (n).\n\n| Big-O | Pangalan | Halimbawa |\n|---|---|---|\n| O(1) | constant | `d[key]`, `lst[i]` |\n| O(log n) | logarithmic | binary search |\n| O(n) | linear | isang loop |\n| O(n log n) | | `sorted()`, merge sort |\n| O(n²) | quadratic | nested loops, bubble sort |"
+},
+{
+"hash": "fdfac6023a38",
+"text": "**Optimization trick:** palitan ang nested loop ng `set`/`dict` lookup."
+},
+{
+"hash": "44cb4e2fe6f7",
+"text": "Bubble sort"
+},
+{
+"hash": "024747e89e83",
+"text": "I-implement ang bubble sort mula sa scratch, at gawing optimized: tumigil kapag walang na-swap sa isang pass."
+},
+{
+"hash": "28830ace51ca",
+"text": "Anagram groups"
+},
+{
+"hash": "ac2071bd1eb1",
+"text": "Given `[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]`, i-group ang mga anagram. Target: O(n·k log k)."
+},
+{
+"hash": "6a13aa4292e3",
+"text": "Ano ang pareho sa lahat ng anagram? Ang `sorted` letters nila — gamitin iyon bilang dict key."
+},
+{
+"hash": "357f1c50c547",
+"text": "Advanced features: generators, decorators, dataclasses, typing"
+},
+{
+"hash": "665a03c13963",
+"text": "**Generator** — gumagawa ng values isa-isa (tipid sa memory)."
+},
+{
+"hash": "26b05aa3c033",
+"text": "**Decorator** — function na bumabalot sa ibang function."
+},
+{
+"hash": "129cdbf3d198",
+"text": "**Dataclass + type hints:**"
+},
+{
+"hash": "35c5e30358cd",
+"text": "**Useful standard library:** `collections` (Counter, defaultdict, deque), `itertools`, `pathlib`, `datetime`, `re` (regex), `sqlite3` (built-in database!)."
+},
+{
+"hash": "e2d1ec1ed1bc",
+"text": "Mini project: Inventory with SQLite"
+},
+{
+"hash": "abb541a28829",
+"text": "Gumawa ng inventory program gamit ang `sqlite3`: table `items(id, name, qty, price)`, may add, list, update qty, at total value."
+},
+{
+"hash": "72af50c925a6",
+"text": "Pansinin ang `?` placeholders — **laging gamitin ito** para iwas SQL injection."
+},
+{
+"hash": "7a41942b12b5",
+"text": "pip, virtual environments at requirements.txt"
+},
+{
+"hash": "64f452cc2518",
+"text": "**pip** ang nag-i-install ng packages mula sa PyPI. **Virtual environment (venv)** — hiwalay na lalagyan ng packages kada project para hindi magbanggaan ang versions."
+},
+{
+"hash": "94c4283b2865",
+"text": "**Offline install:** habang may internet, i-download ang packages:"
+},
+{
+"hash": "49baf417e5fb",
+"text": "> Idagdag ang `.venv/` sa `.gitignore`; ang `requirements.txt` ang i-commit."
+},
+{
+"hash": "a5e14efe5963",
+"text": "Regex at datetime"
+},
+{
+"hash": "13c02908c41d",
+"text": "**Regular expressions (`re`):**"
+},
+{
+"hash": "c980b453a783",
+"text": "Gumamit ng raw string `r\"...\"` para hindi na kailangang i-double ang backslash. (Tingnan ang JavaScript guide → Regular expressions para sa table ng patterns — pareho ang syntax.)\n\n**datetime:**"
+},
+{
+"hash": "9a063ec0c62f",
+"text": "| Code | Ibig sabihin |\n|---|---|\n| `%Y %m %d` | 2026, 12, 01 |\n| `%H:%M:%S` | 24-hour time |\n| `%I %p` | 12-hour + AM/PM |\n| `%B %b %A` | December, Dec, Tuesday |"
+},
+{
+"hash": "e76c7802e05b",
+"text": "GUI apps gamit ang Tkinter"
+},
+{
+"hash": "12c22877608c",
+"text": "Kasama na ang **Tkinter** sa Python — walang kailangang i-install."
+},
+{
+"hash": "b9258615e1e5",
+"text": "**Mga konsepto:** *widgets* (Label, Entry, Button, Listbox, ttk.Treeview para sa tables), *layout managers* (`pack`, `grid`, `place` — huwag paghaluin sa iisang container), *event loop* (`mainloop()`), *callbacks* (`command=`).\n\nIba pang GUI options: **CustomTkinter** (modern na itsura), **PySide6/PyQt** (mas malakas), **Kivy** (mobile)."
+},
+{
+"hash": "930b97664721",
+"text": "Web apps gamit ang Flask"
+},
+{
+"hash": "085f02530642",
+"text": "**Django** — mas malaking framework na may built-in na admin panel, ORM at auth (`pip install django`, `django-admin startproject mysite`). **FastAPI** — moderno at mabilis para sa APIs."
+},
+{
+"hash": "c6afbdbe4a25",
+"text": "Data analysis: pandas at matplotlib"
+},
+{
+"hash": "82202afbf941",
+"text": "Ang pandas ay parang SQL + Excel sa Python: `df[cond]` ≈ `WHERE`, `groupby` ≈ `GROUP BY`, `merge` ≈ `JOIN`."
+},
+{
+"hash": "f31e5ec27b84",
+"text": "Testing gamit ang pytest at debugging"
+},
+{
+"hash": "73304bd04eb7",
+"text": "**Debugging:**\n- `breakpoint()` sa code → hihinto at magbubukas ng `pdb`: `n` (next), `s` (step into), `p var` (print), `c` (continue), `q` (quit).\n- VS Code: i-click ang gilid ng line number para sa breakpoint, tapos **Run → Start Debugging** (F5).\n- `logging` imbes na `print` sa malalaking program:"
+},
+{
+"hash": "93ed775787c2",
+"text": "Pag-package at pag-share ng Python program"
+},
+{
+"hash": "0b1a880e55bf",
+"text": "**Command-line arguments gamit ang `argparse`:**"
+},
+{
+"hash": "916d444a6244",
+"text": "**Gawing `.exe` (Windows) gamit ang PyInstaller:**"
+},
+{
+"hash": "b0d7e8a0132f",
+"text": "**Project structure:**"
+},
+{
+"hash": "dcf253d6397a",
+"text": "Ang `if __name__ == \"__main__\":` ay nagsasabing \"patakbuhin lang ito kapag direktang pinatakbo ang file, hindi kapag ini-import\"."
+},
+{
+"hash": "f7f0c8287c1a",
+"text": "Susunod na hakbang: project ideas"
+},
+{
+"hash": "2991e58ee071",
+"text": "Gawin ang mga ito **mag-isa**. Ito ang tunay na test kung natuto ka na.\n1. **Student Grade Manager** — CRUD ng students, compute GWA, save sa JSON/SQLite, export sa CSV.\n2. **Text adventure game** — rooms bilang dict, inventory, save/load.\n3. **Expense tracker** — categories, monthly summary, gamit ang `datetime`.\n4. **File organizer** — i-sort ang files sa folder ayon sa extension gamit ang `pathlib` at `shutil`.\n5. **Tic-tac-toe na may simpleng AI** — subukan ang minimax algorithm (recursion!).\n\n**Paano simulan ang project:** isulat muna ang features bilang listahan → idisenyo ang data (anong classes/dicts?) → gawin ang pinakamaliit na gumaganang version → dagdagan nang paunti-unti."
+},
+{
+"hash": "8ba05daf3e5a",
+"text": "Python quick reference"
+},
+{
+"hash": "8350712bd90b",
+"text": "| Syntax | Ibig sabihin |\n|---|---|\n| `x = 5` | variable |\n| `int() float() str() bool()` | type conversion |\n| `input(\"? \")` | input (laging str) |\n| `print(a, b, sep=\", \", end=\"\")` | print na may options |\n| `f\"{x:.2f}\"` | format 2 decimals |\n| `if / elif / else` | condition |\n| `for i in range(a, b, step)` | count loop |\n| `while cond:` | condition loop |\n| `break / continue / pass` | loop control / placeholder |\n| `lst.append(x) .pop() .insert(i,x) .remove(x) .sort()` | list methods |\n| `lst[a:b] lst[::-1]` | slicing / reverse |\n| `d.get(k, default) d.items() d.keys() d.values()` | dict |\n| `s.split() s.strip() s.join() s.replace()` | string |\n| `len() sum() max() min() sorted() enumerate() zip()` | built-ins |\n| `[x for x in it if cond]` | list comprehension |\n| `lambda x: x * 2` | anonymous function |\n| `def f(a, b=1, *args, **kwargs):` | function |\n| `try / except E / else / finally` | error handling |\n| `with open(p, \"r/w/a\") as f:` | files |\n| `class C: def __init__(self):` | class |\n| `class B(A): super().__init__()` | inheritance |\n| `import m` / `from m import x` | modules |\n| `yield` | generator |\n| `@decorator` | decorator |"
+}
+]

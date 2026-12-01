@@ -1,0 +1,253 @@
+@@ 0
+The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.
+@@ 1
+What CSS is and how to attach it
+@@ 2
+**CSS (Cascading Style Sheets)** tells the browser *how to display* HTML: colors, sizes, spacing, position, animation.
+
+**3 ways to add CSS:**
+@@ 3
+**Setup:** create `index.html` and `css/style.css`, link them with `<link>`, open in the browser. After every change: save → refresh.
+
+> **DevTools is the most important tool for learning CSS.** Press `F12`, pick an element, and change its CSS live in the **Styles** panel. You'll also see which rule wins and which ones are struck through.
+@@ 4
+How to read CSS syntax
+@@ 5
+**Comments:** `/* like this */`
+
+**How to learn CSS:** CSS has many properties, but only a few *concepts* really matter:
+1. **Selectors** — how to pick elements.
+2. **Box model** — every element is a box with content, padding, border, margin.
+3. **Cascade and specificity** — which rule wins when rules clash.
+4. **Layout** — Flexbox and Grid.
+5. **Responsive** — media queries.
+
+Once you understand these five, you can look up everything else in the cheat sheet.
+@@ 6
+Selectors
+@@ 7
+**Pseudo-classes (state):**
+@@ 8
+**Pseudo-elements:**
+@@ 9
+Colors, units and text
+@@ 10
+**Colors:**
+@@ 11
+**Units:**
+| Unit | Meaning | When to use |
+|---|---|---|
+| `px` | pixels | borders, small details |
+| `rem` | relative to the root font-size (default 16px) | font sizes, spacing (recommended) |
+| `em` | relative to the parent's font-size | padding that should grow with the text |
+| `%` | percent of the parent | widths |
+| `vw` / `vh` | 1% of the screen width/height | full-screen sections |
+| `fr` | fraction of the remaining space (Grid only) | grid columns |
+
+**Text and fonts:**
+@@ 12
+The Box Model
+@@ 13
+**Every element is a box.** This is the most important concept in CSS.
+@@ 14
+**Put this at the start of EVERY CSS file:**
+@@ 15
+Without `border-box`, `width: 300px` + `padding: 16px` becomes 332px wide — confusing.
+
+> **Debug trick:** `* { outline: 1px solid red; }` — you'll see every box and which one overflows.
+@@ 16
+Backgrounds, borders and shadows
+@@ 17
+> `url()` in CSS is relative to the **CSS file**, not the HTML. So use `../images/bg.jpg` if style.css is inside a `css/` folder.
+@@ 18
+Display: block, inline, inline-block, none
+@@ 19
+Example — make a `<ul>` menu horizontal:
+@@ 20
+(This is even better with Flexbox — next section.)
+@@ 21
+Flexbox (1-dimensional layout)
+@@ 22
+Flexbox arranges items in **one line** (a row or a column).
+@@ 23
+| `justify-content` | Result |
+|---|---|
+| `flex-start` | everything at the start |
+| `center` | everything in the middle |
+| `space-between` | first at the start, last at the end, equal gaps |
+| `space-around` / `space-evenly` | equal space around items |
+
+**Main axis vs cross axis:** with `row`, the main axis is horizontal (←→) and the cross axis is vertical (↑↓). With `column`, it's the reverse.
+
+**On the children (items):**
+@@ 24
+**Common uses:**
+@@ 25
+CSS Grid (2-dimensional layout)
+@@ 26
+Grid handles **rows and columns at the same time** — page layouts, galleries, dashboards.
+@@ 27
+**Page layout using named areas:**
+@@ 28
+**Spanning several cells:**
+@@ 29
+| Flexbox | Grid |
+|---|---|
+| one direction | rows + columns |
+| content decides the size | the layout decides |
+| navbars, button groups, centering | page layout, cards, galleries |
+
+They're often used **together**: Grid for the page, Flexbox inside each card.
+@@ 30
+Positioning and z-index
+@@ 31
+**Common pattern — a badge in the corner of a card:**
+@@ 32
+**z-index** decides who is on top when things overlap (bigger = more on top). It only works on elements whose `position` is not `static` (or on flex/grid items).
+@@ 33
+Cascade, specificity and inheritance
+@@ 34
+When two rules hit the same element, which one wins?
+
+**1. Specificity** (more specific = stronger):
+| Selector | Points (a, b, c) |
+|---|---|
+| `style="..."` (inline) | strongest |
+| `#id` | (1, 0, 0) |
+| `.class`, `:hover`, `[attr]` | (0, 1, 0) |
+| `p`, `::before` | (0, 0, 1) |
+@@ 35
+**2. Order** — with equal specificity, the **last one written** wins.
+
+**3. `!important`** — beats everything. **Avoid it**; it's a sign your CSS is messy.
+
+**Inheritance** — some properties are inherited by children (`color`, `font-*`, `line-height`), others are not (`margin`, `padding`, `border`, `background`). That's why `font-family` on `body` reaches everything.
+
+> **When your CSS "doesn't work":** open DevTools → pick the element → check in Styles whether your rule is struck through and which rule beat it.
+@@ 36
+Responsive design and media queries
+@@ 37
+A page should work well on phones, tablets and desktops.
+
+**1. Make sure the HTML has the viewport meta tag:**
+@@ 38
+**2. Mobile-first:** write the styles for small screens first, then add more for bigger ones.
+@@ 39
+**3. Flexible images and containers:**
+@@ 40
+**Other media features:**
+@@ 41
+CSS variables (custom properties)
+@@ 42
+In JavaScript: `document.documentElement.dataset.theme = "dark";` — and every color changes at once. This is how this guide's dark mode works.
+@@ 43
+Transitions, transforms and animations
+@@ 44
+> For smooth animation, animate only `transform` and `opacity` — animating `width`, `height`, `top`, `margin` is heavy for the browser.
+@@ 45
+How to organize CSS in a real project
+@@ 46
+**Order inside `style.css`:**
+@@ 47
+**BEM naming** (Block__Element--Modifier) — makes it clear where each class belongs:
+@@ 48
+**Habits of clean CSS:**
+- Use **classes**, not IDs, for styling.
+- Avoid very long selectors (`.page .main .list ul li a span`).
+- Keep colors and spacing values in one place — CSS variables.
+- If you use a framework (Bootstrap, Tailwind), make sure you understand plain CSS first — frameworks are CSS underneath.
+@@ 49
+How to debug layouts
+@@ 50
+| Problem | Where to look |
+|---|---|
+| Horizontal scrollbar on phones | some element is wider than 100% (use `* { outline: 1px solid red }`), or an image lacks `max-width: 100%` |
+| `width` doesn't work on `<span>`/`<a>` | it's inline; make it `inline-block` or `block` |
+| `z-index` doesn't work | the element has no `position` |
+| Not centered | `margin: auto` needs a `width`; or use flex centering |
+| Margins collapsed (space disappeared) | **margin collapse** of adjacent vertical margins; use `padding` or `gap` |
+| Style doesn't apply | specificity / typo / CSS not linked → DevTools |
+| Looks different in another browser | add a reset (`box-sizing`, `margin: 0`) |
+
+DevTools has **Flexbox and Grid overlays** — click the small `flex`/`grid` badge in the Elements panel to see the lines and gaps.
+@@ 51
+Tailwind CSS: a utility-first framework
+@@ 52
+With **Tailwind**, you write styles in your HTML using small utility classes:
+@@ 53
+| Class | Equivalent CSS |
+|---|---|
+| `p-6` / `px-4` / `mt-2` | padding 1.5rem / padding-inline 1rem / margin-top .5rem |
+| `flex items-center gap-4` | display:flex; align-items:center; gap:1rem |
+| `grid grid-cols-3` | grid with 3 columns |
+| `text-lg font-semibold` | font-size / font-weight |
+| `bg-blue-600 text-white` | colors |
+| `rounded-xl shadow-md` | border-radius / box-shadow |
+| `md:grid-cols-2` | media query (≥768px) |
+| `hover:bg-blue-700` | `:hover` state |
+
+**Setup (needs Node.js and internet for the first install):**
+@@ 54
+In `src/input.css`: `@import "tailwindcss";` — then link `dist/output.css` in your HTML. (Check the docs for the version you install; setup steps change.)
+
+**Bootstrap vs Tailwind:** Bootstrap = ready-made components (fast, consistent look). Tailwind = building blocks (more flexible, your own design). Both are CSS underneath — which is why the basics matter.
+@@ 55
+Sass/SCSS: CSS with superpowers
+@@ 56
+**Sass** is CSS with nesting, variables, mixins and partials; it compiles to normal CSS.
+@@ 57
+Now that modern browsers have native CSS variables and CSS nesting, you need Sass less often — but you'll still see it in many existing projects.
+@@ 58
+Accessibility and good design basics
+@@ 59
+**Color and contrast:** text should have a contrast ratio of at least **4.5:1** against its background (DevTools → pick the text → the color picker shows the contrast).
+
+**Focus styles:** don't remove the outline without a replacement:
+@@ 60
+**Spacing system:** use one scale (e.g. 4, 8, 12, 16, 24, 32, 48px) instead of random numbers — the design looks more polished.
+
+**Typography:** 1–2 fonts only; body text 16px or more; `line-height` 1.5–1.7; headings with a clear size difference.
+
+**Layout:** enough whitespace; align things to one grid; 60-30-10 colors (60% neutral background, 30% secondary, 10% accent for buttons/highlights).
+
+**Reduced motion:** respect users who don't want animation:
+@@ 61
+Next steps: designs you can build
+@@ 62
+1. **Style the HTML pages** you made (profile, recipe, org site).
+2. **Responsive navbar** — logo + links, turns vertical on phones.
+3. **Product card grid** — `auto-fill` + `minmax`, hover effect, corner badge.
+4. **Landing page** — hero section with a background image, features in a Grid, footer.
+5. **Dashboard layout** — sidebar + header + main using `grid-template-areas`, with dark mode via CSS variables.
+
+After this: the **JavaScript guide** to make them interactive.
+@@ 63
+CSS quick reference
+@@ 64
+| Property / Syntax | Purpose |
+|---|---|
+| `.class #id el el > child :hover ::after` | selectors |
+| `color background-color opacity` | color |
+| `font-family font-size font-weight line-height` | text |
+| `text-align text-decoration text-transform` | text format |
+| `width height max-width min-height` | size |
+| `margin padding` (top right bottom left) | spacing |
+| `border border-radius box-shadow` | edges and shadows |
+| `box-sizing: border-box` | always use it |
+| `display: block / inline / inline-block / none / flex / grid` | display |
+| `flex-direction justify-content align-items gap flex-wrap` | flex container |
+| `flex: 1` | flex item |
+| `grid-template-columns: repeat(3, 1fr)` | grid columns |
+| `repeat(auto-fill, minmax(200px, 1fr))` | responsive grid |
+| `grid-template-areas grid-area grid-column: span 2` | grid placement |
+| `position: relative / absolute / fixed / sticky` | positioning |
+| `top right bottom left inset z-index` | position offsets |
+| `@media (min-width: 600px) { }` | responsive |
+| `--name: value; var(--name)` | variables |
+| `calc() min() max() clamp()` | math |
+| `transition: prop 0.2s ease` | transition |
+| `transform: translate() scale() rotate()` | transform |
+| `@keyframes name { from {} to {} }` | animation |
+| `overflow: hidden / auto` | overflowing content |
+| `cursor: pointer` | mouse cursor |
+| `object-fit: cover` | image fit |

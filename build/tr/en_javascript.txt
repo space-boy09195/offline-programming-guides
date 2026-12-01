@@ -1,0 +1,283 @@
+@@ 0
+The language of the web. Runs in the browser and on the server (Node.js).
+@@ 1
+Setup: how to run JavaScript offline
+@@ 2
+**Option A — Just the browser (no install):** open any page, press `F12` → the **Console** tab. Type code there.
+
+**Option B — An HTML file:** create `practice.html`:
+@@ 3
+Put the code in `app.js`, open the HTML in the browser, and see the output in the Console (`F12`).
+
+**Option C — Node.js (recommended for learning):** install it from nodejs.org (LTS). Then:
+@@ 4
+> `prompt()` (input) only works in the browser. In Node we'll use `readline` (in the section "Error handling and input in Node"). In the early sections, you can hard-code values or use the browser console.
+@@ 5
+**In JavaScript:**
+@@ 6
+Variables, types and console.log
+@@ 7
+**Types:** `number` (integers and decimals are the same type), `string`, `boolean`, `undefined` (no value yet), `null` (deliberately no value), `object`, `array` (actually an object too).
+
+**Operators:** `+ - * / % **`, and `++`/`--`.
+@@ 8
+> **Always use `===`** (strict equality), not `==`. `"5" == 5` is `true` but `"5" === 5` is `false`.
+@@ 9
+Given `const total = 3725;`, log `1h 2m 5s`.
+@@ 10
+Conditions
+@@ 11
+Logical: `&&` (and), `||` (or), `!` (not).
+**Truthy/Falsy:** `0`, `""`, `null`, `undefined`, `NaN`, `false` are falsy. Everything else is truthy.
+@@ 12
+Write the logic for a leap year (div by 4, not by 100, unless by 400).
+@@ 13
+FizzBuzz
+@@ 14
+For 1–30: log `Fizz` if divisible by 3, `Buzz` if by 5, `FizzBuzz` if both, otherwise the number.
+@@ 15
+Check the **both** case (divisible by 15) first. Why?
+@@ 16
+Loops
+@@ 17
+`break` and `continue` — same as in other languages.
+@@ 18
+Sum of digits
+@@ 19
+Given `n = 9875`, get the sum of its digits (29) using `while` and `%`.
+@@ 20
+`n % 10` = last digit. `Math.floor(n / 10)` = remove the last digit.
+@@ 21
+Triangle pattern
+@@ 22
+Print:
+@@ 23
+Arrays
+@@ 24
+> **Gotcha:** `[10, 9, 1].sort()` → `[1, 10, 9]` because the default sort is a string sort. Always pass `(a, b) => a - b` for numbers.
+@@ 25
+Average, max, min
+@@ 26
+Given `const grades = [88, 92, 75, 64, 99];`, find the average, max and min **using a loop** (no Math.max).
+@@ 27
+**Scope:** `let`/`const` inside `{ }` can only be seen inside that block.
+@@ 28
+isPrime
+@@ 29
+Write `isPrime(n)` and log every prime from 1–50.
+@@ 30
+`isPalindrome("Race car")` → `true`.
+@@ 31
+`.toLowerCase()`, `.replaceAll(" ", "")`, `.split("").reverse().join("")`
+@@ 32
+Objects and JSON
+@@ 33
+Count each word in `"the cat and the dog and the bird"` using an object.
+@@ 34
+Array methods: map, filter, reduce, find
+@@ 35
+These are what you'll use most in real JavaScript.
+@@ 36
+Class report
+@@ 37
+Given `const s = [{n:"Ana",g:90},{n:"Ben",g:70},{n:"Cy",g:85}]`: (1) names of those who passed (≥75), (2) the average, (3) the top student.
+@@ 38
+DOM and events (browser)
+@@ 39
+The **DOM** is the HTML page as objects that JavaScript can change.
+@@ 40
+Other common ones: `.style.color = "red"`, `.classList.add()`, `.setAttribute()`, `.remove()`, events: `input`, `submit`, `keydown`, `change`.
+
+**localStorage** (saving in the browser): `localStorage.setItem("k", JSON.stringify(obj))` and `JSON.parse(localStorage.getItem("k"))`.
+@@ 41
+Counter app
+@@ 42
+Make an HTML page with a number display and `+`, `-`, `Reset` buttons. It must not go below 0.
+@@ 43
+A to-do list that saves
+@@ 44
+Extend the to-do example above: save it to `localStorage` so it isn't lost on refresh.
+@@ 45
+Keep a `todos` array. Write a `render()` that builds the `<ul>` from the array, and a `save()` called after every change.
+@@ 46
+Error handling and input in Node
+@@ 47
+**User input in Node.js:**
+@@ 48
+Number guessing (Node)
+@@ 49
+Make a number guessing game in Node with a random secret (1–100) that counts the tries.
+@@ 50
+Scope, closures and higher-order functions
+@@ 51
+**Closure** — a function remembers the variables from the place where it was created.
+@@ 52
+**`this`** — depends on how the function was called. Arrow functions don't have their own `this` (they take it from outside) — which is why they're nice for callbacks.
+@@ 53
+once()
+@@ 54
+Write `once(fn)` that returns a function that runs only **once**; later calls just return the first result.
+@@ 55
+Asynchronous JS: callbacks, Promises, async/await
+@@ 56
+JS is **single-threaded** — it doesn't wait for slow tasks (timers, network, files). It uses the **event loop**.
+@@ 57
+**Promise** — a "promise" of a value in the future.
+@@ 58
+**async/await** — easier to read:
+@@ 59
+`fetch(url)` (when there's internet) also returns a Promise: `const data = await (await fetch(url)).json();`
+@@ 60
+Sequential vs parallel
+@@ 61
+Write `task(name, ms)` that resolves after `ms`. Run 3 tasks (1000, 1000, 1000ms) **one after another** and **at the same time**, and log how long each approach takes.
+@@ 62
+Classes and OOP
+@@ 63
+Under the hood, classes are **prototypes** — every object links to a prototype where its methods are looked up.
+@@ 64
+Shapes
+@@ 65
+Create a base class `Shape` with `area()`, and `Circle`, `Rect` that override it. Make an array of shapes and get the total area with `reduce`.
+@@ 66
+Data structures and algorithms
+@@ 67
+**Map and Set** — better than plain objects for lookups:
+@@ 68
+**Stack and Queue:**
+@@ 69
+**Binary search and recursion:**
+@@ 70
+Balanced brackets
+@@ 71
+`isBalanced("{[()]}")` → true, `isBalanced("([)]")` → false.
+@@ 72
+Use a stack. Opening bracket → push. Closing → must match the pop.
+@@ 73
+Two sum (O(n))
+@@ 74
+Given `nums` and `target`, return the indexes of the two numbers that add up to target, in a single pass.
+@@ 75
+Node.js: files, modules and a simple server
+@@ 76
+**Files:**
+@@ 77
+**A simple HTTP server (no install, works offline on localhost):**
+@@ 78
+`npm init -y` to create a project; `npm install <pkg>` when you have internet.
+@@ 79
+JSON notes CLI
+@@ 80
+Make `notes.js` where `node notes.js add "text"` adds to `notes.json`, and `node notes.js list` lists them.
+@@ 81
+`process.argv` is an array: `[node, file, ...args]`.
+@@ 82
+Modules, npm and project setup
+@@ 83
+**ES Modules** — split your code into files:
+@@ 84
+In the browser: `<script type="module" src="main.js"></script>` (needs a local server, e.g. VS Code Live Server — it won't work from `file://`).
+
+**npm (Node Package Manager):**
+@@ 85
+**Vite** — a fast dev server and build tool:
+@@ 86
+> Don't commit `node_modules/` to Git; commit `package.json` and `package-lock.json`.
+@@ 87
+Regular expressions (regex)
+@@ 88
+A **regex** is a pattern for searching/validating text.
+@@ 89
+| Pattern | Meaning |
+|---|---|
+| `.` | any character |
+| `\d` `\w` `\s` | digit, word char (a-z0-9_), whitespace |
+| `[abc]` `[^abc]` `[a-z]` | one of these / not these / range |
+| `*` `+` `?` `{3}` `{2,5}` | 0+, 1+, 0 or 1, exactly 3, 2 to 5 |
+| `^` `$` | start / end of the string |
+| `( )` | group / capture |
+| `a\|b` | a or b |
+| flags `g` `i` `m` | global, case-insensitive, multiline |
+
+Regex syntax is the same in Python (`re`), PHP (`preg_match`), Java and others — you only learn it once.
+@@ 90
+Dates and numbers
+@@ 91
+> For money, it's safer to compute in **centavos as integers** (`12345` = ₱123.45) to avoid floating-point errors.
+@@ 92
+TypeScript: JavaScript with types
+@@ 93
+**TypeScript** is JavaScript with type annotations; it catches many bugs before the code runs. It compiles to normal JS.
+@@ 94
+Once you know JavaScript and Java/C++, TypeScript comes quickly — it combines the two.
+@@ 95
+React: intro to a frontend framework
+@@ 96
+**React** is a library for building UIs from **components** — functions that return what to display based on **state**.
+@@ 97
+**Core concepts:** *component*, *props* (input from the parent), *state* (`useState`), *effects* (`useEffect` for fetches/timers), *JSX* (HTML-like syntax in JS). The idea is the same as what you've learned: **state → render**. Vue, Svelte and Angular share the idea with different syntax.
+
+> Study plain JavaScript well (arrays, objects, functions, async) before React — that's where 90% of the difficulty comes from.
+@@ 98
+Testing and debugging
+@@ 99
+**Debugger in the browser:** DevTools → **Sources** → click a line number to set a *breakpoint*. When it stops, you can see every variable's value; use *Step over* / *Step into*. You can also write `debugger;` in the code.
+
+**Console tricks:**
+@@ 100
+**Unit testing with Vitest** (or Jest):
+@@ 101
+**What to test:** normal input, edge cases (empty, 0, negative, very large), and inputs that should fail.
+@@ 102
+Deploying JS apps
+@@ 103
+| Kind of app | Where to deploy |
+|---|---|
+| Static (HTML/CSS/JS, React/Vite build) | GitHub Pages, Netlify, Vercel, Cloudflare Pages |
+| Node.js server/API | Render, Railway, Fly.io, or your own Linux server (VPS) |
+
+**Vite/React → Netlify:** `npm run build` → upload the `dist/` folder (or connect the GitHub repo, build command `npm run build`, publish directory `dist`).
+
+**Node server on a Linux VPS (summary):**
+@@ 104
+Then put it behind Nginx as a reverse proxy (see the Linux guide → Nginx).
+
+**Environment variables for secrets:** never hard-code API keys; use `process.env.API_KEY` and set it in the hosting dashboard or a `.env` file (which is in `.gitignore`).
+@@ 105
+1. **Expense tracker (browser)** — form, table, filters by category, total, localStorage, and a chart with `<canvas>`.
+2. **Quiz/flashcard app** — your own data in JSON, random order, score.
+3. **REST API in Node** — CRUD on `/api/items` using the `http` module and JSON file storage.
+4. **Snake or Tic-tac-toe game** — `<canvas>` or a grid of buttons, game loop with `setInterval`.
+5. **Markdown previewer** — textarea → live HTML preview (write your own mini-parser for `#`, `**bold**`).
+
+Approach: data first (what does the state look like?) → a `render(state)` function → event handlers that change the state and call render.
+@@ 106
+JavaScript quick reference
+@@ 107
+| Syntax | Meaning |
+|---|---|
+| `let x = 1; const y = 2;` | variables |
+| `` `Hi ${name}` `` | template literal |
+| `=== !==` | strict compare (always use it) |
+| `a ?? b` | b if a is null/undefined |
+| `obj?.prop` | optional chaining |
+| `cond ? a : b` | ternary |
+| `for (const x of arr)` | loop over values |
+| `for (const k in obj)` | loop over keys |
+| `arr.push pop shift unshift splice slice` | editing arrays |
+| `arr.map filter reduce find some every forEach` | array methods |
+| `arr.sort((a,b) => a - b)` | numeric sort |
+| `[...arr] {...obj}` | spread copy |
+| `const {a, b} = obj; const [x, y] = arr;` | destructuring |
+| `(a, b) => a + b` | arrow function |
+| `JSON.stringify(o) / JSON.parse(s)` | JSON |
+| `Number(s) String(n) parseInt(s, 10)` | conversion |
+| `Math.floor round random max min` | math |
+| `try {} catch (e) {} finally {}` | errors |
+| `throw new Error("msg")` | your own error |
+| `class A extends B { constructor(){ super(); } }` | class |
+| `new Promise((res, rej) => ...)` | promise |
+| `async function f(){ await p; }` | async/await |
+| `document.querySelector(sel)` | DOM select |
+| `el.addEventListener("click", fn)` | event |
+| `localStorage.setItem/getItem` | browser storage |
