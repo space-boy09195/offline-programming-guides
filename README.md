@@ -1,57 +1,57 @@
 # 🔧 C Guide
 
-Low-level: memory, pointers, at kung paano talaga gumagana ang computer.
+Low-level: memory, pointers, and how the computer really works.
 
-Hirap: **🔴 Mahirap** · **Created by R. Nabong**
+**Level:** 🔴 Advanced · **Author:** R. Nabong
 
-### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/c.html) · [English](https://space-boy09195.github.io/offline-programming-guides/c.en.html)
+### Open the guide online: [English](https://space-boy09195.github.io/offline-programming-guides/c.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/c.html)
 
-## Paano gamitin kahit walang internet
+## Using the Guide Offline
 
-1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
-2. I-extract ang ZIP.
-3. Buksan ang **`c.html`** (Taglish) o **`c.en.html`** (English) sa browser.
+1. Click the green **Code** button and select **Download ZIP**.
+2. Extract the downloaded ZIP file.
+3. Open **`c.en.html`** (English) or **`c.html`** (Taglish) in any web browser.
 
-> Ito lang ang C guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
+> This branch contains only the C guide. The complete collection is available on the **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-## Mga lesson
+## Contents
 
-**Simula**
-- Setup: compiler at pag-run
-- Paano mag-isip kapag nagco-code (Problem-solving)
+**Getting started**
+- Setup: the compiler and running code
+- How to think when coding (problem-solving)
 
 **Part 1 · Basics**
-- Variables, types at printf
-- Input gamit ang scanf
-- Conditions at switch
+- Variables, types and printf
+- Input with scanf
+- Conditions and switch
 - Loops
-- Arrays at strings
+- Arrays and strings
 - Functions
 
-**Part 2 · Mas malalim**
+**Part 2 · Going deeper**
 - Pointers
-- Dynamic memory: malloc at free
-- Structs, typedef at enum
+- Dynamic memory: malloc and free
+- Structs, typedef and enum
 - File I/O
-- Multi-file programs at Makefile
+- Multi-file programs and Makefiles
 
 **Part 3 · Advanced**
 - Linked list
-- Stack, queue at binary search tree
-- Sorting at function pointers
-- Bit manipulation, macros at debugging
+- Stack, queue and binary search tree
+- Sorting and function pointers
+- Bit manipulation, macros and debugging
 
 **Part 4 · Real-world tools**
-- Mga karaniwang library functions
+- Common library functions
 - Threads (POSIX pthreads)
 - Networking: TCP sockets
-- Testing, CMake at magandang C project structure
-- Saan ginagamit ang C pagkatapos nito
-- Susunod na hakbang: project ideas
+- Testing, CMake and a good C project structure
+- Where C is used after this
+- Next steps: project ideas
 
 **Cheat Sheet**
 - C quick reference
 
 ---
 
-Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
+Created by **R. Nabong** to make learning the basics of programming easier.
