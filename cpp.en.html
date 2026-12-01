@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en" data-pl="en" data-alt="cpp.html" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>C++ Guide</title>
+<script>(function(){var s={};try{s=JSON.parse(localStorage.getItem('offlinelearn:settings')||'{}');
+var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){s.theme=old;localStorage.setItem('offlinelearn:settings',JSON.stringify(s));}}catch(e){}
+var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){location.replace(d.dataset.alt+location.hash);}
+var t=s.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+d.dataset.theme=t;d.dataset.fs=s.fs||'m';d.dataset.cs=s.cs||'m';d.dataset.fx=s.fx||'on';d.dataset.out=s.out||'auto';d.dataset.side=s.side||'show';})();</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d1f23;--muted:#5d6470;--line:#e3e1da;--accent:#2d6cdf;--accent-soft:#e6eefc;
+--code-bg:#1e2128;--code-ink:#e6e6e6;--easy:#2e8b57;--intermediate:#c7841f;--hard:#c0392b;--tip:#eaf6ee}
+[data-theme=dark]{--bg:#15171b;--panel:#1d2025;--ink:#e7e7e7;--muted:#9aa1ab;--line:#2c3038;--accent:#6ea0ff;--accent-soft:#22304a;--code-bg:#0f1115;--tip:#1b2a20}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px}
+header h1{font-size:18px;margin:0}header a.home{color:var(--muted);text-decoration:none;font-size:14px}
+.tier{font-size:12px;font-weight:600;color:#fff;padding:2px 10px;border-radius:20px}
+.t-easy{background:var(--easy)}.t-intermediate{background:var(--intermediate)}.t-hard{background:var(--hard)}
+.spacer{flex:1}.tool{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+.layout{display:grid;grid-template-columns:280px 1fr;max-width:1280px;margin:0 auto}
+nav{position:sticky;top:55px;align-self:start;height:calc(100vh - 55px);overflow:auto;padding:14px 10px 40px 16px;border-right:1px solid var(--line)}
+nav .part{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 8px 4px}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--accent-soft)}nav a.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:26px 36px 80px;min-width:0}
+.part-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.part-title:first-child{margin-top:0}
+section.lesson{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 22px;scroll-margin-top:70px}
+section.lesson h2{margin:0 0 10px;font-size:22px}section.lesson h3{margin:22px 0 8px;font-size:17px}
+p code,li code,td code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 6px;border-radius:4px;font-size:.92em}
+pre{position:relative;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow:auto;font:14px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace}
+pre .copy{position:absolute;top:6px;right:6px;background:#ffffff1a;color:#ddd;border:0;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;opacity:.7}
+pre .copy:hover{opacity:1}
+.k{color:#c792ea}.s{color:#c3e88d}.c{color:#7f8a99;font-style:italic}.n{color:#f78c6c}.f{color:#82aaff}.t{color:#f07178}.a{color:#ffcb6b}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--accent-soft)}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--easy);background:var(--tip);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}
+.cheat table td:first-child{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.roadmap ol{margin:6px 0}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:10}
+.filter{width:calc(100% - 8px);margin:2px 4px 6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+nav a.hide,nav .part.hide{display:none}
+#totop{position:fixed;right:18px;bottom:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#totop.on{opacity:1;pointer-events:auto}
+.secno{color:var(--muted);font-weight:500;margin-right:6px}
+.meta-line{color:var(--muted);font-size:14px;margin:-4px 0 16px}
+#menu{display:none}
+@media (max-width:860px){section.lesson table{display:block;overflow-x:auto}#menu{display:inline-block}.home .lbl{display:none}header{gap:8px;padding:8px 12px;z-index:20}header h1{font-size:16px}.layout{grid-template-columns:1fr}nav{display:none;position:fixed;top:48px;left:0;right:0;height:calc(100vh - 48px);overflow:auto;z-index:8;background:var(--panel);border-right:0}nav.open{display:block}main{padding:18px 14px}section.lesson{padding:16px}}
+@media print{header,nav,.copy{display:none}.layout{display:block}}
+
+.runbox{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;margin:-14px 0 16px;padding:12px 14px 10px;background:var(--bg);font-size:14.5px}
+.runbox .how{line-height:1.6}.runbox .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--easy);border-radius:6px;padding:1px 8px;margin-right:4px}
+.runbox code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.out-label{margin:10px 0 4px;font-weight:600;font-size:13.5px}
+pre.out{background:#0b0d10;color:#d7f7d7;margin:0 0 6px;padding:10px 14px;border-radius:8px;font-size:13.5px;white-space:pre;overflow:auto}
+pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d10;color:#ffd866;padding:0 4px;border-radius:4px}
+.muted{color:var(--muted);font-weight:400}.small{font-size:13px}
+iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+/* ===== palette ===== */
+:root{
+ --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
+ --line:rgba(30,50,110,.14);--accent:#0a7cff;--accent2:#b026ff;--accent-soft:rgba(10,124,255,.10);
+ --code-bg:rgba(9,14,30,.92);--tip:rgba(0,200,160,.10);--glow:rgba(10,124,255,.25);
+ --easy:#00b386;--intermediate:#e39400;--hard:#ff3b6b;
+ --bg-grad:radial-gradient(1200px 700px at 10% -10%,rgba(10,124,255,.22),transparent 60%),
+           radial-gradient(900px 600px at 110% 10%,rgba(176,38,255,.18),transparent 60%),
+           radial-gradient(800px 600px at 50% 120%,rgba(0,220,200,.16),transparent 60%),linear-gradient(180deg,#f4f7ff,#e8edf8);
+ --grid:rgba(30,60,140,.06);--shine:rgba(255,255,255,.9);
+}
+[data-theme=dark]{
+ --bg:#05070f;--panel:rgba(18,24,44,.55);--panel-strong:rgba(20,28,52,.78);--ink:#e8f1ff;--muted:#8fa0c3;
+ --line:rgba(120,170,255,.16);--accent:#38e1ff;--accent2:#c15bff;--accent-soft:rgba(56,225,255,.10);
+ --code-bg:rgba(3,6,16,.85);--tip:rgba(0,255,200,.07);--glow:rgba(56,225,255,.35);
+ --easy:#19f5b0;--intermediate:#ffbe3b;--hard:#ff4d7e;
+ --bg-grad:radial-gradient(1100px 700px at 8% -10%,rgba(56,225,255,.16),transparent 60%),
+           radial-gradient(900px 650px at 105% 5%,rgba(193,91,255,.18),transparent 60%),
+           radial-gradient(900px 650px at 50% 115%,rgba(0,255,190,.10),transparent 60%),linear-gradient(180deg,#05070f,#070b18);
+ --grid:rgba(120,170,255,.05);--shine:rgba(255,255,255,.14);
+}
+
+/* ===== background: gradient + tech grid + drifting orbs ===== */
+html{background:var(--bg)}
+body{background:var(--bg-grad);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
+body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:60%;top:55%;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(-45vw,-30vh)}100%{transform:translate(-10vw,-60vh)}}
+
+/* ===== glass surfaces ===== */
+header,section.lesson,.card,.wrap>.how,nav,.runbox{
+ background:var(--panel);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid var(--line)}
+header{background:var(--panel-strong);border-width:0 0 1px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.8}
+header h1{font-weight:700;letter-spacing:.02em}header h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-width:0 1px 0 0}
+section.lesson{position:relative;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);overflow:hidden}
+section.lesson::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.55}
+section.lesson h2{font-size:23px;letter-spacing:.01em}
+.secno{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--accent);text-shadow:0 0 12px var(--glow)}
+.part-title{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.22em;color:var(--accent);border-bottom:1px solid var(--line)}
+.part-title::before{content:"// "}
+
+/* ===== nav ===== */
+nav .part{font-family:ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--accent);opacity:.85}
+nav a{border:1px solid transparent;transition:background .15s,border-color .15s}
+nav a:hover{background:var(--accent-soft);border-color:var(--line)}
+nav a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.filter{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(10px)}
+.filter:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 18px var(--glow)}
+
+/* ===== chips, buttons ===== */
+.tier{border:1px solid currentColor;background:transparent!important;font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 12px currentColor inset,0 0 10px rgba(0,0,0,.0)}
+.t-easy{color:var(--easy)}.t-intermediate{color:var(--intermediate)}.t-hard{color:var(--hard)}
+.tool,#totop{background:var(--panel);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.tool:hover,#totop:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+#prog{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--glow)}
+
+/* ===== code ===== */
+pre{background:var(--code-bg);border:1px solid rgba(120,170,255,.18);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
+pre .copy{background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3)}
+pre .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5)}
+.k{color:#ff79f2}.s{color:#7dffb3}.c{color:#6b7fa8}.n{color:#ffb86b}.f{color:#5fd4ff}.t{color:#ff6b9a}.a{color:#ffd866}
+p code,li code,td code,.runbox code{background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+
+/* ===== run box ===== */
+.runbox{border-radius:0 0 14px 14px;border-top:0;background:var(--panel-strong)}
+.runbox .tag{background:linear-gradient(90deg,var(--easy),var(--accent));color:#001018;box-shadow:0 0 12px var(--glow)}
+pre.out{background:rgba(0,8,6,.88);color:#9dffcf;border:1px solid rgba(25,245,176,.25);font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+pre.out .typed{color:#ffd866;text-shadow:0 0 8px rgba(255,216,102,.5)}
+iframe.preview{border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+
+/* ===== tables, callouts ===== */
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{background:linear-gradient(90deg,var(--accent-soft),transparent);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+tbody tr:hover td{background:var(--accent-soft)}
+blockquote{background:var(--tip);border-left:3px solid var(--easy);border-radius:0 12px 12px 0;box-shadow:inset 0 0 0 1px var(--line)}
+a{color:var(--accent)}
+
+/* ===== index ===== */
+.hero h1{font-size:40px;letter-spacing:-.01em}.hero h1 .grad{background:linear-gradient(90deg,var(--ink) 20%,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .6s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 24px var(--glow)}
+.card:hover::after{left:130%}
+.card h3{letter-spacing:.01em}
+h2.grp{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.wrap>.how{border-radius:18px}
+
+/* ===== typography & rhythm ===== */
+main{padding:30px 40px 90px}
+section.lesson{padding:30px 34px 22px;margin:0 0 30px}
+section.lesson h2{font-size:25px;line-height:1.3;margin:0 0 16px}
+section.lesson>p,section.lesson>ul,section.lesson>ol,section.lesson>blockquote,.example>p,.ex-row p{max-width:78ch}
+section.lesson p{margin:0 0 14px}
+section.lesson ul,section.lesson ol{padding-left:1.3em;margin:0 0 16px}
+section.lesson li{margin:5px 0}
+section.lesson h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:30px 0 12px}
+section.lesson h3::before{content:"";flex:none;width:4px;height:1.05em;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+strong{font-weight:650}
+table{margin:14px 0 20px}
+th,td{padding:9px 12px}
+
+/* ===== code card ===== */
+.codecard{margin:16px 0 22px;border-radius:14px;border:1px solid rgba(120,170,255,.2);overflow:hidden;
+ box-shadow:0 12px 34px rgba(0,0,0,.22);background:var(--panel-strong)}
+.codecard>pre{background:var(--code-bg)}
+.codecard>pre{margin:0;border:0;border-radius:0;box-shadow:none}
+.codecard.plain>pre{border-radius:14px}
+.cc-head{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;background:linear-gradient(90deg,rgba(56,225,255,.10),rgba(193,91,255,.08)),#0a1020;
+ border-bottom:1px solid rgba(120,170,255,.16);font:12px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace}
+.cc-lang{letter-spacing:.12em;text-transform:uppercase;color:#7fe9ff;font-weight:700}
+.cc-lang::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;box-shadow:0 0 8px currentColor;vertical-align:1px}
+.l-python{color:#ffd43b}.l-javascript{color:#f7df1e}.l-php{color:#a8a6ff}.l-java{color:#ff9e5e}.l-c,.l-cpp{color:#6fb6ff}
+.l-html{color:#ff7a59}.l-css{color:#5fa8ff}.l-sql{color:#3ee6c4}.l-bash{color:#9dffcf}.l-xml{color:#ffb86b}
+.cc-file{color:#b9c6e4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:1px 8px;border-radius:6px}
+.cc-sp{flex:1}
+.cc-head .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5);background:rgba(56,225,255,.2)}
+.cc-head .copy{position:static;opacity:1;cursor:pointer;background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3);font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.06em;padding:4px 10px;border-radius:7px}
+.codecard>.runbox{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel-strong)}
+.runbox{padding:14px 16px 12px;font-size:14.5px}
+.runbox .how{line-height:1.7}
+.out-label{margin:14px 0 6px;font-size:12.5px;letter-spacing:.04em}
+pre.out{border-radius:10px;margin:0 0 4px}
+details.outd{margin:12px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft)}
+details.outd>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;list-style:none}
+details.outd>summary::-webkit-details-marker{display:none}
+details.outd>summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--accent);transition:transform .15s}
+details.outd[open]>summary::before{transform:rotate(90deg)}
+details.outd>pre.out,details.outd>.out-label{margin:0 10px 10px}
+details.outd>.out-label{margin-top:4px}
+
+/* ===== browser frame preview ===== */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.bbar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(120,140,180,.18);font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{margin-left:10px;background:var(--panel);border:1px solid var(--line);padding:1px 12px;border-radius:6px}
+.browser iframe.preview{border:0;border-radius:0;box-shadow:none;display:block;height:260px}
+
+/* ===== worked example card ===== */
+.example{margin:26px 0 8px;padding:18px 20px 6px;border:1px solid var(--line);border-radius:16px;
+ background:linear-gradient(135deg,var(--accent-soft),transparent 55%)}
+.ex-kicker{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
+.example h3{margin:4px 0 14px!important;font-size:19px!important}
+.example h3::before{display:none}
+.ex-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline;margin:0 0 10px}
+.ex-row p{margin:0}
+.ex-k{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+
+/* ===== prev / next ===== */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 4px;padding-top:18px;border-top:1px dashed var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.pager a:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+.pager .nx{text-align:right}
+.pager small{font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.pager span{font-size:14.5px;font-weight:600}
+
+/* ===== callouts ===== */
+blockquote{padding:12px 16px 12px 44px;position:relative;margin:16px 0 18px}
+blockquote::before{content:"i";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+ font:700 12px ui-monospace,Consolas,monospace;color:#001a12;background:var(--easy);box-shadow:0 0 10px var(--easy)}
+
+@media (max-width:860px){main{padding:16px 12px 70px}section.lesson{padding:20px 16px 14px}section.lesson h2{font-size:21px}
+ .ex-row{grid-template-columns:1fr;gap:2px}.example{padding:14px 14px 4px}.pager{grid-template-columns:1fr}.pager .nx{text-align:left}
+ .cc-file{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ===== top nav ===== */
+:root{--hh:104px}
+header{flex-wrap:wrap;row-gap:0;padding-bottom:0;max-width:100vw;box-sizing:border-box}
+header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav{flex-basis:100%;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px 0 9px;margin-top:8px;border-top:1px solid var(--line)}
+.tn-row{min-width:0;max-width:100%;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:30px}
+.tn-row::-webkit-scrollbar{display:none}
+.tn-guide{flex:none;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1px solid var(--line);
+ background:var(--panel);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;position:relative;transition:border-color .15s,box-shadow .15s}
+.tn-guide .ic{font-size:14px}
+.tn-guide::after{content:"";width:6px;height:6px;border-radius:50%;margin-left:2px;background:currentColor;opacity:.9}
+.t-dot-easy::after{background:var(--easy);box-shadow:0 0 6px var(--easy)}.t-dot-intermediate::after{background:var(--intermediate);box-shadow:0 0 6px var(--intermediate)}.t-dot-hard::after{background:var(--hard);box-shadow:0 0 6px var(--hard)}
+.tn-guide:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow)}
+.tn-guide.cur{border-color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent);color:var(--accent);box-shadow:0 0 14px var(--glow) inset}
+.tn-label{flex:none;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.tn-chip{flex:none;padding:3px 11px;border-radius:8px;font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--muted);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.tn-chip:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+.tn-chip.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 10px var(--glow)}
+nav{top:var(--hh)!important;height:calc(100vh - var(--hh))!important}
+section.lesson,.part-title{scroll-margin-top:calc(var(--hh) + 14px)}
+header.idx{position:sticky;top:0;z-index:20}
+header.idx h1{font-size:18px;margin:0}
+
+/* ===== roadmap ===== */
+.rm-part{margin:22px 0 6px}
+.rm-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.rm-title{font-weight:700;font-size:16px}
+.rm-title::before{content:"";display:inline-block;width:4px;height:.95em;margin-right:9px;vertical-align:-1px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.rm-count{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted);letter-spacing:.06em}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.rm-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+ color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35;transition:border-color .15s,box-shadow .15s,transform .15s}
+.rm-item b{flex:none;font:700 13px ui-monospace,Consolas,monospace;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.rm-item:hover{border-color:var(--accent);box-shadow:0 0 14px var(--glow);transform:translateY(-1px)}
+.rm-cheat{display:flex;align-items:center;gap:10px;margin:22px 0 6px;padding:12px 14px;border:1px dashed var(--accent);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--accent-soft)}
+.rm-cheat span{font-size:18px;color:var(--accent)}
+.rm-cheat:hover{box-shadow:0 0 14px var(--glow)}
+.roadmap ol{display:none}
+
+@media (max-width:860px){.topnav{margin-top:6px;padding:6px 0 7px}.tn-label{display:none}nav{top:var(--hh)!important}}
+
+@media (prefers-reduced-motion:reduce){body::after{animation:none}.card,.card::after{transition:none}}
+@media (max-width:860px){nav{background:var(--panel-strong);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}}
+@media print{body{background:#fff}body::before,body::after{display:none}section.lesson,header{backdrop-filter:none;background:#fff}}
+
+/* ================= header bar ================= */
+:root{--menu-bg:rgba(250,252,255,.97)}[data-theme=dark]{--menu-bg:rgba(10,15,32,.96)}
+header.bar{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:8px 14px;position:sticky;top:0;z-index:30}
+header.bar .topnav{display:none}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:15px;padding:5px 8px;border-radius:10px}
+.brand span{font-size:18px}.brand b{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand:hover{background:var(--accent-soft)}
+.gs-wrap{position:relative;flex:none}
+.gs{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+ font:600 14.5px/1 inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.gs:hover,.gs[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.gs .ic{font-size:17px}.gs .tier{font-size:10.5px;padding:1px 7px}.gs .caret{color:var(--muted);font-size:12px}
+.gmenu{position:absolute;top:calc(100% + 8px);left:0;width:min(560px,92vw);max-height:min(72vh,660px);overflow:auto;display:none;z-index:40;
+ padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--menu-bg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gmenu.open{display:block}
+.gm-grp+.gm-grp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gm-h{display:flex;align-items:center;gap:10px;margin:2px 4px 8px;font-size:12.5px;color:var(--muted)}
+.gm-grp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gm-h{grid-column:1/-1}
+.gm-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;border:1px solid transparent;color:var(--ink);text-decoration:none}
+.gm-item .ic{font-size:20px;line-height:1.2}
+.gm-t{display:flex;flex-direction:column;gap:2px;min-width:0}.gm-t b{font-size:14.5px}.gm-t small{font-size:12px;color:var(--muted);line-height:1.35}
+.gm-item:hover{border-color:var(--line);background:var(--accent-soft)}
+.gm-item.cur{border-color:var(--accent);background:var(--accent-soft)}
+.tn-parts{flex:1;min-width:0;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);padding-left:8px}
+.tn-parts::-webkit-scrollbar{display:none}
+.sbtn{flex:none;display:flex;align-items:center;gap:2px;font-size:15px;padding:6px 11px;border-radius:10px}
+.sbtn-l{font-size:13.5px;font-weight:600}
+header.bar #menu{display:none;flex:none}
+html[data-side=hide] header.bar #menu{display:inline-block}
+
+/* ================= settings panel ================= */
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(2,6,18,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.settings{position:fixed;top:10px;right:10px;bottom:10px;width:min(360px,calc(100vw - 20px));z-index:50;overflow:auto;
+ padding:16px 18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--menu-bg);
+ backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 30px 80px rgba(0,0,0,.45);
+ transform:translateX(calc(100% + 30px));transition:transform .25s ease;visibility:hidden}
+.settings.open{transform:none;visibility:visible}
+.set-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}
+.set-row{padding:12px 0 6px;border-top:1px solid var(--line)}
+.set-head+.set-row{border-top:0}
+.set-l{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.seg button{flex:1;padding:7px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 13px inherit;cursor:pointer}
+.seg button:hover{background:var(--accent-soft)}
+.seg button.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 14px var(--glow)}
+.set-note{font-size:12.5px;color:var(--muted);margin:6px 2px 2px;line-height:1.45}
+.set-reset{margin-top:16px;width:100%;padding:9px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;font:600 13px inherit}
+.set-reset:hover{border-color:var(--accent)}
+
+/* ================= sidebar ================= */
+.layout>nav{padding:14px 12px 40px 14px}
+.side-card{display:flex;align-items:center;gap:10px;padding:10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px}
+.side-card .ic{font-size:24px}.side-card b{display:block;font-size:15px}.side-card small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:2px}
+.side-card .tier{font-size:10px;padding:0 6px}
+.side-x{margin-left:auto;padding:3px 9px;font-size:14px}
+.side-prog{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted)}
+.side-prog .bar{flex:1;height:5px;border-radius:4px;background:var(--line);overflow:hidden}
+.side-prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--easy),var(--accent));box-shadow:0 0 8px var(--glow);transition:width .3s}
+.side-prog button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;padding:0 2px}
+.side-prog button:hover{color:var(--accent)}
+.layout>nav .filter{width:100%;margin:0 0 8px}
+details.grp{margin:4px 0;border-radius:12px}
+details.grp>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 8px;border-radius:10px;
+ font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"▸";transition:transform .15s;color:var(--muted)}
+details.grp[open]>summary::before{transform:rotate(90deg)}
+details.grp>summary em{margin-left:auto;font-style:normal;color:var(--muted);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;letter-spacing:0}
+details.grp>summary:hover{background:var(--accent-soft)}
+.layout>nav details.grp a{display:flex;align-items:flex-start;gap:9px;padding:6px 8px 6px 10px;margin:1px 0;border-radius:9px;font-size:13.8px;line-height:1.35;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.layout>nav details.grp a b{flex:none;font:600 11px/1.6 ui-monospace,Consolas,monospace;color:var(--muted);min-width:20px}
+.layout>nav details.grp a span{flex:1}
+.layout>nav details.grp a .ck{flex:none;font-style:normal;font-size:11px;color:transparent;line-height:1.6}
+.layout>nav details.grp a.seen .ck{color:var(--easy)}
+.layout>nav details.grp a.seen b{color:var(--easy)}
+.layout>nav details.grp a:hover{background:var(--accent-soft)}
+.layout>nav details.grp a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.layout>nav details.grp a.cur b{color:var(--accent)}
+.layout>nav .hide{display:none!important}
+html[data-side=hide] .layout{grid-template-columns:1fr;max-width:1100px}
+html[data-side=hide] .layout>nav{display:none}
+
+/* ================= settings effects ================= */
+html[data-fs=s] main{zoom:.92}html[data-fs=l] main{zoom:1.1}html[data-fs=xl] main{zoom:1.22}
+html[data-cs=s] pre{font-size:12.5px}html[data-cs=m] pre{font-size:14px}html[data-cs=l] pre{font-size:16px}
+html[data-fx=off] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+html[data-fx=off] body::after,html[data-fx=off] body::before{display:none}
+html[data-fx=off][data-theme=dark]{--panel:#11172a;--panel-strong:#141b31}
+html[data-fx=off][data-theme=light]{--panel:#ffffff;--panel-strong:#ffffff}
+html[data-fx=off] .card::after{display:none}
+
+/* ================= index ================= */
+.wrap{max-width:1100px;margin:0 auto;padding:36px 20px 60px}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:760px}
+h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px}
+.card{display:block;padding:18px;color:var(--ink);text-decoration:none}
+.card .ic{font-size:28px}.card h3{margin:6px 0 4px;font-size:19px}
+.card p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.5}.meta{font-size:13px;color:var(--muted)}
+.wrap>.how{padding:18px 22px;margin-top:34px}.wrap>.how h3{margin:14px 0 8px}.wrap>.how li{margin:5px 0}
+
+/* ================= mobile ================= */
+@media (max-width:860px){
+ header.bar{flex-wrap:wrap;gap:8px;padding:8px 10px}
+ header.bar #menu{display:inline-block}
+ .brand b,.sbtn-l{display:none}
+ .gs{max-width:56vw}.gs-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .gs-wrap{flex:1;min-width:0}.gs{width:100%}
+ .tn-parts{flex-basis:100%;order:5;padding-left:0}
+ .gmenu{position:fixed;left:8px;right:8px;width:auto;top:calc(var(--hh) + 4px)}
+ .gm-grp{grid-template-columns:1fr}
+ html[data-side=hide] .layout>nav.open{display:block}
+}
+</style></head>
+<body data-lang="cpp" data-page="cpp"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
+<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">⚙️</span><span class="gs-name">C++</span><span class="tier t-hard">Hard</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item cur" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
+<div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
+<div class="side-card"><span class="ic">⚙️</span><div><b>C++</b><small><span class="tier t-hard">Hard</span> 25 sections</small></div>
+<button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
+<div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
+<input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-compiler-at-pag-run"><b>01</b><span>Setup: the compiler and running code</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#variables-cout-at-cin"><b>03</b><span>Variables, cout and cin</span><i class="ck">✓</i></a><a href="#conditions-at-loops"><b>04</b><span>Conditions and loops</span><i class="ck">✓</i></a><a href="#std-string"><b>05</b><span>std::string</span><i class="ck">✓</i></a><a href="#vector-dynamic-array"><b>06</b><span>vector (dynamic array)</span><i class="ck">✓</i></a><a href="#functions-at-references"><b>07</b><span>Functions and references</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#classes-at-objects"><b>08</b><span>Classes and objects</span><i class="ck">✓</i></a><a href="#stl-containers-map-set-unordered-map-pair"><b>09</b><span>STL containers: map, set, unordered_map, pair</span><i class="ck">✓</i></a><a href="#lambdas-at-algorithms"><b>10</b><span>Lambdas and algorithms</span><i class="ck">✓</i></a><a href="#file-streams-at-stringstream"><b>11</b><span>File streams and stringstream</span><i class="ck">✓</i></a><a href="#inheritance-at-polymorphism"><b>12</b><span>Inheritance and polymorphism</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>4</em></summary><a href="#memory-raii-at-smart-pointers"><b>13</b><span>Memory, RAII and smart pointers</span><i class="ck">✓</i></a><a href="#templates-generic-programming"><b>14</b><span>Templates (generic programming)</span><i class="ck">✓</i></a><a href="#operator-overloading"><b>15</b><span>Operator overloading</span><i class="ck">✓</i></a><a href="#algorithms-recursion-sorting-graphs"><b>16</b><span>Algorithms: recursion, sorting, graphs</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>7</em></summary><a href="#modern-c-utilities-optional-variant-chrono-filesys"><b>17</b><span>Modern C++ utilities: optional, variant, chrono, filesystem</span><i class="ck">✓</i></a><a href="#concurrency-threads-mutex-async"><b>18</b><span>Concurrency: threads, mutex, async</span><i class="ck">✓</i></a><a href="#cmake-at-package-managers"><b>19</b><span>CMake and package managers</span><i class="ck">✓</i></a><a href="#unit-testing-gamit-ang-googletest-o-catch2"><b>20</b><span>Unit testing with GoogleTest or Catch2</span><i class="ck">✓</i></a><a href="#gui-at-games-qt-at-sfml"><b>21</b><span>GUIs and games: Qt and SFML</span><i class="ck">✓</i></a><a href="#competitive-programming-template-at-tips"><b>22</b><span>Competitive programming template and tips</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>23</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#c-quick-reference"><b>24</b><span>C++ quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-compiler-at-pag-run" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: the compiler and running code</h2><p><strong>Windows:</strong> MSYS2/MinGW-w64 (<code>g++</code>), Code::Blocks, or Visual Studio Community. <strong>Linux:</strong> <code>sudo apt install build-essential</code>.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">g++ --version
+g++ -std=c++17 -Wall -Wextra -g main.cpp -o main
+./main
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; &quot;Hello, World!\n&quot;;
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Hello, World!</pre></details></div></div>
+<blockquote>
+<p>We'll use <strong>C++17</strong>. In small programs, <code>using namespace std;</code> is fine to keep things short; in big projects, avoid it in header files.</p>
+</blockquote><div class="pager"><span></span><a class="nx" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>Next →</small><span>2. How to think when coding (problem-solving)</span></a></div></section><section class="lesson" id="paano-mag-isip-kapag-nagco-code-problem-solving" data-part="part-start-here"><h2><span class="secno">2.</span>How to think when coding (problem-solving)</h2><p>Programming is <strong>not memorizing syntax</strong> — it's thinking in <em>steps</em>. You can always look up syntax in the cheat sheet. Use this workflow for <strong>every</strong> problem you solve:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What to do</th>
+<th>Ask yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Understand</td>
+<td>Read the problem twice. Write down the <strong>input</strong> and <strong>output</strong>.</td>
+<td>"What am I given? What must I produce?"</td>
+</tr>
+<tr>
+<td>2. Example by hand</td>
+<td>Make 2–3 sample inputs and solve them <strong>on paper</strong>.</td>
+<td>"If I were the computer, what would I do step by step?"</td>
+</tr>
+<tr>
+<td>3. Pseudocode</td>
+<td>Write the steps in plain words, not code yet.</td>
+<td>"Which steps repeat? What decisions are made?"</td>
+</tr>
+<tr>
+<td>4. Code bit by bit</td>
+<td>Code one step, <strong>run it</strong>, check it, then continue.</td>
+<td>"Does this small piece work yet?"</td>
+</tr>
+<tr>
+<td>5. Test</td>
+<td>Try normal, empty/zero, negative, and large inputs.</td>
+<td>"Where could this break?"</td>
+</tr>
+<tr>
+<td>6. Clean up</td>
+<td>Fix variable names, remove duplicate code.</td>
+<td>"Would someone else understand this?"</td>
+</tr>
+</tbody>
+</table>
+<h3>The 4 building blocks of every program</h3>
+<ol>
+<li><strong>Sequence</strong> — instructions one after another.</li>
+<li><strong>Selection</strong> — <code>if / else</code> (making decisions).</li>
+<li><strong>Repetition</strong> — <code>loop</code> (repeating).</li>
+<li><strong>Abstraction</strong> — <code>function</code> (giving a name to a group of steps).</li>
+</ol>
+<p>Almost every problem is just a combination of these. When you're stuck, ask: <em>"Where is the decision here? What repeats?"</em></p>
+<h3>Example: "Find the largest number in a list"</h3>
+<p><strong>Pseudocode:</strong></p>
+<div class="codecard plain"><pre><code class="language-text">max = unang item
+para sa bawat item sa listahan:
+    kung item &gt; max:
+        max = item
+ibalik ang max
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is <b>pseudocode</b> — it isn't run. You write it on paper or in a comment to plan the steps before coding.</div></div></div>
+<p><strong>In C++:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; numbers = {4, 17, 9, 23, 5};
+    int biggest = numbers[0];
+    for (int n : numbers) {
+        if (n &gt; biggest) {
+            biggest = n;
+        }
+    }
+    cout &lt;&lt; biggest &lt;&lt; &quot;\n&quot;;  // 23
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">23</pre></details></div></div>
+<h3>Common patterns you'll use again and again</h3>
+<ul>
+<li><strong>Accumulator</strong> — <code>total = 0</code>, then in the loop <code>total = total + x</code> (sum, count, product).</li>
+<li><strong>Max/Min tracker</strong> — like the example above.</li>
+<li><strong>Counter / frequency map</strong> — count how many times each item appears.</li>
+<li><strong>Flag</strong> — <code>found = false</code>, set it to <code>true</code> when something is found.</li>
+<li><strong>Two pointers</strong> — one index at the start, one at the end, move them toward each other (e.g. palindrome check).</li>
+<li><strong>Divide the problem</strong> — split it into small functions.</li>
+</ul>
+<h3>When there's an error (debugging)</h3>
+<ol>
+<li><strong>Read the error message</strong> — it tells you the <em>line number</em> and the kind of error.</li>
+<li><strong>Print debugging</strong> — print values in the middle of the code to see where things differ from what you expect.</li>
+<li><strong>Rubber duck</strong> — explain the code line by line out loud. You'll often spot the mistake while explaining.</li>
+<li><strong>Shrink the problem</strong> — comment out parts until you find which line causes the problem.</li>
+<li>If you've been stuck for 30+ minutes, take a break. Seriously — it works.</li>
+</ol>
+<blockquote>
+<p><strong>Golden rule:</strong> code every day, even for 30 minutes. Consistency beats one long session per week.</p>
+</blockquote><div class="pager"><a class="pv" href="#setup-compiler-at-pag-run"><small>← Previous</small><span>1. Setup: the compiler and running code</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#variables-cout-at-cin"><b>03</b><span>Variables, cout and cin</span></a><a class="rm-item" href="#conditions-at-loops"><b>04</b><span>Conditions and loops</span></a><a class="rm-item" href="#std-string"><b>05</b><span>std::string</span></a><a class="rm-item" href="#vector-dynamic-array"><b>06</b><span>vector (dynamic array)</span></a><a class="rm-item" href="#functions-at-references"><b>07</b><span>Functions and references</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#classes-at-objects"><b>08</b><span>Classes and objects</span></a><a class="rm-item" href="#stl-containers-map-set-unordered-map-pair"><b>09</b><span>STL containers: map, set, unordered_map, pair</span></a><a class="rm-item" href="#lambdas-at-algorithms"><b>10</b><span>Lambdas and algorithms</span></a><a class="rm-item" href="#file-streams-at-stringstream"><b>11</b><span>File streams and stringstream</span></a><a class="rm-item" href="#inheritance-at-polymorphism"><b>12</b><span>Inheritance and polymorphism</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#memory-raii-at-smart-pointers"><b>13</b><span>Memory, RAII and smart pointers</span></a><a class="rm-item" href="#templates-generic-programming"><b>14</b><span>Templates (generic programming)</span></a><a class="rm-item" href="#operator-overloading"><b>15</b><span>Operator overloading</span></a><a class="rm-item" href="#algorithms-recursion-sorting-graphs"><b>16</b><span>Algorithms: recursion, sorting, graphs</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 4 · Real-world tools</span><span class="rm-count">7 sections</span></div><div class="rm-grid"><a class="rm-item" href="#modern-c-utilities-optional-variant-chrono-filesys"><b>17</b><span>Modern C++ utilities: optional, variant, chrono, filesystem</span></a><a class="rm-item" href="#concurrency-threads-mutex-async"><b>18</b><span>Concurrency: threads, mutex, async</span></a><a class="rm-item" href="#cmake-at-package-managers"><b>19</b><span>CMake and package managers</span></a><a class="rm-item" href="#unit-testing-gamit-ang-googletest-o-catch2"><b>20</b><span>Unit testing with GoogleTest or Catch2</span></a><a class="rm-item" href="#gui-at-games-qt-at-sfml"><b>21</b><span>GUIs and games: Qt and SFML</span></a><a class="rm-item" href="#competitive-programming-template-at-tips"><b>22</b><span>Competitive programming template and tips</span></a><a class="rm-item" href="#susunod-na-hakbang-project-ideas"><b>23</b><span>Next steps: project ideas</span></a></div></div><a class="rm-cheat" href="#c-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>← Previous</small><span>2. How to think when coding (problem-solving)</span></a><a class="nx" href="#variables-cout-at-cin"><small>Next →</small><span>3. Variables, cout and cin</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="variables-cout-at-cin" data-part="part-easy"><h2><span class="secno">3.</span>Variables, cout and cin</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name;
+    int age;
+    double gpa = 1.75;
+    bool enrolled = true;
+    auto city = &quot;Tanauan&quot;;        // auto: compiler ang hula ng type
+
+    cout &lt;&lt; &quot;Name: &quot;;
+    getline(cin, name);           // buong linya (may spaces)
+    cout &lt;&lt; &quot;Age: &quot;;
+    cin &gt;&gt; age;
+
+    cout &lt;&lt; &quot;Hi &quot; &lt;&lt; name &lt;&lt; &quot;, &quot; &lt;&lt; age &lt;&lt; &quot; years old\n&quot;;
+    cout &lt;&lt; &quot;City: &quot; &lt;&lt; city &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; &quot;GPA: &quot; &lt;&lt; gpa &lt;&lt; &quot;, enrolled: &quot; &lt;&lt; boolalpha &lt;&lt; enrolled &lt;&lt; &quot;\n&quot;;
+    return 0;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Name: <b class="typed">Juan Dela Cruz</b>
+Age: <b class="typed">20</b>
+Hi Juan Dela Cruz, 20 years old
+City: Tanauan
+GPA: 1.75, enrolled: true</pre></details></div></div>
+<p>Formatting decimals:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iomanip&gt;
+cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; 3.14159 &lt;&lt; &quot;\n&quot;;   // 3.14
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are statements: put them inside <code>int main() { ... }</code> (with <code>#include &lt;iostream&gt;</code> and <code>using namespace std;</code> and any other needed headers at the top), then compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3.14</pre></details></div></div>
+<blockquote>
+<p>When you mix <code>cin &gt;&gt; x</code> and <code>getline</code>, a newline is left behind. Add <code>cin.ignore();</code> before the <code>getline</code>.</p>
+</blockquote><div class="example"><div class="ex-kicker">Example program</div><h3>Seconds converter</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Ask for seconds and print them as <code>Xh Ym Zs</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int t; cin &gt;&gt; t;
+    cout &lt;&lt; t / 3600 &lt;&lt; &quot;h &quot; &lt;&lt; t % 3600 / 60 &lt;&lt; &quot;m &quot; &lt;&lt; t % 60 &lt;&lt; &quot;s\n&quot;;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out"><b class="typed">3725</b>
+1h 2m 5s</pre></details></div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#conditions-at-loops"><small>Next →</small><span>4. Conditions and loops</span></a></div></section><section class="lesson" id="conditions-at-loops" data-part="part-easy"><h2><span class="secno">4.</span>Conditions and loops</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">int grade = 82;
+if (grade &gt;= 90) cout &lt;&lt; &quot;Excellent\n&quot;;
+else if (grade &gt;= 75) cout &lt;&lt; &quot;Passed\n&quot;;
+else cout &lt;&lt; &quot;Failed\n&quot;;
+
+string status = grade &gt;= 75 ? &quot;Passed&quot; : &quot;Failed&quot;;
+
+for (int i = 0; i &lt; 5; i++) cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+int n = 3;
+while (n &gt; 0) cout &lt;&lt; n-- &lt;&lt; &quot;\n&quot;;
+do { /* tatakbo ng kahit isang beses */ } while (false);
+
+string word = &quot;hello&quot;;
+for (char c : word) cout &lt;&lt; c &lt;&lt; &quot;-&quot;;    // range-based for
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are statements: put them inside <code>int main() { ... }</code> (with <code>#include &lt;iostream&gt;</code> and <code>using namespace std;</code> and any other needed headers at the top), then compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Passed
+0 1 2 3 4 3
+2
+1
+h-e-l-l-o-</pre></details></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>FizzBuzz</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>1–30: Fizz (÷3), Buzz (÷5), FizzBuzz (both).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    for (int i = 1; i &lt;= 30; i++) {
+        if (i % 15 == 0) cout &lt;&lt; &quot;FizzBuzz\n&quot;;
+        else if (i % 3 == 0) cout &lt;&lt; &quot;Fizz\n&quot;;
+        else if (i % 5 == 0) cout &lt;&lt; &quot;Buzz\n&quot;;
+        else cout &lt;&lt; i &lt;&lt; &quot;\n&quot;;
+    }
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" data-long="1"><summary>Output <span class="muted">· 30 lines — click to open</span></summary><pre class="out">1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+16
+17
+Fizz
+19
+Buzz
+Fizz
+22
+23
+Fizz
+Buzz
+26
+Fizz
+28
+29
+FizzBuzz</pre></details></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Number guessing</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Random secret from 1–100, say whether the guess is too high/low, and count the tries.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>#include &lt;random&gt;</code>: <code>mt19937 rng(random_device{}()); uniform_int_distribution&lt;int&gt; d(1, 100); int secret = d(rng);</code></p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;random&gt;
+using namespace std;
+int main() {
+    mt19937 rng(random_device{}());
+    int secret = uniform_int_distribution&lt;int&gt;(1, 100)(rng);
+    int guess, tries = 0;
+    do {
+        cout &lt;&lt; &quot;Hula: &quot;; cin &gt;&gt; guess; tries++;
+        if (guess &gt; secret) cout &lt;&lt; &quot;Too high\n&quot;;
+        else if (guess &lt; secret) cout &lt;&lt; &quot;Too low\n&quot;;
+    } while (guess != secret);
+    cout &lt;&lt; &quot;Tama! &quot; &lt;&lt; tries &lt;&lt; &quot; tries\n&quot;;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Hula: <b class="typed">50</b>
+Too low
+Hula: <b class="typed">75</b>
+Too high
+Hula: <b class="typed">62</b>
+Too high
+Hula: <b class="typed">56</b>
+Too high
+Hula: <b class="typed">53</b>
+Tama! 5 tries</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div></div><div class="pager"><a class="pv" href="#variables-cout-at-cin"><small>← Previous</small><span>3. Variables, cout and cin</span></a><a class="nx" href="#std-string"><small>Next →</small><span>5. std::string</span></a></div></section><section class="lesson" id="std-string" data-part="part-easy"><h2><span class="secno">5.</span>std::string</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    string s = &quot;Hello World&quot;;
+    cout &lt;&lt; s.length() &lt;&lt; &quot;\n&quot;;         // 11
+    cout &lt;&lt; s.substr(0, 5) &lt;&lt; &quot;\n&quot;;     // &quot;Hello&quot;
+    cout &lt;&lt; s.find(&quot;World&quot;) &lt;&lt; &quot;\n&quot;;    // 6  (string::npos kung wala)
+    s += &quot;!&quot;;                           // concat
+    s[0] = 'h';                         // nababago (hindi tulad ng Python/Java)
+    cout &lt;&lt; s &lt;&lt; &quot;\n&quot;;
+    reverse(s.begin(), s.end());
+    cout &lt;&lt; s &lt;&lt; &quot;\n&quot;;
+    transform(s.begin(), s.end(), s.begin(), ::toupper);
+    cout &lt;&lt; s &lt;&lt; &quot;\n&quot;;
+    int n = stoi(&quot;42&quot;);                 // string -&gt; int
+    string t = to_string(3.5);          // number -&gt; string
+    cout &lt;&lt; n + 1 &lt;&lt; &quot; &quot; &lt;&lt; t &lt;&lt; &quot;\n&quot;;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">11
+Hello
+6
+hello World!
+!dlroW olleh
+!DLROW OLLEH
+43 3.500000</pre></details></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Palindrome</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p><code>isPalindrome("Race car")</code> → true (ignore spaces and case).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+bool isPalindrome(const string&amp; s) {
+    string c;
+    for (char ch : s) if (ch != ' ') c += tolower(ch);
+    return c == string(c.rbegin(), c.rend());
+}
+int main() { cout &lt;&lt; boolalpha &lt;&lt; isPalindrome(&quot;Race car&quot;) &lt;&lt; &quot;\n&quot;; }
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">true</pre></details></div></div></div><div class="pager"><a class="pv" href="#conditions-at-loops"><small>← Previous</small><span>4. Conditions and loops</span></a><a class="nx" href="#vector-dynamic-array"><small>Next →</small><span>6. vector (dynamic array)</span></a></div></section><section class="lesson" id="vector-dynamic-array" data-part="part-easy"><h2><span class="secno">6.</span>vector (dynamic array)</h2><p>Use <code>vector</code> instead of raw arrays almost always.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+vector&lt;int&gt; v = {5, 3, 9};
+v.push_back(1);
+v.pop_back();
+cout &lt;&lt; v.size() &lt;&lt; &quot; &quot; &lt;&lt; v[0] &lt;&lt; &quot; &quot; &lt;&lt; v.back() &lt;&lt; &quot;\n&quot;;
+// v.at(10);                   // may bounds check: magtha-throw ng exception (mas ligtas kaysa v[10])
+
+sort(v.begin(), v.end());                       // ascending
+sort(v.rbegin(), v.rend());                     // descending
+int total = accumulate(v.begin(), v.end(), 0);
+int mx = *max_element(v.begin(), v.end());
+bool has9 = find(v.begin(), v.end(), 9) != v.end();
+
+vector&lt;vector&lt;int&gt;&gt; grid(3, vector&lt;int&gt;(4, 0));  // 3x4 na puro 0
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are statements: put them inside <code>int main() { ... }</code> (with <code>#include &lt;iostream&gt;</code> and <code>using namespace std;</code> and any other needed headers at the top), then compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">3 5 9</pre></details></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Grades</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Read N grades into a vector, print the average, highest, lowest, and how many passed (≥75).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+int main() {
+    int n; cin &gt;&gt; n;
+    vector&lt;double&gt; g(n);
+    for (auto&amp; x : g) cin &gt;&gt; x;
+    double avg = accumulate(g.begin(), g.end(), 0.0) / n;
+    auto [lo, hi] = minmax_element(g.begin(), g.end());
+    long passed = count_if(g.begin(), g.end(), [](double x){ return x &gt;= 75; });
+    cout &lt;&lt; avg &lt;&lt; &quot; &quot; &lt;&lt; *hi &lt;&lt; &quot; &quot; &lt;&lt; *lo &lt;&lt; &quot; &quot; &lt;&lt; passed &lt;&lt; &quot;\n&quot;;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out"><b class="typed">4</b>
+<b class="typed">85 90 72 95</b>
+85.5 95 72 3</pre></details></div></div></div><div class="pager"><a class="pv" href="#std-string"><small>← Previous</small><span>5. std::string</span></a><a class="nx" href="#functions-at-references"><small>Next →</small><span>7. Functions and references</span></a></div></section><section class="lesson" id="functions-at-references" data-part="part-easy"><h2><span class="secno">7.</span>Functions and references</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int add(int a, int b) { return a + b; }
+double add(double a, double b) { return a + b; }   // overloading: parehong pangalan, ibang params
+
+void greet(const string&amp; name = &quot;friend&quot;) {        // default arg
+    cout &lt;&lt; &quot;Hi &quot; &lt;&lt; name &lt;&lt; &quot;\n&quot;;
+}
+
+void doubleIt(int&amp; x) { x *= 2; }   // &amp; = reference: binabago ang original
+
+int main() {
+    int n = 5;
+    doubleIt(n);       // n = 10
+    greet();
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Hi friend</pre></details></div></div>
+<p><strong>When to use which:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int x</code></td>
+<td>small value, just a copy</td>
+</tr>
+<tr>
+<td><code>const string&amp; s</code></td>
+<td>big object, read-only (no copy)</td>
+</tr>
+<tr>
+<td><code>vector&lt;int&gt;&amp; v</code></td>
+<td>you want to change the original</td>
+</tr>
+</tbody>
+</table><div class="example"><div class="ex-kicker">Example program</div><h3>swap and stats</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write your own <code>void mySwap(int&amp; a, int&amp; b)</code> and <code>void stats(const vector&lt;int&gt;&amp; v, double&amp; avg, int&amp; mx)</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">void mySwap(int&amp; a, int&amp; b) { int t = a; a = b; b = t; }
+void stats(const vector&lt;int&gt;&amp; v, double&amp; avg, int&amp; mx) {
+    long sum = 0; mx = v[0];
+    for (int x : v) { sum += x; if (x &gt; mx) mx = x; }
+    avg = static_cast&lt;double&gt;(sum) / v.size();
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#vector-dynamic-array"><small>← Previous</small><span>6. vector (dynamic array)</span></a><a class="nx" href="#classes-at-objects"><small>Next →</small><span>8. Classes and objects</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="classes-at-objects" data-part="part-intermediate"><h2><span class="secno">8.</span>Classes and objects</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;stdexcept&gt;
+using namespace std;
+
+class BankAccount {
+private:
+    string owner;
+    double balance;
+public:
+    BankAccount(string o, double b = 0) : owner(std::move(o)), balance(b) {}  // initializer list
+
+    void deposit(double amt) {
+        if (amt &lt;= 0) throw invalid_argument(&quot;Amount must be positive&quot;);
+        balance += amt;
+    }
+    void withdraw(double amt) {
+        if (amt &gt; balance) throw runtime_error(&quot;Insufficient funds&quot;);
+        balance -= amt;
+    }
+    double getBalance() const { return balance; }   // const = hindi binabago ang object
+    const string&amp; getOwner() const { return owner; }
+};
+
+int main() {
+    BankAccount acc(&quot;Ana&quot;, 1000);
+    acc.deposit(500);
+    try {
+        acc.withdraw(5000);
+    } catch (const exception&amp; e) {
+        cout &lt;&lt; &quot;Error: &quot; &lt;&lt; e.what() &lt;&lt; &quot;\n&quot;;
+    }
+    cout &lt;&lt; acc.getOwner() &lt;&lt; &quot;: &quot; &lt;&lt; acc.getBalance() &lt;&lt; &quot;\n&quot;;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Error: Insufficient funds
+Ana: 1500</pre></details></div></div>
+<p><code>struct</code> = a class that is <code>public</code> by default. Use <code>struct</code> for simple data, <code>class</code> when there are invariants/rules.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Rectangle class</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Create a <code>Rectangle</code> with a private width/height, a constructor that rejects negatives, and <code>area()</code>, <code>perimeter()</code>, <code>isSquare()</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">class Rectangle {
+    double w, h;
+public:
+    Rectangle(double w, double h) : w(w), h(h) {
+        if (w &lt; 0 || h &lt; 0) throw invalid_argument(&quot;negative size&quot;);
+    }
+    double area() const { return w * h; }
+    double perimeter() const { return 2 * (w + h); }
+    bool isSquare() const { return w == h; }
+};
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#functions-at-references"><small>← Previous</small><span>7. Functions and references</span></a><a class="nx" href="#stl-containers-map-set-unordered-map-pair"><small>Next →</small><span>9. STL containers: map, set, unordered_map, pair</span></a></div></section><section class="lesson" id="stl-containers-map-set-unordered-map-pair" data-part="part-intermediate"><h2><span class="secno">9.</span>STL containers: map, set, unordered_map, pair</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;map&gt;
+#include &lt;unordered_map&gt;
+#include &lt;set&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+
+map&lt;string, int&gt; stock;              // sorted by key
+stock[&quot;pen&quot;] = 10;
+stock[&quot;book&quot;] += 3;                  // nagiging 0 muna kung wala, tapos +3
+for (const auto&amp; [item, qty] : stock) cout &lt;&lt; item &lt;&lt; &quot;: &quot; &lt;&lt; qty &lt;&lt; &quot;\n&quot;;
+if (stock.count(&quot;pen&quot;)) cout &lt;&lt; &quot;may pen\n&quot;;
+stock.erase(&quot;pen&quot;);
+
+unordered_map&lt;string, int&gt; freq;     // mas mabilis, hindi sorted
+set&lt;int&gt; s = {3, 1, 3, 2};           // {1, 2, 3}, walang duplicate
+
+pair&lt;string, int&gt; p = {&quot;Ana&quot;, 90};
+cout &lt;&lt; p.first &lt;&lt; &quot; &quot; &lt;&lt; p.second &lt;&lt; &quot;\n&quot;;
+
+stack&lt;int&gt; st; st.push(1); st.top(); st.pop();
+queue&lt;int&gt; q;  q.push(1); q.front(); q.pop();
+priority_queue&lt;int&gt; pq; pq.push(5); pq.push(9); pq.top();   // 9 (max-heap)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are statements: put them inside <code>int main() { ... }</code> (with <code>#include &lt;iostream&gt;</code> and <code>using namespace std;</code> and any other needed headers at the top), then compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">book: 3
+pen: 10
+may pen
+Ana 90</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Container</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vector</code></td>
+<td>the default list</td>
+</tr>
+<tr>
+<td><code>map</code> / <code>set</code></td>
+<td>sorted, O(log n)</td>
+</tr>
+<tr>
+<td><code>unordered_map</code> / <code>unordered_set</code></td>
+<td>fastest lookup, O(1) average</td>
+</tr>
+<tr>
+<td><code>stack</code> / <code>queue</code></td>
+<td>LIFO / FIFO</td>
+</tr>
+<tr>
+<td><code>priority_queue</code></td>
+<td>always take the max/min</td>
+</tr>
+</tbody>
+</table><div class="example"><div class="ex-kicker">Example program</div><h3>Word frequency</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Read words from input until EOF, then print each word and its count, sorted alphabetically.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>while (cin &gt;&gt; w)</code> runs until EOF (Ctrl+D on Linux, Ctrl+Z+Enter on Windows).</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;map&gt;
+using namespace std;
+int main() {
+    map&lt;string, int&gt; freq;
+    string w;
+    while (cin &gt;&gt; w) freq[w]++;
+    for (const auto&amp; [word, c] : freq) cout &lt;&lt; word &lt;&lt; &quot; &quot; &lt;&lt; c &lt;&lt; &quot;\n&quot;;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out"><b class="typed">the cat and the dog and the bird</b>
+and 2
+bird 1
+cat 1
+dog 1
+the 3</pre></details></div></div></div><div class="pager"><a class="pv" href="#classes-at-objects"><small>← Previous</small><span>8. Classes and objects</span></a><a class="nx" href="#lambdas-at-algorithms"><small>Next →</small><span>10. Lambdas and algorithms</span></a></div></section><section class="lesson" id="lambdas-at-algorithms" data-part="part-intermediate"><h2><span class="secno">10.</span>Lambdas and algorithms</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;algorithm&gt;
+struct Student { string name; double gpa; };
+vector&lt;Student&gt; list = {{&quot;Ana&quot;, 1.5}, {&quot;Ben&quot;, 2.25}, {&quot;Cy&quot;, 1.25}};
+
+sort(list.begin(), list.end(), [](const Student&amp; a, const Student&amp; b) {
+    return a.gpa &lt; b.gpa;
+});
+
+double cutoff = 2.0;
+auto good = count_if(list.begin(), list.end(),
+                     [cutoff](const Student&amp; s) { return s.gpa &lt;= cutoff; });  // [cutoff] = capture
+
+auto it = find_if(list.begin(), list.end(), [](const auto&amp; s) { return s.name == &quot;Ben&quot;; });
+if (it != list.end()) cout &lt;&lt; it-&gt;gpa &lt;&lt; &quot;\n&quot;;
+
+vector&lt;int&gt; v = {1, 2, 3, 4};
+transform(v.begin(), v.end(), v.begin(), [](int x) { return x * x; });
+v.erase(remove_if(v.begin(), v.end(), [](int x) { return x % 2; }), v.end());  // tanggalin ang odd
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Top 3</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>From a vector of <code>Student</code>, print the top 3 (lowest GPA) using <code>sort</code> and a lambda.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">sort(list.begin(), list.end(), [](const auto&amp; a, const auto&amp; b){ return a.gpa &lt; b.gpa; });
+for (size_t i = 0; i &lt; min&lt;size_t&gt;(3, list.size()); i++)
+    cout &lt;&lt; list[i].name &lt;&lt; &quot; &quot; &lt;&lt; list[i].gpa &lt;&lt; &quot;\n&quot;;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#stl-containers-map-set-unordered-map-pair"><small>← Previous</small><span>9. STL containers: map, set, unordered_map, pair</span></a><a class="nx" href="#file-streams-at-stringstream"><small>Next →</small><span>11. File streams and stringstream</span></a></div></section><section class="lesson" id="file-streams-at-stringstream" data-part="part-intermediate"><h2><span class="secno">11.</span>File streams and stringstream</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+
+ofstream out(&quot;scores.csv&quot;);
+out &lt;&lt; &quot;Ana,90\nBen,85\n&quot;;
+out.close();
+
+ifstream in(&quot;scores.csv&quot;);
+if (!in) { cerr &lt;&lt; &quot;Cannot open\n&quot;; return 1; }
+string line;
+while (getline(in, line)) {
+    stringstream ss(line);
+    string name, scoreStr;
+    getline(ss, name, ',');
+    getline(ss, scoreStr, ',');
+    cout &lt;&lt; name &lt;&lt; &quot; -&gt; &quot; &lt;&lt; stoi(scoreStr) &lt;&lt; &quot;\n&quot;;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>CSV average</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Read <code>scores.csv</code> (name,score) and print the average and the name of the top scorer.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+using namespace std;
+int main() {
+    ifstream in(&quot;scores.csv&quot;);
+    string line, bestName; int best = -1, sum = 0, n = 0;
+    while (getline(in, line)) {
+        stringstream ss(line); string name, sc;
+        getline(ss, name, ','); getline(ss, sc);
+        int s = stoi(sc); sum += s; n++;
+        if (s &gt; best) { best = s; bestName = name; }
+    }
+    if (n) cout &lt;&lt; &quot;Avg: &quot; &lt;&lt; double(sum) / n &lt;&lt; &quot;, Top: &quot; &lt;&lt; bestName &lt;&lt; &quot;\n&quot;;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><div class="out-label">Contents of the sample file <code>scores.csv</code> that it reads:</div><pre class="out">Ana,90
+Ben,85
+Cy,88</pre><details class="outd" open><summary>Output</summary><pre class="out">Avg: 87.6667, Top: Ana</pre></details></div></div></div><div class="pager"><a class="pv" href="#lambdas-at-algorithms"><small>← Previous</small><span>10. Lambdas and algorithms</span></a><a class="nx" href="#inheritance-at-polymorphism"><small>Next →</small><span>12. Inheritance and polymorphism</span></a></div></section><section class="lesson" id="inheritance-at-polymorphism" data-part="part-intermediate"><h2><span class="secno">12.</span>Inheritance and polymorphism</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;memory&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class Shape {
+public:
+    virtual double area() const = 0;     // pure virtual -&gt; abstract class
+    virtual string name() const { return &quot;Shape&quot;; }
+    virtual ~Shape() = default;          // laging virtual destructor sa base class!
+};
+
+class Circle : public Shape {
+    double r;
+public:
+    explicit Circle(double r) : r(r) {}
+    double area() const override { return 3.14159 * r * r; }
+    string name() const override { return &quot;Circle&quot;; }
+};
+
+class Rect : public Shape {
+    double w, h;
+public:
+    Rect(double w, double h) : w(w), h(h) {}
+    double area() const override { return w * h; }
+    string name() const override { return &quot;Rect&quot;; }
+};
+
+int main() {
+    vector&lt;unique_ptr&lt;Shape&gt;&gt; shapes;
+    shapes.push_back(make_unique&lt;Circle&gt;(2));
+    shapes.push_back(make_unique&lt;Rect&gt;(3, 4));
+    for (const auto&amp; s : shapes) cout &lt;&lt; s-&gt;name() &lt;&lt; &quot;: &quot; &lt;&lt; s-&gt;area() &lt;&lt; &quot;\n&quot;;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">Circle: 12.5664
+Rect: 12</pre></details></div></div>
+<p><code>virtual</code> + a pointer/reference to the base = the right version gets called (dynamic dispatch).</p><div class="example"><div class="ex-kicker">Example program</div><h3>Employees</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Base <code>Employee</code> (name, <code>virtual double pay()</code>), <code>FullTime</code> (monthly salary) and <code>PartTime</code> (hours × rate). Compute the total payroll.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">class Employee {
+protected: string name;
+public:
+    explicit Employee(string n) : name(std::move(n)) {}
+    virtual double pay() const = 0;
+    virtual ~Employee() = default;
+};
+class FullTime : public Employee {
+    double salary;
+public:
+    FullTime(string n, double s) : Employee(std::move(n)), salary(s) {}
+    double pay() const override { return salary; }
+};
+class PartTime : public Employee {
+    double hours, rate;
+public:
+    PartTime(string n, double h, double r) : Employee(std::move(n)), hours(h), rate(r) {}
+    double pay() const override { return hours * rate; }
+};
+// vector&lt;unique_ptr&lt;Employee&gt;&gt; staff; ... total += e-&gt;pay();
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#file-streams-at-stringstream"><small>← Previous</small><span>11. File streams and stringstream</span></a><a class="nx" href="#memory-raii-at-smart-pointers"><small>Next →</small><span>13. Memory, RAII and smart pointers</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="memory-raii-at-smart-pointers" data-part="part-hard"><h2><span class="secno">13.</span>Memory, RAII and smart pointers</h2><p><strong>RAII</strong> (Resource Acquisition Is Initialization): a resource is acquired in the constructor and released in the destructor — automatically.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;memory&gt;
+using namespace std;
+
+struct Node {
+    int value;
+    explicit Node(int v) : value(v) { cout &lt;&lt; &quot;create &quot; &lt;&lt; v &lt;&lt; &quot;\n&quot;; }
+    ~Node() { cout &lt;&lt; &quot;destroy &quot; &lt;&lt; value &lt;&lt; &quot;\n&quot;; }
+};
+
+int main() {
+    {
+        auto a = make_unique&lt;Node&gt;(1);      // iisang may-ari
+        auto b = std::move(a);              // inilipat ang ownership; a = nullptr na
+        auto s1 = make_shared&lt;Node&gt;(2);     // shared ownership (reference counted)
+        {
+            auto s2 = s1;
+            cout &lt;&lt; s1.use_count() &lt;&lt; &quot;\n&quot;; // 2
+        }
+    }   // dito awtomatikong nade-destroy lahat — walang delete!
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">create 1
+create 2
+2
+destroy 2
+destroy 1</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value / <code>vector</code></td>
+<td>the default — simplest</td>
+</tr>
+<tr>
+<td><code>unique_ptr</code></td>
+<td>one owner, polymorphism</td>
+</tr>
+<tr>
+<td><code>shared_ptr</code></td>
+<td>many owners (rarely really needed)</td>
+</tr>
+<tr>
+<td>raw <code>new/delete</code></td>
+<td>almost never needed in modern C++</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule of zero:</strong> if your members are <code>vector</code>, <code>string</code>, or smart pointers, you don't need to write a destructor/copy constructor.</p><div class="example"><div class="ex-kicker">Example program</div><h3>A linked list with unique_ptr</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Build a singly linked list with <code>push_front</code> and <code>print</code>, and no manual <code>delete</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;memory&gt;
+using namespace std;
+struct Node { int val; unique_ptr&lt;Node&gt; next; };
+class List {
+    unique_ptr&lt;Node&gt; head;
+public:
+    void push_front(int v) { head = make_unique&lt;Node&gt;(Node{v, std::move(head)}); }
+    void print() const {
+        for (Node* p = head.get(); p; p = p-&gt;next.get()) cout &lt;&lt; p-&gt;val &lt;&lt; &quot; -&gt; &quot;;
+        cout &lt;&lt; &quot;null\n&quot;;
+    }
+};
+int main() { List l; l.push_front(3); l.push_front(2); l.push_front(1); l.print(); }
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">1 -&gt; 2 -&gt; 3 -&gt; null</pre></details></div></div></div><div class="pager"><a class="pv" href="#inheritance-at-polymorphism"><small>← Previous</small><span>12. Inheritance and polymorphism</span></a><a class="nx" href="#templates-generic-programming"><small>Next →</small><span>14. Templates (generic programming)</span></a></div></section><section class="lesson" id="templates-generic-programming" data-part="part-hard"><h2><span class="secno">14.</span>Templates (generic programming)</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;stdexcept&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+T maxOf(const T&amp; a, const T&amp; b) { return a &gt; b ? a : b; }
+
+template &lt;typename T&gt;
+class Stack {
+    vector&lt;T&gt; data;
+public:
+    void push(const T&amp; v) { data.push_back(v); }
+    T pop() {
+        if (data.empty()) throw out_of_range(&quot;empty stack&quot;);
+        T v = data.back(); data.pop_back(); return v;
+    }
+    bool empty() const { return data.empty(); }
+    size_t size() const { return data.size(); }
+};
+
+int main() {
+    cout &lt;&lt; maxOf(3, 7) &lt;&lt; &quot; &quot; &lt;&lt; maxOf&lt;string&gt;(&quot;apple&quot;, &quot;mango&quot;) &lt;&lt; &quot;\n&quot;;
+    Stack&lt;string&gt; s; s.push(&quot;a&quot;); s.push(&quot;b&quot;);
+    cout &lt;&lt; s.pop() &lt;&lt; &quot;\n&quot;;   // b
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">7 mango
+b</pre></details></div></div>
+<p>This is exactly how <code>vector&lt;T&gt;</code>, <code>map&lt;K,V&gt;</code>, etc. are built.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Generic Pair and findMax</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>template&lt;typename T&gt; T findMax(const vector&lt;T&gt;&amp; v)</code> that throws when the vector is empty.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">template &lt;typename T&gt;
+T findMax(const vector&lt;T&gt;&amp; v) {
+    if (v.empty()) throw invalid_argument(&quot;empty&quot;);
+    T best = v[0];
+    for (const auto&amp; x : v) if (x &gt; best) best = x;
+    return best;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#memory-raii-at-smart-pointers"><small>← Previous</small><span>13. Memory, RAII and smart pointers</span></a><a class="nx" href="#operator-overloading"><small>Next →</small><span>15. Operator overloading</span></a></div></section><section class="lesson" id="operator-overloading" data-part="part-hard"><h2><span class="secno">15.</span>Operator overloading</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+struct Vec2 {
+    double x = 0, y = 0;
+    Vec2 operator+(const Vec2&amp; o) const { return {x + o.x, y + o.y}; }
+    Vec2 operator*(double k) const { return {x * k, y * k}; }
+    bool operator==(const Vec2&amp; o) const { return x == o.x &amp;&amp; y == o.y; }
+    Vec2&amp; operator+=(const Vec2&amp; o) { x += o.x; y += o.y; return *this; }
+};
+ostream&amp; operator&lt;&lt;(ostream&amp; os, const Vec2&amp; v) {
+    return os &lt;&lt; &quot;(&quot; &lt;&lt; v.x &lt;&lt; &quot;, &quot; &lt;&lt; v.y &lt;&lt; &quot;)&quot;;
+}
+
+int main() {
+    Vec2 a{1, 2}, b{3, 4};
+    a += b;
+    cout &lt;&lt; a + b * 2 &lt;&lt; &quot;\n&quot;;   // (10, 14)
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">(10, 14)</pre></details></div></div>
+<p>To use your own type with <code>sort</code>/<code>set</code>/<code>map</code>, define <code>operator&lt;</code>.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Fraction class</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write a <code>Fraction</code> (num/den) that is always simplified (use <code>std::gcd</code> from <code>&lt;numeric&gt;</code>), with <code>+</code>, <code>*</code>, <code>==</code>, and <code>&lt;&lt;</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;numeric&gt;
+using namespace std;
+class Fraction {
+    long n, d;
+    void norm() { if (d &lt; 0) { n = -n; d = -d; } long g = gcd(n, d); if (g) { n /= g; d /= g; } }
+public:
+    Fraction(long n, long d = 1) : n(n), d(d) { if (d == 0) throw invalid_argument(&quot;zero den&quot;); norm(); }
+    Fraction operator+(const Fraction&amp; o) const { return {n * o.d + o.n * d, d * o.d}; }
+    Fraction operator*(const Fraction&amp; o) const { return {n * o.n, d * o.d}; }
+    bool operator==(const Fraction&amp; o) const { return n == o.n &amp;&amp; d == o.d; }
+    friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const Fraction&amp; f) { return os &lt;&lt; f.n &lt;&lt; &quot;/&quot; &lt;&lt; f.d; }
+};
+int main() { cout &lt;&lt; Fraction(1, 2) + Fraction(1, 3) &lt;&lt; &quot;\n&quot;; }  // 5/6
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">5/6</pre></details></div></div></div><div class="pager"><a class="pv" href="#templates-generic-programming"><small>← Previous</small><span>14. Templates (generic programming)</span></a><a class="nx" href="#algorithms-recursion-sorting-graphs"><small>Next →</small><span>16. Algorithms: recursion, sorting, graphs</span></a></div></section><section class="lesson" id="algorithms-recursion-sorting-graphs" data-part="part-hard"><h2><span class="secno">16.</span>Algorithms: recursion, sorting, graphs</h2><p><strong>Merge sort:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">void mergeSort(vector&lt;int&gt;&amp; a, int l, int r) {
+    if (r - l &lt;= 1) return;
+    int m = (l + r) / 2;
+    mergeSort(a, l, m); mergeSort(a, m, r);
+    vector&lt;int&gt; tmp;
+    int i = l, j = m;
+    while (i &lt; m &amp;&amp; j &lt; r) tmp.push_back(a[i] &lt;= a[j] ? a[i++] : a[j++]);
+    while (i &lt; m) tmp.push_back(a[i++]);
+    while (j &lt; r) tmp.push_back(a[j++]);
+    copy(tmp.begin(), tmp.end(), a.begin() + l);
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div>
+<p><strong>Graph BFS (shortest path in an unweighted graph):</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">vector&lt;int&gt; bfs(const vector&lt;vector&lt;int&gt;&gt;&amp; adj, int start) {
+    vector&lt;int&gt; dist(adj.size(), -1);
+    queue&lt;int&gt; q;
+    dist[start] = 0; q.push(start);
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        for (int v : adj[u]) {
+            if (dist[v] == -1) { dist[v] = dist[u] + 1; q.push(v); }
+        }
+    }
+    return dist;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div>
+<p><strong>DFS (recursive):</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">void dfs(int u, const vector&lt;vector&lt;int&gt;&gt;&amp; adj, vector&lt;bool&gt;&amp; seen) {
+    seen[u] = true;
+    for (int v : adj[u]) if (!seen[v]) dfs(v, adj, seen);
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Count islands</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Given a grid of <code>'1'</code> (land) and <code>'0'</code> (water), count the islands (connected <code>1</code>s up/down/left/right).</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Scan the grid. When you find a <code>1</code> that hasn't been visited: +1 island, then DFS to mark everything connected to it.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">void sink(vector&lt;string&gt;&amp; g, int r, int c) {
+    if (r &lt; 0 || c &lt; 0 || r &gt;= (int)g.size() || c &gt;= (int)g[0].size() || g[r][c] != '1') return;
+    g[r][c] = '0';
+    sink(g, r + 1, c); sink(g, r - 1, c); sink(g, r, c + 1); sink(g, r, c - 1);
+}
+int islands(vector&lt;string&gt; g) {
+    int count = 0;
+    for (int r = 0; r &lt; (int)g.size(); r++)
+        for (int c = 0; c &lt; (int)g[0].size(); c++)
+            if (g[r][c] == '1') { count++; sink(g, r, c); }
+    return count;
+}
+// islands({&quot;11000&quot;,&quot;11000&quot;,&quot;00100&quot;,&quot;00011&quot;}) == 3
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="example"><div class="ex-kicker">Example program</div><h3>Dynamic programming: coin change</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Given coins <code>{1, 5, 10, 25}</code> and an amount, what is the minimum number of coins?</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>dp[x]</code> = min coins for x. <code>dp[0] = 0</code>. For every x and coin c: <code>dp[x] = min(dp[x], dp[x-c] + 1)</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">int minCoins(const vector&lt;int&gt;&amp; coins, int amount) {
+    const int INF = 1e9;
+    vector&lt;int&gt; dp(amount + 1, INF);
+    dp[0] = 0;
+    for (int x = 1; x &lt;= amount; x++)
+        for (int c : coins)
+            if (c &lt;= x &amp;&amp; dp[x - c] + 1 &lt; dp[x]) dp[x] = dp[x - c] + 1;
+    return dp[amount] &gt;= INF ? -1 : dp[amount];
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div></div><div class="pager"><a class="pv" href="#operator-overloading"><small>← Previous</small><span>15. Operator overloading</span></a><a class="nx" href="#modern-c-utilities-optional-variant-chrono-filesys"><small>Next →</small><span>17. Modern C++ utilities: optional, variant, chrono, filesystem</span></a></div></section><div class="part-title" id="part-real-world">Part 4 · Real-world tools</div><section class="lesson" id="modern-c-utilities-optional-variant-chrono-filesys" data-part="part-real-world"><h2><span class="secno">17.</span>Modern C++ utilities: optional, variant, chrono, filesystem</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;optional&gt;
+#include &lt;variant&gt;
+#include &lt;chrono&gt;
+#include &lt;filesystem&gt;
+#include &lt;string&gt;
+#include &lt;thread&gt;
+using namespace std;
+namespace fs = std::filesystem;
+
+optional&lt;int&gt; findIndex(const string&amp; s, char c) {        // maaaring walang value
+    auto pos = s.find(c);
+    if (pos == string::npos) return nullopt;
+    return static_cast&lt;int&gt;(pos);
+}
+
+int main() {
+    if (auto i = findIndex(&quot;hello&quot;, 'l')) cout &lt;&lt; &quot;found at &quot; &lt;&lt; *i &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; findIndex(&quot;hello&quot;, 'z').value_or(-1) &lt;&lt; &quot;\n&quot;;
+
+    variant&lt;int, string&gt; v = &quot;text&quot;;                      // isa sa ilang type
+    if (holds_alternative&lt;string&gt;(v)) cout &lt;&lt; get&lt;string&gt;(v) &lt;&lt; &quot;\n&quot;;
+
+    auto start = chrono::steady_clock::now();
+    this_thread::sleep_for(chrono::milliseconds(50));
+    auto ms = chrono::duration_cast&lt;chrono::milliseconds&gt;(chrono::steady_clock::now() - start).count();
+    cout &lt;&lt; &quot;took &quot; &lt;&lt; ms &lt;&lt; &quot; ms\n&quot;;
+
+    for (const auto&amp; entry : fs::directory_iterator(&quot;.&quot;)) {
+        cout &lt;&lt; entry.path().filename().string()
+             &lt;&lt; (entry.is_directory() ? &quot;/&quot; : &quot;&quot;) &lt;&lt; &quot;\n&quot;;
+    }
+    cout &lt;&lt; fs::exists(&quot;data.txt&quot;) &lt;&lt; &quot;\n&quot;;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -pthread -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">found at 2
+-1
+text
+took 50 ms
+grades.csv
+students.csv
+school.db
+notes.txt
+scores.csv
+prog
+main.cpp
+0</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
+<p><strong>Structured bindings, <code>if</code> with an initializer, <code>string_view</code>:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">map&lt;string, int&gt; stock{{&quot;pen&quot;, 10}};
+for (const auto&amp; [item, qty] : stock) { /* ... */ }
+if (auto it = stock.find(&quot;pen&quot;); it != stock.end()) { it-&gt;second--; }
+void print(string_view sv);   // tumatanggap ng string nang walang kopya
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div><div class="pager"><a class="pv" href="#algorithms-recursion-sorting-graphs"><small>← Previous</small><span>16. Algorithms: recursion, sorting, graphs</span></a><a class="nx" href="#concurrency-threads-mutex-async"><small>Next →</small><span>18. Concurrency: threads, mutex, async</span></a></div></section><section class="lesson" id="concurrency-threads-mutex-async" data-part="part-real-world"><h2><span class="secno">18.</span>Concurrency: threads, mutex, async</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;thread&gt;
+#include &lt;mutex&gt;
+#include &lt;vector&gt;
+#include &lt;future&gt;
+#include &lt;numeric&gt;
+using namespace std;
+
+int main() {
+    int counter = 0;
+    mutex m;
+    vector&lt;thread&gt; workers;
+    for (int t = 0; t &lt; 4; t++) {
+        workers.emplace_back([&amp;] {
+            for (int i = 0; i &lt; 100000; i++) {
+                lock_guard&lt;mutex&gt; lock(m);      // RAII: awtomatikong unlock sa dulo ng scope
+                counter++;
+            }
+        });
+    }
+    for (auto&amp; w : workers) w.join();
+    cout &lt;&lt; counter &lt;&lt; &quot;\n&quot;;                   // 400000
+
+    // async: patakbuhin sa background at kunin ang resulta mamaya
+    vector&lt;long long&gt; data(1'000'000, 1);
+    auto half = data.begin() + data.size() / 2;
+    future&lt;long long&gt; a = async(launch::async, [&amp;] { return accumulate(data.begin(), half, 0LL); });
+    long long b = accumulate(half, data.end(), 0LL);
+    cout &lt;&lt; a.get() + b &lt;&lt; &quot;\n&quot;;               // 1000000
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -pthread -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">400000
+1000000</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">g++ -std=c++17 -pthread conc.cpp -o conc
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
+<p>Other tools: <code>atomic&lt;int&gt;</code> (no lock for simple counters), <code>condition_variable</code> (wait for a signal), <code>jthread</code> (C++20, joins automatically).</p><div class="pager"><a class="pv" href="#modern-c-utilities-optional-variant-chrono-filesys"><small>← Previous</small><span>17. Modern C++ utilities: optional, variant, chrono, filesystem</span></a><a class="nx" href="#cmake-at-package-managers"><small>Next →</small><span>19. CMake and package managers</span></a></div></section><section class="lesson" id="cmake-at-package-managers" data-part="part-real-world"><h2><span class="secno">19.</span>CMake and package managers</h2><div class="codecard plain"><pre><code class="language-text"># CMakeLists.txt
+cmake_minimum_required(VERSION 3.16)
+project(inventory CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_compile_options(-Wall -Wextra)
+
+add_library(core src/product.cpp src/cart.cpp)
+target_include_directories(core PUBLIC include)
+
+add_executable(app src/main.cpp)
+target_link_libraries(app PRIVATE core)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a config/file: save it as <code>CMakeLists.txt</code> (see the path on the first line).</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build -j
+./build/app
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
+<p><strong>Package managers for C++ libraries:</strong> <strong>vcpkg</strong> and <strong>Conan</strong> — download and build libraries (fmt, nlohmann/json, SFML, Qt...). Example with vcpkg:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">vcpkg install nlohmann-json
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
+<p><strong>Visual Studio</strong> and <strong>CLion</strong> open CMake projects directly.</p><div class="pager"><a class="pv" href="#concurrency-threads-mutex-async"><small>← Previous</small><span>18. Concurrency: threads, mutex, async</span></a><a class="nx" href="#unit-testing-gamit-ang-googletest-o-catch2"><small>Next →</small><span>20. Unit testing with GoogleTest or Catch2</span></a></div></section><section class="lesson" id="unit-testing-gamit-ang-googletest-o-catch2" data-part="part-real-world"><h2><span class="secno">20.</span>Unit testing with GoogleTest or Catch2</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">tests/test_fraction.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">// tests/test_fraction.cpp (GoogleTest)
+#include &lt;gtest/gtest.h&gt;
+#include &quot;fraction.h&quot;
+
+TEST(Fraction, AddsAndSimplifies) {
+    EXPECT_EQ(Fraction(1, 2) + Fraction(1, 3), Fraction(5, 6));
+}
+
+TEST(Fraction, RejectsZeroDenominator) {
+    EXPECT_THROW(Fraction(1, 0), std::invalid_argument);
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>test_fraction.cpp</code> in the same folder, then compile it together with the main file: <code>g++ -std=c++17 -Wall main.cpp test_fraction.cpp -o app</code> → <code>./app</code>.</div></div></div>
+<div class="codecard plain"><pre><code class="language-text"># idagdag sa CMakeLists.txt
+find_package(GTest REQUIRED)            # sudo apt install libgtest-dev
+add_executable(tests tests/test_fraction.cpp)
+target_link_libraries(tests PRIVATE core GTest::gtest_main)
+enable_testing()
+add_test(NAME all COMMAND tests)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Add these lines to the end of the project's <code>CMakeLists.txt</code>.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">cmake --build build &amp;&amp; ctest --test-dir build --output-on-failure
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
+<p><strong>Catch2</strong> — simpler syntax:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;catch2/catch_test_macros.hpp&gt;
+TEST_CASE(&quot;fraction adds&quot;) { REQUIRE(Fraction(1, 2) + Fraction(1, 2) == Fraction(1, 1)); }
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> These are function/class definitions: put them <b>above <code>main()</code></b> in your <code>main.cpp</code> (or in their own <code>.h/.cpp</code> file), then call them from <code>main()</code>. Compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code> → <code>./prog</code>.</div></div></div>
+<p><strong>Debugging:</strong> <code>g++ -g -O0</code> + <code>gdb ./app</code> (or the debugger in VS Code/Visual Studio/CLion), and <code>-fsanitize=address,undefined</code> for memory bugs.</p><div class="pager"><a class="pv" href="#cmake-at-package-managers"><small>← Previous</small><span>19. CMake and package managers</span></a><a class="nx" href="#gui-at-games-qt-at-sfml"><small>Next →</small><span>21. GUIs and games: Qt and SFML</span></a></div></section><section class="lesson" id="gui-at-games-qt-at-sfml" data-part="part-real-world"><h2><span class="secno">21.</span>GUIs and games: Qt and SFML</h2><p><strong>Qt</strong> — the most widely used C++ GUI framework (desktop and embedded). Install <strong>Qt Creator</strong> (has a visual designer).</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;QApplication&gt;
+#include &lt;QPushButton&gt;
+#include &lt;QVBoxLayout&gt;
+#include &lt;QLabel&gt;
+#include &lt;QWidget&gt;
+
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+    QWidget window;
+    auto *label = new QLabel(&quot;Clicks: 0&quot;);
+    auto *button = new QPushButton(&quot;Click me&quot;);
+    auto *layout = new QVBoxLayout(&amp;window);
+    layout-&gt;addWidget(label);
+    layout-&gt;addWidget(button);
+
+    int clicks = 0;
+    QObject::connect(button, &amp;QPushButton::clicked, [&amp;] {      // signal -&gt; slot
+        label-&gt;setText(QString(&quot;Clicks: %1&quot;).arg(++clicks));
+    });
+    window.show();
+    return app.exec();
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Needs Qt (install Qt Creator). Create a new Qt Widgets project, put the code in main.cpp, and press Run.</div></div></div>
+<p><strong>SFML</strong> — a simple library for 2D games and multimedia:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;SFML/Graphics.hpp&gt;
+int main() {
+    sf::RenderWindow window(sf::VideoMode({400, 300}), &quot;Game&quot;);
+    sf::CircleShape ball(20.f);
+    ball.setFillColor(sf::Color::Green);
+    float x = 0;
+    while (window.isOpen()) {
+        while (const auto event = window.pollEvent())
+            if (event-&gt;is&lt;sf::Event::Closed&gt;()) window.close();
+        x += 0.1f; if (x &gt; 400) x = 0;          // game loop: update -&gt; draw
+        ball.setPosition({x, 130.f});
+        window.clear();
+        window.draw(ball);
+        window.display();
+    }
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Needs SFML (<code>sudo apt install libsfml-dev</code>). Compile: <code>g++ -std=c++17 main.cpp -o game -lsfml-graphics -lsfml-window -lsfml-system</code>, then <code>./game</code>.</div></div></div>
+<p>(The SFML API changed between versions 2 and 3 — check the docs for the version you installed.)</p>
+<p><strong>Other directions:</strong> Unreal Engine (games), competitive programming (Codeforces, AtCoder), embedded (Arduino), high-performance computing.</p><div class="pager"><a class="pv" href="#unit-testing-gamit-ang-googletest-o-catch2"><small>← Previous</small><span>20. Unit testing with GoogleTest or Catch2</span></a><a class="nx" href="#competitive-programming-template-at-tips"><small>Next →</small><span>22. Competitive programming template and tips</span></a></div></section><section class="lesson" id="competitive-programming-template-at-tips" data-part="part-real-world"><h2><span class="secno">22.</span>Competitive programming template and tips</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-cpp">C++</span><span class="cc-file">main.cpp</span><span class="cc-sp"></span></div><pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;       // isinasama lahat (GCC lang; pang-contest lang, hindi pang-production)
+using namespace std;
+using ll = long long;
+
+int main() {
+    ios::sync_with_stdio(false);   // mas mabilis na I/O
+    cin.tie(nullptr);
+
+    int t;
+    cin &gt;&gt; t;
+    while (t--) {
+        int n;
+        cin &gt;&gt; n;
+        vector&lt;ll&gt; a(n);
+        for (auto&amp; x : a) cin &gt;&gt; x;
+        sort(a.begin(), a.end());
+        cout &lt;&lt; a.back() - a.front() &lt;&lt; &quot;\n&quot;;
+    }
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>main.cpp</code>, compile: <code>g++ -std=c++17 -Wall main.cpp -o prog</code>, then run: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out"><b class="typed">2</b>
+<b class="typed">3</b>
+<b class="typed">5 1 9</b>
+<b class="typed">4</b>
+<b class="typed">10 20 30 40</b>
+8
+30</pre></details></div></div>
+<p><strong>Tips:</strong></p>
+<ul>
+<li>Estimate the complexity: about 10⁸ simple operations per second. If n = 10⁵, O(n²) = 10¹⁰ → too slow; you need O(n log n).</li>
+<li>Use <code>long long</code> when values can go past ~2×10⁹.</li>
+<li>Topics to study in order: sorting and binary search → prefix sums → two pointers → greedy → BFS/DFS → dynamic programming → Dijkstra → segment trees.</li>
+</ul><div class="pager"><a class="pv" href="#gui-at-games-qt-at-sfml"><small>← Previous</small><span>21. GUIs and games: Qt and SFML</span></a><a class="nx" href="#susunod-na-hakbang-project-ideas"><small>Next →</small><span>23. Next steps: project ideas</span></a></div></section><section class="lesson" id="susunod-na-hakbang-project-ideas" data-part="part-real-world"><h2><span class="secno">23.</span>Next steps: project ideas</h2><ol>
+<li><strong>Inventory/POS system</strong> — classes (Product, Cart, Receipt), a <code>map</code> for stock, save/load to CSV.</li>
+<li><strong>Library management</strong> — polymorphism (Book, Magazine, DVD), <code>unique_ptr</code>, search and sort with lambdas.</li>
+<li><strong>Console game (Snake/Tetris)</strong> — game loop, 2D grid, collision.</li>
+<li><strong>Graph pathfinder</strong> — read a map from a file, BFS/Dijkstra (<code>priority_queue</code>) for the shortest path.</li>
+<li><strong>Matrix class</strong> — templates + operator overloading (<code>+</code>, <code>*</code>, <code>&lt;&lt;</code>).</li>
+</ol>
+<p>Before submitting: no warnings with <code>-Wall -Wextra</code>, clean under <code>-fsanitize=address</code>, consistent <code>const</code>, no raw <code>new/delete</code>.</p><div class="pager"><a class="pv" href="#competitive-programming-template-at-tips"><small>← Previous</small><span>22. Competitive programming template and tips</span></a><a class="nx" href="#c-quick-reference"><small>Next →</small><span>24. C++ quick reference</span></a></div></section><div class="part-title" id="part-cheat-sheet">Cheat Sheet</div><section class="lesson cheat" id="c-quick-reference" data-part="part-cheat-sheet"><h2><span class="secno">24.</span>C++ quick reference</h2><table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#include &lt;iostream&gt; &lt;string&gt; &lt;vector&gt;</code></td>
+<td>common headers</td>
+</tr>
+<tr>
+<td><code>cout &lt;&lt; x &lt;&lt; "\n"; cin &gt;&gt; x;</code></td>
+<td>I/O</td>
+</tr>
+<tr>
+<td><code>getline(cin, s)</code></td>
+<td>a whole line</td>
+</tr>
+<tr>
+<td><code>auto x = ...;</code></td>
+<td>type inference</td>
+</tr>
+<tr>
+<td><code>for (auto&amp; x : v)</code></td>
+<td>range-based loop</td>
+</tr>
+<tr>
+<td><code>vector&lt;int&gt; v; v.push_back(x); v.size()</code></td>
+<td>dynamic array</td>
+</tr>
+<tr>
+<td><code>sort(v.begin(), v.end(), cmp)</code></td>
+<td>sort</td>
+</tr>
+<tr>
+<td><code>map&lt;K,V&gt; m; m[k] = v; m.count(k)</code></td>
+<td>sorted map</td>
+</tr>
+<tr>
+<td><code>unordered_map / set / unordered_set</code></td>
+<td>hash containers</td>
+</tr>
+<tr>
+<td><code>stack queue priority_queue</code></td>
+<td>adapters</td>
+</tr>
+<tr>
+<td><code>[&amp;](int x){ return ...; }</code></td>
+<td>lambda</td>
+</tr>
+<tr>
+<td><code>void f(const T&amp; x)</code> / <code>void f(T&amp; x)</code></td>
+<td>pass by reference</td>
+</tr>
+<tr>
+<td><code>class A { public: A(int x) : x_(x) {} };</code></td>
+<td>class + init list</td>
+</tr>
+<tr>
+<td><code>virtual ... override</code> / <code>= 0</code></td>
+<td>polymorphism / abstract</td>
+</tr>
+<tr>
+<td><code>make_unique&lt;T&gt;() make_shared&lt;T&gt;()</code></td>
+<td>smart pointers</td>
+</tr>
+<tr>
+<td><code>template &lt;typename T&gt;</code></td>
+<td>generic</td>
+</tr>
+<tr>
+<td><code>try {} catch (const exception&amp; e) { e.what(); }</code></td>
+<td>exceptions</td>
+</tr>
+<tr>
+<td><code>ifstream ofstream stringstream</code></td>
+<td>streams</td>
+</tr>
+<tr>
+<td><code>stoi stod to_string</code></td>
+<td>conversions</td>
+</tr>
+<tr>
+<td><code>g++ -std=c++17 -Wall -Wextra -g</code></td>
+<td>compile</td>
+</tr>
+</tbody>
+</table><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>23. Next steps: project ideas</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><div class="scrim" id="scrim"></div>
+<aside class="settings" id="settings" aria-label="Settings">
+<div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
+<div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>
+<div class="set-row"><div class="set-l">Theme</div><div class="seg" data-k="theme" data-def="dark"><button type="button" data-v="dark">Dark</button><button type="button" data-v="light">Light</button><button type="button" data-v="auto">Auto</button></div></div>
+<div class="set-note">Auto = follows your computer's setting.</div>
+<div class="set-row"><div class="set-l">Text size</div><div class="seg" data-k="fs" data-def="m"><button type="button" data-v="s">A−</button><button type="button" data-v="m">A</button><button type="button" data-v="l">A+</button><button type="button" data-v="xl">A++</button></div></div>
+<div class="set-row"><div class="set-l">Code size</div><div class="seg" data-k="cs" data-def="m"><button type="button" data-v="s">S</button><button type="button" data-v="m">M</button><button type="button" data-v="l">L</button></div></div>
+<div class="set-row"><div class="set-l">Effects (glass and animation)</div><div class="seg" data-k="fx" data-def="on"><button type="button" data-v="on">On</button><button type="button" data-v="off">Off</button></div></div>
+<div class="set-note">Turn off if your computer feels slow.</div>
+<div class="set-row"><div class="set-l">Output boxes</div><div class="seg" data-k="out" data-def="auto"><button type="button" data-v="auto">Auto</button><button type="button" data-v="open">Always open</button><button type="button" data-v="folded">Always folded</button></div></div>
+<div class="set-row"><div class="set-l">Sidebar</div><div class="seg" data-k="side" data-def="show"><button type="button" data-v="show">Show</button><button type="button" data-v="hide">Hide</button></div></div>
+<button class="set-reset" id="sreset">Reset to defaults</button>
+<div class="set-note">Settings are saved in this browser and apply to every guide.</div>
+</aside><script>
+const KW={
+python:'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield print len range self',
+javascript:'async await break case catch class const continue default delete do else export extends finally for function if import in instanceof let new of return static super switch this throw try typeof var void while yield null undefined true false console document',
+php:'abstract and array as break case catch class const continue default do echo else elseif empty endforeach endif extends false final finally fn for foreach function if implements include interface isset match namespace new null or private protected public readonly require require_once return static switch throw true try unset use while print',
+java:'abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws try void while true false var record String System',
+c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
+cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
+bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
+sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hlMarkup(code){ // HTML
+  return code.replace(/(<!--[\s\S]*?-->)|(<\/?)([a-zA-Z0-9-]+)([^>]*)(>)|([^<]+)/g,(m,cm,o,tag,attrs,cl,txt)=>{
+    if(cm)return '<span class=c>'+esc(cm)+'</span>';
+    if(txt!==undefined)return esc(txt);
+    const a=attrs.replace(/([\w:@.-]+)(=)?("[^"]*"|'[^']*')?/g,(x,n,eq,v)=>'<span class=a>'+n+'</span>'+(eq||'')+(v?'<span class=s>'+esc(v)+'</span>':''));
+    return '&lt;'+(o.length>1?'/':'')+'<span class=t>'+tag+'</span>'+a+'&gt;';});
+}
+function hlCSS(code){
+  return code.replace(/(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|([a-z-]+)(\s*:)(?=[^{]*;)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms|fr|deg)?\b)|([^/"'a-z#\d]+|[\s\S])/gi,
+   (m,cm,str,prop,colon,num,other)=>cm?'<span class=c>'+esc(cm)+'</span>':str?'<span class=s>'+esc(str)+'</span>':prop?'<span class=f>'+prop+'</span>'+colon:num?'<span class=n>'+num+'</span>':esc(m));
+}
+function hl(code,lang){
+  if(lang==='html'||lang==='xml')return hlMarkup(code);
+  if(lang==='css')return hlCSS(code);
+  const ci=lang==='sql';
+  const kw=new Set((KW[lang]||KW.bash).split(' '));
+  const cm=lang==='python'||lang==='bash'?'#[^\\n]*':lang==='sql'?'--[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':lang==='php'?'\\/\\/[^\\n]*|#[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':'\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/';
+  const re=new RegExp('('+cm+')|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`[^`]*`)|(\\b\\d+(?:\\.\\d+)?\\b)|(\\$?[A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()|(\\$?[A-Za-z_][A-Za-z0-9_]*)','g');
+  let out='',last=0,m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));last=re.lastIndex;
+    if(m[1]){const pc=m.index>0?code[m.index-1]:'\n';
+      if(m[1][0]==='#'&&!/\s/.test(pc)){out+='#';re.lastIndex=m.index+1;} else out+='<span class=c>'+esc(m[1])+'</span>';}
+    else if(m[2])out+='<span class=s>'+esc(m[2])+'</span>';
+    else if(m[3])out+='<span class=n>'+m[3]+'</span>';
+    else{const w=m[4]||m[5];const isK=kw.has(ci?w.toLowerCase():w);
+      out+=isK?'<span class=k>'+w+'</span>':(m[4]?'<span class=f>'+w+'</span>':(w[0]==='$'&&lang==='php'?'<span class=a>'+w+'</span>':w));}
+  }
+  return out+esc(code.slice(last));
+}
+document.querySelectorAll('pre code').forEach(el=>{
+  const lang=(el.className.match(/language-(\w+)/)||[])[1]||document.body.dataset.lang;
+  if(lang!=='text')el.innerHTML=hl(el.textContent,lang);
+  const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=()=>{const t=el.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied!'},()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'});setTimeout(()=>b.textContent='Copy',1500)};
+  const sp=el.closest('.codecard')&&el.closest('.codecard').querySelector('.cc-sp');if(sp)sp.after(b);else el.parentNode.appendChild(b);
+});
+const KEY='offlinelearn:';
+const D=document.documentElement, PAGE=document.body.dataset.page||'index';
+function getS(){try{return JSON.parse(localStorage.getItem(KEY+'settings')||'{}')}catch(e){return {}}}
+function putS(s){try{localStorage.setItem(KEY+'settings',JSON.stringify(s))}catch(e){}}
+/* ---------- settings ---------- */
+function applyOutputs(mode){document.querySelectorAll('details.outd').forEach(d=>{
+  if(mode==='open')d.open=true;else if(mode==='folded')d.open=false;else d.open=!d.dataset.long;});}
+function applyS(){const s=getS();let t=s.theme||'dark';
+  if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  D.dataset.theme=t;D.dataset.fs=s.fs||'m';D.dataset.cs=s.cs||'m';D.dataset.fx=s.fx||'on';D.dataset.out=s.out||'auto';D.dataset.side=s.side||'show';
+  applyOutputs(s.out||'auto');
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.dataset.k;const v=(s[k]||b.parentNode.dataset.def);b.classList.toggle('on',b.dataset.v===v)});
+  setTimeout(setHH,0);}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentNode.dataset.k,v=b.dataset.v,s=getS();s[k]=v;putS(s);
+  if(k==='lang'&&v!==D.dataset.pl){location.href=D.dataset.alt+location.hash;return;}applyS();}));
+const sp=document.getElementById('settings'),sbtn=document.getElementById('sbtn'),scrim=document.getElementById('scrim');
+function openS(o){sp.classList.toggle('open',o);scrim.classList.toggle('on',o);sbtn.setAttribute('aria-expanded',o);if(o)sp.querySelector('button').focus();}
+sbtn.onclick=()=>openS(!sp.classList.contains('open'));
+scrim.onclick=()=>{openS(false);closeG();};
+document.getElementById('sclose').onclick=()=>openS(false);
+document.getElementById('sreset').onclick=()=>{const keep=getS().lang;putS(keep?{lang:keep}:{});applyS();};
+addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);closeG();}});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyS);
+/* ---------- guide switcher ---------- */
+const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
+function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
+gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
+document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+/* ---------- header height ---------- */
+function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
+setHH();addEventListener('resize',setHH);
+/* ---------- guide page features ---------- */
+const nav=document.querySelector('.layout>nav');
+if(nav){
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const VK=KEY+'visited:'+PAGE;let seen={};try{seen=JSON.parse(localStorage.getItem(VK)||'{}')}catch(e){}
+  const total=document.querySelectorAll('section.lesson').length;
+  function prog(){const n=Object.keys(seen).length;const b=document.querySelector('.side-prog i');if(b)b.style.width=Math.min(100,100*n/total)+'%';
+    const t=document.querySelector('.side-prog span');if(t)t.textContent=t.dataset.tpl.replace('{n}',n).replace('{t}',total);
+    links.forEach(a=>a.classList.toggle('seen',!!seen[a.getAttribute('href').slice(1)]));}
+  prog();
+  const chips=[...document.querySelectorAll('.tn-chip')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;
+    links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+    const cur=nav.querySelector('a.cur');
+    if(cur){const g=cur.closest('details');if(g&&!g.open)g.open=true;const r=cur.offsetTop;if(r<nav.scrollTop+60||r>nav.scrollTop+nav.clientHeight-60)nav.scrollTop=r-140;}
+    const p=id==='roadmap'?'roadmap':e.target.dataset.part;
+    chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
+    const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
+    if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+  })},{rootMargin:'-110px 0px -65% 0px'});
+  document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
+  document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};
+  /* search */
+  const fi=document.getElementById('filter');
+  fi.addEventListener('input',()=>{const q=fi.value.trim().toLowerCase();
+    nav.querySelectorAll('details.grp').forEach(g=>{let any=false;
+      g.querySelectorAll('a').forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));
+        const hit=!q||a.textContent.toLowerCase().includes(q)||(sec&&sec.textContent.toLowerCase().includes(q));a.classList.toggle('hide',!hit);any=any||hit;});
+      g.classList.toggle('hide',!any);if(q&&any)g.open=true;});});
+  /* sidebar toggle (mobile drawer / desktop collapse) */
+  const mb=document.getElementById('menu');
+  mb.onclick=()=>{if(innerWidth<=860)nav.classList.toggle('open');else{const s=getS();s.side=(s.side==='hide')?'show':'hide';putS(s);applyS();}};
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+  document.getElementById('sidehide').onclick=()=>{if(innerWidth<=860){nav.classList.remove('open');return;}const s=getS();s.side='hide';putS(s);applyS();};
+  /* progress bar + back to top */
+  const pb=document.getElementById('prog'),tt=document.getElementById('totop');
+  addEventListener('scroll',()=>{const h=document.documentElement;const r=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    pb.style.width=(r*100)+'%';tt.classList.toggle('on',h.scrollTop>800);},{passive:true});
+  tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+}
+applyS();
+</script></body></html>
