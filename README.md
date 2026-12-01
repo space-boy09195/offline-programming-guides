@@ -1,58 +1,58 @@
-# 🗄️ SQL Guide — 🟢 Easy
+# 🗄️ SQL Guide
 
 Wika ng databases: pag-imbak, paghahanap, at pag-uugnay ng data.
 
-*The language of databases: storing, searching, and connecting data.*
+Hirap: **🟢 Madali** · **Created by R. Nabong**
 
-### 🌐 Buksan online / Open online: [Taglish](https://space-boy09195.github.io/offline-programming-guides/sql.html) · [English](https://space-boy09195.github.io/offline-programming-guides/sql.en.html)
+### 👉 Buksan: [Taglish](https://space-boy09195.github.io/offline-programming-guides/sql.html) · [English](https://space-boy09195.github.io/offline-programming-guides/sql.en.html)
 
-Bahagi ito ng **[Offline Programming Guides](https://github.com/space-boy09195/offline-programming-guides)** — nasa `main` branch ang lahat ng guide.
-*This branch contains only the SQL guide. The `main` branch has every guide.*
+## Paano gamitin kahit walang internet
 
-## Paano buksan offline / Open offline
+1. I-click ang berdeng **Code** button, tapos **Download ZIP**.
+2. I-extract ang ZIP.
+3. Buksan ang **`sql.html`** (Taglish) o **`sql.en.html`** (English) sa browser.
 
-1. **Code → Download ZIP** (habang naka-select ang branch na `sql`), o `git clone -b sql https://github.com/space-boy09195/offline-programming-guides.git`.
-2. Buksan ang **`sql.html`** (Taglish) o **`sql.en.html`** (English) sa browser.
+> Ito lang ang SQL guide. Para sa lahat ng guide, puntahan ang **[main branch](https://github.com/space-boy09195/offline-programming-guides)**.
 
-> Gumagana nang buo ang guide kahit mag-isa. Ang links papunta sa ibang guide sa top nav ay gagana lang sa `main` branch (kung saan kumpleto ang lahat ng files).
+## Mga lesson
 
-## Laman / Contents (26 sections)
-
-**Getting started**
-- What SQL is and how to set it up offline
-- How to read SQL and how to think in SQL
-- The sample database used in this guide
+**Simula**
+- Ano ang SQL at paano mag-setup offline
+- Paano basahin ang SQL at paano mag-isip sa SQL
+- Sample database na gagamitin sa guide
 
 **Part 1 · Basics**
-- Creating a table (CREATE TABLE) and data types
-- Inserting data (INSERT)
-- Getting data (SELECT, WHERE)
-- Sorting and limiting (ORDER BY, LIMIT)
-- Changing and deleting (UPDATE, DELETE)
+- Paggawa ng table (CREATE TABLE) at data types
+- Paglalagay ng data (INSERT)
+- Pagkuha ng data (SELECT, WHERE)
+- Pag-aayos at paglilimita (ORDER BY, LIMIT)
+- Pagbabago at pagbura (UPDATE, DELETE)
 
-**Part 2 · Going deeper**
-- Aggregate functions and GROUP BY
-- Relationships, primary keys and foreign keys
-- JOINs: combining tables
-- Subqueries and CASE
-- Commonly used functions
+**Part 2 · Mas malalim**
+- Aggregate functions at GROUP BY
+- Relationships, primary keys at foreign keys
+- JOINs: pagsasama ng tables
+- Subqueries at CASE
+- Mga madalas na functions
 
 **Part 3 · Advanced**
-- Normalization: how to design a database
-- Indexes and performance
+- Normalization: paano magdisenyo ng database
+- Indexes at performance
 - Transactions
-- Views, window functions and CTEs
-- Security: SQL injection and users
+- Views, window functions at CTEs
+- Security: SQL injection at users
 
 **Part 4 · Real-world tools**
-- Stored procedures and functions (MySQL)
+- Stored procedures at functions (MySQL)
 - Triggers
-- Connecting SQL to programming languages
-- Backup, restore and import/export
-- NoSQL: when SQL isn't the answer
-- Next steps: databases you can design
+- Pagkonekta ng SQL sa mga programming language
+- Backup, restore at import/export
+- NoSQL: kailan hindi SQL ang sagot
+- Susunod na hakbang: mga database na puwede mong idisenyo
 
 **Cheat Sheet**
 - SQL quick reference
 
-Bawat code example ay may **▶ How to run** at ang totoong output. May ⚙ Settings para sa language, theme at laki ng text.
+---
+
+Ginawa ni **R. Nabong** para mas madaling matutunan ang basics ng programming.
