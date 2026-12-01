@@ -41,6 +41,8 @@ Version control: save your code's history, go back to earlier versions, and coll
 
 **Cheat Sheet**
 - Git quick reference
+- Common mistakes
+- Glossary
 
 ---
 
