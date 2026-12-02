@@ -36,12 +36,14 @@ Low-level: memory, pointers, and how the computer really works.
 - File I/O
 - Multi-file programs and Makefiles
 - Scope, static and const
+- Command-line arguments and exit codes
 
 **Part 3 · Advanced**
 - Linked list
 - Stack, queue and binary search tree
 - Sorting and function pointers
 - Bit manipulation, macros and debugging
+- Practice project: student records
 
 **Part 4 · Real-world tools**
 - Common library functions
