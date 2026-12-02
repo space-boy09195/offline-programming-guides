@@ -91,8 +91,10 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .dg .ah{fill:var(--accent)}
 .dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
 .dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
-.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .bx.off{fill:none;stroke:var(--line);opacity:.6}
+.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
 .dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
 .dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
 
 .gsearch{position:relative;margin-top:18px;max-width:720px}
@@ -112,7 +114,33 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
 .cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
 .cpt{color:var(--accent);font-weight:600}
+.pg-btn{margin-right:6px}
+.pg textarea{display:block;width:100%;box-sizing:border-box;min-height:120px;padding:14px;border:0;border-top:1px solid var(--line);background:var(--code-bg);color:#e6edf3;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical;outline:none;tab-size:2}
+.pg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+.pg-bar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 12px;font-weight:600;cursor:pointer}
+.pg-bar .pg-run{background:var(--accent);color:#06121f;border-color:var(--accent)}
+.pg-hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.pg-out{padding:0 12px 12px}
+.pg-frame{width:100%;height:340px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pg-log{margin:0;padding:10px 12px;border-radius:10px;background:var(--code-bg);color:#d1fae5;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-height:20px}
+.pg-log .pg-error{color:#fca5a5}.pg-log .pg-warn{color:#fcd34d}
+.sec-tools{display:flex;gap:8px;margin:-4px 0 12px;flex-wrap:wrap}
+.sec-tools button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:3px 11px;font-size:12.5px;cursor:pointer}
+.sec-tools button:hover{color:var(--ink);border-color:var(--accent)}
+.sec-tools button.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.st-note{margin:0 0 14px}
+.st-note textarea{width:100%;box-sizing:border-box;min-height:110px;padding:10px 12px;border-radius:12px;border:1px solid var(--accent);background:var(--panel-strong);color:var(--ink);font:inherit;resize:vertical;outline:none}
+.st-note small{color:var(--muted);font-size:12px}
+.layout>nav a.bm span::after{content:" ★";color:#f5b301}
+.layout>nav a.nt span::after{content:" 📝";font-size:11px}
+.layout>nav a.bm.nt span::after{content:" ★📝"}
+.saved{margin-top:14px;max-width:720px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 14px}
+.saved h3{margin:4px 0 8px;font-size:15px}
+.saved a{display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.saved a:hover{background:var(--accent-soft)}
+.saved a small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media print{
+  .sec-tools,.st-note:not(:has(textarea:not(:placeholder-shown))),.pg-btn,
   header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
   html,body{background:#fff!important;color:#000!important}
   .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
@@ -462,7 +490,7 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 }
 </style></head>
 <body data-lang="bash" data-page="git"><header class="bar"><button class="tool" id="menu" aria-label="Mga topic" title="Mga topic">☰</button><a class="brand" href="index.html" title="Lahat ng guide"><span>📚</span><b>Guides</b></a>
-<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🌿</span><span class="gs-name">Git &amp; GitHub</span><span class="tier t-easy">Easy</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Madaling aralin — magandang simula</span></div><a class="gm-item" href="html.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>Ang istruktura ng bawat web page. Unang hakbang sa web development.</small></span></a><a class="gm-item" href="css.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>Itsura at layout ng web pages: kulay, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>Pinaka-beginner-friendly. Magandang unang language para matutunan ang logic.</small></span></a><a class="gm-item" href="sql.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>Wika ng databases: pag-imbak, paghahanap, at pag-uugnay ng data.</small></span></a><a class="gm-item cur" href="git.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: i-save ang history ng code mo, bumalik sa dati, at makipag-collab sa group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Kailangan ng kaunting basics bago aralin</span></div><a class="gm-item" href="javascript.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>Language ng web. Tumatakbo sa browser at sa server (Node.js).</small></span></a><a class="gm-item" href="php.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, at web apps na kumokonekta sa database.</small></span></a><a class="gm-item" href="java.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly-typed at OOP-focused. Gamit sa Android, enterprise, at maraming school subjects.</small></span></a><a class="gm-item" href="csharp.html"><span class="ic">🟪</span><span class="gm-t"><b>C#</b><small>Modern at strongly-typed na language ng Microsoft. Gamit sa Windows apps, Unity games, web (ASP.NET) at enterprise.</small></span></a><a class="gm-item" href="linux.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions at processes → Bash scripting, networking, sysadmin at security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Pinakamahirap — mas maganda kapag may alam ka nang ibang language</span></div><a class="gm-item" href="c.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, at kung paano talaga gumagana ang computer.</small></span></a><a class="gm-item" href="cpp.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C na may OOP, STL at modern features. Gamit sa games, competitive programming, systems.</small></span></a></div></div></div>
+<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🌿</span><span class="gs-name">Git &amp; GitHub</span><span class="tier t-easy">Easy</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Madaling aralin — magandang simula</span></div><a class="gm-item" href="html.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>Ang istruktura ng bawat web page. Unang hakbang sa web development.</small></span></a><a class="gm-item" href="css.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>Itsura at layout ng web pages: kulay, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>Pinaka-beginner-friendly. Magandang unang language para matutunan ang logic.</small></span></a><a class="gm-item" href="sql.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>Wika ng databases: pag-imbak, paghahanap, at pag-uugnay ng data.</small></span></a><a class="gm-item cur" href="git.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: i-save ang history ng code mo, bumalik sa dati, at makipag-collab sa group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Kailangan ng kaunting basics bago aralin</span></div><a class="gm-item" href="javascript.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>Language ng web. Tumatakbo sa browser at sa server (Node.js).</small></span></a><a class="gm-item" href="typescript.html"><span class="ic">🔷</span><span class="gm-t"><b>TypeScript</b><small>JavaScript na may types. Nahuhuli ang mga mali bago pa tumakbo ang code; gamit sa halos lahat ng modernong web at Node project.</small></span></a><a class="gm-item" href="php.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, at web apps na kumokonekta sa database.</small></span></a><a class="gm-item" href="java.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly-typed at OOP-focused. Gamit sa Android, enterprise, at maraming school subjects.</small></span></a><a class="gm-item" href="csharp.html"><span class="ic">🟪</span><span class="gm-t"><b>C#</b><small>Modern at strongly-typed na language ng Microsoft. Gamit sa Windows apps, Unity games, web (ASP.NET) at enterprise.</small></span></a><a class="gm-item" href="linux.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions at processes → Bash scripting, networking, sysadmin at security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Pinakamahirap — mas maganda kapag may alam ka nang ibang language</span></div><a class="gm-item" href="c.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, at kung paano talaga gumagana ang computer.</small></span></a><a class="gm-item" href="cpp.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C na may OOP, STL at modern features. Gamit sa games, competitive programming, systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Simula</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Mas malalim</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Mga topic">
 <div class="side-card"><span class="ic">🌿</span><div><b>Git &amp; GitHub</b><small><span class="tier t-easy">Easy</span> 23 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Itago ang sidebar" aria-label="Itago ang sidebar">«</button></div>
@@ -1097,6 +1125,7 @@ php:'abstract and array as break case catch class const continue default do echo
 java:'abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws try void while true false var record String System',
 c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
 cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
+typescript:'abstract any as async await boolean break case catch class const continue declare default do else enum export extends false finally for from function if implements import in infer instanceof interface keyof let namespace never new null number object of private protected public readonly return satisfies static string super switch this throw true try type typeof undefined unknown var void while console',
 csharp:'abstract as base bool break byte case catch char class const continue decimal default do double else enum event false finally float for foreach if in int interface internal is long namespace new null object out override params private protected public readonly record ref return sealed short static string struct switch this throw true try typeof using var virtual void while async await get set init var Console Math List Dictionary',
 bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
 sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
@@ -1213,4 +1242,76 @@ if(nav){
   tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 }
 applyS();
+</script><script>
+(function(){
+const EN=document.documentElement.lang==='en';const T=(a,b)=>EN?b:a;
+const K='offlinelearn:';const page=document.body.dataset.page;
+const load=k=>{try{return JSON.parse(localStorage.getItem(K+k)||'{}')}catch(e){return {}}};
+const save=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+/* ---------- playground ---------- */
+const NODE=/\brequire\(|^\s*import\s|process\.|\bfs\.|readline|module\.exports|export\s/m;
+document.querySelectorAll('.codecard').forEach((card,ci)=>{
+  const code=card.querySelector('pre code');if(!code)return;
+  const lang=(code.className.match(/language-(\w+)/)||[])[1];
+  const src=code.textContent;
+  if(!(lang==='html'||(lang==='javascript'&&!NODE.test(src))))return;
+  const head=card.querySelector('.cc-head');if(!head)return;
+  const btn=document.createElement('button');btn.className='copy pg-btn';btn.textContent=T('✏️ Subukan','✏️ Try it');
+  head.querySelector('.cc-sp').after(btn);
+  btn.onclick=()=>{
+    if(card.querySelector('.pg'))return card.querySelector('.pg textarea').focus();
+    const pre=card.querySelector('pre');const box=document.createElement('div');box.className='pg';
+    box.innerHTML='<textarea spellcheck="false" aria-label="'+T('I-edit ang code','Edit the code')+'"></textarea><div class="pg-bar"><button class="pg-run">▶ '+T('Patakbuhin','Run')+'</button><button class="pg-reset">↺ '+T('Ibalik','Reset')+'</button><button class="pg-close">✕ '+T('Isara','Close')+'</button><span class="pg-hint">Ctrl+Enter</span></div><div class="pg-out"></div>';
+    pre.after(box);pre.hidden=true;btn.hidden=true;
+    const ta=box.querySelector('textarea'),out=box.querySelector('.pg-out');ta.value=src;
+    const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(560,ta.scrollHeight+4)+'px'};fit();ta.addEventListener('input',fit);
+    ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end')}
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+    const id='pg'+ci+'_'+Math.random().toString(36).slice(2);
+    function run(){out.innerHTML='';
+      if(lang==='html'){const f=document.createElement('iframe');f.className='pg-frame';f.setAttribute('sandbox','allow-scripts allow-forms allow-modals');f.srcdoc=ta.value;out.append(f);return}
+      const log=document.createElement('pre');log.className='pg-log';out.append(log);
+      const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.style.display='none';
+      const runner='<script>const P=(t,a)=>parent.postMessage({id:"'+id+'",t:t,m:a.map(x=>{try{if(typeof x==="string")return x;if(x===undefined)return "undefined";if(typeof x==="function")return String(x);const s=JSON.stringify(x);return s.length>80?JSON.stringify(x,null,2):s.replace(/,(?=["\\[{\\d])/g,", ")}catch(e){return String(x)}}).join(" ")},"*");'
+        +'["log","info","warn","error","table"].forEach(k=>{console[k]=(...a)=>P(k,a)});'
+        +'onerror=(m,s,l)=>{P("error",[String(m)+(l?" (line "+l+")":"")]);return true};onunhandledrejection=e=>P("error",[String(e.reason)]);'
+        +'<\/script><script>'+ta.value.replace(/<\/script/gi,'<\\/script')+'\n;setTimeout(()=>P("done",[]),1500)<\/script>';
+      f.srcdoc=runner;out.append(f);
+      let any=false;
+      function on(e){if(!e.data||e.data.id!==id)return;
+        if(e.data.t==='done'){if(!any)log.textContent=T('(walang output)','(no output)');removeEventListener('message',on);return}
+        any=true;const line=document.createElement('div');if(e.data.t==='error'||e.data.t==='warn')line.className='pg-'+e.data.t;line.textContent=e.data.m;log.append(line)}
+      addEventListener('message',on);
+    }
+    box.querySelector('.pg-run').onclick=run;
+    box.querySelector('.pg-reset').onclick=()=>{ta.value=src;fit();out.innerHTML=''};
+    box.querySelector('.pg-close').onclick=()=>{box.remove();pre.hidden=false;btn.hidden=false};
+    ta.focus();run();
+  };
+});
+/* ---------- bookmarks & notes ---------- */
+if(!document.querySelector('section.lesson'))return;
+let bm=load('bm'),notes=load('notes');
+const navA=id=>document.querySelector('.layout>nav a[href="#'+id+'"]');
+document.querySelectorAll('section.lesson').forEach(sec=>{
+  const id=sec.id;if(id==='roadmap')return;const h=sec.querySelector('h2');if(!h)return;
+  const key=page+'#'+id,title=h.textContent.replace(/^\s*\d+\.\s*/,'');
+  const bar=document.createElement('div');bar.className='sec-tools';
+  bar.innerHTML='<button class="st-bm" aria-pressed="false"></button><button class="st-nt"></button>';
+  h.after(bar);
+  const bb=bar.querySelector('.st-bm'),nb=bar.querySelector('.st-nt');
+  function paint(){const on=!!bm[key];bb.textContent=(on?'★ ':'☆ ')+(on?T('Naka-bookmark','Bookmarked'):'Bookmark');bb.classList.toggle('on',on);bb.setAttribute('aria-pressed',on);
+    const has=notes[key]&&notes[key].text.trim();nb.textContent='📝 '+(has?T('May note','Has a note'):T('Note','Note'));nb.classList.toggle('on',!!has);
+    const a=navA(id);if(a){a.classList.toggle('bm',on);a.classList.toggle('nt',!!has)}}
+  bb.onclick=()=>{bm=load('bm');if(bm[key])delete bm[key];else bm[key]={g:page,id:id,t:title,at:Date.now()};save('bm',bm);paint()};
+  nb.onclick=()=>{let box=sec.querySelector('.st-note');if(box){box.remove();return}
+    box=document.createElement('div');box.className='st-note';
+    box.innerHTML='<textarea placeholder="'+T('Isulat ang sarili mong notes dito… (kusang nase-save sa browser na ito)','Write your own notes here… (saved automatically in this browser)')+'"></textarea><small></small>';
+    bar.after(box);const ta=box.querySelector('textarea'),st=box.querySelector('small');ta.value=(notes[key]||{}).text||'';ta.focus();
+    let tm;ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{notes=load('notes');
+      if(ta.value.trim())notes[key]={g:page,id:id,t:title,text:ta.value,at:Date.now()};else delete notes[key];
+      save('notes',notes);st.textContent=T('✓ Na-save','✓ Saved');paint()},400)})};
+  paint();
+});
+})();
 </script></body></html>
