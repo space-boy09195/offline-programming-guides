@@ -321,9 +321,14 @@ def preview_html(lang, code):
     doc = code if re.search(r"<html|<!DOCTYPE", code, re.I) else (
         '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:system-ui,sans-serif;margin:12px}</style></head><body>' + code + "</body></html>")
     from i18n import L
+    safe = ('<script>(function(){try{localStorage.getItem("x")}catch(e){var m={},s={getItem:function(k){return k in m?m[k]:null},'
+            'setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},'
+            'key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}};'
+            'try{Object.defineProperty(window,"localStorage",{value:s});Object.defineProperty(window,"sessionStorage",{value:s})}catch(e2){}}})();</script>')
+    doc = re.sub(r"<head>", "<head>" + safe, doc, count=1, flags=re.I) if re.search(r"<head>", doc, re.I) else safe + doc
     return ('<div class="out-label">' + L("Live preview (ganito ang itsura sa browser — puwede mong i-click at i-type):", "Live preview (how it looks in a browser — you can click and type in it):") + '</div>'
             '<div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div>'
-            f'<iframe class="preview" title="{L("Live preview", "Live preview")}" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="{html.escape(doc, quote=True)}" loading="lazy"></iframe></div>')
+            f'<iframe class="preview" title="{L("Live preview", "Live preview")}" sandbox="allow-scripts allow-forms allow-modals" srcdoc="{html.escape(doc, quote=True)}" loading="lazy"></iframe></div>')
 
 def add_runboxes(body_html, page):
     def repl(m):

@@ -46,6 +46,9 @@ The guides are arranged by difficulty, from the easiest language to learn to the
 - **Bookmarks and Notes** — bookmark any section and write your own notes; both are saved in your browser.
 - **Practice Projects** — a guided mini-project for each language, with steps and a complete solution.
 - **Settings** — options to change the language, color theme, and text size.
+- **Backup and Restore** — export your progress, bookmarks and notes to a file and import them on another device. Resetting progress asks for confirmation and can be undone.
+- **Safeguards** — a strict Content Security Policy, sandboxed previews, and no external scripts, trackers or paid APIs. Playground code that runs too long (over 3 seconds) or prints too much is stopped automatically, and the guides stay readable even if JavaScript is turned off.
+- **Loading Screen** — a short loading screen appears only when a page loads slowly.
 
 ## Using the Guides Offline
 
