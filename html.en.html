@@ -77,6 +77,52 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .callout .co-h{font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
 .callout p{margin:4px 0 8px}
 
+.dgfig{margin:16px 0;padding:14px 14px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.dg{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.dg text{fill:var(--ink);font-family:inherit}
+.dg .lb{font-weight:700}.dg .lb2{font-weight:700}.dg .mt{fill:var(--muted)}
+.dg .cd{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.dg .bx,.dg .z1,.dg .z2,.dg .z3,.dg .z4{stroke-width:1.5}
+.dg .z1{fill:rgba(229,165,10,.10);stroke:#e5a50a}
+.dg .z2{fill:rgba(139,92,246,.10);stroke:#8b5cf6}
+.dg .z3{fill:rgba(16,185,129,.12);stroke:#10b981}
+.dg .z4{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .ar{stroke:var(--accent);stroke-width:2}.dg .ar.a2{stroke:#8b5cf6;stroke-dasharray:5 4}
+.dg .ah{fill:var(--accent)}
+.dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
+.dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
+
+.gsearch{position:relative;margin-top:18px;max-width:720px}
+.gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
+.gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gres{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--menu-bg,var(--panel-strong));padding:6px}
+.gres .gr{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.gres .gr:hover,.gres .gr:focus{background:var(--accent-soft)}
+.gres .gr-g{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.gres .gr b{display:block;font-size:15px}
+.gres .gr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.gres mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.gres .none{color:var(--muted);padding:8px 12px;margin:0}
+.resume{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);max-width:720px;box-sizing:border-box}
+.resume span{font-size:13px;color:var(--muted)}
+.resume a{color:var(--accent);font-weight:600;text-decoration:none}
+.cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
+.cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
+.cpt{color:var(--accent);font-weight:600}
+@media print{
+  header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
+  .lesson{break-inside:auto;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 18px!important}
+  .lesson h2{break-after:avoid}
+  pre,.codecard,.dgfig,.callout,.mist,table{break-inside:avoid}
+  pre,pre code{white-space:pre-wrap!important;word-break:break-word}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;animation:none!important}
+}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -458,7 +504,7 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 </ol>
 <blockquote>
 <p><strong>VS Code tips:</strong> type <code>!</code> then <code>Tab</code> to get an HTML skeleton automatically. Install the <strong>Live Server</strong> extension so the browser refreshes by itself.</p>
-</blockquote><div class="pager"><span></span><a class="nx" href="#paano-basahin-ang-html-syntax"><small>Next →</small><span>2. How to read HTML syntax</span></a></div></section><section class="lesson" id="paano-basahin-ang-html-syntax" data-part="part-start-here"><h2><span class="secno">2.</span>How to read HTML syntax</h2><p>Almost all HTML is made of <strong>elements</strong> that look like this:</p>
+</blockquote><figure class="dgfig"><svg class="dg" viewBox="0 0 560 230" role="img" aria-label="DOM tree"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line x1="280" y1="44" x2="150" y2="76" class="ln l1"/><line x1="280" y1="44" x2="410" y2="76" class="ln l1"/><line x1="150" y1="104" x2="150" y2="136" class="ln l1"/><line x1="410" y1="104" x2="340" y2="136" class="ln l1"/><line x1="410" y1="104" x2="480" y2="136" class="ln l1"/><line x1="480" y1="164" x2="480" y2="191" class="ln l1"/><rect x="240" y="16" width="80" height="28" rx="14" class="z4"/><text x="280" y="35" class="cd" text-anchor="middle" font-size="12">&lt;html&gt;</text><rect x="110" y="76" width="80" height="28" rx="14" class="z4"/><text x="150" y="95" class="cd" text-anchor="middle" font-size="12">&lt;head&gt;</text><rect x="370" y="76" width="80" height="28" rx="14" class="z4"/><text x="410" y="95" class="cd" text-anchor="middle" font-size="12">&lt;body&gt;</text><rect x="110" y="136" width="80" height="28" rx="14" class="z4"/><text x="150" y="155" class="cd" text-anchor="middle" font-size="12">&lt;title&gt;</text><rect x="300" y="136" width="80" height="28" rx="14" class="z4"/><text x="340" y="155" class="cd" text-anchor="middle" font-size="12">&lt;h1&gt;</text><rect x="440" y="136" width="80" height="28" rx="14" class="z4"/><text x="480" y="155" class="cd" text-anchor="middle" font-size="12">&lt;p&gt;</text><rect x="440" y="191" width="80" height="28" rx="14" class="z4"/><text x="480" y="210" class="cd" text-anchor="middle" font-size="12">&lt;a&gt;</text></svg><figcaption>The browser turns HTML into a tree (the <strong>DOM</strong>): every element has a parent and children. CSS and JavaScript read and change this tree.</figcaption></figure><div class="pager"><span></span><a class="nx" href="#paano-basahin-ang-html-syntax"><small>Next →</small><span>2. How to read HTML syntax</span></a></div></section><section class="lesson" id="paano-basahin-ang-html-syntax" data-part="part-start-here"><h2><span class="secno">2.</span>How to read HTML syntax</h2><p>Almost all HTML is made of <strong>elements</strong> that look like this:</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;p class="intro"&gt;Hello, world!&lt;/p&gt;
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p class=&quot;intro&quot;&gt;Hello, world!&lt;/p&gt;
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div>
@@ -1108,7 +1154,7 @@ Keeps   the   spaces
 &lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div>
 <blockquote>
 <p>For video/audio to work offline, the file must be inside your own folder. YouTube/Maps <code>iframe</code>s need internet.</p>
-</blockquote><div class="pager"><a class="pv" href="#attributes-na-madalas-gamitin"><small>← Previous</small><span>11. Commonly used attributes</span></a><a class="nx" href="#interactive-na-elements-kahit-walang-javascript"><small>Next →</small><span>13. Interactive elements without JavaScript</span></a></div></section><section class="lesson" id="interactive-na-elements-kahit-walang-javascript" data-part="part-intermediate"><h2><span class="secno">13.</span>Interactive elements without JavaScript</h2><p>HTML has built-in elements that are interactive right away — no JavaScript needed.</p>
+</blockquote><div class="callout why"><div class="co-h">🧠 Why?</div><p><code>controls</code> shows the play/pause buttons. Almost every browser blocks autoplay for video with sound; if you need autoplay, add <code>muted</code> and <code>playsinline</code>.</p></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Give every <code>&lt;iframe&gt;</code> a <code>title</code> (for screen readers) and <code>loading="lazy"</code> so an embedded map or video doesn't slow the page down.</p></div><div class="pager"><a class="pv" href="#attributes-na-madalas-gamitin"><small>← Previous</small><span>11. Commonly used attributes</span></a><a class="nx" href="#interactive-na-elements-kahit-walang-javascript"><small>Next →</small><span>13. Interactive elements without JavaScript</span></a></div></section><section class="lesson" id="interactive-na-elements-kahit-walang-javascript" data-part="part-intermediate"><h2><span class="secno">13.</span>Interactive elements without JavaScript</h2><p>HTML has built-in elements that are interactive right away — no JavaScript needed.</p>
 <h3><code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>: accordion / FAQ</h3>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;details&gt;
     &lt;summary&gt;How do I enroll?&lt;/summary&gt;
@@ -1843,6 +1889,8 @@ const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
 function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
 gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
 document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc=1;d.open=true}}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc}));
 /* ---------- header height ---------- */
 function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
 setHH();addEventListener('resize',setHH);
@@ -1865,6 +1913,7 @@ if(nav){
     chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
     const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
     if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+    if(id!=='roadmap'){const h=e.target.querySelector('h2');try{localStorage.setItem(KEY+'recent',JSON.stringify({g:PAGE,id:id,t:h?h.textContent:''}))}catch(err){}}
   })},{rootMargin:'-110px 0px -65% 0px'});
   document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
   document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};

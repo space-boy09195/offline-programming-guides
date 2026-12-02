@@ -77,6 +77,52 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .callout .co-h{font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
 .callout p{margin:4px 0 8px}
 
+.dgfig{margin:16px 0;padding:14px 14px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.dg{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.dg text{fill:var(--ink);font-family:inherit}
+.dg .lb{font-weight:700}.dg .lb2{font-weight:700}.dg .mt{fill:var(--muted)}
+.dg .cd{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.dg .bx,.dg .z1,.dg .z2,.dg .z3,.dg .z4{stroke-width:1.5}
+.dg .z1{fill:rgba(229,165,10,.10);stroke:#e5a50a}
+.dg .z2{fill:rgba(139,92,246,.10);stroke:#8b5cf6}
+.dg .z3{fill:rgba(16,185,129,.12);stroke:#10b981}
+.dg .z4{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .ar{stroke:var(--accent);stroke-width:2}.dg .ar.a2{stroke:#8b5cf6;stroke-dasharray:5 4}
+.dg .ah{fill:var(--accent)}
+.dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
+.dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
+
+.gsearch{position:relative;margin-top:18px;max-width:720px}
+.gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
+.gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gres{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--menu-bg,var(--panel-strong));padding:6px}
+.gres .gr{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.gres .gr:hover,.gres .gr:focus{background:var(--accent-soft)}
+.gres .gr-g{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.gres .gr b{display:block;font-size:15px}
+.gres .gr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.gres mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.gres .none{color:var(--muted);padding:8px 12px;margin:0}
+.resume{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);max-width:720px;box-sizing:border-box}
+.resume span{font-size:13px;color:var(--muted)}
+.resume a{color:var(--accent);font-weight:600;text-decoration:none}
+.cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
+.cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
+.cpt{color:var(--accent);font-weight:600}
+@media print{
+  header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
+  .lesson{break-inside:auto;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 18px!important}
+  .lesson h2{break-after:avoid}
+  pre,.codecard,.dgfig,.callout,.mist,table{break-inside:avoid}
+  pre,pre code{white-space:pre-wrap!important;word-break:break-word}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;animation:none!important}
+}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -697,7 +743,7 @@ Has a 9</pre></details></div></div>
     print(i, f)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>). Continue it in the same file as the previous example in this section (it uses the variables from there).</div><details class="outd" open><summary>Output</summary><pre class="out">0 apple
 1 mango
-2 kiwi</pre></details></div></div><div class="callout warn"><div class="co-h">⚠️ Watch out</div><p><code>b = a</code> is <strong>not</strong> a copy — both names point to the same list. To copy: <code>b = a.copy()</code> or <code>b = a[:]</code>.</p></div><div class="example"><div class="ex-kicker">Example program</div><h3>Average of grades</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Input 5 grades in a loop, store them in a list, then print the average, highest, and lowest.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">grades = []
+2 kiwi</pre></details></div></div><figure class="dgfig"><svg class="dg" viewBox="0 0 560 185" role="img" aria-label="Python references"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><text x="40" y="50" class="lb2" text-anchor="middle" font-size="13">a</text><text x="40" y="120" class="lb2" text-anchor="middle" font-size="13">b</text><line x1="55" y1="46" x2="200" y2="75" class="ar a1" marker-end="url(#ah)"/><line x1="55" y1="116" x2="200" y2="90" class="ar a1" marker-end="url(#ah)"/><rect x="205" y="55" width="200" height="50" rx="8" class="z4"/><text x="305" y="86" class="cd" text-anchor="middle" font-size="13">[1, 2, 3, 4]</text><text x="40" y="170" class="cd" text-anchor="start" font-size="12">a = [1, 2, 3];  b = a;  b.append(4)  →  print(a)  # [1, 2, 3, 4]</text><text x="430" y="72" class="mt" text-anchor="start" font-size="12">one list</text><text x="430" y="90" class="mt" text-anchor="start" font-size="12">in memory</text></svg><figcaption><code>b = a</code> doesn't make a copy: it's two names for the same list. Use <code>a.copy()</code> for a real copy.</figcaption></figure><div class="callout warn"><div class="co-h">⚠️ Watch out</div><p><code>b = a</code> is <strong>not</strong> a copy — both names point to the same list. To copy: <code>b = a.copy()</code> or <code>b = a[:]</code>.</p></div><div class="example"><div class="ex-kicker">Example program</div><h3>Average of grades</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Input 5 grades in a loop, store them in a list, then print the average, highest, and lowest.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">grades = []
 for i in range(5):
     grades.append(float(input(f"Grade {i+1}: ")))
 print("Average:", sum(grades) / len(grades))
@@ -1394,7 +1440,7 @@ def timer(func):
 def slow_sum(n):
     return sum(range(n))
 slow_sum(10_000_000)
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">slow_sum took 0.1367s</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">slow_sum took 0.1499s</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
 <p><strong>Dataclass + type hints:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">from dataclasses import dataclass, field
 
@@ -1592,7 +1638,7 @@ print((deadline - d).days)                    # 7
 parsed = datetime.strptime("2026-12-01 14:30", "%Y-%m-%d %H:%M")
 print(d.weekday())                            # 0 = Monday
 print(d.isoformat())                          # '2026-12-01'
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">December 02, 2026 09:29 AM
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">December 02, 2026 10:04 AM
 7
 1
 2026-12-01</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
@@ -1801,7 +1847,7 @@ def test_invalid(gpa):
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logging.info("Loaded %d students", 42)
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">2026-12-02 09:29:51,519 INFO Loaded 42 students</pre></details></div></div><div class="pager"><a class="pv" href="#data-analysis-pandas-at-matplotlib"><small>← Previous</small><span>26. Data analysis: pandas and matplotlib</span></a><a class="nx" href="#pag-package-at-pag-share-ng-python-program"><small>Next →</small><span>28. Packaging and sharing a Python program</span></a></div></section><section class="lesson" id="pag-package-at-pag-share-ng-python-program" data-part="part-real-world"><h2><span class="secno">28.</span>Packaging and sharing a Python program</h2><p><strong>Command-line arguments with <code>argparse</code>:</strong></p>
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">2026-12-02 10:04:52,361 INFO Loaded 42 students</pre></details></div></div><div class="pager"><a class="pv" href="#data-analysis-pandas-at-matplotlib"><small>← Previous</small><span>26. Data analysis: pandas and matplotlib</span></a><a class="nx" href="#pag-package-at-pag-share-ng-python-program"><small>Next →</small><span>28. Packaging and sharing a Python program</span></a></div></section><section class="lesson" id="pag-package-at-pag-share-ng-python-program" data-part="part-real-world"><h2><span class="secno">28.</span>Packaging and sharing a Python program</h2><p><strong>Command-line arguments with <code>argparse</code>:</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">import argparse
 p = argparse.ArgumentParser(description="Grade report")
 p.add_argument("file")
@@ -2040,6 +2086,8 @@ const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
 function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
 gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
 document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc=1;d.open=true}}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc}));
 /* ---------- header height ---------- */
 function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
 setHH();addEventListener('resize',setHH);
@@ -2062,6 +2110,7 @@ if(nav){
     chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
     const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
     if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+    if(id!=='roadmap'){const h=e.target.querySelector('h2');try{localStorage.setItem(KEY+'recent',JSON.stringify({g:PAGE,id:id,t:h?h.textContent:''}))}catch(err){}}
   })},{rootMargin:'-110px 0px -65% 0px'});
   document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
   document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};

@@ -77,6 +77,52 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .callout .co-h{font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
 .callout p{margin:4px 0 8px}
 
+.dgfig{margin:16px 0;padding:14px 14px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.dg{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.dg text{fill:var(--ink);font-family:inherit}
+.dg .lb{font-weight:700}.dg .lb2{font-weight:700}.dg .mt{fill:var(--muted)}
+.dg .cd{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.dg .bx,.dg .z1,.dg .z2,.dg .z3,.dg .z4{stroke-width:1.5}
+.dg .z1{fill:rgba(229,165,10,.10);stroke:#e5a50a}
+.dg .z2{fill:rgba(139,92,246,.10);stroke:#8b5cf6}
+.dg .z3{fill:rgba(16,185,129,.12);stroke:#10b981}
+.dg .z4{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .ar{stroke:var(--accent);stroke-width:2}.dg .ar.a2{stroke:#8b5cf6;stroke-dasharray:5 4}
+.dg .ah{fill:var(--accent)}
+.dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
+.dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
+
+.gsearch{position:relative;margin-top:18px;max-width:720px}
+.gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
+.gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gres{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--menu-bg,var(--panel-strong));padding:6px}
+.gres .gr{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.gres .gr:hover,.gres .gr:focus{background:var(--accent-soft)}
+.gres .gr-g{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.gres .gr b{display:block;font-size:15px}
+.gres .gr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.gres mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.gres .none{color:var(--muted);padding:8px 12px;margin:0}
+.resume{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);max-width:720px;box-sizing:border-box}
+.resume span{font-size:13px;color:var(--muted)}
+.resume a{color:var(--accent);font-weight:600;text-decoration:none}
+.cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
+.cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
+.cpt{color:var(--accent);font-weight:600}
+@media print{
+  header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
+  .lesson{break-inside:auto;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 18px!important}
+  .lesson h2{break-after:avoid}
+  pre,.codecard,.dgfig,.callout,.mist,table{break-inside:avoid}
+  pre,pre code{white-space:pre-wrap!important;word-break:break-word}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;animation:none!important}
+}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -885,7 +931,7 @@ printf(&quot;%d %d\n&quot;, *(q + 1), q[2]);   // 20 30  (pointer arithmetic)
 <p><strong>Mental model:</strong> isipin ang memory bilang mahabang hanay ng mga kahon na may numero (address). Ang pointer ay papel na may nakasulat na numero ng kahon.</p>
 <blockquote>
 <p><code>NULL</code> = pointer na walang tinuturo. <strong>Laging i-check bago i-dereference.</strong></p>
-</blockquote><div class="callout tip"><div class="co-h">💡 Tip</div><p>I-initialize ang bawat pointer — sa tamang address o sa <code>NULL</code> — at i-check bago gamitin. Ang hindi na-initialize na pointer ay tumuturo sa random na lugar.</p></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>min_max via pointers</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>void min_max(int arr[], int n, int *min, int *max)</code> na ibinabalik ang dalawang value sa pamamagitan ng pointers.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+</blockquote><figure class="dgfig"><svg class="dg" viewBox="0 0 520 175" role="img" aria-label="C pointer"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><text x="20" y="25" class="lb" text-anchor="start" font-size="13">Memory</text><rect x="40" y="50" width="150" height="60" rx="8" class="z4"/><text x="115" y="78" class="lb2" text-anchor="middle" font-size="13">x</text><text x="115" y="98" class="cd" text-anchor="middle" font-size="13">10</text><text x="115" y="130" class="mt" text-anchor="middle" font-size="12">0x7ffc10</text><rect x="330" y="50" width="150" height="60" rx="8" class="z3"/><text x="405" y="78" class="lb2" text-anchor="middle" font-size="13">p</text><text x="405" y="98" class="cd" text-anchor="middle" font-size="13">0x7ffc10</text><text x="405" y="130" class="mt" text-anchor="middle" font-size="12">0x7ffc18</text><path d="M330 90 C270 90 250 90 192 85" class="ar a1" fill="none" marker-end="url(#ah)"/><text x="260" y="160" class="cd" text-anchor="middle" font-size="12">int x = 10;   int *p = &amp;x;   *p = 20;  →  x == 20</text></svg><figcaption>Ang <code>p</code> ay variable din, pero ang laman nito ay <strong>address</strong> ni <code>x</code>. Ang <code>*p</code> ay ang value sa address na iyon, kaya ang <code>*p = 20</code> ay nagbabago kay <code>x</code>.</figcaption></figure><div class="callout tip"><div class="co-h">💡 Tip</div><p>I-initialize ang bawat pointer — sa tamang address o sa <code>NULL</code> — at i-check bago gamitin. Ang hindi na-initialize na pointer ay tumuturo sa random na lugar.</p></div><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>min_max via pointers</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>void min_max(int arr[], int n, int *min, int *max)</code> na ibinabalik ang dalawang value sa pamamagitan ng pointers.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">#include &lt;stdio.h&gt;
 void min_max(const int arr[], int n, int *min, int *max) {
     *min = *max = arr[0];
     for (int i = 1; i &lt; n; i++) {
@@ -1261,7 +1307,7 @@ int main(void) {
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">1 -&gt; 3 -&gt; NULL</pre></details></div></div>
 <blockquote>
 <p>Iguhit sa papel ang mga box at arrow bago mag-code ng linked list operations. Seryoso — ito ang paraan ng mga pro.</p>
-</blockquote><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Reverse linked list</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>Node *reverse(Node *head)</code> na nire-reverse ang list in place.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Tatlong pointer: <code>prev = NULL</code>, <code>cur = head</code>, <code>next</code>. Sa bawat hakbang, ibaligtad ang arrow ni <code>cur</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">Node *reverse(Node *head) {
+</blockquote><figure class="dgfig"><svg class="dg" viewBox="0 0 560 120" role="img" aria-label="Linked list"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><text x="30" y="60" class="lb" text-anchor="start" font-size="13">head</text><line x1="70" y1="56" x2="98" y2="56" class="ar a1" marker-end="url(#ah)"/><rect x="100" y="35" width="60" height="42" rx="8" class="z4"/><text x="130" y="61" class="lb2" text-anchor="middle" font-size="13">3</text><rect x="160" y="35" width="40" height="42" rx="8" class="z3"/><text x="180" y="61" class="lb2" text-anchor="middle" font-size="13">•</text><line x1="182" y1="56" x2="238" y2="56" class="ar a1" marker-end="url(#ah)"/><rect x="240" y="35" width="60" height="42" rx="8" class="z4"/><text x="270" y="61" class="lb2" text-anchor="middle" font-size="13">7</text><rect x="300" y="35" width="40" height="42" rx="8" class="z3"/><text x="320" y="61" class="lb2" text-anchor="middle" font-size="13">•</text><line x1="322" y1="56" x2="378" y2="56" class="ar a1" marker-end="url(#ah)"/><rect x="380" y="35" width="60" height="42" rx="8" class="z4"/><text x="410" y="61" class="lb2" text-anchor="middle" font-size="13">9</text><rect x="440" y="35" width="40" height="42" rx="8" class="z3"/><text x="460" y="61" class="lb2" text-anchor="middle" font-size="13">•</text><text x="510" y="61" class="mt" text-anchor="start" font-size="12">NULL</text><text x="130" y="105" class="mt" text-anchor="middle" font-size="12">data</text><text x="180" y="105" class="mt" text-anchor="middle" font-size="12">next</text></svg><figcaption>Bawat node ay may <code>data</code> at pointer na <code>next</code> papunta sa susunod. Ang huling node ay tumuturo sa <code>NULL</code>.</figcaption></figure><div class="example"><div class="ex-kicker">Halimbawang program</div><h3>Reverse linked list</h3><div class="ex-row"><span class="ex-k">Layunin</span><div><p>Gumawa ng <code>Node *reverse(Node *head)</code> na nire-reverse ang list in place.</p></div></div><div class="ex-row"><span class="ex-k">Paano isipin</span><div><p>Tatlong pointer: <code>prev = NULL</code>, <code>cur = head</code>, <code>next</code>. Sa bawat hakbang, ibaligtad ang arrow ni <code>cur</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">Node *reverse(Node *head) {
     Node *prev = NULL, *cur = head;
     while (cur) {
         Node *next = cur-&gt;next;
@@ -1522,8 +1568,8 @@ int main(void) {
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -lm -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">4.00 1024.00 3.50
 2048 1024 A
-Wed Dec  2 09:27:43 2026
-42 255 3.140000 2 7-abc 1 0</pre></details><div class="muted small">Maaaring iba nang kaunti ang output mo (gumagamit ng random, oras/petsa, o threads).</div></div></div>
+Wed Dec  2 10:02:27 2026
+42 255 3.140000 4 7-abc 1 0</pre></details><div class="muted small">Maaaring iba nang kaunti ang output mo (gumagamit ng random, oras/petsa, o threads).</div></div></div>
 <p><strong>Ligtas na string input (iwas buffer overflow):</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-c">C</span><span class="cc-file">main.c</span><span class="cc-sp"></span></div><pre><code class="language-c">char line[100];
 if (fgets(line, sizeof line, stdin)) {
@@ -1560,9 +1606,9 @@ int main(void) {
     return 0;
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>main.c</code>, i-compile: <code>gcc -Wall main.c -pthread -o prog</code>, tapos patakbuhin: <code>./prog</code> (Windows: <code>prog.exe</code>).</div><details class="outd" open><summary>Output</summary><pre class="out">thread 0 done
-thread 2 done
 thread 3 done
 thread 1 done
+thread 2 done
 counter = 400000</pre></details><div class="muted small">Maaaring iba nang kaunti ang output mo (gumagamit ng random, oras/petsa, o threads).</div></div></div>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">gcc -Wall -pthread threads.c -o threads
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-type sa terminal (Command Prompt/PowerShell sa Windows, Terminal sa Linux/Mac). Ang kasunod ng <code>#</code> ay paliwanag lang — hindi kailangang i-type.</div></div></div>
@@ -1865,6 +1911,8 @@ const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
 function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
 gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
 document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc=1;d.open=true}}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc}));
 /* ---------- header height ---------- */
 function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
 setHH();addEventListener('resize',setHH);
@@ -1887,6 +1935,7 @@ if(nav){
     chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
     const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
     if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+    if(id!=='roadmap'){const h=e.target.querySelector('h2');try{localStorage.setItem(KEY+'recent',JSON.stringify({g:PAGE,id:id,t:h?h.textContent:''}))}catch(err){}}
   })},{rootMargin:'-110px 0px -65% 0px'});
   document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
   document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};

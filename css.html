@@ -77,6 +77,52 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .callout .co-h{font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
 .callout p{margin:4px 0 8px}
 
+.dgfig{margin:16px 0;padding:14px 14px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.dg{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.dg text{fill:var(--ink);font-family:inherit}
+.dg .lb{font-weight:700}.dg .lb2{font-weight:700}.dg .mt{fill:var(--muted)}
+.dg .cd{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.dg .bx,.dg .z1,.dg .z2,.dg .z3,.dg .z4{stroke-width:1.5}
+.dg .z1{fill:rgba(229,165,10,.10);stroke:#e5a50a}
+.dg .z2{fill:rgba(139,92,246,.10);stroke:#8b5cf6}
+.dg .z3{fill:rgba(16,185,129,.12);stroke:#10b981}
+.dg .z4{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .ar{stroke:var(--accent);stroke-width:2}.dg .ar.a2{stroke:#8b5cf6;stroke-dasharray:5 4}
+.dg .ah{fill:var(--accent)}
+.dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
+.dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
+
+.gsearch{position:relative;margin-top:18px;max-width:720px}
+.gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
+.gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gres{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--menu-bg,var(--panel-strong));padding:6px}
+.gres .gr{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.gres .gr:hover,.gres .gr:focus{background:var(--accent-soft)}
+.gres .gr-g{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.gres .gr b{display:block;font-size:15px}
+.gres .gr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.gres mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.gres .none{color:var(--muted);padding:8px 12px;margin:0}
+.resume{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);max-width:720px;box-sizing:border-box}
+.resume span{font-size:13px;color:var(--muted)}
+.resume a{color:var(--accent);font-weight:600;text-decoration:none}
+.cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
+.cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
+.cpt{color:var(--accent);font-weight:600}
+@media print{
+  header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
+  .lesson{break-inside:auto;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 18px!important}
+  .lesson h2{break-after:avoid}
+  pre,.codecard,.dgfig,.callout,.mist,table{break-inside:avoid}
+  pre,pre code{white-space:pre-wrap!important;word-break:break-word}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;animation:none!important}
+}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -595,7 +641,7 @@ body { margin: 0; }
 <p>Kung wala ang <code>border-box</code>, ang <code>width: 300px</code> + <code>padding: 16px</code> ay magiging 332px na lapad — nakakalito.</p>
 <blockquote>
 <p><strong>Debug trick:</strong> <code>* { outline: 1px solid red; }</code> — makikita mo ang lahat ng kahon at kung alin ang lumalampas.</p>
-</blockquote><div class="callout tip"><div class="co-h">💡 Tip</div><p>Ilagay ito sa simula ng bawat project: <code>*, *::before, *::after { box-sizing: border-box; }</code>. Mas madali nang hulaan ang laki ng bawat kahon.</p></div><div class="pager"><a class="pv" href="#colors-units-at-text"><small>← Nakaraan</small><span>4. Colors, units at text</span></a><a class="nx" href="#backgrounds-borders-at-shadows"><small>Susunod →</small><span>6. Backgrounds, borders at shadows</span></a></div></section><section class="lesson" id="backgrounds-borders-at-shadows" data-part="part-easy"><h2><span class="secno">6.</span>Backgrounds, borders at shadows</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.hero {
+</blockquote><figure class="dgfig"><svg class="dg" viewBox="0 0 580 270" role="img" aria-label="CSS box model"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="10" y="10" width="560" height="250" rx="8" class="z1"/><text x="30" y="32" class="lb" text-anchor="start" font-size="13">margin</text><rect x="50" y="45" width="480" height="180" rx="8" class="z2"/><text x="70" y="67" class="lb" text-anchor="start" font-size="13">border</text><rect x="70" y="75" width="440" height="130" rx="8" class="z3"/><text x="90" y="97" class="lb" text-anchor="start" font-size="13">padding</text><rect x="150" y="110" width="280" height="60" rx="8" class="z4"/><text x="290" y="145" class="lb2" text-anchor="middle" font-size="13">content (width × height)</text></svg><figcaption>Mula loob palabas: content → padding → border → margin. Sa <code>box-sizing: border-box</code>, kasama na ang padding at border sa <code>width</code>.</figcaption></figure><div class="callout tip"><div class="co-h">💡 Tip</div><p>Ilagay ito sa simula ng bawat project: <code>*, *::before, *::after { box-sizing: border-box; }</code>. Mas madali nang hulaan ang laki ng bawat kahon.</p></div><div class="pager"><a class="pv" href="#colors-units-at-text"><small>← Nakaraan</small><span>4. Colors, units at text</span></a><a class="nx" href="#backgrounds-borders-at-shadows"><small>Susunod →</small><span>6. Backgrounds, borders at shadows</span></a></div></section><section class="lesson" id="backgrounds-borders-at-shadows" data-part="part-easy"><h2><span class="secno">6.</span>Backgrounds, borders at shadows</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.hero {
     background-color: #1e2128;
     background-image: url(&quot;../images/bg.jpg&quot;);
     background-size: cover;            /* punuin ang kahon */
@@ -615,7 +661,7 @@ body { margin: 0; }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Ilagay sa <code>style.css</code> at i-link sa HTML (sa <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. I-save at i-refresh ang browser (F5).</div></div></div>
 <blockquote>
 <p>Ang <code>url()</code> sa CSS ay relative sa <strong>CSS file</strong>, hindi sa HTML. Kaya <code>../images/bg.jpg</code> kung nasa <code>css/</code> folder ang style.css.</p>
-</blockquote><div class="pager"><a class="pv" href="#ang-box-model"><small>← Nakaraan</small><span>5. Ang Box Model</span></a><a class="nx" href="#display-block-inline-inline-block-none"><small>Susunod →</small><span>7. Display: block, inline, inline-block, none</span></a></div></section><section class="lesson" id="display-block-inline-inline-block-none" data-part="part-easy"><h2><span class="secno">7.</span>Display: block, inline, inline-block, none</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">div  { display: block; }          /* buong linya, puwedeng lagyan ng width/height */
+</blockquote><div class="callout why"><div class="co-h">🧠 Bakit?</div><p>Magaan ang mga shadow kapag maliit at malambot (<code>0 2px 8px rgba(0,0,0,.08)</code>). Ang malalaki at madidilim na shadow ay mukhang luma at mabigat. Puwedeng pagsamahin ang ilang shadow gamit ang comma para mas natural.</p></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Para sa background image na may text sa ibabaw, maglagay ng madilim na gradient para mabasa ang text: <code>background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url(hero.jpg) center / cover;</code>.</p></div><div class="pager"><a class="pv" href="#ang-box-model"><small>← Nakaraan</small><span>5. Ang Box Model</span></a><a class="nx" href="#display-block-inline-inline-block-none"><small>Susunod →</small><span>7. Display: block, inline, inline-block, none</span></a></div></section><section class="lesson" id="display-block-inline-inline-block-none" data-part="part-easy"><h2><span class="secno">7.</span>Display: block, inline, inline-block, none</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">div  { display: block; }          /* buong linya, puwedeng lagyan ng width/height */
 span { display: inline; }         /* sumasabay sa text, HINDI gumagana ang width/height */
 .badge { display: inline-block; } /* sumasabay sa text PERO gumagana ang width/height/padding */
 .hidden { display: none; }        /* tanggal sa page (walang space) */
@@ -674,7 +720,7 @@ nav li { display: inline-block; margin-right: 16px; }
 /* Navbar: logo sa kaliwa, links sa kanan */
 .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; }
 .navbar ul { display: flex; gap: 20px; list-style: none; margin: 0; }
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Ilagay sa <code>style.css</code> at i-link sa HTML (sa <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. I-save at i-refresh ang browser (F5).</div></div></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Flexbox para sa isang hilera o column (navbar, toolbar, card row). Grid para sa buong page layout o kapag may rows at columns na sabay.</p></div><div class="pager"><a class="pv" href="#display-block-inline-inline-block-none"><small>← Nakaraan</small><span>7. Display: block, inline, inline-block, none</span></a><a class="nx" href="#css-grid-2-dimensional-layout"><small>Susunod →</small><span>9. CSS Grid (2-dimensional layout)</span></a></div></section><section class="lesson" id="css-grid-2-dimensional-layout" data-part="part-intermediate"><h2><span class="secno">9.</span>CSS Grid (2-dimensional layout)</h2><p>Ang Grid ay para sa <strong>rows at columns nang sabay</strong> — page layouts, galleries, dashboards.</p>
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Ilagay sa <code>style.css</code> at i-link sa HTML (sa <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. I-save at i-refresh ang browser (F5).</div></div></div><figure class="dgfig"><svg class="dg" viewBox="0 0 600 230" role="img" aria-label="Flexbox axes"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="30" y="40" width="420" height="130" rx="8" class="z2"/><rect x="60" y="70" width="100" height="70" rx="8" class="z4"/><text x="110" y="110" class="lb2" text-anchor="middle" font-size="13">item 1</text><rect x="180" y="70" width="100" height="70" rx="8" class="z4"/><text x="230" y="110" class="lb2" text-anchor="middle" font-size="13">item 2</text><rect x="300" y="70" width="100" height="70" rx="8" class="z4"/><text x="350" y="110" class="lb2" text-anchor="middle" font-size="13">item 3</text><line x1="40" y1="195" x2="440" y2="195" class="ar a1" marker-end="url(#ah)"/><text x="240" y="215" class="lb" text-anchor="middle" font-size="13">main axis (justify-content)</text><line x1="470" y1="45" x2="470" y2="165" class="ar a2" marker-end="url(#ah)"/><text x="490" y="105" class="lb" text-anchor="start" font-size="13">cross axis</text><text x="490" y="122" class="mt" text-anchor="start" font-size="12">(align-items)</text></svg><figcaption>Sa <code>flex-direction: row</code>, pahiga ang main axis. Kapag <code>column</code>, nagpapalit sila: patayo na ang main axis.</figcaption></figure><div class="callout tip"><div class="co-h">💡 Tip</div><p>Flexbox para sa isang hilera o column (navbar, toolbar, card row). Grid para sa buong page layout o kapag may rows at columns na sabay.</p></div><div class="pager"><a class="pv" href="#display-block-inline-inline-block-none"><small>← Nakaraan</small><span>7. Display: block, inline, inline-block, none</span></a><a class="nx" href="#css-grid-2-dimensional-layout"><small>Susunod →</small><span>9. CSS Grid (2-dimensional layout)</span></a></div></section><section class="lesson" id="css-grid-2-dimensional-layout" data-part="part-intermediate"><h2><span class="secno">9.</span>CSS Grid (2-dimensional layout)</h2><p>Ang Grid ay para sa <strong>rows at columns nang sabay</strong> — page layouts, galleries, dashboards.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);   /* 3 pantay na columns */
@@ -920,7 +966,7 @@ main { flex: 1; }             /* kinukuha ang natitirang space */
 }
 body { background: var(--bg); color: var(--text); }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Ilagay sa <code>style.css</code> at i-link sa HTML (sa <code>&lt;head&gt;</code>): <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>. I-save at i-refresh ang browser (F5).</div></div></div>
-<p>Sa JavaScript: <code>document.documentElement.dataset.theme = "dark";</code> — at magbabago agad ang lahat ng kulay. Ganito gumagana ang dark mode toggle ng guide na ito.</p><div class="pager"><a class="pv" href="#mga-layout-pattern-na-madalas-gamitin"><small>← Nakaraan</small><span>14. Mga layout pattern na madalas gamitin</span></a><a class="nx" href="#transitions-transforms-at-animations"><small>Susunod →</small><span>16. Transitions, transforms at animations</span></a></div></section><section class="lesson" id="transitions-transforms-at-animations" data-part="part-hard"><h2><span class="secno">16.</span>Transitions, transforms at animations</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.button {
+<p>Sa JavaScript: <code>document.documentElement.dataset.theme = "dark";</code> — at magbabago agad ang lahat ng kulay. Ganito gumagana ang dark mode toggle ng guide na ito.</p><div class="callout why"><div class="co-h">🧠 Bakit?</div><p>Ang CSS variables ay <strong>live</strong>: kapag binago mo ang value (sa media query, sa class, o gamit ang JavaScript), agad na nagbabago ang lahat ng gumagamit nito. Ito ang dahilan kung bakit madali ang dark mode at themes.</p></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Magbigay ng fallback: <code>color: var(--brand, #4f46e5);</code> — gagamitin ang pangalawang value kapag hindi naka-define ang variable.</p></div><div class="pager"><a class="pv" href="#mga-layout-pattern-na-madalas-gamitin"><small>← Nakaraan</small><span>14. Mga layout pattern na madalas gamitin</span></a><a class="nx" href="#transitions-transforms-at-animations"><small>Susunod →</small><span>16. Transitions, transforms at animations</span></a></div></section><section class="lesson" id="transitions-transforms-at-animations" data-part="part-hard"><h2><span class="secno">16.</span>Transitions, transforms at animations</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-css">CSS</span><span class="cc-file">style.css</span><span class="cc-sp"></span></div><pre><code class="language-css">.button {
     background: #2d6cdf;
     transition: background 0.2s ease, transform 0.2s ease;
 }
@@ -1465,6 +1511,8 @@ const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
 function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
 gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
 document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc=1;d.open=true}}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc}));
 /* ---------- header height ---------- */
 function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
 setHH();addEventListener('resize',setHH);
@@ -1487,6 +1535,7 @@ if(nav){
     chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
     const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
     if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+    if(id!=='roadmap'){const h=e.target.querySelector('h2');try{localStorage.setItem(KEY+'recent',JSON.stringify({g:PAGE,id:id,t:h?h.textContent:''}))}catch(err){}}
   })},{rootMargin:'-110px 0px -65% 0px'});
   document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
   document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};

@@ -77,6 +77,52 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .callout .co-h{font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
 .callout p{margin:4px 0 8px}
 
+.dgfig{margin:16px 0;padding:14px 14px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.dg{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.dg text{fill:var(--ink);font-family:inherit}
+.dg .lb{font-weight:700}.dg .lb2{font-weight:700}.dg .mt{fill:var(--muted)}
+.dg .cd{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.dg .bx,.dg .z1,.dg .z2,.dg .z3,.dg .z4{stroke-width:1.5}
+.dg .z1{fill:rgba(229,165,10,.10);stroke:#e5a50a}
+.dg .z2{fill:rgba(139,92,246,.10);stroke:#8b5cf6}
+.dg .z3{fill:rgba(16,185,129,.12);stroke:#10b981}
+.dg .z4{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .ar{stroke:var(--accent);stroke-width:2}.dg .ar.a2{stroke:#8b5cf6;stroke-dasharray:5 4}
+.dg .ah{fill:var(--accent)}
+.dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
+.dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
+
+.gsearch{position:relative;margin-top:18px;max-width:720px}
+.gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
+.gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gres{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--menu-bg,var(--panel-strong));padding:6px}
+.gres .gr{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.gres .gr:hover,.gres .gr:focus{background:var(--accent-soft)}
+.gres .gr-g{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.gres .gr b{display:block;font-size:15px}
+.gres .gr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.gres mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.gres .none{color:var(--muted);padding:8px 12px;margin:0}
+.resume{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);max-width:720px;box-sizing:border-box}
+.resume span{font-size:13px;color:var(--muted)}
+.resume a{color:var(--accent);font-weight:600;text-decoration:none}
+.cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
+.cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
+.cpt{color:var(--accent);font-weight:600}
+@media print{
+  header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
+  .lesson{break-inside:auto;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 18px!important}
+  .lesson h2{break-after:avoid}
+  pre,.codecard,.dgfig,.callout,.mist,table{break-inside:avoid}
+  pre,pre code{white-space:pre-wrap!important;word-break:break-word}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;animation:none!important}
+}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -583,7 +629,7 @@ $greeting .= &quot; there&quot;;  // append
 var_dump(&quot;5&quot; == 5);     // true  (loose: kino-convert ang type)
 var_dump(&quot;5&quot; === 5);    // false (strict: dapat parehong type) — ITO ang gamitin
 $user = $_GET[&quot;user&quot;] ?? &quot;guest&quot;;   // null coalescing: default kung wala
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Web page ito: i-save bilang <code>index.php</code> sa <code>C:\xampp\htdocs\myapp\</code>, i-Start ang <b>Apache</b> sa XAMPP Control Panel, tapos buksan ang <code>http://localhost/myapp/index.php</code> sa browser. (O sa folder na iyon: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Nakaraan</small><span>Roadmap: paano aralin ang guide na ito</span></a><a class="nx" href="#strings"><small>Susunod →</small><span>5. Strings</span></a></div></section><section class="lesson" id="strings" data-part="part-easy"><h2><span class="secno">5.</span>Strings</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Web page ito: i-save bilang <code>index.php</code> sa <code>C:\xampp\htdocs\myapp\</code>, i-Start ang <b>Apache</b> sa XAMPP Control Panel, tapos buksan ang <code>http://localhost/myapp/index.php</code> sa browser. (O sa folder na iyon: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div><div class="callout why"><div class="co-h">🧠 Bakit?</div><p>Ang PHP ay <strong>loosely typed</strong>: kusang kino-convert ang type kapag kailangan (<code>"5" + 3</code> ay <code>8</code>). Maginhawa ito, pero puwedeng magdulot ng sorpresa. Kaya gamitin ang <code>===</code> (pareho ang value <strong>at</strong> type) at, sa mga function, mga type declaration gaya ng <code>function add(int $a, int $b): int</code>.</p></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Ilagay ang <code>declare(strict_types=1);</code> sa pinakataas ng file para mag-error ang PHP kapag maling type ang ipinasa sa function, sa halip na tahimik na i-convert ito.</p></div><div class="pager"><a class="pv" href="#roadmap"><small>← Nakaraan</small><span>Roadmap: paano aralin ang guide na ito</span></a><a class="nx" href="#strings"><small>Susunod →</small><span>5. Strings</span></a></div></section><section class="lesson" id="strings" data-part="part-easy"><h2><span class="secno">5.</span>Strings</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 $s = &quot;  Hello World  &quot;;
 echo strlen($s);
 echo trim($s);
@@ -605,7 +651,7 @@ $html = &lt;&lt;&lt;HTML
     &lt;h2&gt;$name&lt;/h2&gt;
 &lt;/div&gt;
 HTML;
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>index.php</code>, tapos sa terminal: <code>php index.php</code>. O ilagay sa <code>htdocs</code> ng XAMPP at buksan ang <code>http://localhost/index.php</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">15Hello World  HELLO WORLD    hello world  AnaAna Santos  Hello PH  Hel21a-b-ccba1,234,567.89Ana is 20 years old, GPA 1.50</pre></details></div></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Bago mag-<code>echo</code> ng anumang galing sa user, <code>htmlspecialchars()</code>. Gumawa ng maikling helper: <code>function e($s) { return htmlspecialchars($s, ENT_QUOTES); }</code>.</p></div><div class="pager"><a class="pv" href="#variables-types-at-operators"><small>← Nakaraan</small><span>4. Variables, types at operators</span></a><a class="nx" href="#conditions"><small>Susunod →</small><span>6. Conditions</span></a></div></section><section class="lesson" id="conditions" data-part="part-easy"><h2><span class="secno">6.</span>Conditions</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>index.php</code>, tapos sa terminal: <code>php index.php</code>. O ilagay sa <code>htdocs</code> ng XAMPP at buksan ang <code>http://localhost/index.php</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">15Hello World  HELLO WORLD    hello world  AnaAna Santos  Hello PH  Hel21a-b-ccba1,234,567.89Ana is 20 years old, GPA 1.50</pre></details></div></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Bago mag-<code>echo</code> ng anumang galing sa user, <code>htmlspecialchars()</code>. Gumawa ng maikling helper: <code>function e($s) { return htmlspecialchars($s, ENT_QUOTES); }</code>.</p></div><div class="callout why"><div class="co-h">🧠 Bakit?</div><p>Ang single quotes (<code>'...'</code>) ay literal: walang variable at walang <code>\n</code>. Ang double quotes (<code>"..."</code>) ay pinapalitan ang <code>$variable</code> at nauunawaan ang <code>\n</code>. Gamitin ang single kapag plain text lang, at double o <code>sprintf</code> kapag may values.</p></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Para sa text na may <code>ñ</code>, accent o emoji, gamitin ang <code>mb_</code> functions (<code>mb_strlen</code>, <code>mb_substr</code>, <code>mb_strtoupper</code>). Ang <code>strlen("Señor")</code> ay 6, pero ang <code>mb_strlen("Señor")</code> ay 5.</p></div><div class="pager"><a class="pv" href="#variables-types-at-operators"><small>← Nakaraan</small><span>4. Variables, types at operators</span></a><a class="nx" href="#conditions"><small>Susunod →</small><span>6. Conditions</span></a></div></section><section class="lesson" id="conditions" data-part="part-easy"><h2><span class="secno">6.</span>Conditions</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 $grade = 82;
 if ($grade &gt;= 90) {
     echo &quot;Excellent&quot;;
@@ -632,7 +678,7 @@ $type = match ($day) {
     default      =&gt; &quot;Weekday&quot;,
 };
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>index.php</code>, tapos sa terminal: <code>php index.php</code>. O ilagay sa <code>htdocs</code> ng XAMPP at buksan ang <code>http://localhost/index.php</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">PassedWeekday</pre></details></div></div>
-<p>Logical: <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>. <strong>Falsy values:</strong> <code>false</code>, <code>0</code>, <code>0.0</code>, <code>""</code>, <code>"0"</code>, <code>[]</code>, <code>null</code>.</p><div class="pager"><a class="pv" href="#strings"><small>← Nakaraan</small><span>5. Strings</span></a><a class="nx" href="#loops"><small>Susunod →</small><span>7. Loops</span></a></div></section><section class="lesson" id="loops" data-part="part-easy"><h2><span class="secno">7.</span>Loops</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
+<p>Logical: <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>. <strong>Falsy values:</strong> <code>false</code>, <code>0</code>, <code>0.0</code>, <code>""</code>, <code>"0"</code>, <code>[]</code>, <code>null</code>.</p><div class="callout why"><div class="co-h">🧠 Bakit?</div><p>Ang <code>match</code> (PHP 8) ay mas ligtas kaysa <code>switch</code>: gumagamit ito ng <code>===</code>, walang <code>break</code> na makakalimutan, at nag-e-error kapag walang tumugma at walang <code>default</code>. Gamitin ang <code>switch</code> lang kapag maraming statement ang bawat kaso.</p></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Para hindi lumalim ang <code>if</code> sa loob ng <code>if</code>, gumamit ng <strong>early return</strong>: suriin muna ang mga maling kaso at <code>return</code> agad, tapos isulat ang normal na daloy sa ibaba.</p></div><div class="pager"><a class="pv" href="#strings"><small>← Nakaraan</small><span>5. Strings</span></a><a class="nx" href="#loops"><small>Susunod →</small><span>7. Loops</span></a></div></section><section class="lesson" id="loops" data-part="part-easy"><h2><span class="secno">7.</span>Loops</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 for ($i = 1; $i &lt;= 5; $i++) {
     echo &quot;$i &quot;;
 }
@@ -660,7 +706,7 @@ foreach ($fruits as $index =&gt; $fruit) {
     &lt;tr&gt;&lt;td&gt;7 x &lt;?= $i ?&gt;&lt;/td&gt;&lt;td&gt;&lt;?= 7 * $i ?&gt;&lt;/td&gt;&lt;/tr&gt;
 &lt;?php endfor; ?&gt;
 &lt;/table&gt;
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Web page ito: i-save bilang <code>index.php</code> sa <code>C:\xampp\htdocs\myapp\</code>, i-Start ang <b>Apache</b> sa XAMPP Control Panel, tapos buksan ang <code>http://localhost/myapp/index.php</code> sa browser. (O sa folder na iyon: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div><div class="pager"><a class="pv" href="#conditions"><small>← Nakaraan</small><span>6. Conditions</span></a><a class="nx" href="#arrays"><small>Susunod →</small><span>8. Arrays</span></a></div></section><section class="lesson" id="arrays" data-part="part-easy"><h2><span class="secno">8.</span>Arrays</h2><p>PHP arrays ay puwedeng <strong>indexed</strong> (0, 1, 2...) o <strong>associative</strong> (key → value).</p>
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Web page ito: i-save bilang <code>index.php</code> sa <code>C:\xampp\htdocs\myapp\</code>, i-Start ang <b>Apache</b> sa XAMPP Control Panel, tapos buksan ang <code>http://localhost/myapp/index.php</code> sa browser. (O sa folder na iyon: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Ang <code>foreach ($arr as &amp;$value)</code> (may <code>&amp;</code>) ay binabago ang original na array. Pagkatapos ng loop, <code>unset($value);</code> — kung hindi, puwedeng magulo ang susunod na loop na gumagamit ng parehong pangalan.</p></div><div class="pager"><a class="pv" href="#conditions"><small>← Nakaraan</small><span>6. Conditions</span></a><a class="nx" href="#arrays"><small>Susunod →</small><span>8. Arrays</span></a></div></section><section class="lesson" id="arrays" data-part="part-easy"><h2><span class="secno">8.</span>Arrays</h2><p>PHP arrays ay puwedeng <strong>indexed</strong> (0, 1, 2...) o <strong>associative</strong> (key → value).</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 // Indexed
 $nums = [5, 3, 9];
@@ -1184,7 +1230,16 @@ class PartTime extends Employee {
 
 $staff = [new FullTime(&quot;Ana&quot;, 25000), new PartTime(&quot;Ben&quot;, 40, 150)];
 $total = array_sum(array_map(fn(Payable $e) =&gt; $e-&gt;pay(), $staff));
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> Setting/definition lang ito — ilagay sa itaas ng PHP file mo (hal. <code>index.php</code>). Wala itong ipapakita nang mag-isa.</div></div></div>
+
+foreach ($staff as $e) {
+    printf(&quot;%-5s %-9s %10s
+&quot;, $e-&gt;getName(), get_class($e), number_format($e-&gt;pay(), 2));
+}
+echo &quot;Total payroll: &quot; . number_format($total, 2) . &quot;
+&quot;;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>index.php</code>, tapos sa terminal: <code>php index.php</code>. O ilagay sa <code>htdocs</code> ng XAMPP at buksan ang <code>http://localhost/index.php</code>.</div><details class="outd" open><summary>Output</summary><pre class="out">Ana   FullTime   25,000.00
+Ben   PartTime    6,000.00
+Total payroll: 31,000.00</pre></details></div></div>
 <p><code>static</code> members: <code>self::$count</code>, <code>ClassName::method()</code>. Constants: <code>const MAX = 10;</code> → <code>self::MAX</code>.</p><div class="pager"><a class="pv" href="#validation-at-regular-expressions"><small>← Nakaraan</small><span>17. Validation at regular expressions</span></a><a class="nx" href="#error-handling"><small>Susunod →</small><span>19. Error handling</span></a></div></section><section class="lesson" id="error-handling" data-part="part-hard"><h2><span class="secno">19.</span>Error handling</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 try {
     $result = divide(10, 0);
@@ -1773,6 +1828,8 @@ const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
 function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
 gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
 document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc=1;d.open=true}}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc}));
 /* ---------- header height ---------- */
 function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
 setHH();addEventListener('resize',setHH);
@@ -1795,6 +1852,7 @@ if(nav){
     chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
     const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
     if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+    if(id!=='roadmap'){const h=e.target.querySelector('h2');try{localStorage.setItem(KEY+'recent',JSON.stringify({g:PAGE,id:id,t:h?h.textContent:''}))}catch(err){}}
   })},{rootMargin:'-110px 0px -65% 0px'});
   document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
   document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};

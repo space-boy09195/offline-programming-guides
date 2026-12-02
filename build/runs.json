@@ -579,7 +579,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "4.00 1024.00 3.50\n2048 1024 A\nWed Dec  2 09:27:43 2026\n42 255 3.140000 2 7-abc 1 0",
+  "output": "4.00 1024.00 3.50\n2048 1024 A\nWed Dec  2 10:02:27 2026\n42 255 3.140000 4 7-abc 1 0",
   "stdin": null,
   "created": [],
   "used": [],
@@ -599,7 +599,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "thread 0 done\nthread 2 done\nthread 3 done\nthread 1 done\ncounter = 400000",
+  "output": "thread 0 done\nthread 3 done\nthread 1 done\nthread 2 done\ncounter = 400000",
   "stdin": null,
   "created": [],
   "used": [],
@@ -763,7 +763,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "Hula: 50\nToo low\nHula: 75\nToo low\nHula: 88\nToo high\nHula: 81\nToo low\nHula: 84\nToo low\nHula: 86\nToo high\nHula: 85\nTama! 7 tries",
+  "output": "Hula: 50\nToo low\nHula: 75\nToo high\nHula: 62\nTama! 3 tries",
   "stdin": "@guess",
   "created": [],
   "used": [],
@@ -2374,7 +2374,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "Hula: 50\nToo low\nHula: 75\nToo low\nHula: 88\nToo low\nHula: 94\nToo low\nHula: 97\nToo high\nHula: 95\nToo low\nHula: 96\nTama! 7 tries",
+  "output": "Hula: 50\nToo low\nHula: 75\nToo high\nHula: 62\nToo low\nHula: 68\nToo low\nHula: 71\nToo high\nHula: 69\nToo low\nHula: 70\nTama! 7 tries",
   "stdin": "@guess",
   "created": [],
   "used": [],
@@ -3096,7 +3096,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "Hula: 50\r\nToo low\nHula: 75\r\nToo low\nHula: 88\r\nTama! 3 tries",
+  "output": "Hula: 50\r\nToo low\nHula: 75\r\nToo low\nHula: 88\r\nToo high\nHula: 81\r\nToo high\nHula: 78\r\nToo low\nHula: 79\r\nTama! 6 tries",
   "stdin": "@guess",
   "created": [],
   "used": [],
@@ -3545,7 +3545,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "┌─────────┬───────┬─────┐\n│ (index) │ name  │ gpa │\n├─────────┼───────┼─────┤\n│ 0       │ 'Ana' │ 1.5 │\n│ 1       │ 'Ben' │ 2   │\n└─────────┴───────┴─────┘\nloop: 0.006ms",
+  "output": "┌─────────┬───────┬─────┐\n│ (index) │ name  │ gpa │\n├─────────┼───────┼─────┤\n│ 0       │ 'Ana' │ 1.5 │\n│ 1       │ 'Ben' │ 2   │\n└─────────┴───────┴─────┘\nloop: 0.039ms",
   "stdin": null,
   "created": [],
   "used": [],
@@ -4165,7 +4165,7 @@
   "prefix": false,
   "mode": null,
   "status": "fragment",
-  "error": "PHP Fatal error:  Uncaught TypeError: sort(): Argument #1 ($array) must be of type array, null given in /tmp/run_e6fum_0o/index.php:2\nStack trace:\n#0 /tmp/run_e6fum_0o/index.php(2): sort()\n#1 {main}\n  thrown in /tmp/run_e6fum_0o/index.php on line 2\n"
+  "error": "PHP Fatal error:  Uncaught TypeError: sort(): Argument #1 ($array) must be of type array, null given in /tmp/run_6l8xhw57/index.php:2\nStack trace:\n#0 /tmp/run_6l8xhw57/index.php(2): sort()\n#1 {main}\n  thrown in /tmp/run_6l8xhw57/index.php on line 2\n"
  },
  "2bfea693fdab0c6b": {
   "lang": "php",
@@ -4189,7 +4189,7 @@
   "prefix": false,
   "mode": null,
   "status": "fragment",
-  "error": " to open stream: No such file or directory in /tmp/run_84saoc4p/index.php on line 2\nPHP Fatal error:  Uncaught Error: Failed opening required 'includes/db.php' (include_path='.:/usr/share/php') in /tmp/run_84saoc4p/index.php:2\nStack trace:\n#0 {main}\n  thrown in /tmp/run_84saoc4p/index.php on line 2\n"
+  "error": " to open stream: No such file or directory in /tmp/run_t5tm28rv/index.php on line 2\nPHP Fatal error:  Uncaught Error: Failed opening required 'includes/db.php' (include_path='.:/usr/share/php') in /tmp/run_t5tm28rv/index.php:2\nStack trace:\n#0 {main}\n  thrown in /tmp/run_t5tm28rv/index.php on line 2\n"
  },
  "dae35f7c9aba99a5": {
   "lang": "php",
@@ -4330,14 +4330,19 @@
   "used": [],
   "args": []
  },
- "779abad6347684be": {
+ "a823a30647378991": {
   "lang": "php",
   "file": null,
   "nondet": false,
   "wrapped": false,
   "prefix": false,
   "mode": null,
-  "status": "nooutput"
+  "status": "ok",
+  "output": "Ana   FullTime   25,000.00\nBen   PartTime    6,000.00\nTotal payroll: 31,000.00",
+  "stdin": null,
+  "created": [],
+  "used": [],
+  "args": []
  },
  "768a96befd88ac1f": {
   "lang": "php",
@@ -4490,7 +4495,7 @@
   "prefix": false,
   "mode": null,
   "status": "fragment",
-  "error": "PHP Fatal error:  Uncaught Error: Class \"PHPUnit\\Framework\\TestCase\" not found in /tmp/run_1ebuy73c/index.php:6\nStack trace:\n#0 {main}\n  thrown in /tmp/run_1ebuy73c/index.php on line 6\n"
+  "error": "PHP Fatal error:  Uncaught Error: Class \"PHPUnit\\Framework\\TestCase\" not found in /tmp/run_zajtlme9/index.php:6\nStack trace:\n#0 {main}\n  thrown in /tmp/run_zajtlme9/index.php on line 6\n"
  },
  "67981b1a363a1e0c": {
   "lang": "bash",
@@ -5263,7 +5268,7 @@
   "prefix": false,
   "mode": "script",
   "status": "ok",
-  "output": "slow_sum took 0.1367s",
+  "output": "slow_sum took 0.1499s",
   "stdin": null,
   "created": [],
   "used": [],
@@ -5363,7 +5368,7 @@
   "prefix": false,
   "mode": "script",
   "status": "ok",
-  "output": "December 02, 2026 09:29 AM\n7\n1\n2026-12-01",
+  "output": "December 02, 2026 10:04 AM\n7\n1\n2026-12-01",
   "stdin": null,
   "created": [],
   "used": [],
@@ -5463,7 +5468,7 @@
   "prefix": false,
   "mode": "script",
   "status": "ok",
-  "output": "2026-12-02 09:29:51,519 INFO Loaded 42 students",
+  "output": "2026-12-02 10:04:52,361 INFO Loaded 42 students",
   "stdin": null,
   "created": [],
   "used": [],
@@ -5566,7 +5571,7 @@
   "tables": [
    [
     "SELECT * FROM students;",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 01:29:51 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:29:51 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 01:29:51 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:29:51 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 02:04:52 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:04:52 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 02:04:52 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT name, gpa FROM students;",
@@ -5591,47 +5596,47 @@
   "tables": [
    [
     "SELECT * FROM students WHERE course = 'BSIT';",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:29:51 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:29:51 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:04:52 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students WHERE gpa <= 1.75;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:29:51 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students WHERE course = 'BSIT' AND gpa <= 2.0;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:29:51 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students WHERE course = 'BSIT' OR course = 'BSCS';",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 01:29:51 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:29:51 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:29:51 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 02:04:52 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:04:52 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students WHERE course IN ('BSIT', 'BSCS');",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 01:29:51 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:29:51 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:29:51 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 02:04:52 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:04:52 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students WHERE gpa BETWEEN 1.0 AND 2.0;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:29:51 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 01:29:51 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:04:52 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students WHERE name LIKE 'A%';",
-    "| id | name       | email        | course | course_id | gpa | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|-----|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5 | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |"
+    "| id | name       | email        | course | course_id | gpa | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|-----|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5 | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students WHERE email LIKE '%@gmail.com';",
-    "| id | name     | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|----------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 5  | Eli Cruz | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:29:51 |"
+    "| id | name     | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|----------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 5  | Eli Cruz | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students WHERE name LIKE '_e%';",
-    "| id | name      | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|-----------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-02 01:29:51 |"
+    "| id | name      | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|-----------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students WHERE phone IS NULL;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-02 01:29:51 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL  | 2026-12-02 01:29:51 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-02 02:04:52 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL  | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students WHERE phone IS NOT NULL;",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:29:51 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:29:51 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:04:52 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:04:52 |"
    ]
   ],
   "db": "seed"
@@ -5652,11 +5657,11 @@
    ],
    [
     "SELECT * FROM students ORDER BY course, name;",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 01:29:51 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 01:29:51 |\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:29:51 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:29:51 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 02:04:52 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 02:04:52 |\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:04:52 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students ORDER BY gpa LIMIT 3;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:29:51 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:29:51 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 01:29:51 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:04:52 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:04:52 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 02:04:52 |"
    ],
    [
     "SELECT * FROM students ORDER BY id LIMIT 10 OFFSET 20;",
@@ -5681,7 +5686,7 @@
   "tables": [
    [
     "SELECT * FROM students WHERE course = 'BSIS';",
-    "| id | name       | email       | course | course_id | gpa | birthday   | phone | created_at          |\n|----|------------|-------------|--------|-----------|-----|------------|-------|---------------------|\n| 4  | Di Mendoza | di@mail.com | BSIS   | 3         | 2   | 2004-01-30 | NULL  | 2026-12-02 01:29:51 |"
+    "| id | name       | email       | course | course_id | gpa | birthday   | phone | created_at          |\n|----|------------|-------------|--------|-----------|-----|------------|-------|---------------------|\n| 4  | Di Mendoza | di@mail.com | BSIS   | 3         | 2   | 2004-01-30 | NULL  | 2026-12-02 02:04:52 |"
    ]
   ],
   "db": "seed"
@@ -6004,7 +6009,7 @@
   "prefix": false,
   "mode": "repl",
   "status": "fragment",
-  "error": "Traceback (most recent call last):\n  File \"/tmp/run_5u8pusnj/_repl.py\", line 8, in <module>\n    val = eval(compile(ast.Expression(node.value), \"<repl>\", \"eval\"), g)\n  File \"<repl>\", line 1, in <module>\nNameError: name 'cur' is not defined. Did you mean: 'chr'?\n"
+  "error": "Traceback (most recent call last):\n  File \"/tmp/run_yxvhc7fe/_repl.py\", line 8, in <module>\n    val = eval(compile(ast.Expression(node.value), \"<repl>\", \"eval\"), g)\n  File \"<repl>\", line 1, in <module>\nNameError: name 'cur' is not defined. Did you mean: 'chr'?\n"
  },
  "858b8a8db6a3e450": {
   "lang": "php",
@@ -6371,7 +6376,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "4.00 1024.00 3.50\n2048 1024 A\nWed Dec  2 09:29:53 2026\n42 255 3.140000 1 7-abc 1 0",
+  "output": "4.00 1024.00 3.50\n2048 1024 A\nWed Dec  2 10:04:54 2026\n42 255 3.140000 1 7-abc 1 0",
   "stdin": null,
   "created": [],
   "used": [],
@@ -6391,7 +6396,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "thread 0 done\nthread 3 done\nthread 1 done\nthread 2 done\ncounter = 400000",
+  "output": "thread 1 done\nthread 0 done\nthread 2 done\nthread 3 done\ncounter = 400000",
   "stdin": null,
   "created": [],
   "used": [],
@@ -6455,7 +6460,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "Guess: 50\nToo high\nGuess: 25\nToo low\nGuess: 37\nToo high\nGuess: 31\nToo low\nGuess: 34\nToo low\nGuess: 35\nCorrect! 6 tries",
+  "output": "Guess: 50\nToo low\nGuess: 75\nToo low\nGuess: 88\nToo low\nGuess: 94\nToo low\nGuess: 97\nToo low\nGuess: 99\nCorrect! 6 tries",
   "stdin": "@guess",
   "created": [],
   "used": [],
@@ -7366,7 +7371,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "Guess: 50\nCorrect! 1 tries",
+  "output": "Guess: 50\nToo high\nGuess: 25\nToo high\nGuess: 12\nToo low\nGuess: 18\nToo low\nGuess: 21\nToo low\nGuess: 23\nToo high\nGuess: 22\nCorrect! 7 tries",
   "stdin": "@guess",
   "created": [],
   "used": [],
@@ -7622,7 +7627,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "Guess: 50\r\nToo high\nGuess: 25\r\nToo low\nGuess: 37\r\nToo high\nGuess: 31\r\nToo low\nGuess: 34\r\nToo high\nGuess: 32\r\nToo low\nGuess: 33\r\nCorrect! 7 tries",
+  "output": "Guess: 50\r\nToo high\nGuess: 25\r\nToo low\nGuess: 37\r\nToo low\nGuess: 43\r\nToo low\nGuess: 46\r\nToo low\nGuess: 48\r\nCorrect! 6 tries",
   "stdin": "@guess",
   "created": [],
   "used": [],
@@ -7835,7 +7840,7 @@
   "prefix": false,
   "mode": null,
   "status": "ok",
-  "output": "┌─────────┬───────┬─────┐\n│ (index) │ name  │ gpa │\n├─────────┼───────┼─────┤\n│ 0       │ 'Ana' │ 1.5 │\n│ 1       │ 'Ben' │ 2   │\n└─────────┴───────┴─────┘\nloop: 0.005ms",
+  "output": "┌─────────┬───────┬─────┐\n│ (index) │ name  │ gpa │\n├─────────┼───────┼─────┤\n│ 0       │ 'Ana' │ 1.5 │\n│ 1       │ 'Ben' │ 2   │\n└─────────┴───────┴─────┘\nloop: 0.004ms",
   "stdin": null,
   "created": [],
   "used": [],
@@ -8231,7 +8236,7 @@
   "prefix": false,
   "mode": null,
   "status": "fragment",
-  "error": "PHP Fatal error:  Uncaught TypeError: sort(): Argument #1 ($array) must be of type array, null given in /tmp/run_hon1jhwl/index.php:2\nStack trace:\n#0 /tmp/run_hon1jhwl/index.php(2): sort()\n#1 {main}\n  thrown in /tmp/run_hon1jhwl/index.php on line 2\n"
+  "error": "PHP Fatal error:  Uncaught TypeError: sort(): Argument #1 ($array) must be of type array, null given in /tmp/run_0j07a3wx/index.php:2\nStack trace:\n#0 /tmp/run_0j07a3wx/index.php(2): sort()\n#1 {main}\n  thrown in /tmp/run_0j07a3wx/index.php on line 2\n"
  },
  "a545bd0912cd3bb5": {
   "lang": "php",
@@ -8255,7 +8260,7 @@
   "prefix": false,
   "mode": null,
   "status": "fragment",
-  "error": " to open stream: No such file or directory in /tmp/run_m2o0qep_/index.php on line 2\nPHP Fatal error:  Uncaught Error: Failed opening required 'includes/db.php' (include_path='.:/usr/share/php') in /tmp/run_m2o0qep_/index.php:2\nStack trace:\n#0 {main}\n  thrown in /tmp/run_m2o0qep_/index.php on line 2\n"
+  "error": " to open stream: No such file or directory in /tmp/run_dy183no4/index.php on line 2\nPHP Fatal error:  Uncaught Error: Failed opening required 'includes/db.php' (include_path='.:/usr/share/php') in /tmp/run_dy183no4/index.php:2\nStack trace:\n#0 {main}\n  thrown in /tmp/run_dy183no4/index.php on line 2\n"
  },
  "0217733ae15aa3d7": {
   "lang": "php",
@@ -8898,7 +8903,7 @@
   "tables": [
    [
     "SELECT * FROM students;",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 01:30:53 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:30:53 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 01:30:53 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:30:53 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 02:05:57 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:05:57 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 02:05:57 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT name, gpa FROM students;",
@@ -8923,47 +8928,47 @@
   "tables": [
    [
     "SELECT * FROM students WHERE course = 'BSIT';",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:30:53 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:30:53 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:05:57 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students WHERE gpa <= 1.75;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:30:53 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students WHERE course = 'BSIT' AND gpa <= 2.0;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:30:53 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students WHERE course = 'BSIT' OR course = 'BSCS';",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 01:30:53 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:30:53 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:30:53 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 02:05:57 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:05:57 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students WHERE course IN ('BSIT', 'BSCS');",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 01:30:53 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:30:53 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:30:53 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 02:05:57 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:05:57 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students WHERE gpa BETWEEN 1.0 AND 2.0;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:30:53 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 01:30:53 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:05:57 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students WHERE name LIKE 'A%';",
-    "| id | name       | email        | course | course_id | gpa | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|-----|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5 | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |"
+    "| id | name       | email        | course | course_id | gpa | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|-----|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5 | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students WHERE email LIKE '%@gmail.com';",
-    "| id | name     | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|----------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 5  | Eli Cruz | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:30:53 |"
+    "| id | name     | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|----------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 5  | Eli Cruz | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students WHERE name LIKE '_e%';",
-    "| id | name      | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|-----------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-02 01:30:53 |"
+    "| id | name      | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|-----------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students WHERE phone IS NULL;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-02 01:30:53 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL  | 2026-12-02 01:30:53 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com | BSCS   | 2         | 2.25 | 2004-11-02 | NULL  | 2026-12-02 02:05:57 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL  | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students WHERE phone IS NOT NULL;",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:30:53 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:30:53 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:05:57 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:05:57 |"
    ]
   ],
   "db": "seed"
@@ -8984,11 +8989,11 @@
    ],
    [
     "SELECT * FROM students ORDER BY course, name;",
-    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 01:30:53 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 01:30:53 |\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:30:53 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 01:30:53 |"
+    "| id | name       | email         | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|---------------|--------|-----------|------|------------|-------------|---------------------|\n| 2  | Ben Reyes  | ben@mail.com  | BSCS   | 2         | 2.25 | 2004-11-02 | NULL        | 2026-12-02 02:05:57 |\n| 4  | Di Mendoza | di@mail.com   | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 02:05:57 |\n| 1  | Ana Santos | ana@mail.com  | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |\n| 3  | Cy Garcia  | cy@mail.com   | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:05:57 |\n| 5  | Eli Cruz   | eli@gmail.com | BSIT   | NULL      | 3.25 | 2005-09-09 | 09199998888 | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students ORDER BY gpa LIMIT 3;",
-    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 01:30:53 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 01:30:53 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 01:30:53 |"
+    "| id | name       | email        | course | course_id | gpa  | birthday   | phone       | created_at          |\n|----|------------|--------------|--------|-----------|------|------------|-------------|---------------------|\n| 1  | Ana Santos | ana@mail.com | BSIT   | 1         | 1.5  | 2005-03-14 | 09171234567 | 2026-12-02 02:05:57 |\n| 3  | Cy Garcia  | cy@mail.com  | BSIT   | 1         | 1.75 | 2005-07-21 | 09181112222 | 2026-12-02 02:05:57 |\n| 4  | Di Mendoza | di@mail.com  | BSIS   | 3         | 2    | 2004-01-30 | NULL        | 2026-12-02 02:05:57 |"
    ],
    [
     "SELECT * FROM students ORDER BY id LIMIT 10 OFFSET 20;",
@@ -9013,7 +9018,7 @@
   "tables": [
    [
     "SELECT * FROM students WHERE course = 'BSIS';",
-    "| id | name       | email       | course | course_id | gpa | birthday   | phone | created_at          |\n|----|------------|-------------|--------|-----------|-----|------------|-------|---------------------|\n| 4  | Di Mendoza | di@mail.com | BSIS   | 3         | 2   | 2004-01-30 | NULL  | 2026-12-02 01:30:53 |"
+    "| id | name       | email       | course | course_id | gpa | birthday   | phone | created_at          |\n|----|------------|-------------|--------|-----------|-----|------------|-------|---------------------|\n| 4  | Di Mendoza | di@mail.com | BSIS   | 3         | 2   | 2004-01-30 | NULL  | 2026-12-02 02:05:57 |"
    ]
   ],
   "db": "seed"

@@ -540,6 +540,11 @@ class PartTime extends Employee {
 
 $staff = [new FullTime("Ana", 25000), new PartTime("Ben", 40, 150)];
 $total = array_sum(array_map(fn(Payable $e) => $e->pay(), $staff));
+
+foreach ($staff as $e) {
+    printf("%-5s %-9s %10s\n", $e->getName(), get_class($e), number_format($e->pay(), 2));
+}
+echo "Total payroll: " . number_format($total, 2) . "\n";
 ```
 `static` members: `self::$count`, `ClassName::method()`. Constants: `const MAX = 10;` → `self::MAX`.
 """),

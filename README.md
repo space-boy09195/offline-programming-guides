@@ -36,6 +36,8 @@ The guides are arranged by difficulty, from the easiest language to learn to the
 - **Cheat Sheet** — a quick reference of the most commonly used syntax.
 - **Common Mistakes** — the errors beginners encounter most often, what they look like, and how to fix them.
 - **Glossary** — short definitions of the key terms used in each guide.
+- **Diagrams** — visual explanations of difficult concepts such as the CSS box model, pointers, Git branches and SQL joins.
+- **Search and Progress** — search across all guides from the home page, track your progress, and continue where you left off.
 - **Practice Projects** — a guided mini-project for each language, with steps and a complete solution.
 - **Settings** — options to change the language, color theme, and text size.
 

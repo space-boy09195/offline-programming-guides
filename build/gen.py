@@ -153,6 +153,8 @@ const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
 function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
 gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
 document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc=1;d.open=true}}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc}));
 /* ---------- header height ---------- */
 function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
 setHH();addEventListener('resize',setHH);
@@ -175,6 +177,7 @@ if(nav){
     chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
     const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
     if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+    if(id!=='roadmap'){const h=e.target.querySelector('h2');try{localStorage.setItem(KEY+'recent',JSON.stringify({g:PAGE,id:id,t:h?h.textContent:''}))}catch(err){}}
   })},{rootMargin:'-110px 0px -65% 0px'});
   document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
   document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};
@@ -199,7 +202,7 @@ if(nav){
 applyS();
 """
 
-import x_web, x_sys, x_mg, x_more, runbox, theme
+import x_web, x_sys, x_mg, x_more, x_diag, runbox, theme
 from i18n import L, T
 EXTRAS = {**x_web.EXTRA, **x_sys.EXTRA}
 
@@ -214,6 +217,14 @@ def mdx(d, k):
     if i18n.LANG == "en" and d.get(k + "_en"):
         return md_raw(textwrap.dedent(d[k + "_en"]).strip())
     return md(textwrap.dedent(d[k]).strip())
+
+def diag_html(file, les):
+    fn = x_diag.DIAG.get(file, {}).get(les["title"])
+    if not fn:
+        return ""
+    svg, cap = fn(i18n.LANG == "en")
+    cap = md_raw(cap).replace("<p>", "").replace("</p>", "")
+    return f'<figure class="dgfig">{svg}<figcaption>{cap}</figcaption></figure>'
 
 def tips_html(file, les):
     out = []
@@ -282,7 +293,7 @@ var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){{s.theme=ol
 var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){{location.replace(d.dataset.alt+location.hash);}}
 var t=s.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
 d.dataset.theme=t;d.dataset.fs=s.fs||'m';d.dataset.cs=s.cs||'m';d.dataset.fx=s.fx||'on';d.dataset.out=s.out||'auto';d.dataset.side=s.side||'show';}})();</script>
-<style>{CSS}{runbox.CSS}{x_mg.CSS}{x_more.CSS}{theme.THEME}{theme.NAV2}</style></head>
+<style>{CSS}{runbox.CSS}{x_mg.CSS}{x_more.CSS}{x_diag.CSS}{UI_CSS}{theme.THEME}{theme.NAV2}</style></head>
 <body data-page="{page}">"""
 
 def guide_menu(current):
@@ -374,7 +385,7 @@ def render_track(mod):
                 + mdx(e, "sol") + '</div>' for e in les.get("ex", []))
             main_body = les["raw"](i18n.LANG == "en") if les.get("raw") else mdx(les, "body")
             body.append(f'<section class="lesson{" cheat" if les.get("cheat") else ""}" id="{sid}" data-part="{pid}">'
-                        f'<h2><span class="secno">{no}.</span>{html.escape(lt(les))}</h2>{main_body}{tips_html(m.FILE, les)}{exs}</section>')
+                        f'<h2><span class="secno">{no}.</span>{html.escape(lt(les))}</h2>{main_body}{diag_html(m.FILE, les)}{tips_html(m.FILE, les)}{exs}</section>')
     # roadmap
     parts = {}
     for tab, sid, title, no in all_secs:
@@ -410,12 +421,95 @@ def render_track(mod):
     return dict(file=m.FILE, title=m.TITLE, icon=m.ICON, blurb=T(m.BLURB), tier=m.TIER, sections=total)
 
 # ---------------- index ----------------
+def search_index(tracks):
+    import json as _json
+    guides, rows = [], []
+    for gi, t in enumerate(tracks):
+        guides.append([href(t["file"]), t["title"], t["icon"]])
+        s = open(os.path.join(OUT, href(t["file"])), encoding="utf-8").read()
+        for sid, body in re.findall(r'<section class="lesson[^"]*" id="([^"]+)"[^>]*>(.*?)</section>', s, re.S):
+            m = re.search(r'<h2><span class="secno">[^<]*</span>(.*?)</h2>', body, re.S)
+            title = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else sid
+            body = re.sub(r'<pre.*?</pre>|<div class="how">.*?</div>|<div class="pager">.*?</div>|<details.*?</details>|<svg.*?</svg>|<div class="cc-head">.*?</div>|<h2>.*?</h2>', " ", body, flags=re.S)
+            text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).strip()
+            rows.append([gi, sid, title, text[:900]])
+    return _json.dumps({"g": guides, "s": rows}, ensure_ascii=False).replace("</", "<\\/")
+
+UI_CSS = """
+.gsearch{position:relative;margin-top:18px;max-width:720px}
+.gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
+.gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gres{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--menu-bg,var(--panel-strong));padding:6px}
+.gres .gr{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.gres .gr:hover,.gres .gr:focus{background:var(--accent-soft)}
+.gres .gr-g{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.gres .gr b{display:block;font-size:15px}
+.gres .gr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.gres mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.gres .none{color:var(--muted);padding:8px 12px;margin:0}
+.resume{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);max-width:720px;box-sizing:border-box}
+.resume span{font-size:13px;color:var(--muted)}
+.resume a{color:var(--accent);font-weight:600;text-decoration:none}
+.cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
+.cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
+.cpt{color:var(--accent);font-weight:600}
+@media print{
+  header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
+  .lesson{break-inside:auto;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 18px!important}
+  .lesson h2{break-after:avoid}
+  pre,.codecard,.dgfig,.callout,.mist,table{break-inside:avoid}
+  pre,pre code{white-space:pre-wrap!important;word-break:break-word}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;animation:none!important}
+}
+"""
+
+INDEX_JS = r"""
+(function(){
+const K='offlinelearn:';
+const data=JSON.parse(document.getElementById('sidx').textContent);
+const get=k=>{try{return JSON.parse(localStorage.getItem(K+k)||'null')}catch(e){return null}};
+/* progress on cards */
+document.querySelectorAll('.cpt').forEach(el=>{const g=el.dataset.g,tot=+el.dataset.total;const seen=get('visited:'+g)||{};
+  const n=Math.min(tot,Object.keys(seen).length);if(!n)return;const pct=Math.round(100*n/tot);
+  el.textContent='· '+pct+'%';const bar=document.querySelector('.cprog i[data-g="'+g+'"]');if(bar){bar.style.width=pct+'%';bar.parentNode.classList.add('on');}});
+/* resume */
+const r=get('recent');
+if(r&&r.g&&r.id){const gi=data.g.findIndex(x=>x[0].replace(/(\.en)?\.html$/,'')===r.g);
+  if(gi>=0){const sec=data.s.find(s=>s[0]===gi&&s[1]===r.id);const a=document.getElementById('resume-a');
+    a.href=data.g[gi][0]+'#'+r.id;a.textContent=data.g[gi][2]+' '+data.g[gi][1]+' → '+(sec?sec[2]:r.t||r.id);
+    document.getElementById('resume').hidden=false;}}
+/* global search */
+const q=document.getElementById('gq'),box=document.getElementById('gres');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const idx=data.s.map(s=>[norm(s[2]),norm(s[3])]);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mark(s,ws){let o=esc(s);ws.forEach(w=>{if(w.length<2)return;o=o.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return o}
+function run(){const raw=q.value.trim();if(raw.length<2){box.hidden=true;box.innerHTML='';return}
+  const ws=norm(raw).split(/\s+/).filter(Boolean);const res=[];
+  data.s.forEach((s,i)=>{const [t,x]=idx[i];let sc=0;for(const w of ws){const inT=t.includes(w),inX=x.includes(w);if(!inT&&!inX)return;sc+=inT?10:1;if(t.startsWith(w))sc+=3}
+    res.push([sc,i])});
+  res.sort((a,b)=>b[0]-a[0]);
+  if(!res.length){box.innerHTML='<p class="none">@@NONE@@</p>';box.hidden=false;return}
+  box.innerHTML=res.slice(0,40).map(([sc,i])=>{const s=data.s[i],g=data.g[s[0]];const x=s[3],lx=norm(x);
+    let p=-1;for(const w of ws){p=lx.indexOf(w);if(p>=0)break}const st=Math.max(0,p-60);
+    const snip=(st>0?'…':'')+x.slice(st,st+170)+(x.length>st+170?'…':'');
+    return '<a class="gr" href="'+g[0]+'#'+s[1]+'"><span class="gr-g">'+g[2]+' '+esc(g[1])+'</span><b>'+mark(s[2],ws)+'</b><small>'+mark(snip,ws)+'</small></a>'}).join('')
+    +(res.length>40?'<p class="none">+'+(res.length-40)+'</p>':'');
+  box.hidden=false}
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,120)});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';run()}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
+})();
+"""
+
 def render_index(tracks):
     groups = ""
     for key, (label, desc) in tiers().items():
         ts = [t for t in tracks if t["tier"] == key]
         cards = "".join(f"""<a class="card" href="{href(t['file'])}"><div class="ic">{t['icon']}</div>
-<h3>{html.escape(t['title'])}</h3><p>{html.escape(t['blurb'])}</p><div class="meta">{t['sections']} sections</div></a>""" for t in ts)
+<h3>{html.escape(t['title'])}</h3><p>{html.escape(t['blurb'])}</p><div class="meta">{t['sections']} sections <span class="cpt" data-g="{t['file']}" data-total="{t['sections']}"></span></div><div class="cprog"><i data-g="{t['file']}"></i></div></a>""" for t in ts)
         groups += f'<h2 class="grp"><span class="tier t-{key}">{label}</span> {desc}</h2><div class="grid">{cards}</div>'
     order = L("""<li><b>HTML → CSS</b>: para makita mo agad ang resulta ng ginagawa mo.</li>
 <li><b>Python</b>: dito mo matututunan ang tunay na programming logic (variables, if, loops, functions).</li>
@@ -457,11 +551,16 @@ def render_index(tracks):
 <li><b>Linux</b>: <code>man</code> pages are built in (e.g. <code>man 3 printf</code>, <code>man grep</code>). Python: <code>python -m pydoc -b</code> for offline docs in a browser.</li></ul>""")
     intro = L("Isang guide kada language: paano mag-setup, paano basahin at isulat ang syntax, paano gamitin ang bawat feature, paano mag-isip habang nagco-code, at ang mga tool na ginagamit sa totoong projects (frameworks, databases, GUI, testing, deployment). Nakaayos ayon sa hirap aralin ang mga language. Gumagana kahit walang internet.",
               "One guide per language: how to set up, how to read and write the syntax, how to use every feature, how to think while coding, and the tools used in real projects (frameworks, databases, GUI, testing, deployment). Languages are grouped by how hard they are to learn. Works without internet.")
+    sidx = search_index(tracks)
+    sbox = f"""<div class="gsearch"><input id="gq" type="search" autocomplete="off" placeholder="{L('🔎 Hanapin sa lahat ng guide (hal. loop, JOIN, pointer, flexbox)…', '🔎 Search all guides (e.g. loop, JOIN, pointer, flexbox)…')}" aria-label="{L('Hanapin sa lahat ng guide', 'Search all guides')}">
+<div id="gres" class="gres" hidden></div></div>
+<div id="resume" class="resume" hidden><span>{L('Ituloy kung saan ka huminto', 'Continue where you left off')}</span><a id="resume-a" href="#"></a></div>"""
     page = (head("Offline Programming Guides", "index", alt_href("index")) + topbar("index")
-            + f"""<div class="wrap"><div class="hero"><h1><span class="ico">📚</span> <span class="grad">Offline Programming Guides</span></h1><p>{intro}</p></div>
+            + f"""<div class="wrap"><div class="hero"><h1><span class="ico">📚</span> <span class="grad">Offline Programming Guides</span></h1><p>{intro}</p>{sbox}</div>
 {groups}
 <div class="how"><h3>{L("Suggested na pagkakasunod-sunod", "Suggested order")}</h3><ol>{order}</ol>
 <h3>{L("Paano mag-aral gamit ang mga guide", "How to study with these guides")}</h3><ol>{howto}</ol>{docs}</div></div>"""
+            + f'<script id="sidx" type="application/json">{sidx}</script><script>{INDEX_JS.replace("@@NONE@@", L("Walang nahanap. Subukan ang ibang salita.", "No results. Try a different word."))}</script>'
             + foot())
     with open(os.path.join(OUT, href("index")), "w", encoding="utf-8") as f:
         f.write(page)
