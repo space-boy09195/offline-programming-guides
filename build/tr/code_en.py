@@ -120,6 +120,7 @@ PAIRS = [
 ("← hindi direktang ina-access", "← never accessed directly"),
 ("// kahit saan:", "// anywhere:"),
 ('args: $#, lahat: $@"', 'args: $#, all: $@"'),
+("<h3>Sangkap / Ingredients</h3>", "<h3>Ingredients</h3>"),
 # python
 ('print(f"Ako si {name}, {age} taong gulang, {course}.")', 'print(f"I\'m {name}, {age} years old, {course}.")'),
 ('input("Pangalan: ")', 'input("Name: ")'),

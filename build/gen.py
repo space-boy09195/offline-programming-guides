@@ -29,7 +29,7 @@ import i18n
 
 def md(text):
     return markdown.markdown(fix_lists(i18n.TM(textwrap.dedent(text).strip())),
-                             extensions=["fenced_code", "tables", "sane_lists"]).replace("\\|", "|")
+                             extensions=["fenced_code", "tables", "sane_lists"]).replace("\\|", "|").replace("<th></th>", '<th><span class="sr-only">Item</span></th>')
 
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:50]
@@ -257,6 +257,10 @@ def with_extras(m):
         pos = next((i for i, l in enumerate(ls) if l["title"].startswith(("Susunod na hakbang", "Capstone"))), len(ls))
         ls.insert(pos, les)
         p["lessons"] = ls
+    extra_ex = x_more.EX.get(m.FILE, {})
+    if extra_ex:
+        for p in panes:
+            p["lessons"] = [dict(l, ex=list(l.get("ex", [])) + extra_ex[l["title"]]) if l["title"] in extra_ex else l for l in p["lessons"]]
     cs = next((p for p in panes if p["tab"] == "Cheat Sheet"), None)
     if cs is not None:
         cs["lessons"] = list(cs["lessons"]) + x_mg.lessons(m.FILE)
@@ -416,7 +420,7 @@ def render_track(mod):
 {''.join(groups)}</nav>"""
     page = (head(f"{m.TITLE} Guide", m.FILE, alt_href(m.FILE)).replace('<body data-page', f'<body data-lang="{m.LANG}" data-page')
             + topbar(m.FILE, chips)
-            + f'<div id="prog"></div><div class="layout">{side}<main>{runbox.add_runboxes(pager("".join(body)), m.FILE)}</main></div>'
+            + f'<div id="prog"></div><div class="layout">{side}<main><h1 class="sr-only">{html.escape(m.TITLE)} — {L("Offline na gabay", "Offline guide")}</h1>{runbox.add_runboxes(pager("".join(body)), m.FILE)}</main></div>'
             + f'<button id="totop" title="{L("Bumalik sa itaas", "Back to top")}" aria-label="{L("Bumalik sa itaas", "Back to top")}">↑</button>'
             + foot())
     with open(os.path.join(OUT, href(m.FILE)), "w", encoding="utf-8") as f:
@@ -435,7 +439,7 @@ def search_index(tracks):
             title = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else sid
             body = re.sub(r'<pre.*?</pre>|<div class="how">.*?</div>|<div class="pager">.*?</div>|<details.*?</details>|<svg.*?</svg>|<div class="cc-head">.*?</div>|<h2>.*?</h2>', " ", body, flags=re.S)
             text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).strip()
-            rows.append([gi, sid, title, text[:900]])
+            rows.append([gi, sid, title, text[:650]])
     return _json.dumps({"g": guides, "s": rows}, ensure_ascii=False).replace("</", "<\\/")
 
 
@@ -466,9 +470,9 @@ document.querySelectorAll('.codecard').forEach((card,ci)=>{
       if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
     const id='pg'+ci+'_'+Math.random().toString(36).slice(2);
     function run(){out.innerHTML='';
-      if(lang==='html'){const f=document.createElement('iframe');f.className='pg-frame';f.setAttribute('sandbox','allow-scripts allow-forms allow-modals');f.srcdoc=ta.value;out.append(f);return}
+      if(lang==='html'){const f=document.createElement('iframe');f.className='pg-frame';f.title=T('Resulta ng code','Code result');f.setAttribute('sandbox','allow-scripts allow-forms allow-modals');f.srcdoc=ta.value;out.append(f);return}
       const log=document.createElement('pre');log.className='pg-log';out.append(log);
-      const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.style.display='none';
+      const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.title='runner';f.style.display='none';
       const runner='<script>const P=(t,a)=>parent.postMessage({id:"'+id+'",t:t,m:a.map(x=>{try{if(typeof x==="string")return x;if(x===undefined)return "undefined";if(typeof x==="function")return String(x);const s=JSON.stringify(x);return s.length>80?JSON.stringify(x,null,2):s.replace(/,(?=["\\[{\\d])/g,", ")}catch(e){return String(x)}}).join(" ")},"*");'
         +'["log","info","warn","error","table"].forEach(k=>{console[k]=(...a)=>P(k,a)});'
         +'onerror=(m,s,l)=>{P("error",[String(m)+(l?" (line "+l+")":"")]);return true};onunhandledrejection=e=>P("error",[String(e.reason)]);'
@@ -486,6 +490,13 @@ document.querySelectorAll('.codecard').forEach((card,ci)=>{
     ta.focus();run();
   };
 });
+/* ---------- keyboard access for scrollable boxes ---------- */
+function kb(){document.querySelectorAll('pre, main table, .gres').forEach(el=>{
+  const sc=el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2;
+  if(sc&&!el.hasAttribute('tabindex')){el.tabIndex=0;el.dataset.kb=1;if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',T('Naka-scroll na laman','Scrollable content'))}
+  else if(!sc&&el.dataset.kb){el.removeAttribute('tabindex');delete el.dataset.kb}})}
+kb();let kbT;addEventListener('resize',()=>{clearTimeout(kbT);kbT=setTimeout(kb,250)});
+document.addEventListener('toggle',()=>setTimeout(kb,50),true);
 /* ---------- interactive diagrams ---------- */
 document.querySelectorAll('.ix').forEach(ix=>{
   const steps=JSON.parse(ix.dataset.steps||'[]');const info=ix.querySelector('.ix-info');
@@ -567,6 +578,8 @@ UI_CSS = """
 .cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
 .cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
 .cpt{color:var(--accent);font-weight:600}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ix{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
 .ix .dg{max-width:760px}
 .ix-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
@@ -644,7 +657,7 @@ document.querySelectorAll('.cpt').forEach(el=>{const g=el.dataset.g,tot=+el.data
 /* resume */
 const r=get('recent');
 if(r&&r.g&&r.id){const gi=data.g.findIndex(x=>x[0].replace(/(\.en)?\.html$/,'')===r.g);
-  if(gi>=0){const sec=data.s.find(s=>s[0]===gi&&s[1]===r.id);const a=document.getElementById('resume-a');
+  if(gi>=0){const sec=data.s.find(s=>s[0]===gi&&s[1]===r.id);const a=document.createElement('a');a.id='resume-a';document.getElementById('resume').append(a);
     a.href=data.g[gi][0]+'#'+r.id;a.textContent=data.g[gi][2]+' '+data.g[gi][1]+' → '+(sec?sec[2]:r.t||r.id);
     document.getElementById('resume').hidden=false;}}
 /* bookmarks & notes */
@@ -731,12 +744,12 @@ def render_index(tracks):
     sidx = search_index(tracks)
     sbox = f"""<div class="gsearch"><input id="gq" type="search" autocomplete="off" placeholder="{L('🔎 Hanapin sa lahat ng guide (hal. loop, JOIN, pointer, flexbox)…', '🔎 Search all guides (e.g. loop, JOIN, pointer, flexbox)…')}" aria-label="{L('Hanapin sa lahat ng guide', 'Search all guides')}">
 <div id="gres" class="gres" hidden></div></div>
-<div id="saved" class="saved" hidden></div><div id="resume" class="resume" hidden><span>{L('Ituloy kung saan ka huminto', 'Continue where you left off')}</span><a id="resume-a" href="#"></a></div>"""
+<div id="saved" class="saved" hidden></div><div id="resume" class="resume" hidden><span>{L('Ituloy kung saan ka huminto', 'Continue where you left off')}</span></div>"""
     page = (head("Offline Programming Guides", "index", alt_href("index")) + topbar("index")
-            + f"""<div class="wrap"><div class="hero"><h1><span class="ico">📚</span> <span class="grad">Offline Programming Guides</span></h1><p>{intro}</p>{sbox}</div>
+            + f"""<main class="wrap"><div class="hero"><h1><span class="ico">📚</span> <span class="grad">Offline Programming Guides</span></h1><p>{intro}</p>{sbox}</div>
 {groups}
 <div class="how"><h3>{L("Suggested na pagkakasunod-sunod", "Suggested order")}</h3><ol>{order}</ol>
-<h3>{L("Paano mag-aral gamit ang mga guide", "How to study with these guides")}</h3><ol>{howto}</ol>{docs}</div></div>"""
+<h3>{L("Paano mag-aral gamit ang mga guide", "How to study with these guides")}</h3><ol>{howto}</ol>{docs}</div></main>"""
             + f'<script id="sidx" type="application/json">{sidx}</script><script>{INDEX_JS.replace("@@NONE@@", L("Walang nahanap. Subukan ang ibang salita.", "No results. Try a different word.")).replace("@@SAVED@@", L("Mga bookmark at notes mo", "Your bookmarks and notes"))}</script>'
             + foot())
     with open(os.path.join(OUT, href("index")), "w", encoding="utf-8") as f:

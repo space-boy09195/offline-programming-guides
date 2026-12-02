@@ -524,7 +524,7 @@ _TLW = _re.compile(r"\b(ang|ng|mga|sa|na|o|ay|lang|walang|wala|kahit|lumalabas|n
 def _inl(s):
     out, parts = [], s.split("`")
     for i, p in enumerate(parts):
-        out.append(f"<code>{_h.escape(p)}</code>" if i % 2 else _h.escape(p))
+        out.append(f"<code>{_h.escape(p)}</code>" if i % 2 else _re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", _h.escape(p)))
     return "".join(out)
 
 def _split_seen(s):
@@ -686,4 +686,52 @@ GLOSSARY["typescript"] = [
 ("Discriminated union", "Union ng objects na may iisang tag (`kind`).", "A union of objects sharing a tag (`kind`)."),
 ("Type erasure", "Nawawala ang types pagkatapos mag-compile.", "Types disappear after compiling."),
 ("Declaration file (`.d.ts`)", "Types lang, para sa JavaScript library.", "Types only, for a JavaScript library."),
+]
+
+
+MISTAKES["diagrams"] = [
+("Decision na walang label", "A decision with unlabeled exits",
+ "Hindi alam kung aling arrow ang \"oo\" / Nobody can tell which arrow means \"yes\"",
+ "Lagyan ng **Oo/Hindi** (o True/False) ang dalawang labasan ng bawat diamond.",
+ "Label both exits of every diamond **Yes/No** (or True/False)."),
+("Nagkakapatong na mga linya", "Crossing lines everywhere",
+ "Mukhang spaghetti ang diagram / The diagram looks like spaghetti",
+ "Ayusin ang pagkakalagay ng shapes, sundin ang iisang direksyon, at hatiin sa dalawang diagram kung kailangan.",
+ "Rearrange the shapes, keep one direction of flow, and split into two diagrams if needed."),
+("Imbentong simbolo", "Invented symbols",
+ "Nalilito ang teacher o reviewer / The teacher or reviewer is confused",
+ "Sundin ang standard (flowchart, UML, crow's foot). Kung may kakaiba, lagyan ng **legend**.",
+ "Follow the standard (flowchart, UML, crow's foot). If you use anything unusual, add a **legend**."),
+("Many-to-many na walang bridge table", "Many-to-many without a bridge table",
+ "Hindi ma-implement ang ERD sa SQL / The ERD can't be implemented in SQL",
+ "Gumawa ng bagong entity sa gitna (hal. ENROLLMENT) na may dalawang foreign key.",
+ "Add a new entity in the middle (e.g. ENROLLMENT) with two foreign keys."),
+("DFD na parang flowchart", "A DFD drawn like a flowchart",
+ "May diamond o \"start/end\" sa DFD / The DFD has diamonds or start/end",
+ "Walang desisyon at walang pagkakasunod sa DFD — data flows lang sa pagitan ng entities, processes at data stores.",
+ "DFDs have no decisions and no order — only data flowing between entities, processes and data stores."),
+("Hindi tugma ang mga pangalan", "Names that don't match",
+ "\"Customer\" sa ERD pero \"Client\" sa DFD / \"Customer\" in the ERD but \"Client\" in the DFD",
+ "Gumawa ng maikling glossary ng project at gamitin ang parehong pangalan sa lahat ng diagram.",
+ "Keep a short project glossary and use the same names in every diagram."),
+("Sobrang detalye sa iisang diagram", "Too much detail in one diagram",
+ "Hindi mabasa kapag naka-slide o naka-print / Unreadable on a slide or in print",
+ "Isang layunin bawat diagram. Gumamit ng levels (DFD 0 → 1 → 2) o hiwalay na diagram bawat module.",
+ "One purpose per diagram. Use levels (DFD 0 → 1 → 2) or one diagram per module."),
+]
+
+GLOSSARY["diagrams"] = [
+("Flowchart", "Larawan ng mga hakbang ng program o proseso.", "A picture of the steps of a program or process."),
+("Pseudocode", "Steps na nakasulat na parang code pero walang mahigpit na syntax.", "Steps written like code but without strict syntax."),
+("Trace table", "Table ng value ng bawat variable sa bawat hakbang.", "A table of each variable's value at each step."),
+("Wireframe", "Simpleng plano ng isang screen, walang kulay o disenyo.", "A simple plan of a screen, without colors or styling."),
+("ERD", "Diagram ng entities, attributes at relationships ng database.", "A diagram of a database's entities, attributes and relationships."),
+("Cardinality", "Ilan ang puwedeng magkaugnay: 1–1, 1–many, many–many.", "How many can be related: 1–1, 1–many, many–many."),
+("UML", "Unified Modeling Language: standard na set ng diagram para sa software.", "Unified Modeling Language: a standard set of software diagrams."),
+("Actor", "Tao o system sa labas na gumagamit ng system mo.", "A person or outside system that uses your system."),
+("Swimlane", "Column sa activity diagram na nagsasabi kung sino ang gumagawa.", "A column in an activity diagram showing who does the work."),
+("Lifeline", "Putol-putol na linya sa sequence diagram (oras pababa).", "The dashed line in a sequence diagram (time going down)."),
+("DFD", "Diagram ng daloy ng data: entities, processes, data stores.", "A diagram of data flow: entities, processes, data stores."),
+("Context diagram", "DFD Level 0: ang buong system bilang iisang process.", "DFD Level 0: the whole system as one process."),
+("Mermaid / PlantUML", "Paraan ng paggawa ng diagram mula sa text.", "Ways to create diagrams from text."),
 ]

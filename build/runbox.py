@@ -323,7 +323,7 @@ def preview_html(lang, code):
     from i18n import L
     return ('<div class="out-label">' + L("Live preview (ganito ang itsura sa browser — puwede mong i-click at i-type):", "Live preview (how it looks in a browser — you can click and type in it):") + '</div>'
             '<div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div>'
-            f'<iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="{html.escape(doc, quote=True)}" loading="lazy"></iframe></div>')
+            f'<iframe class="preview" title="{L("Live preview", "Live preview")}" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="{html.escape(doc, quote=True)}" loading="lazy"></iframe></div>')
 
 def add_runboxes(body_html, page):
     def repl(m):
