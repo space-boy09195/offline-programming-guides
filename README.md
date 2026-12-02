@@ -37,6 +37,7 @@ Server-side language: forms, login, and web apps that connect to a database.
 - A secure login system
 - File uploads
 - Reading and writing files: text, CSV and JSON
+- Validation and regular expressions
 
 **Part 3 · Advanced**
 - OOP in PHP
@@ -44,6 +45,7 @@ Server-side language: forms, login, and web apps that connect to a database.
 - Project structure and the MVC idea
 - JSON and a simple API
 - Security checklist
+- Practice project: a grade report generator
 
 **Part 4 · Real-world tools**
 - Composer: PHP's package manager
