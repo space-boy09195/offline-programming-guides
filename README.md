@@ -41,6 +41,8 @@ C with OOP, the STL and modern features. Used for games, competitive programming
 - Templates (generic programming)
 - Operator overloading
 - Algorithms: recursion, sorting, graphs
+- optional, variant and chrono
+- Practice project: an inventory manager
 
 **Part 4 · Real-world tools**
 - Modern C++ utilities: optional, variant, chrono, filesystem
