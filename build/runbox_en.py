@@ -155,6 +155,13 @@ def how_to_en(lang, code, info, page):
         f2 = info.get("file") or "style.css"
         return f"Put it in {c(f2)} and link it from the HTML (in the {c('<head>')}): {c('<link rel=\"stylesheet\" href=\"' + f2.replace('.scss', '.css') + '\">')}. Save and refresh the browser (F5)."
 
+    if lang == "mermaid":
+        return (f"This is <b>Mermaid</b> — a diagram written as text. Offline: in <b>draw.io desktop</b> → Arrange → Insert → Advanced → Mermaid, paste it in; "
+                f"or in VS Code with the <i>Markdown Preview Mermaid Support</i> extension (put it inside {c('```mermaid')} in a {c('.md')} file). It also renders in GitHub READMEs.")
+    if lang == "plantuml":
+        return (f"This is <b>PlantUML</b>. Offline: VS Code + the <i>PlantUML</i> extension (needs Java), save it as {c('diagram.puml')} and press Alt+D to preview. "
+                f"You can also export it as PNG/SVG.")
+
     if lang == "bash":
         if code.startswith("#!"):
             return f"Save as {c('script.sh')}, make it executable: {c('chmod +x script.sh')}, then run: {c('./script.sh')} (with arguments if needed)."

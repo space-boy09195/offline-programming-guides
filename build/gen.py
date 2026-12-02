@@ -85,6 +85,8 @@ java:'abstract boolean break byte case catch char class continue default do doub
 c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
 cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
 typescript:'abstract any as async await boolean break case catch class const continue declare default do else enum export extends false finally for from function if implements import in infer instanceof interface keyof let namespace never new null number object of private protected public readonly return satisfies static string super switch this throw true try type typeof undefined unknown var void while console',
+mermaid:'flowchart graph TD LR TB BT RL sequenceDiagram participant actor erDiagram classDiagram stateDiagram activate deactivate note loop alt else opt end class subgraph direction autonumber',
+plantuml:'@startuml @enduml actor usecase rectangle package class interface abstract enum participant database start stop if then else endif while endwhile fork end note left right of include extends',
 csharp:'abstract as base bool break byte case catch char class const continue decimal default do double else enum event false finally float for foreach if in int interface internal is long namespace new null object out override params private protected public readonly record ref return sealed short static string struct switch this throw true try typeof using var virtual void while async await get set init var Console Math List Dictionary',
 bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
 sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
@@ -484,6 +486,42 @@ document.querySelectorAll('.codecard').forEach((card,ci)=>{
     ta.focus();run();
   };
 });
+/* ---------- interactive diagrams ---------- */
+document.querySelectorAll('.ix').forEach(ix=>{
+  const steps=JSON.parse(ix.dataset.steps||'[]');const info=ix.querySelector('.ix-info');
+  if(steps.length){
+    const bar=document.createElement('div');bar.className='ix-bar';
+    bar.innerHTML='<button class="ix-prev">‹ '+T('Bumalik','Back')+'</button><button class="ix-play">▶ '+T('Simulan','Play')+'</button><button class="ix-next">'+T('Susunod','Next')+' ›</button><button class="ix-reset">↺ '+T('Ulitin','Reset')+'</button><span class="ix-n"></span>';
+    const cap=document.createElement('div');cap.className='ix-cap';cap.setAttribute('aria-live','polite');
+    ix.prepend(bar);bar.after(cap);
+    let k=-1,timer=null;
+    function show(n){k=Math.max(-1,Math.min(steps.length-1,n));
+      ix.querySelectorAll('[data-step]').forEach(el=>{const s=+el.dataset.step;el.classList.toggle('on',s<=k);el.classList.toggle('cur',s===k)});
+      ix.querySelectorAll('[data-only]').forEach(el=>{const o=el.dataset.only.split(',').map(Number);el.classList.toggle('gone',!o.includes(Math.max(k,0)))});
+      cap.innerHTML=k<0?T('Pindutin ang ▶ para makita ang daloy, hakbang-hakbang.','Press ▶ to see the flow, step by step.'):steps[k];
+      bar.querySelector('.ix-n').textContent=(k+1)+' / '+steps.length;}
+    function stop(){clearInterval(timer);timer=null;bar.querySelector('.ix-play').textContent='▶ '+T('Simulan','Play')}
+    bar.querySelector('.ix-next').onclick=()=>{stop();show(k+1)};
+    bar.querySelector('.ix-prev').onclick=()=>{stop();show(k-1)};
+    bar.querySelector('.ix-reset').onclick=()=>{stop();show(-1)};
+    bar.querySelector('.ix-play').onclick=()=>{if(timer)return stop();if(k>=steps.length-1)show(-1);
+      bar.querySelector('.ix-play').textContent='⏸ '+T('Ihinto','Pause');show(k+1);
+      timer=setInterval(()=>{if(k>=steps.length-1)return stop();show(k+1)},1700)};
+    show(-1);
+  }
+  const hs=ix.querySelectorAll('[data-g]');
+  if(hs.length){const def=info?info.innerHTML:'';
+    const on=el=>{const gs=el.dataset.g.split(' ');ix.classList.add('hl');
+      hs.forEach(x=>x.classList.toggle('hot',x.dataset.g.split(' ').some(g=>gs.includes(g))));
+      if(info&&el.dataset.info)info.innerHTML=el.dataset.info};
+    const off=()=>{ix.classList.remove('hl');hs.forEach(x=>x.classList.remove('hot'));if(info)info.innerHTML=def};
+    hs.forEach(el=>{if(!el.dataset.info)return;el.setAttribute('tabindex','0');el.style.cursor='pointer';
+      el.addEventListener('mouseenter',()=>on(el));el.addEventListener('mouseleave',off);
+      el.addEventListener('focus',()=>on(el));el.addEventListener('blur',off);
+      el.addEventListener('click',e=>{e.stopPropagation();on(el)})});
+    ix.addEventListener('click',off);
+  }
+});
 /* ---------- bookmarks & notes ---------- */
 if(!document.querySelector('section.lesson'))return;
 let bm=load('bm'),notes=load('notes');
@@ -529,6 +567,32 @@ UI_CSS = """
 .cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
 .cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
 .cpt{color:var(--accent);font-weight:600}
+.ix{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.ix .dg{max-width:760px}
+.ix-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ix-bar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 11px;font-weight:600;cursor:pointer}
+.ix-bar .ix-play{background:var(--accent);color:#06121f;border-color:var(--accent)}
+.ix-n{margin-left:auto;font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.ix-cap,.ix-info{min-height:2.6em;padding:8px 12px;margin:0 0 8px;border-radius:10px;background:var(--accent-soft);font-size:.95em;line-height:1.5}
+.ix-info{margin:8px 0 0}
+.ix [data-step]{opacity:.12;transition:opacity .35s}
+.ix [data-step].on{opacity:1}
+.ix [data-step].cur{filter:drop-shadow(0 0 6px var(--accent))}
+.ix tr[data-step].cur td{background:var(--accent-soft)}
+.ix .gone{display:none}
+.ix.hl [data-g]{opacity:.22;transition:opacity .2s}
+.ix.hl [data-g].hot{opacity:1}
+.ix [data-g][data-info]:focus{outline:none}
+.ix table.trace{margin:10px 0 0;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.ix table.trace td,.ix table.trace th{padding:4px 10px}
+.dg .bx{fill:transparent;stroke:var(--line)}
+.dg .hlbox{fill:none;stroke:var(--accent);stroke-width:3}
+.dg .db{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.dg .dash{stroke-dasharray:6 4}
+.dg .thin{stroke:var(--ink);stroke-width:1.4;fill:none}
+.dg .fillink{fill:var(--ink)}
+.dg .wf{fill:none;stroke:var(--muted);stroke-width:1.5}
+.dg .wf2{fill:var(--line);stroke:none}
 .pg-btn{margin-right:6px}
 .pg textarea{display:block;width:100%;box-sizing:border-box;min-height:120px;padding:14px;border:0;border-top:1px solid var(--line);background:var(--code-bg);color:#e6edf3;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical;outline:none;tab-size:2}
 .pg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
@@ -679,7 +743,7 @@ def render_index(tracks):
         f.write(page)
 
 if __name__ == "__main__":
-    mods = ["c_html", "c_css", "c_python", "c_sql", "c_git", "c_javascript", "c_typescript", "c_php", "c_java", "c_csharp", "c_linux", "c_c", "c_cpp"]
+    mods = ["c_html", "c_css", "c_python", "c_sql", "c_git", "c_diagrams", "c_javascript", "c_typescript", "c_php", "c_java", "c_csharp", "c_linux", "c_c", "c_cpp"]
     i18n.load()
     for x in mods:
         mm = importlib.import_module(x)

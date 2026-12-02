@@ -19,6 +19,7 @@ The guides are arranged by difficulty, from the easiest language to learn to the
 | 🐍 **Python** | 🟢 Beginner | [English](https://space-boy09195.github.io/offline-programming-guides/python.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/python.html) |
 | 🗄️ **SQL** | 🟢 Beginner | [English](https://space-boy09195.github.io/offline-programming-guides/sql.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/sql.html) |
 | 🌿 **Git & GitHub** | 🟢 Beginner | [English](https://space-boy09195.github.io/offline-programming-guides/git.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/git.html) |
+| 📐 **Diagrams** | 🟢 Beginner | [English](https://space-boy09195.github.io/offline-programming-guides/diagrams.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/diagrams.html) |
 | 🟨 **JavaScript** | 🟠 Intermediate | [English](https://space-boy09195.github.io/offline-programming-guides/javascript.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/javascript.html) |
 | 🔷 **TypeScript** | 🟠 Intermediate | [English](https://space-boy09195.github.io/offline-programming-guides/typescript.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/typescript.html) |
 | 🐘 **PHP** | 🟠 Intermediate | [English](https://space-boy09195.github.io/offline-programming-guides/php.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/php.html) |
@@ -37,7 +38,7 @@ The guides are arranged by difficulty, from the easiest language to learn to the
 - **Cheat Sheet** — a quick reference of the most commonly used syntax.
 - **Common Mistakes** — the errors beginners encounter most often, what they look like, and how to fix them.
 - **Glossary** — short definitions of the key terms used in each guide.
-- **Diagrams** — visual explanations of difficult concepts such as the CSS box model, pointers, Git branches and SQL joins.
+- **Interactive Diagrams** — step-by-step, animated and hoverable explanations; plus a full guide on making and presenting flowcharts, ERDs, UML, DFDs and wireframes. Visual explanations of difficult concepts such as the CSS box model, pointers, Git branches and SQL joins.
 - **Search and Progress** — search across all guides from the home page, track your progress, and continue where you left off.
 - **Code Playground** — edit and run the HTML and JavaScript examples directly on the page, even offline.
 - **Bookmarks and Notes** — bookmark any section and write your own notes; both are saved in your browser.
@@ -56,7 +57,7 @@ No internet connection is required after downloading.
 
 Each language has its own branch containing only that guide. Select the branch from the branch menu (labeled `main` by default), then choose **Code → Download ZIP**.
 
-[HTML](https://github.com/space-boy09195/offline-programming-guides/tree/html) · [CSS](https://github.com/space-boy09195/offline-programming-guides/tree/css) · [Python](https://github.com/space-boy09195/offline-programming-guides/tree/python) · [SQL](https://github.com/space-boy09195/offline-programming-guides/tree/sql) · [Git & GitHub](https://github.com/space-boy09195/offline-programming-guides/tree/git) · [JavaScript](https://github.com/space-boy09195/offline-programming-guides/tree/javascript) · [TypeScript](https://github.com/space-boy09195/offline-programming-guides/tree/typescript) · [PHP](https://github.com/space-boy09195/offline-programming-guides/tree/php) · [Java](https://github.com/space-boy09195/offline-programming-guides/tree/java) · [C#](https://github.com/space-boy09195/offline-programming-guides/tree/csharp) · [Linux](https://github.com/space-boy09195/offline-programming-guides/tree/linux) · [C](https://github.com/space-boy09195/offline-programming-guides/tree/c) · [C++](https://github.com/space-boy09195/offline-programming-guides/tree/cpp)
+[HTML](https://github.com/space-boy09195/offline-programming-guides/tree/html) · [CSS](https://github.com/space-boy09195/offline-programming-guides/tree/css) · [Python](https://github.com/space-boy09195/offline-programming-guides/tree/python) · [SQL](https://github.com/space-boy09195/offline-programming-guides/tree/sql) · [Git & GitHub](https://github.com/space-boy09195/offline-programming-guides/tree/git) · [Diagrams](https://github.com/space-boy09195/offline-programming-guides/tree/diagrams) · [JavaScript](https://github.com/space-boy09195/offline-programming-guides/tree/javascript) · [TypeScript](https://github.com/space-boy09195/offline-programming-guides/tree/typescript) · [PHP](https://github.com/space-boy09195/offline-programming-guides/tree/php) · [Java](https://github.com/space-boy09195/offline-programming-guides/tree/java) · [C#](https://github.com/space-boy09195/offline-programming-guides/tree/csharp) · [Linux](https://github.com/space-boy09195/offline-programming-guides/tree/linux) · [C](https://github.com/space-boy09195/offline-programming-guides/tree/c) · [C++](https://github.com/space-boy09195/offline-programming-guides/tree/cpp)
 
 ## About
 

@@ -45,7 +45,7 @@ def en_code(code):
 
 PAT_ANY = re.compile(r'<pre><code>(.*?)</code></pre>', re.S)
 DEFAULT_FILE = {"python": "example.py", "javascript": "app.js", "php": "index.php", "c": "main.c", "cpp": "main.cpp",
-                "java": "Main.java", "csharp": "Program.cs", "typescript": "app.ts", "html": "index.html", "css": "style.css", "bash": "script.sh", "sql": "query.sql"}
+                "java": "Main.java", "csharp": "Program.cs", "typescript": "app.ts", "mermaid": "diagram.mmd", "plantuml": "diagram.puml", "html": "index.html", "css": "style.css", "bash": "script.sh", "sql": "query.sql"}
 
 def key(lang, code):
     return hashlib.sha1((lang + "\0" + code).encode()).hexdigest()[:16]
@@ -239,6 +239,13 @@ def how_to(lang, code, info, page):
         f2 = info.get("file") or "style.css"
         return f"Ilagay sa {c(f2)} at i-link sa HTML (sa {c('<head>')}): {c('<link rel=\"stylesheet\" href=\"' + f2.replace('.scss', '.css') + '\">')}. I-save at i-refresh ang browser (F5)."
 
+    if lang == "mermaid":
+        return (f"<b>Mermaid</b> ito — diagram mula sa text. Offline: sa <b>draw.io desktop</b> → Arrange → Insert → Advanced → Mermaid, i-paste ito; "
+                f"o sa VS Code gamit ang extension na <i>Markdown Preview Mermaid Support</i> (ilagay sa loob ng {c('```mermaid')} sa isang {c('.md')} file). Gumagana rin ito sa GitHub README.")
+    if lang == "plantuml":
+        return (f"<b>PlantUML</b> ito. Offline: VS Code + extension na <i>PlantUML</i> (kailangan ng Java), i-save bilang {c('diagram.puml')} at pindutin ang Alt+D para sa preview. "
+                f"Puwede ring i-export bilang PNG/SVG.")
+
     if lang == "bash":
         if code.startswith("#!"):
             return f"I-save bilang {c('script.sh')}, gawing executable: {c('chmod +x script.sh')}, tapos patakbuhin: {c('./script.sh')} (kasama ang arguments kung kailangan)."
@@ -333,7 +340,7 @@ def add_runboxes(body_html, page):
         extra = output_html(lang, code, info) + preview_html(lang, en_code(code) if __import__("i18n").LANG == "en" else code)
         if __import__("i18n").LANG == "en":
             extra = extra.replace("(walang row)", "(no rows)").replace("... (may iba pang rows)", "... (more rows)")
-        names = {"python": "Python", "javascript": "JavaScript", "php": "PHP", "c": "C", "cpp": "C++", "java": "Java", "csharp": "C#", "typescript": "TypeScript", "html": "HTML", "css": "CSS", "bash": "Terminal", "sql": "SQL", "text": "", "xml": "XML"}
+        names = {"python": "Python", "javascript": "JavaScript", "php": "PHP", "c": "C", "cpp": "C++", "java": "Java", "csharp": "C#", "typescript": "TypeScript", "mermaid": "Mermaid", "plantuml": "PlantUML", "html": "HTML", "css": "CSS", "bash": "Terminal", "sql": "SQL", "text": "", "xml": "XML"}
         label = names.get(lang, lang.upper())
         f = info.get("file") or ""
         if not f and lang not in ("bash", "text", "sql") and tip:

@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en" data-pl="en" data-alt="diagrams.html" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>Diagrams Guide</title>
+<script>(function(){var s={};try{s=JSON.parse(localStorage.getItem('offlinelearn:settings')||'{}');
+var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){s.theme=old;localStorage.setItem('offlinelearn:settings',JSON.stringify(s));}}catch(e){}
+var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){location.replace(d.dataset.alt+location.hash);}
+var t=s.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+d.dataset.theme=t;d.dataset.fs=s.fs||'m';d.dataset.cs=s.cs||'m';d.dataset.fx=s.fx||'on';d.dataset.out=s.out||'auto';d.dataset.side=s.side||'show';})();</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d1f23;--muted:#5d6470;--line:#e3e1da;--accent:#2d6cdf;--accent-soft:#e6eefc;
+--code-bg:#1e2128;--code-ink:#e6e6e6;--easy:#2e8b57;--intermediate:#c7841f;--hard:#c0392b;--tip:#eaf6ee}
+[data-theme=dark]{--bg:#15171b;--panel:#1d2025;--ink:#e7e7e7;--muted:#9aa1ab;--line:#2c3038;--accent:#6ea0ff;--accent-soft:#22304a;--code-bg:#0f1115;--tip:#1b2a20}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px}
+header h1{font-size:18px;margin:0}header a.home{color:var(--muted);text-decoration:none;font-size:14px}
+.tier{font-size:12px;font-weight:600;color:#fff;padding:2px 10px;border-radius:20px}
+.t-easy{background:var(--easy)}.t-intermediate{background:var(--intermediate)}.t-hard{background:var(--hard)}
+.spacer{flex:1}.tool{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+.layout{display:grid;grid-template-columns:280px 1fr;max-width:1280px;margin:0 auto}
+nav{position:sticky;top:55px;align-self:start;height:calc(100vh - 55px);overflow:auto;padding:14px 10px 40px 16px;border-right:1px solid var(--line)}
+nav .part{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 8px 4px}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--accent-soft)}nav a.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:26px 36px 80px;min-width:0}
+.part-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.part-title:first-child{margin-top:0}
+section.lesson{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 22px;scroll-margin-top:70px}
+section.lesson h2{margin:0 0 10px;font-size:22px}section.lesson h3{margin:22px 0 8px;font-size:17px}
+p code,li code,td code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 6px;border-radius:4px;font-size:.92em}
+pre{position:relative;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow:auto;font:14px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace}
+pre .copy{position:absolute;top:6px;right:6px;background:#ffffff1a;color:#ddd;border:0;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;opacity:.7}
+pre .copy:hover{opacity:1}
+.k{color:#c792ea}.s{color:#c3e88d}.c{color:#7f8a99;font-style:italic}.n{color:#f78c6c}.f{color:#82aaff}.t{color:#f07178}.a{color:#ffcb6b}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--accent-soft)}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--easy);background:var(--tip);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}
+.cheat table td:first-child{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.roadmap ol{margin:6px 0}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:10}
+.filter{width:calc(100% - 8px);margin:2px 4px 6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+nav a.hide,nav .part.hide{display:none}
+#totop{position:fixed;right:18px;bottom:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#totop.on{opacity:1;pointer-events:auto}
+.secno{color:var(--muted);font-weight:500;margin-right:6px}
+.meta-line{color:var(--muted);font-size:14px;margin:-4px 0 16px}
+#menu{display:none}
+@media (max-width:860px){section.lesson table{display:block;overflow-x:auto}#menu{display:inline-block}.home .lbl{display:none}header{gap:8px;padding:8px 12px;z-index:20}header h1{font-size:16px}.layout{grid-template-columns:1fr}nav{display:none;position:fixed;top:48px;left:0;right:0;height:calc(100vh - 48px);overflow:auto;z-index:8;background:var(--panel);border-right:0}nav.open{display:block}main{padding:18px 14px}section.lesson{padding:16px}}
+@media print{header,nav,.copy{display:none}.layout{display:block}}
+
+.runbox{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;margin:-14px 0 16px;padding:12px 14px 10px;background:var(--bg);font-size:14.5px}
+.runbox .how{line-height:1.6}.runbox .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--easy);border-radius:6px;padding:1px 8px;margin-right:4px}
+.runbox code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.out-label{margin:10px 0 4px;font-weight:600;font-size:13.5px}
+pre.out{background:#0b0d10;color:#d7f7d7;margin:0 0 6px;padding:10px 14px;border-radius:8px;font-size:13.5px;white-space:pre;overflow:auto}
+pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d10;color:#ffd866;padding:0 4px;border-radius:4px}
+.muted{color:var(--muted);font-weight:400}.small{font-size:13px}
+iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
+.callout{margin:14px 0;padding:10px 14px 4px;border:1px solid var(--line);border-left:4px solid var(--easy);border-radius:10px;background:var(--accent-soft)}
+.callout.warn{border-left-color:#e5a50a;background:rgba(229,165,10,.08)}
+.callout.why{border-left-color:#8b5cf6;background:rgba(139,92,246,.08)}
+.callout .co-h{font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
+.callout p{margin:4px 0 8px}
+
+.dgfig{margin:16px 0;padding:14px 14px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.dg{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.dg text{fill:var(--ink);font-family:inherit}
+.dg .lb{font-weight:700}.dg .lb2{font-weight:700}.dg .mt{fill:var(--muted)}
+.dg .cd{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.dg .bx,.dg .z1,.dg .z2,.dg .z3,.dg .z4{stroke-width:1.5}
+.dg .z1{fill:rgba(229,165,10,.10);stroke:#e5a50a}
+.dg .z2{fill:rgba(139,92,246,.10);stroke:#8b5cf6}
+.dg .z3{fill:rgba(16,185,129,.12);stroke:#10b981}
+.dg .z4{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .ar{stroke:var(--accent);stroke-width:2}.dg .ar.a2{stroke:#8b5cf6;stroke-dasharray:5 4}
+.dg .ah{fill:var(--accent)}
+.dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
+.dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .bx.off{fill:none;stroke:var(--line);opacity:.6}
+.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
+
+.gsearch{position:relative;margin-top:18px;max-width:720px}
+.gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
+.gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gres{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--menu-bg,var(--panel-strong));padding:6px}
+.gres .gr{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.gres .gr:hover,.gres .gr:focus{background:var(--accent-soft)}
+.gres .gr-g{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.gres .gr b{display:block;font-size:15px}
+.gres .gr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.gres mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.gres .none{color:var(--muted);padding:8px 12px;margin:0}
+.resume{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);max-width:720px;box-sizing:border-box}
+.resume span{font-size:13px;color:var(--muted)}
+.resume a{color:var(--accent);font-weight:600;text-decoration:none}
+.cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
+.cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
+.cpt{color:var(--accent);font-weight:600}
+.ix{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.ix .dg{max-width:760px}
+.ix-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ix-bar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 11px;font-weight:600;cursor:pointer}
+.ix-bar .ix-play{background:var(--accent);color:#06121f;border-color:var(--accent)}
+.ix-n{margin-left:auto;font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.ix-cap,.ix-info{min-height:2.6em;padding:8px 12px;margin:0 0 8px;border-radius:10px;background:var(--accent-soft);font-size:.95em;line-height:1.5}
+.ix-info{margin:8px 0 0}
+.ix [data-step]{opacity:.12;transition:opacity .35s}
+.ix [data-step].on{opacity:1}
+.ix [data-step].cur{filter:drop-shadow(0 0 6px var(--accent))}
+.ix tr[data-step].cur td{background:var(--accent-soft)}
+.ix .gone{display:none}
+.ix.hl [data-g]{opacity:.22;transition:opacity .2s}
+.ix.hl [data-g].hot{opacity:1}
+.ix [data-g][data-info]:focus{outline:none}
+.ix table.trace{margin:10px 0 0;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.ix table.trace td,.ix table.trace th{padding:4px 10px}
+.dg .bx{fill:transparent;stroke:var(--line)}
+.dg .hlbox{fill:none;stroke:var(--accent);stroke-width:3}
+.dg .db{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.dg .dash{stroke-dasharray:6 4}
+.dg .thin{stroke:var(--ink);stroke-width:1.4;fill:none}
+.dg .fillink{fill:var(--ink)}
+.dg .wf{fill:none;stroke:var(--muted);stroke-width:1.5}
+.dg .wf2{fill:var(--line);stroke:none}
+.pg-btn{margin-right:6px}
+.pg textarea{display:block;width:100%;box-sizing:border-box;min-height:120px;padding:14px;border:0;border-top:1px solid var(--line);background:var(--code-bg);color:#e6edf3;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical;outline:none;tab-size:2}
+.pg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+.pg-bar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 12px;font-weight:600;cursor:pointer}
+.pg-bar .pg-run{background:var(--accent);color:#06121f;border-color:var(--accent)}
+.pg-hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.pg-out{padding:0 12px 12px}
+.pg-frame{width:100%;height:340px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pg-log{margin:0;padding:10px 12px;border-radius:10px;background:var(--code-bg);color:#d1fae5;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-height:20px}
+.pg-log .pg-error{color:#fca5a5}.pg-log .pg-warn{color:#fcd34d}
+.sec-tools{display:flex;gap:8px;margin:-4px 0 12px;flex-wrap:wrap}
+.sec-tools button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:3px 11px;font-size:12.5px;cursor:pointer}
+.sec-tools button:hover{color:var(--ink);border-color:var(--accent)}
+.sec-tools button.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.st-note{margin:0 0 14px}
+.st-note textarea{width:100%;box-sizing:border-box;min-height:110px;padding:10px 12px;border-radius:12px;border:1px solid var(--accent);background:var(--panel-strong);color:var(--ink);font:inherit;resize:vertical;outline:none}
+.st-note small{color:var(--muted);font-size:12px}
+.layout>nav a.bm span::after{content:" ★";color:#f5b301}
+.layout>nav a.nt span::after{content:" 📝";font-size:11px}
+.layout>nav a.bm.nt span::after{content:" ★📝"}
+.saved{margin-top:14px;max-width:720px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 14px}
+.saved h3{margin:4px 0 8px;font-size:15px}
+.saved a{display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.saved a:hover{background:var(--accent-soft)}
+.saved a small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media print{
+  .sec-tools,.st-note:not(:has(textarea:not(:placeholder-shown))),.pg-btn,
+  header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
+  .lesson{break-inside:auto;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 18px!important}
+  .lesson h2{break-after:avoid}
+  pre,.codecard,.dgfig,.callout,.mist,table{break-inside:avoid}
+  pre,pre code{white-space:pre-wrap!important;word-break:break-word}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;animation:none!important}
+}
+
+/* ===== palette ===== */
+:root{
+ --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
+ --line:rgba(30,50,110,.14);--accent:#0a7cff;--accent2:#b026ff;--accent-soft:rgba(10,124,255,.10);
+ --code-bg:rgba(9,14,30,.92);--tip:rgba(0,200,160,.10);--glow:rgba(10,124,255,.25);
+ --easy:#00b386;--intermediate:#e39400;--hard:#ff3b6b;
+ --bg-grad:radial-gradient(1200px 700px at 10% -10%,rgba(10,124,255,.22),transparent 60%),
+           radial-gradient(900px 600px at 110% 10%,rgba(176,38,255,.18),transparent 60%),
+           radial-gradient(800px 600px at 50% 120%,rgba(0,220,200,.16),transparent 60%),linear-gradient(180deg,#f4f7ff,#e8edf8);
+ --grid:rgba(30,60,140,.06);--shine:rgba(255,255,255,.9);
+}
+[data-theme=dark]{
+ --bg:#05070f;--panel:rgba(18,24,44,.55);--panel-strong:rgba(20,28,52,.78);--ink:#e8f1ff;--muted:#8fa0c3;
+ --line:rgba(120,170,255,.16);--accent:#38e1ff;--accent2:#c15bff;--accent-soft:rgba(56,225,255,.10);
+ --code-bg:rgba(3,6,16,.85);--tip:rgba(0,255,200,.07);--glow:rgba(56,225,255,.35);
+ --easy:#19f5b0;--intermediate:#ffbe3b;--hard:#ff4d7e;
+ --bg-grad:radial-gradient(1100px 700px at 8% -10%,rgba(56,225,255,.16),transparent 60%),
+           radial-gradient(900px 650px at 105% 5%,rgba(193,91,255,.18),transparent 60%),
+           radial-gradient(900px 650px at 50% 115%,rgba(0,255,190,.10),transparent 60%),linear-gradient(180deg,#05070f,#070b18);
+ --grid:rgba(120,170,255,.05);--shine:rgba(255,255,255,.14);
+}
+
+/* ===== background: gradient + tech grid + drifting orbs ===== */
+html{background:var(--bg)}
+body{background:var(--bg-grad);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
+body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:60%;top:55%;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(-45vw,-30vh)}100%{transform:translate(-10vw,-60vh)}}
+
+/* ===== glass surfaces ===== */
+header,section.lesson,.card,.wrap>.how,nav,.runbox{
+ background:var(--panel);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid var(--line)}
+header{background:var(--panel-strong);border-width:0 0 1px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.8}
+header h1{font-weight:700;letter-spacing:.02em}header h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-width:0 1px 0 0}
+section.lesson{position:relative;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);overflow:hidden}
+section.lesson::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.55}
+section.lesson h2{font-size:23px;letter-spacing:.01em}
+.secno{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--accent);text-shadow:0 0 12px var(--glow)}
+.part-title{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.22em;color:var(--accent);border-bottom:1px solid var(--line)}
+.part-title::before{content:"// "}
+
+/* ===== nav ===== */
+nav .part{font-family:ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--accent);opacity:.85}
+nav a{border:1px solid transparent;transition:background .15s,border-color .15s}
+nav a:hover{background:var(--accent-soft);border-color:var(--line)}
+nav a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.filter{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(10px)}
+.filter:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 18px var(--glow)}
+
+/* ===== chips, buttons ===== */
+.tier{border:1px solid currentColor;background:transparent!important;font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 12px currentColor inset,0 0 10px rgba(0,0,0,.0)}
+.t-easy{color:var(--easy)}.t-intermediate{color:var(--intermediate)}.t-hard{color:var(--hard)}
+.tool,#totop{background:var(--panel);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.tool:hover,#totop:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+#prog{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--glow)}
+
+/* ===== code ===== */
+pre{background:var(--code-bg);border:1px solid rgba(120,170,255,.18);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
+pre .copy{background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3)}
+pre .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5)}
+.k{color:#ff79f2}.s{color:#7dffb3}.c{color:#6b7fa8}.n{color:#ffb86b}.f{color:#5fd4ff}.t{color:#ff6b9a}.a{color:#ffd866}
+p code,li code,td code,.runbox code{background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+
+/* ===== run box ===== */
+.runbox{border-radius:0 0 14px 14px;border-top:0;background:var(--panel-strong)}
+.runbox .tag{background:linear-gradient(90deg,var(--easy),var(--accent));color:#001018;box-shadow:0 0 12px var(--glow)}
+pre.out{background:rgba(0,8,6,.88);color:#9dffcf;border:1px solid rgba(25,245,176,.25);font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+pre.out .typed{color:#ffd866;text-shadow:0 0 8px rgba(255,216,102,.5)}
+iframe.preview{border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+
+/* ===== tables, callouts ===== */
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{background:linear-gradient(90deg,var(--accent-soft),transparent);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+tbody tr:hover td{background:var(--accent-soft)}
+blockquote{background:var(--tip);border-left:3px solid var(--easy);border-radius:0 12px 12px 0;box-shadow:inset 0 0 0 1px var(--line)}
+a{color:var(--accent)}
+
+/* ===== index ===== */
+.hero h1{font-size:40px;letter-spacing:-.01em}.hero h1 .grad{background:linear-gradient(90deg,var(--ink) 20%,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .6s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 24px var(--glow)}
+.card:hover::after{left:130%}
+.card h3{letter-spacing:.01em}
+h2.grp{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.wrap>.how{border-radius:18px}
+
+/* ===== typography & rhythm ===== */
+main{padding:30px 40px 90px}
+section.lesson{padding:30px 34px 22px;margin:0 0 30px}
+section.lesson h2{font-size:25px;line-height:1.3;margin:0 0 16px}
+section.lesson>p,section.lesson>ul,section.lesson>ol,section.lesson>blockquote,.example>p,.ex-row p{max-width:78ch}
+section.lesson p{margin:0 0 14px}
+section.lesson ul,section.lesson ol{padding-left:1.3em;margin:0 0 16px}
+section.lesson li{margin:5px 0}
+section.lesson h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:30px 0 12px}
+section.lesson h3::before{content:"";flex:none;width:4px;height:1.05em;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+strong{font-weight:650}
+table{margin:14px 0 20px}
+th,td{padding:9px 12px}
+
+/* ===== code card ===== */
+.codecard{margin:16px 0 22px;border-radius:14px;border:1px solid rgba(120,170,255,.2);overflow:hidden;
+ box-shadow:0 12px 34px rgba(0,0,0,.22);background:var(--panel-strong)}
+.codecard>pre{background:var(--code-bg)}
+.codecard>pre{margin:0;border:0;border-radius:0;box-shadow:none}
+.codecard.plain>pre{border-radius:14px}
+.cc-head{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;background:linear-gradient(90deg,rgba(56,225,255,.10),rgba(193,91,255,.08)),#0a1020;
+ border-bottom:1px solid rgba(120,170,255,.16);font:12px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace}
+.cc-lang{letter-spacing:.12em;text-transform:uppercase;color:#7fe9ff;font-weight:700}
+.cc-lang::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;box-shadow:0 0 8px currentColor;vertical-align:1px}
+.l-python{color:#ffd43b}.l-javascript{color:#f7df1e}.l-php{color:#a8a6ff}.l-java{color:#ff9e5e}.l-c,.l-cpp{color:#6fb6ff}
+.l-html{color:#ff7a59}.l-css{color:#5fa8ff}.l-sql{color:#3ee6c4}.l-bash{color:#9dffcf}.l-xml{color:#ffb86b}
+.cc-file{color:#b9c6e4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:1px 8px;border-radius:6px}
+.cc-sp{flex:1}
+.cc-head .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5);background:rgba(56,225,255,.2)}
+.cc-head .copy{position:static;opacity:1;cursor:pointer;background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3);font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.06em;padding:4px 10px;border-radius:7px}
+.codecard>.runbox{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel-strong)}
+.runbox{padding:14px 16px 12px;font-size:14.5px}
+.runbox .how{line-height:1.7}
+.out-label{margin:14px 0 6px;font-size:12.5px;letter-spacing:.04em}
+pre.out{border-radius:10px;margin:0 0 4px}
+details.outd{margin:12px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft)}
+details.outd>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;list-style:none}
+details.outd>summary::-webkit-details-marker{display:none}
+details.outd>summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--accent);transition:transform .15s}
+details.outd[open]>summary::before{transform:rotate(90deg)}
+details.outd>pre.out,details.outd>.out-label{margin:0 10px 10px}
+details.outd>.out-label{margin-top:4px}
+
+/* ===== browser frame preview ===== */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.bbar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(120,140,180,.18);font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{margin-left:10px;background:var(--panel);border:1px solid var(--line);padding:1px 12px;border-radius:6px}
+.browser iframe.preview{border:0;border-radius:0;box-shadow:none;display:block;height:260px}
+
+/* ===== worked example card ===== */
+.example{margin:26px 0 8px;padding:18px 20px 6px;border:1px solid var(--line);border-radius:16px;
+ background:linear-gradient(135deg,var(--accent-soft),transparent 55%)}
+.ex-kicker{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
+.example h3{margin:4px 0 14px!important;font-size:19px!important}
+.example h3::before{display:none}
+.ex-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline;margin:0 0 10px}
+.ex-row p{margin:0}
+.ex-k{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+
+/* ===== prev / next ===== */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 4px;padding-top:18px;border-top:1px dashed var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.pager a:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+.pager .nx{text-align:right}
+.pager small{font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.pager span{font-size:14.5px;font-weight:600}
+
+/* ===== callouts ===== */
+blockquote{padding:12px 16px 12px 44px;position:relative;margin:16px 0 18px}
+blockquote::before{content:"i";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+ font:700 12px ui-monospace,Consolas,monospace;color:#001a12;background:var(--easy);box-shadow:0 0 10px var(--easy)}
+
+@media (max-width:860px){main{padding:16px 12px 70px}section.lesson{padding:20px 16px 14px}section.lesson h2{font-size:21px}
+ .ex-row{grid-template-columns:1fr;gap:2px}.example{padding:14px 14px 4px}.pager{grid-template-columns:1fr}.pager .nx{text-align:left}
+ .cc-file{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ===== top nav ===== */
+:root{--hh:104px}
+header{flex-wrap:wrap;row-gap:0;padding-bottom:0;max-width:100vw;box-sizing:border-box}
+header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav{flex-basis:100%;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px 0 9px;margin-top:8px;border-top:1px solid var(--line)}
+.tn-row{min-width:0;max-width:100%;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:30px}
+.tn-row::-webkit-scrollbar{display:none}
+.tn-guide{flex:none;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1px solid var(--line);
+ background:var(--panel);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;position:relative;transition:border-color .15s,box-shadow .15s}
+.tn-guide .ic{font-size:14px}
+.tn-guide::after{content:"";width:6px;height:6px;border-radius:50%;margin-left:2px;background:currentColor;opacity:.9}
+.t-dot-easy::after{background:var(--easy);box-shadow:0 0 6px var(--easy)}.t-dot-intermediate::after{background:var(--intermediate);box-shadow:0 0 6px var(--intermediate)}.t-dot-hard::after{background:var(--hard);box-shadow:0 0 6px var(--hard)}
+.tn-guide:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow)}
+.tn-guide.cur{border-color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent);color:var(--accent);box-shadow:0 0 14px var(--glow) inset}
+.tn-label{flex:none;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.tn-chip{flex:none;padding:3px 11px;border-radius:8px;font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--muted);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.tn-chip:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+.tn-chip.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 10px var(--glow)}
+nav{top:var(--hh)!important;height:calc(100vh - var(--hh))!important}
+section.lesson,.part-title{scroll-margin-top:calc(var(--hh) + 14px)}
+header.idx{position:sticky;top:0;z-index:20}
+header.idx h1{font-size:18px;margin:0}
+
+/* ===== roadmap ===== */
+.rm-part{margin:22px 0 6px}
+.rm-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.rm-title{font-weight:700;font-size:16px}
+.rm-title::before{content:"";display:inline-block;width:4px;height:.95em;margin-right:9px;vertical-align:-1px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.rm-count{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted);letter-spacing:.06em}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.rm-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+ color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35;transition:border-color .15s,box-shadow .15s,transform .15s}
+.rm-item b{flex:none;font:700 13px ui-monospace,Consolas,monospace;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.rm-item:hover{border-color:var(--accent);box-shadow:0 0 14px var(--glow);transform:translateY(-1px)}
+.rm-cheat{display:flex;align-items:center;gap:10px;margin:22px 0 6px;padding:12px 14px;border:1px dashed var(--accent);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--accent-soft)}
+.rm-cheat span{font-size:18px;color:var(--accent)}
+.rm-cheat:hover{box-shadow:0 0 14px var(--glow)}
+.roadmap ol{display:none}
+
+@media (max-width:860px){.topnav{margin-top:6px;padding:6px 0 7px}.tn-label{display:none}nav{top:var(--hh)!important}}
+
+@media (prefers-reduced-motion:reduce){body::after{animation:none}.card,.card::after{transition:none}}
+@media (max-width:860px){nav{background:var(--panel-strong);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}}
+@media print{body{background:#fff}body::before,body::after{display:none}section.lesson,header{backdrop-filter:none;background:#fff}}
+
+/* ================= header bar ================= */
+:root{--menu-bg:rgba(250,252,255,.97)}[data-theme=dark]{--menu-bg:rgba(10,15,32,.96)}
+header.bar{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:8px 14px;position:sticky;top:0;z-index:30}
+header.bar .topnav{display:none}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:15px;padding:5px 8px;border-radius:10px}
+.brand span{font-size:18px}.brand b{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand:hover{background:var(--accent-soft)}
+.gs-wrap{position:relative;flex:none}
+.gs{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+ font:600 14.5px/1 inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.gs:hover,.gs[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.gs .ic{font-size:17px}.gs .tier{font-size:10.5px;padding:1px 7px}.gs .caret{color:var(--muted);font-size:12px}
+.gmenu{position:absolute;top:calc(100% + 8px);left:0;width:min(560px,92vw);max-height:min(72vh,660px);overflow:auto;display:none;z-index:40;
+ padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--menu-bg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gmenu.open{display:block}
+.gm-grp+.gm-grp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gm-h{display:flex;align-items:center;gap:10px;margin:2px 4px 8px;font-size:12.5px;color:var(--muted)}
+.gm-grp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gm-h{grid-column:1/-1}
+.gm-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;border:1px solid transparent;color:var(--ink);text-decoration:none}
+.gm-item .ic{font-size:20px;line-height:1.2}
+.gm-t{display:flex;flex-direction:column;gap:2px;min-width:0}.gm-t b{font-size:14.5px}.gm-t small{font-size:12px;color:var(--muted);line-height:1.35}
+.gm-item:hover{border-color:var(--line);background:var(--accent-soft)}
+.gm-item.cur{border-color:var(--accent);background:var(--accent-soft)}
+.tn-parts{flex:1;min-width:0;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);padding-left:8px}
+.tn-parts::-webkit-scrollbar{display:none}
+.sbtn{flex:none;display:flex;align-items:center;gap:2px;font-size:15px;padding:6px 11px;border-radius:10px}
+.sbtn-l{font-size:13.5px;font-weight:600}
+header.bar #menu{display:none;flex:none}
+html[data-side=hide] header.bar #menu{display:inline-block}
+
+/* ================= settings panel ================= */
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(2,6,18,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.settings{position:fixed;top:10px;right:10px;bottom:10px;width:min(360px,calc(100vw - 20px));z-index:50;overflow:auto;
+ padding:16px 18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--menu-bg);
+ backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 30px 80px rgba(0,0,0,.45);
+ transform:translateX(calc(100% + 30px));transition:transform .25s ease;visibility:hidden}
+.settings.open{transform:none;visibility:visible}
+.set-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}
+.set-row{padding:12px 0 6px;border-top:1px solid var(--line)}
+.set-head+.set-row{border-top:0}
+.set-l{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.seg button{flex:1;padding:7px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 13px inherit;cursor:pointer}
+.seg button:hover{background:var(--accent-soft)}
+.seg button.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 14px var(--glow)}
+.set-note{font-size:12.5px;color:var(--muted);margin:6px 2px 2px;line-height:1.45}
+.set-reset{margin-top:16px;width:100%;padding:9px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;font:600 13px inherit}
+.set-reset:hover{border-color:var(--accent)}
+
+/* ================= sidebar ================= */
+.layout>nav{padding:14px 12px 40px 14px}
+.side-card{display:flex;align-items:center;gap:10px;padding:10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px}
+.side-card .ic{font-size:24px}.side-card b{display:block;font-size:15px}.side-card small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:2px}
+.side-card .tier{font-size:10px;padding:0 6px}
+.side-x{margin-left:auto;padding:3px 9px;font-size:14px}
+.side-prog{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted)}
+.side-prog .bar{flex:1;height:5px;border-radius:4px;background:var(--line);overflow:hidden}
+.side-prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--easy),var(--accent));box-shadow:0 0 8px var(--glow);transition:width .3s}
+.side-prog button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;padding:0 2px}
+.side-prog button:hover{color:var(--accent)}
+.layout>nav .filter{width:100%;margin:0 0 8px}
+details.grp{margin:4px 0;border-radius:12px}
+details.grp>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 8px;border-radius:10px;
+ font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"▸";transition:transform .15s;color:var(--muted)}
+details.grp[open]>summary::before{transform:rotate(90deg)}
+details.grp>summary em{margin-left:auto;font-style:normal;color:var(--muted);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;letter-spacing:0}
+details.grp>summary:hover{background:var(--accent-soft)}
+.layout>nav details.grp a{display:flex;align-items:flex-start;gap:9px;padding:6px 8px 6px 10px;margin:1px 0;border-radius:9px;font-size:13.8px;line-height:1.35;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.layout>nav details.grp a b{flex:none;font:600 11px/1.6 ui-monospace,Consolas,monospace;color:var(--muted);min-width:20px}
+.layout>nav details.grp a span{flex:1}
+.layout>nav details.grp a .ck{flex:none;font-style:normal;font-size:11px;color:transparent;line-height:1.6}
+.layout>nav details.grp a.seen .ck{color:var(--easy)}
+.layout>nav details.grp a.seen b{color:var(--easy)}
+.layout>nav details.grp a:hover{background:var(--accent-soft)}
+.layout>nav details.grp a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.layout>nav details.grp a.cur b{color:var(--accent)}
+.layout>nav .hide{display:none!important}
+html[data-side=hide] .layout{grid-template-columns:1fr;max-width:1100px}
+html[data-side=hide] .layout>nav{display:none}
+
+/* ================= settings effects ================= */
+html[data-fs=s] main{zoom:.92}html[data-fs=l] main{zoom:1.1}html[data-fs=xl] main{zoom:1.22}
+html[data-cs=s] pre{font-size:12.5px}html[data-cs=m] pre{font-size:14px}html[data-cs=l] pre{font-size:16px}
+html[data-fx=off] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+html[data-fx=off] body::after,html[data-fx=off] body::before{display:none}
+html[data-fx=off][data-theme=dark]{--panel:#11172a;--panel-strong:#141b31}
+html[data-fx=off][data-theme=light]{--panel:#ffffff;--panel-strong:#ffffff}
+html[data-fx=off] .card::after{display:none}
+
+/* ================= index ================= */
+.wrap{max-width:1100px;margin:0 auto;padding:36px 20px 60px}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:760px}
+h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px}
+.card{display:block;padding:18px;color:var(--ink);text-decoration:none}
+.card .ic{font-size:28px}.card h3{margin:6px 0 4px;font-size:19px}
+.card p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.5}.meta{font-size:13px;color:var(--muted)}
+.wrap>.how{padding:18px 22px;margin-top:34px}.wrap>.how h3{margin:14px 0 8px}.wrap>.how li{margin:5px 0}
+
+/* ================= footer ================= */
+.site-foot{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);margin-top:10px}
+.site-foot b{color:var(--ink)}
+
+/* ================= mobile ================= */
+@media (max-width:860px){
+ header.bar{flex-wrap:wrap;gap:8px;padding:8px 10px}
+ header.bar #menu{display:inline-block}
+ .brand b,.sbtn-l{display:none}
+ .gs{max-width:56vw}.gs-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .gs-wrap{flex:1;min-width:0}.gs{width:100%}
+ .tn-parts{flex-basis:100%;order:5;padding-left:0}
+ .gmenu{position:fixed;left:8px;right:8px;width:auto;top:calc(var(--hh) + 4px)}
+ .gm-grp{grid-template-columns:1fr}
+ html[data-side=hide] .layout>nav.open{display:block}
+}
+</style></head>
+<body data-lang="text" data-page="diagrams"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
+<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">📐</span><span class="gs-name">Diagrams</span><span class="tier t-easy">Easy</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a><a class="gm-item cur" href="diagrams.en.html"><span class="ic">📐</span><span class="gm-t"><b>Diagrams</b><small>How to make and present flowcharts, pseudocode, ERDs, UML, DFDs, system architecture and wireframes.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="typescript.en.html"><span class="ic">🔷</span><span class="gm-t"><b>TypeScript</b><small>JavaScript with types. Catches mistakes before the code even runs; used in almost every modern web and Node project.</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="csharp.en.html"><span class="ic">🟪</span><span class="gm-t"><b>C#</b><small>Microsoft&#x27;s modern, strongly typed language. Used for Windows apps, Unity games, the web (ASP.NET) and enterprise systems.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
+<div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
+<div class="side-card"><span class="ic">📐</span><div><b>Diagrams</b><small><span class="tier t-easy">Easy</span> 16 sections</small></div>
+<button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
+<div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
+<input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#bakit-gumagawa-ng-diagram-at-alin-ang-gagamitin"><b>01</b><span>Why we draw diagrams, and which one to use</span><i class="ck">✓</i></a><a href="#mga-patakaran-ng-malinaw-na-diagram"><b>02</b><span>Rules for a clear diagram</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>3</em></summary><a href="#flowchart"><b>03</b><span>Flowcharts</span><i class="ck">✓</i></a><a href="#pseudocode-at-trace-table"><b>04</b><span>Pseudocode and trace tables</span><i class="ck">✓</i></a><a href="#wireframes"><b>05</b><span>Wireframes</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>4</em></summary><a href="#erd-entity-relationship-diagram"><b>06</b><span>ERD: Entity-Relationship Diagrams</span><i class="ck">✓</i></a><a href="#use-case-diagram"><b>07</b><span>Use case diagrams</span><i class="ck">✓</i></a><a href="#class-diagram"><b>08</b><span>Class diagrams</span><i class="ck">✓</i></a><a href="#activity-diagram"><b>09</b><span>Activity diagrams</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>5</em></summary><a href="#sequence-diagram"><b>10</b><span>Sequence diagrams</span><i class="ck">✓</i></a><a href="#dfd-data-flow-diagram"><b>11</b><span>DFD: Data Flow Diagrams</span><i class="ck">✓</i></a><a href="#system-architecture-at-network-diagram"><b>12</b><span>System architecture and network diagrams</span><i class="ck">✓</i></a><a href="#paano-mag-present-ng-diagram"><b>13</b><span>How to present a diagram</span><i class="ck">✓</i></a><a href="#practice-project-documentation-set-para-sa-capston"><b>14</b><span>Practice project: a capstone documentation set</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>1</em></summary><a href="#diagrams-quick-reference"><b>15</b><span>Diagrams quick reference</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="bakit-gumagawa-ng-diagram-at-alin-ang-gagamitin" data-part="part-start-here"><h2><span class="secno">1.</span>Why we draw diagrams, and which one to use</h2><p>A diagram is <strong>a picture of an idea</strong>: a program's flow, a database's structure, or how the parts of a system talk to each other. It's faster to understand than a long explanation, which is why it's required in projects, theses/capstones, and at work.</p>
+<table>
+<thead>
+<tr>
+<th>You want to show</th>
+<th>Diagram</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A program's step-by-step logic</td>
+<td><strong>Flowchart</strong>, pseudocode</td>
+<td>Basics</td>
+</tr>
+<tr>
+<td>What a screen looks like before coding</td>
+<td><strong>Wireframe</strong></td>
+<td>Basics</td>
+</tr>
+<tr>
+<td>Database tables and how they relate</td>
+<td><strong>ERD</strong></td>
+<td>Going deeper</td>
+</tr>
+<tr>
+<td>Who uses the system and for what</td>
+<td><strong>Use case diagram</strong> (UML)</td>
+<td>Going deeper</td>
+</tr>
+<tr>
+<td>Classes and their relationships in OOP</td>
+<td><strong>Class diagram</strong> (UML)</td>
+<td>Going deeper</td>
+</tr>
+<tr>
+<td>A process with decisions and several people</td>
+<td><strong>Activity diagram</strong> (UML)</td>
+<td>Going deeper</td>
+</tr>
+<tr>
+<td>The order of messages between parts</td>
+<td><strong>Sequence diagram</strong> (UML)</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>How data flows through a system</td>
+<td><strong>DFD</strong> (context, level 1)</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Servers, databases, networks</td>
+<td><strong>System architecture</strong></td>
+<td>Advanced</td>
+</tr>
+</tbody>
+</table>
+<h3>Tools that work offline</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>For</th>
+<th>Offline?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pen and paper</strong></td>
+<td>first drafts, brainstorming</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>draw.io (diagrams.net) desktop</strong></td>
+<td>every diagram here; drag-and-drop; export PNG/SVG/PDF</td>
+<td>✅ (download the desktop app)</td>
+</tr>
+<tr>
+<td><strong>VS Code + extensions</strong></td>
+<td>Mermaid / PlantUML: diagrams written as text</td>
+<td>✅ (after installing)</td>
+</tr>
+<tr>
+<td><strong>PowerPoint / LibreOffice Impress</strong></td>
+<td>presenting and animation</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Canva, Lucidchart, Figma</strong></td>
+<td>nice, but online</td>
+<td>❌ (needs internet)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>In this guide the diagrams are <strong>interactive</strong>: press <strong>▶</strong> to see the flow step by step, or hover over/tap parts for an explanation.</p>
+</blockquote><div class="pager"><span></span><a class="nx" href="#mga-patakaran-ng-malinaw-na-diagram"><small>Next →</small><span>2. Rules for a clear diagram</span></a></div></section><section class="lesson" id="mga-patakaran-ng-malinaw-na-diagram" data-part="part-start-here"><h2><span class="secno">2.</span>Rules for a clear diagram</h2><p>These rules apply to every kind of diagram:</p>
+<ol>
+<li><strong>One purpose per diagram.</strong> If there's too much, split it (e.g. a DFD's Level 0 and Level 1).</li>
+<li><strong>One direction of flow</strong>: top → bottom or left → right. Avoid crossing lines.</li>
+<li><strong>Consistent shapes and sizes</strong> for the same kind of thing. Follow the standard symbols (don't invent them).</li>
+<li><strong>Short labels</strong>: verbs for actions ("Compute average"), nouns for things ("Student").</li>
+<li><strong>Few colors, with meaning.</strong> E.g. green = done/success, red = error. Add a <strong>legend</strong> if needed.</li>
+<li><strong>Whitespace.</strong> Don't cram; use <em>Align</em> and <em>Distribute</em> in draw.io.</li>
+<li><strong>A title and a date/version</strong>, especially in documentation.</li>
+<li><strong>7 ± 2</strong>: past ~9 boxes in one view, people struggle to follow.</li>
+</ol>
+<h3>A workflow that works</h3>
+<ol>
+<li><strong>Sketch it on paper</strong> — fast and pressure-free.</li>
+<li><strong>Show it to someone</strong> and ask: "Do you understand it without my explanation?"</li>
+<li><strong>Make it clean</strong> in draw.io or as Mermaid code.</li>
+<li><strong>Export</strong> as PNG (for slides/Word) or SVG/PDF (sharp at any zoom).</li>
+</ol><div class="pager"><a class="pv" href="#bakit-gumagawa-ng-diagram-at-alin-ang-gagamitin"><small>← Previous</small><span>1. Why we draw diagrams, and which one to use</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">3 sections</span></div><div class="rm-grid"><a class="rm-item" href="#flowchart"><b>03</b><span>Flowcharts</span></a><a class="rm-item" href="#pseudocode-at-trace-table"><b>04</b><span>Pseudocode and trace tables</span></a><a class="rm-item" href="#wireframes"><b>05</b><span>Wireframes</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">4 sections</span></div><div class="rm-grid"><a class="rm-item" href="#erd-entity-relationship-diagram"><b>06</b><span>ERD: Entity-Relationship Diagrams</span></a><a class="rm-item" href="#use-case-diagram"><b>07</b><span>Use case diagrams</span></a><a class="rm-item" href="#class-diagram"><b>08</b><span>Class diagrams</span></a><a class="rm-item" href="#activity-diagram"><b>09</b><span>Activity diagrams</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#sequence-diagram"><b>10</b><span>Sequence diagrams</span></a><a class="rm-item" href="#dfd-data-flow-diagram"><b>11</b><span>DFD: Data Flow Diagrams</span></a><a class="rm-item" href="#system-architecture-at-network-diagram"><b>12</b><span>System architecture and network diagrams</span></a><a class="rm-item" href="#paano-mag-present-ng-diagram"><b>13</b><span>How to present a diagram</span></a><a class="rm-item" href="#practice-project-documentation-set-para-sa-capston"><b>14</b><span>Practice project: a capstone documentation set</span></a></div></div><a class="rm-cheat" href="#diagrams-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#mga-patakaran-ng-malinaw-na-diagram"><small>← Previous</small><span>2. Rules for a clear diagram</span></a><a class="nx" href="#flowchart"><small>Next →</small><span>3. Flowcharts</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="flowchart" data-part="part-easy"><h2><span class="secno">3.</span>Flowcharts</h2><p>A <strong>flowchart</strong> is a picture of the steps of a program or process. It's often required before coding.</p>
+<h3>The symbols</h3>
+<div class="dgfig"><svg class="dg" viewBox="0 0 470 425" role="img" aria-label="Flowchart symbols"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="20" y="20" width="120" height="40" rx="20" class="z2"/><rect x="20" y="80" width="120" height="40" rx="4" class="z4"/><polygon points="80,132.0 140.0,160 80,188.0 20.0,160" class="z1"/><polygon points="34,212 140,212 126,252 20,252" class="z1"/><rect x="20" y="272" width="120" height="40" rx="4" class="z3"/><line x1="32" y1="272" x2="32" y2="312" class="thin"/><line x1="128" y1="272" x2="128" y2="312" class="thin"/><circle cx="80" cy="352" r="18" class="z4"/><text x="80" y="357" class="lb2" text-anchor="middle" font-size="13">A</text><line x1="20" y1="404" x2="140" y2="404" class="ar" marker-end="url(#ah)"/><text x="170" y="44" class="lb" text-anchor="start" font-size="13">Start / End (terminator)</text><text x="170" y="104" class="lb" text-anchor="start" font-size="13">Process (an action)</text><text x="170" y="164" class="lb" text-anchor="start" font-size="13">Decision (yes/no)</text><text x="170" y="236" class="lb" text-anchor="start" font-size="13">Input / Output</text><text x="170" y="296" class="lb" text-anchor="start" font-size="13">Predefined process (function)</text><text x="170" y="356" class="lb" text-anchor="start" font-size="13">Connector (continues elsewhere)</text><text x="170" y="408" class="lb" text-anchor="start" font-size="13">Flow line (direction)</text></svg></div>
+
+<h3>Example (press ▶)</h3>
+<p><strong>Problem:</strong> read three grades, compute the average, and say whether it's passing (75 and up).</p>
+<div class="ix" data-steps="[&quot;&lt;b&gt;Start&lt;/b&gt; — every flowchart has exactly one start.&quot;, &quot;&lt;b&gt;Input&lt;/b&gt; (parallelogram): for example, g1 = 80, g2 = 70, g3 = 78.&quot;, &quot;&lt;b&gt;Process&lt;/b&gt; (rectangle): avg = (80 + 70 + 78) / 3 = &lt;b&gt;76&lt;/b&gt;.&quot;, &quot;&lt;b&gt;Decision&lt;/b&gt; (diamond): 76 &gt;= 75? It always has two exits: yes and no.&quot;, &quot;If &lt;b&gt;no&lt;/b&gt; (e.g. avg = 70), the flow goes here.&quot;, &quot;In our example the answer is &lt;b&gt;yes&lt;/b&gt;, so \&quot;Passed\&quot; is output.&quot;, &quot;Both branches meet again at a single &lt;b&gt;End&lt;/b&gt;.&quot;]"><svg class="dg" viewBox="0 0 560 380" role="img" aria-label="Grade flowchart"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><g data-step="0"><rect x="210" y="10" width="140" height="38" rx="19" class="z2"/><text x="280" y="34" class="lb2" text-anchor="middle" font-size="13">Start</text></g><g data-step="1"><line x1="280" y1="50" x2="280" y2="66" class="ar" marker-end="url(#ah)"/><polygon points="209,68 365,68 351,110 195,110" class="z1"/><text x="280" y="94" class="cd" text-anchor="middle" font-size="12">Input g1, g2, g3</text></g><g data-step="2"><line x1="280" y1="112" x2="280" y2="128" class="ar" marker-end="url(#ah)"/><rect x="180" y="130" width="200" height="42" rx="4" class="z4"/><text x="280" y="156" class="cd" text-anchor="middle" font-size="12">avg = (g1+g2+g3) / 3</text></g><g data-step="3"><line x1="280" y1="174" x2="280" y2="190" class="ar" marker-end="url(#ah)"/><polygon points="280,191.0 360.0,222 280,253.0 200.0,222" class="z1"/><text x="280" y="226" class="cd" text-anchor="middle" font-size="12">avg &gt;= 75 ?</text></g><g data-step="4"><path d="M200 222 L110 222 L110 272" class="ar a1" fill="none" marker-end="url(#ah)"/><text x="150" y="214" class="mt" text-anchor="middle" font-size="12">no</text><polygon points="44,274 190,274 176,316 30,316" class="z1"/><text x="110" y="300" class="cd" text-anchor="middle" font-size="12">Output &quot;Failed&quot;</text></g><g data-step="5"><path d="M360 222 L450 222 L450 272" class="ar a1" fill="none" marker-end="url(#ah)"/><text x="410" y="214" class="mt" text-anchor="middle" font-size="12">yes</text><polygon points="384,274 530,274 516,316 370,316" class="z1"/><text x="450" y="300" class="cd" text-anchor="middle" font-size="12">Output &quot;Passed&quot;</text></g><g data-step="6"><path d="M450 318 L450 350 L352 350" class="ar a1" fill="none" marker-end="url(#ah)"/><path d="M110 318 L110 350 L208 350" class="ar a1" fill="none" marker-end="url(#ah)"/><rect x="210" y="332" width="140" height="38" rx="19" class="z2"/><text x="280" y="356" class="lb2" text-anchor="middle" font-size="13">End</text></g></svg></div>
+
+<h3>How to make one, step by step</h3>
+<ol>
+<li>Write down the problem's <strong>input</strong> and <strong>output</strong>.</li>
+<li>List the steps in between (these are the <strong>processes</strong>).</li>
+<li>Find the <strong>questions</strong> (yes/no) — these are the <strong>decisions</strong>.</li>
+<li>Draw from <strong>Start</strong> to <strong>End</strong>, top to bottom.</li>
+<li><strong>Trace</strong> it with sample values (see the next section) to make sure it's right.</li>
+</ol>
+<h3>Rules</h3>
+<ul>
+<li>One <strong>Start</strong> and one <strong>End</strong> (or clearly several Ends if needed).</li>
+<li>A <strong>decision</strong> always has <strong>two labeled exits</strong> (Yes/No, True/False).</li>
+<li>Every arrow has a direction; avoid lines that lead nowhere.</li>
+<li>When it gets too long, use a <strong>connector</strong> (a lettered circle) or a <strong>predefined process</strong> (a function).</li>
+</ul>
+<h3>In draw.io</h3>
+<ol>
+<li>Open draw.io → <strong>Blank Diagram</strong>. On the left, choose the <strong>Flowchart</strong> shape library.</li>
+<li>Drag shapes in; double-click to type.</li>
+<li>Hover over a shape and drag the small <strong>blue arrow</strong> to create a connected line.</li>
+<li><strong>Arrange → Align / Distribute</strong> to even things out.</li>
+<li><strong>File → Export as → PNG</strong> (tick <em>Transparent background</em> for slides).</li>
+</ol>
+<h3>As text (Mermaid)</h3>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-mermaid">Mermaid</span><span class="cc-file">diagram.mmd</span><span class="cc-sp"></span></div><pre><code class="language-mermaid">flowchart TD
+    A([Start]) --&gt; B[/Input g1, g2, g3/]
+    B --&gt; C[avg = g1+g2+g3 / 3]
+    C --&gt; D{avg &gt;= 75?}
+    D -- Yes --&gt; E[/Output Passed/]
+    D -- No --&gt; F[/Output Failed/]
+    E --&gt; G([End])
+    F --&gt; G
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is <b>Mermaid</b> — a diagram written as text. Offline: in <b>draw.io desktop</b> → Arrange → Insert → Advanced → Mermaid, paste it in; or in VS Code with the <i>Markdown Preview Mermaid Support</i> extension (put it inside <code>```mermaid</code> in a <code>.md</code> file). It also renders in GitHub READMEs.</div></div></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#pseudocode-at-trace-table"><small>Next →</small><span>4. Pseudocode and trace tables</span></a></div></section><section class="lesson" id="pseudocode-at-trace-table" data-part="part-easy"><h2><span class="secno">4.</span>Pseudocode and trace tables</h2><p><strong>Pseudocode</strong> is steps written in plain English (or any language) that look like code but have no strict syntax. A <strong>trace table</strong> is how you check the logic: you follow every step and write down each variable's value.</p>
+<h3>Pseudocode</h3>
+<div class="codecard plain"><pre><code class="language-text">START
+    INPUT N
+    SET sum TO 0
+    SET i TO 1
+    WHILE i &lt;= N
+        SET sum TO sum + i
+        SET i TO i + 1
+    END WHILE
+    OUTPUT sum
+END
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INPUT</code> / <code>OUTPUT</code> (or <code>READ</code> / <code>PRINT</code>)</td>
+<td>getting and showing data</td>
+</tr>
+<tr>
+<td><code>SET x TO ...</code></td>
+<td>assignment</td>
+</tr>
+<tr>
+<td><code>IF ... THEN ... ELSE ... END IF</code></td>
+<td>a decision</td>
+</tr>
+<tr>
+<td><code>WHILE ... END WHILE</code>, <code>FOR i FROM 1 TO N</code></td>
+<td>repetition</td>
+</tr>
+<tr>
+<td><code>FUNCTION name(params) ... RETURN</code></td>
+<td>a function</td>
+</tr>
+</tbody>
+</table>
+<h3>Flowchart + trace table (press ▶)</h3>
+<p>Follow how <code>i</code> and <code>sum</code> change when <strong>N = 3</strong>:</p>
+<div class="ix" data-steps="[&quot;The program starts.&quot;, &quot;Input: N = 3.&quot;, &quot;Initialize: sum = 0, i = 1. (Always set starting values before a loop!)&quot;, &quot;Check: 1 &lt;= 3? &lt;b&gt;Yes&lt;/b&gt; → enter the loop.&quot;, &quot;sum = 0 + 1 = &lt;b&gt;1&lt;/b&gt;&quot;, &quot;i = 2&quot;, &quot;Check: 2 &lt;= 3? &lt;b&gt;Yes&lt;/b&gt;.&quot;, &quot;sum = 1 + 2 = &lt;b&gt;3&lt;/b&gt;&quot;, &quot;i = 3&quot;, &quot;Check: 3 &lt;= 3? &lt;b&gt;Yes&lt;/b&gt; (3 is included because of &amp;lt;=).&quot;, &quot;sum = 3 + 3 = &lt;b&gt;6&lt;/b&gt;&quot;, &quot;i = 4&quot;, &quot;Check: 4 &lt;= 3? &lt;b&gt;No&lt;/b&gt; → leave the loop.&quot;, &quot;Output: &lt;b&gt;6&lt;/b&gt; (1 + 2 + 3).&quot;, &quot;Done. This is called a &lt;b&gt;trace table&lt;/b&gt;: one row per step.&quot;]"><svg class="dg" viewBox="0 0 400 330" role="img" aria-label="Loop flowchart"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line x1="130" y1="44" x2="130" y2="54" class="ar" marker-end="url(#ah)"/><line x1="130" y1="94" x2="130" y2="104" class="ar" marker-end="url(#ah)"/><line x1="130" y1="144" x2="130" y2="156" class="ar" marker-end="url(#ah)"/><line x1="130" y1="212" x2="130" y2="234" class="ar" marker-end="url(#ah)"/><line x1="130" y1="274" x2="130" y2="284" class="ar" marker-end="url(#ah)"/><path d="M50 304 L20 304 L20 184 L58 184" class="ar a1" fill="none" marker-end="url(#ah)"/><path d="M200 184 L250 184" class="ar a2" fill="none" marker-end="url(#ah)"/><line x1="310" y1="204" x2="310" y2="234" class="ar" marker-end="url(#ah)"/><text x="140" y="228" class="mt" text-anchor="start" font-size="11">yes</text><text x="224" y="176" class="mt" text-anchor="middle" font-size="11">no</text><rect x="70" y="8" width="120" height="34" rx="17" class="z2"/><text x="130" y="30" class="lb2" text-anchor="middle" font-size="12">Start</text><polygon points="69,56 205,56 191,92 55,92" class="z1"/><text x="130" y="79" class="cd" text-anchor="middle" font-size="12">Input N</text><rect x="50" y="106" width="160" height="36" rx="4" class="z4"/><text x="130" y="129" class="cd" text-anchor="middle" font-size="12">sum = 0, i = 1</text><polygon points="130,157.0 200.0,184 130,211.0 60.0,184" class="z1"/><text x="130" y="188" class="cd" text-anchor="middle" font-size="12">i &lt;= N ?</text><rect x="50" y="236" width="160" height="36" rx="4" class="z4"/><text x="130" y="259" class="cd" text-anchor="middle" font-size="12">sum = sum + i</text><rect x="50" y="286" width="160" height="36" rx="4" class="z4"/><text x="130" y="309" class="cd" text-anchor="middle" font-size="12">i = i + 1</text><polygon points="264,166 370,166 356,202 250,202" class="z1"/><text x="310" y="189" class="cd" text-anchor="middle" font-size="12">Output sum</text><rect x="250" y="236" width="120" height="34" rx="17" class="z2"/><text x="310" y="258" class="lb2" text-anchor="middle" font-size="12">End</text><rect x="66" y="4" width="128" height="42" rx="10" class="hlbox" data-only="0"/><rect x="51" y="52" width="158" height="44" rx="10" class="hlbox" data-only="1"/><rect x="46" y="102" width="168" height="44" rx="10" class="hlbox" data-only="2"/><rect x="56" y="154" width="148" height="60" rx="10" class="hlbox" data-only="3"/><rect x="46" y="232" width="168" height="44" rx="10" class="hlbox" data-only="4"/><rect x="46" y="282" width="168" height="44" rx="10" class="hlbox" data-only="5"/><rect x="56" y="154" width="148" height="60" rx="10" class="hlbox" data-only="6"/><rect x="46" y="232" width="168" height="44" rx="10" class="hlbox" data-only="7"/><rect x="46" y="282" width="168" height="44" rx="10" class="hlbox" data-only="8"/><rect x="56" y="154" width="148" height="60" rx="10" class="hlbox" data-only="9"/><rect x="46" y="232" width="168" height="44" rx="10" class="hlbox" data-only="10"/><rect x="46" y="282" width="168" height="44" rx="10" class="hlbox" data-only="11"/><rect x="56" y="154" width="148" height="60" rx="10" class="hlbox" data-only="12"/><rect x="246" y="162" width="128" height="44" rx="10" class="hlbox" data-only="13"/><rect x="246" y="232" width="128" height="42" rx="10" class="hlbox" data-only="14"/></svg><table class="trace"><thead><tr><th>#</th><th>i</th><th>sum</th><th>i &lt;= N</th><th>note</th></tr></thead><tbody><tr data-step="0"><td>1</td><td>—</td><td>—</td><td>—</td><td>start</td></tr><tr data-step="1"><td>2</td><td>—</td><td>—</td><td>—</td><td>N = 3</td></tr><tr data-step="2"><td>3</td><td>1</td><td>0</td><td></td><td></td></tr><tr data-step="3"><td>4</td><td>1</td><td>0</td><td>1 <= 3 ✔</td><td></td></tr><tr data-step="4"><td>5</td><td>1</td><td>1</td><td></td><td>sum = 0 + 1</td></tr><tr data-step="5"><td>6</td><td>2</td><td>1</td><td></td><td></td></tr><tr data-step="6"><td>7</td><td>2</td><td>1</td><td>2 <= 3 ✔</td><td></td></tr><tr data-step="7"><td>8</td><td>2</td><td>3</td><td></td><td>sum = 1 + 2</td></tr><tr data-step="8"><td>9</td><td>3</td><td>3</td><td></td><td></td></tr><tr data-step="9"><td>10</td><td>3</td><td>3</td><td>3 <= 3 ✔</td><td></td></tr><tr data-step="10"><td>11</td><td>3</td><td>6</td><td></td><td>sum = 3 + 3</td></tr><tr data-step="11"><td>12</td><td>4</td><td>6</td><td></td><td></td></tr><tr data-step="12"><td>13</td><td>4</td><td>6</td><td>4 <= 3 ✘</td><td></td></tr><tr data-step="13"><td>14</td><td>4</td><td>6</td><td></td><td>output: 6</td></tr><tr data-step="14"><td>15</td><td></td><td></td><td></td><td>done</td></tr></tbody></table></div>
+
+<h3>Why trace tables matter</h3>
+<ul>
+<li>You catch <strong>off-by-one</strong> mistakes (e.g. <code>&lt;</code> vs <code>&lt;=</code>) before coding.</li>
+<li>It's exactly what a <strong>debugger</strong> does — so debugging becomes easier to understand.</li>
+<li>Exams often ask: "What's the output when N = 5?" — a trace table is the answer.</li>
+</ul>
+<h3>Turning it into code (Python)</h3>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-python">Python</span><span class="cc-file">example.py</span><span class="cc-sp"></span></div><pre><code class="language-python">n = int(input("N: "))
+total, i = 0, 1
+while i &lt;= n:
+    total += i
+    i += 1
+print(total)
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>example.py</code>, then in a terminal: <code>python3 example.py</code> (Windows: <code>python example.py</code>).</div></div></div><div class="pager"><a class="pv" href="#flowchart"><small>← Previous</small><span>3. Flowcharts</span></a><a class="nx" href="#wireframes"><small>Next →</small><span>5. Wireframes</span></a></div></section><section class="lesson" id="wireframes" data-part="part-easy"><h2><span class="secno">5.</span>Wireframes</h2><p>A <strong>wireframe</strong> is a simple "blueprint" of a screen: where the buttons, inputs, images and text go — <strong>no colors or styling yet</strong>. It's done before coding or before a polished design, so it's easy to change.</p>
+<div class="ix"><svg class="dg" viewBox="0 0 660 405" role="img" aria-label="Wireframes"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="20" y="10" width="200" height="360" rx="22" class="wf"/><rect x="85" y="20" width="70" height="8" rx="4" class="wf2"/><g data-g="a1" data-info="&lt;b&gt;1. Logo&lt;/b&gt; — a box with an X means an image."><circle cx="120" cy="80" r="26" class="wf"/><line x1="102" y1="62" x2="138" y2="98" class="wf"/><line x1="138" y1="62" x2="102" y2="98" class="wf"/></g><g data-g="a2" data-info="&lt;b&gt;2. Title&lt;/b&gt; — clearly tells users where they are."><text x="120" y="130" class="lb2" text-anchor="middle" font-size="14">Log in</text></g><g data-g="a3" data-info="&lt;b&gt;3. Inputs&lt;/b&gt; — every field has a label or placeholder."><rect x="40" y="150" width="160" height="32" rx="6" class="wf"/><text x="52" y="171" class="mt" text-anchor="start" font-size="12">Email</text><rect x="40" y="194" width="160" height="32" rx="6" class="wf"/><text x="52" y="215" class="mt" text-anchor="start" font-size="12">Password</text></g><g data-g="a4" data-info="&lt;b&gt;4. Primary button&lt;/b&gt; — one, and easy to spot."><rect x="40" y="244" width="160" height="36" rx="8" class="z4"/><text x="120" y="267" class="lb2" text-anchor="middle" font-size="13">Log in</text></g><g data-g="a5" data-info="&lt;b&gt;5. Links&lt;/b&gt; — &quot;Forgot password?&quot; and &quot;Create account&quot;. Lines stand in for text."><line x1="70" y1="304" x2="170" y2="304" class="wf"/><line x1="85" y1="322" x2="155" y2="322" class="wf"/></g><rect x="260" y="10" width="380" height="260" rx="10" class="wf"/><g data-g="b1" data-info="&lt;b&gt;Header&lt;/b&gt; — logo on the left, menu and profile on the right."><rect x="260" y="10" width="380" height="34" rx="0" class="wf2"/><text x="276" y="32" class="lb" text-anchor="start" font-size="12">LOGO</text><line x1="520" y1="27" x2="560" y2="27" class="wf"/><line x1="570" y1="27" x2="620" y2="27" class="wf"/></g><g data-g="b2" data-info="&lt;b&gt;Sidebar&lt;/b&gt; — navigation to the other pages."><rect x="260" y="44" width="90" height="226" rx="0" class="wf2"/><line x1="272" y1="66" x2="336" y2="66" class="wf"/><line x1="272" y1="92" x2="336" y2="92" class="wf"/><line x1="272" y1="118" x2="336" y2="118" class="wf"/><line x1="272" y1="144" x2="336" y2="144" class="wf"/><line x1="272" y1="170" x2="336" y2="170" class="wf"/></g><g data-g="b3" data-info="&lt;b&gt;Summary cards&lt;/b&gt; — the numbers people want first (e.g. student count)."><rect x="362" y="56" width="82" height="54" rx="8" class="wf"/><line x1="374" y1="76" x2="420" y2="76" class="wf"/><text x="380" y="100" class="lb" text-anchor="start" font-size="14">123</text><rect x="454" y="56" width="82" height="54" rx="8" class="wf"/><line x1="466" y1="76" x2="512" y2="76" class="wf"/><text x="472" y="100" class="lb" text-anchor="start" font-size="14">123</text><rect x="546" y="56" width="82" height="54" rx="8" class="wf"/><line x1="558" y1="76" x2="604" y2="76" class="wf"/><text x="564" y="100" class="lb" text-anchor="start" font-size="14">123</text></g><g data-g="b4" data-info="&lt;b&gt;Table&lt;/b&gt; — a list of records with search and actions."><rect x="362" y="122" width="266" height="136" rx="8" class="wf"/><line x1="374" y1="146" x2="616" y2="146" class="wf"/><line x1="374" y1="168" x2="616" y2="168" class="wf"/><line x1="374" y1="190" x2="616" y2="190" class="wf"/><line x1="374" y1="212" x2="616" y2="212" class="wf"/><line x1="374" y1="234" x2="616" y2="234" class="wf"/></g><text x="120" y="395" class="mt" text-anchor="middle" font-size="12">Mobile: Login</text><text x="450" y="290" class="mt" text-anchor="middle" font-size="12">Desktop: Dashboard</text></svg><div class="ix-info">Hover over or tap each part of the wireframe for an explanation.</div></div>
+
+<h3>Common symbols</h3>
+<ul>
+<li><strong>A box with an X</strong> = an image or icon.</li>
+<li><strong>Lines</strong> = text (the exact words don't matter yet).</li>
+<li><strong>A labeled box</strong> = a button or input.</li>
+<li><strong>Numbers</strong> = annotations; each part is explained on the side.</li>
+</ul>
+<h3>Levels of detail</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Looks like</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Low-fidelity</strong></td>
+<td>a paper sketch, gray boxes</td>
+<td>early: quickly testing ideas</td>
+</tr>
+<tr>
+<td><strong>Mid-fidelity</strong></td>
+<td>clean boxes, real labels</td>
+<td>before coding; for feedback</td>
+</tr>
+<tr>
+<td><strong>High-fidelity / mockup</strong></td>
+<td>colors, fonts, real images</td>
+<td>the final design (e.g. in Figma)</td>
+</tr>
+</tbody>
+</table>
+<h3>How to make one</h3>
+<ol>
+<li>List the <strong>screens</strong> (Login, Dashboard, Add Student…).</li>
+<li>For each screen, write down <strong>the main thing</strong> the user does there.</li>
+<li>Sketch the layout: header, navigation, content, footer.</li>
+<li>Do the <strong>phone</strong> version first, then desktop.</li>
+<li>In draw.io: use the <strong>Mockups</strong> or <strong>Android/iOS</strong> shape libraries. You can even make a "clickable" prototype with links between pages.</li>
+</ol><div class="pager"><a class="pv" href="#pseudocode-at-trace-table"><small>← Previous</small><span>4. Pseudocode and trace tables</span></a><a class="nx" href="#erd-entity-relationship-diagram"><small>Next →</small><span>6. ERD: Entity-Relationship Diagrams</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="erd-entity-relationship-diagram" data-part="part-intermediate"><h2><span class="secno">6.</span>ERD: Entity-Relationship Diagrams</h2><p>An <strong>ERD</strong> is a picture of a database: the <strong>entities</strong> (future tables), their <strong>attributes</strong> (columns), and the <strong>relationships</strong> between them.</p>
+<div class="ix"><svg class="dg" viewBox="0 0 670 275" role="img" aria-label="ERD"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><g data-g="s se" data-info="&lt;b&gt;STUDENT&lt;/b&gt; — each student is one row. &lt;b&gt;PK&lt;/b&gt; = primary key (a unique ID)."><rect x="10" y="20" width="170" height="110" rx="6" class="z4"/><line x1="10" y1="48" x2="180" y2="48" class="thin"/><text x="95" y="39" class="lb2" text-anchor="middle" font-size="13">STUDENT</text><text x="20" y="66" class="cd" text-anchor="start" font-size="12">🔑 student_id</text><text x="20" y="86" class="cd" text-anchor="start" font-size="12">name</text><text x="20" y="106" class="cd" text-anchor="start" font-size="12">email</text><text x="20" y="126" class="cd" text-anchor="start" font-size="12">course</text></g><g data-g="se e es" data-info="&lt;b&gt;ENROLLMENT&lt;/b&gt; — a &quot;bridge&quot; table for many-to-many: one student, many subjects; one subject, many students."><rect x="250" y="20" width="170" height="110" rx="6" class="z4"/><line x1="250" y1="48" x2="420" y2="48" class="thin"/><text x="335" y="39" class="lb2" text-anchor="middle" font-size="13">ENROLLMENT</text><text x="260" y="66" class="cd" text-anchor="start" font-size="12">🔑 enroll_id</text><text x="260" y="86" class="cd" text-anchor="start" font-size="12">🔗 student_id</text><text x="260" y="106" class="cd" text-anchor="start" font-size="12">🔗 subject_id</text><text x="260" y="126" class="cd" text-anchor="start" font-size="12">grade</text></g><g data-g="es u ut" data-info="&lt;b&gt;SUBJECT&lt;/b&gt; — each subject has one teacher (FK = foreign key to TEACHER)."><rect x="490" y="20" width="170" height="110" rx="6" class="z4"/><line x1="490" y1="48" x2="660" y2="48" class="thin"/><text x="575" y="39" class="lb2" text-anchor="middle" font-size="13">SUBJECT</text><text x="500" y="66" class="cd" text-anchor="start" font-size="12">🔑 subject_id</text><text x="500" y="86" class="cd" text-anchor="start" font-size="12">code</text><text x="500" y="106" class="cd" text-anchor="start" font-size="12">title</text><text x="500" y="126" class="cd" text-anchor="start" font-size="12">🔗 teacher_id</text></g><g data-g="ut t" data-info="&lt;b&gt;TEACHER&lt;/b&gt; — can teach zero or many subjects."><rect x="490" y="200" width="170" height="70" rx="6" class="z4"/><line x1="490" y1="228" x2="660" y2="228" class="thin"/><text x="575" y="219" class="lb2" text-anchor="middle" font-size="13">TEACHER</text><text x="500" y="246" class="cd" text-anchor="start" font-size="12">🔑 teacher_id</text><text x="500" y="266" class="cd" text-anchor="start" font-size="12">name</text></g><g data-g="se" data-info="&lt;b&gt;STUDENT 1 — 0..* ENROLLMENT&lt;/b&gt;: a student has zero or many enrollments; each enrollment belongs to exactly one student."><line x1="180" y1="70" x2="250" y2="70" class="thin"/><line x1="188" y1="61" x2="188" y2="79" class="thin"/><line x1="195" y1="61" x2="195" y2="79" class="thin"/><line x1="234" y1="70" x2="250" y2="60" class="thin"/><line x1="234" y1="70" x2="250" y2="80" class="thin"/><circle cx="228" cy="70" r="5" class="thin" style="fill:var(--panel-strong)"/><rect x="180" y="56" width="70" height="28" fill="transparent"/></g><g data-g="es" data-info="&lt;b&gt;SUBJECT 1 — 0..* ENROLLMENT&lt;/b&gt;: a subject has zero or many enrollments."><line x1="420" y1="70" x2="490" y2="70" class="thin"/><line x1="475" y1="61" x2="475" y2="79" class="thin"/><line x1="482" y1="61" x2="482" y2="79" class="thin"/><line x1="436" y1="70" x2="420" y2="60" class="thin"/><line x1="436" y1="70" x2="420" y2="80" class="thin"/><circle cx="442" cy="70" r="5" class="thin" style="fill:var(--panel-strong)"/><rect x="420" y="56" width="70" height="28" fill="transparent"/></g><g data-g="ut" data-info="&lt;b&gt;TEACHER 1 — 0..* SUBJECT&lt;/b&gt;: one teacher, zero or many subjects."><line x1="575" y1="132" x2="575" y2="200" class="thin"/><line x1="566" y1="190" x2="584" y2="190" class="thin"/><line x1="566" y1="183" x2="584" y2="183" class="thin"/><line x1="575" y1="148" x2="565" y2="132" class="thin"/><line x1="575" y1="148" x2="585" y2="132" class="thin"/><circle cx="575" cy="154" r="5" class="thin" style="fill:var(--panel-strong)"/><rect x="561" y="132" width="28" height="68" fill="transparent"/></g></svg><div class="ix-info">Hover over or tap a table or relationship line to see what it means.</div></div>
+
+<h3>Cardinality (Crow's foot notation)</h3>
+<div class="dgfig"><svg class="dg" viewBox="0 0 400 175" role="img" aria-label="Crow&#x27;s foot notation"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line x1="20" y1="26" x2="140" y2="26" class="thin"/><line x1="120" y1="17" x2="120" y2="35" class="thin"/><line x1="128" y1="17" x2="128" y2="35" class="thin"/><text x="160" y="31" class="lb" text-anchor="start" font-size="13">exactly one (1)</text><line x1="20" y1="66" x2="140" y2="66" class="thin"/><circle cx="116" cy="66" r="6" class="thin" style="fill:var(--panel-strong)"/><line x1="130" y1="57" x2="130" y2="75" class="thin"/><text x="160" y="71" class="lb" text-anchor="start" font-size="13">zero or one (0..1)</text><line x1="20" y1="106" x2="140" y2="106" class="thin"/><line x1="124" y1="106" x2="140" y2="96" class="thin"/><line x1="124" y1="106" x2="140" y2="116" class="thin"/><line x1="116" y1="97" x2="116" y2="115" class="thin"/><text x="160" y="111" class="lb" text-anchor="start" font-size="13">one or many (1..*)</text><line x1="20" y1="146" x2="140" y2="146" class="thin"/><line x1="124" y1="146" x2="140" y2="136" class="thin"/><line x1="124" y1="146" x2="140" y2="156" class="thin"/><circle cx="112" cy="146" r="6" class="thin" style="fill:var(--panel-strong)"/><text x="160" y="151" class="lb" text-anchor="start" font-size="13">zero or many (0..*)</text></svg></div>
+
+<p>Read a relationship in <strong>both directions</strong>:</p>
+<ul>
+<li>"One <strong>Student</strong> has <strong>zero or many</strong> Enrollments."</li>
+<li>"Each <strong>Enrollment</strong> belongs to <strong>exactly one</strong> Student."</li>
+</ul>
+<h3>How to build one from requirements</h3>
+<ol>
+<li>Read the system's story and <strong>underline the nouns</strong> (student, subject, teacher, grade) — they're entity candidates.</li>
+<li>For each entity, list its <strong>attributes</strong> and pick a <strong>primary key</strong> (usually <code>id</code>).</li>
+<li>Find the <strong>verbs</strong> between them ("enrolls in", "teaches") — these are relationships.</li>
+<li>Decide the <strong>cardinality</strong>: 1–1, 1–many, many–many.</li>
+<li>A <strong>many-to-many</strong> always becomes <strong>a new table</strong> in the middle (e.g. <code>ENROLLMENT</code>) with two foreign keys.</li>
+<li>Put the <strong>foreign key</strong> on the "many" side.</li>
+</ol>
+<h3>From ERD to SQL</h3>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-sql">SQL</span><span class="cc-sp"></span></div><pre><code class="language-sql">CREATE TABLE teacher (teacher_id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE subject (
+    subject_id INTEGER PRIMARY KEY,
+    code TEXT UNIQUE NOT NULL,
+    title TEXT,
+    teacher_id INTEGER REFERENCES teacher(teacher_id)
+);
+CREATE TABLE student (student_id INTEGER PRIMARY KEY, name TEXT, email TEXT, course TEXT);
+CREATE TABLE enrollment (
+    enroll_id INTEGER PRIMARY KEY,
+    student_id INTEGER REFERENCES student(student_id),
+    subject_id INTEGER REFERENCES subject(subject_id),
+    grade REAL
+);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Run it in <b>DB Browser for SQLite</b> (Execute SQL tab), in <code>sqlite3 school.db</code>, or in <b>phpMyAdmin</b> → SQL tab.</div></div></div>
+<h3>As text (Mermaid)</h3>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-mermaid">Mermaid</span><span class="cc-file">diagram.mmd</span><span class="cc-sp"></span></div><pre><code class="language-mermaid">erDiagram
+    STUDENT ||--o{ ENROLLMENT : has
+    SUBJECT ||--o{ ENROLLMENT : has
+    TEACHER ||--o{ SUBJECT : teaches
+    STUDENT {
+        int student_id PK
+        string name
+        string email
+    }
+    ENROLLMENT {
+        int enroll_id PK
+        int student_id FK
+        int subject_id FK
+        float grade
+    }
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is <b>Mermaid</b> — a diagram written as text. Offline: in <b>draw.io desktop</b> → Arrange → Insert → Advanced → Mermaid, paste it in; or in VS Code with the <i>Markdown Preview Mermaid Support</i> extension (put it inside <code>```mermaid</code> in a <code>.md</code> file). It also renders in GitHub READMEs.</div></div></div>
+<ul>
+<li>In <strong>draw.io</strong>: the <strong>Entity Relation</strong> shape library; lines have "ER" arrow styles (crow's foot) under <em>Format → Line → Line end</em>.</li>
+<li>Another notation: <strong>Chen</strong> (diamonds for relationships, ovals for attributes) — common in textbooks. Crow's foot is more common at work.</li>
+</ul><div class="pager"><a class="pv" href="#wireframes"><small>← Previous</small><span>5. Wireframes</span></a><a class="nx" href="#use-case-diagram"><small>Next →</small><span>7. Use case diagrams</span></a></div></section><section class="lesson" id="use-case-diagram" data-part="part-intermediate"><h2><span class="secno">7.</span>Use case diagrams</h2><p>A <strong>use case diagram</strong> (UML) answers: <strong>Who</strong> will use the system, and <strong>what</strong> can they do? It's usually the first diagram in capstone/SAD documentation.</p>
+<div class="ix"><svg class="dg" viewBox="0 0 670 400" role="img" aria-label="Use case diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="170" y="10" width="330" height="380" rx="10" class="bx"/><rect x="170" y="10" width="330" height="380" rx="10" class="thin"/><text x="335" y="32" class="lb2" text-anchor="middle" font-size="13">Library System</text><g data-g="st li search" data-info="Use case: &lt;b&gt;Search books&lt;/b&gt; — one goal a user has with the system."><ellipse cx="335" cy="70" rx="105" ry="22" class="z4"/><text x="335" y="75" class="cd" text-anchor="middle" font-size="12">Search books</text></g><g data-g="st borrow" data-info="Use case: &lt;b&gt;Borrow a book&lt;/b&gt; — one goal a user has with the system."><ellipse cx="335" cy="130" rx="105" ry="22" class="z4"/><text x="335" y="135" class="cd" text-anchor="middle" font-size="12">Borrow a book</text></g><g data-g="st return" data-info="Use case: &lt;b&gt;Return a book&lt;/b&gt; — one goal a user has with the system."><ellipse cx="335" cy="190" rx="105" ry="22" class="z4"/><text x="335" y="195" class="cd" text-anchor="middle" font-size="12">Return a book</text></g><g data-g="li manage" data-info="Use case: &lt;b&gt;Manage books&lt;/b&gt; — one goal a user has with the system."><ellipse cx="335" cy="250" rx="105" ry="22" class="z4"/><text x="335" y="255" class="cd" text-anchor="middle" font-size="12">Manage books</text></g><g data-g="li report" data-info="Use case: &lt;b&gt;Generate reports&lt;/b&gt; — one goal a user has with the system."><ellipse cx="335" cy="310" rx="105" ry="22" class="z4"/><text x="335" y="315" class="cd" text-anchor="middle" font-size="12">Generate reports</text></g><g data-g="inc login" data-info="Use case: &lt;b&gt;Log in&lt;/b&gt; — one goal a user has with the system."><ellipse cx="335" cy="360" rx="105" ry="22" class="z4"/><text x="335" y="365" class="cd" text-anchor="middle" font-size="12">Log in</text></g><g data-g="st" data-info="&lt;b&gt;Actor: Student&lt;/b&gt; — can search, borrow and return."><circle cx="70" cy="90" r="9" class="thin"/><line x1="70" y1="99" x2="70" y2="124" class="thin"/><line x1="56" y1="108" x2="84" y2="108" class="thin"/><line x1="70" y1="124" x2="59" y2="142" class="thin"/><line x1="70" y1="124" x2="81" y2="142" class="thin"/><text x="70" y="160" class="lb" text-anchor="middle" font-size="12">Student</text><line x1="84" y1="120" x2="230" y2="70" class="thin"/><line x1="84" y1="120" x2="230" y2="130" class="thin"/><line x1="84" y1="120" x2="230" y2="190" class="thin"/></g><g data-g="li" data-info="&lt;b&gt;Actor: Librarian&lt;/b&gt; — manages books and reports, and can also search."><circle cx="600" cy="200" r="9" class="thin"/><line x1="600" y1="209" x2="600" y2="234" class="thin"/><line x1="586" y1="218" x2="614" y2="218" class="thin"/><line x1="600" y1="234" x2="589" y2="252" class="thin"/><line x1="600" y1="234" x2="611" y2="252" class="thin"/><text x="600" y="270" class="lb" text-anchor="middle" font-size="12">Librarian</text><line x1="586" y1="230" x2="440" y2="70" class="thin"/><line x1="586" y1="230" x2="440" y2="250" class="thin"/><line x1="586" y1="230" x2="440" y2="310" class="thin"/></g><g data-g="inc borrow manage login" data-info="&lt;b&gt;«include»&lt;/b&gt; — Log in is required before borrowing or managing."><path d="M335 152 C390 200 400 300 360 338" class="ar a2" fill="none" marker-end="url(#ah)"/><path d="M410 268 C430 300 420 330 395 345" class="ar a2" fill="none" marker-end="url(#ah)"/><text x="410" y="210" class="mt" text-anchor="start" font-size="11">«include»</text></g></svg><div class="ix-info">Hover over or tap an actor to see their use cases.</div></div>
+
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Shape</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Actor</strong></td>
+<td>stick figure</td>
+<td>a person or another system that uses it (outside the system)</td>
+</tr>
+<tr>
+<td><strong>Use case</strong></td>
+<td>oval</td>
+<td>one user goal (verb + noun: "Borrow a book")</td>
+</tr>
+<tr>
+<td><strong>System boundary</strong></td>
+<td>big box</td>
+<td>the edge of your system</td>
+</tr>
+<tr>
+<td><strong>Association</strong></td>
+<td>line</td>
+<td>the actor uses the use case</td>
+</tr>
+<tr>
+<td><strong>«include»</strong></td>
+<td>dashed arrow</td>
+<td>always included (e.g. you must log in)</td>
+</tr>
+<tr>
+<td><strong>«extend»</strong></td>
+<td>dashed arrow</td>
+<td>only sometimes, with a condition (e.g. "Pay fine" when late)</td>
+</tr>
+</tbody>
+</table>
+<h3>How to make one</h3>
+<ol>
+<li>List the <strong>actors</strong>: who uses it? (student, librarian, admin, payment system)</li>
+<li>For each actor, list their <strong>goals</strong> — those are the use cases.</li>
+<li>Draw the boundary, put the use cases inside and the actors outside.</li>
+<li>Connect them, and add «include»/«extend» only where needed.</li>
+<li>For each use case, you can write a <strong>use case description</strong> (actor, precondition, main flow, alternate flow).</li>
+</ol>
+<h3>As text (PlantUML)</h3>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-plantuml">PlantUML</span><span class="cc-file">diagram.puml</span><span class="cc-sp"></span></div><pre><code class="language-plantuml">@startuml
+left to right direction
+actor Student
+actor Librarian
+rectangle "Library System" {
+  usecase "Search books" as UC1
+  usecase "Borrow a book" as UC2
+  usecase "Manage books" as UC3
+  usecase "Log in" as UC4
+}
+Student --&gt; UC1
+Student --&gt; UC2
+Librarian --&gt; UC1
+Librarian --&gt; UC3
+UC2 ..&gt; UC4 : &lt;&lt;include&gt;&gt;
+UC3 ..&gt; UC4 : &lt;&lt;include&gt;&gt;
+@enduml
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is <b>PlantUML</b>. Offline: VS Code + the <i>PlantUML</i> extension (needs Java), save it as <code>diagram.puml</code> and press Alt+D to preview. You can also export it as PNG/SVG.</div></div></div><div class="pager"><a class="pv" href="#erd-entity-relationship-diagram"><small>← Previous</small><span>6. ERD: Entity-Relationship Diagrams</span></a><a class="nx" href="#class-diagram"><small>Next →</small><span>8. Class diagrams</span></a></div></section><section class="lesson" id="class-diagram" data-part="part-intermediate"><h2><span class="secno">8.</span>Class diagrams</h2><p>A <strong>class diagram</strong> (UML) is a picture of the classes in OOP: their <strong>fields</strong>, <strong>methods</strong> and <strong>relationships</strong>. It maps straight to code in Java, C#, Python and others.</p>
+<div class="ix"><svg class="dg" viewBox="0 0 670 420" role="img" aria-label="Class diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><g data-g="p" data-info="&lt;b&gt;Person&lt;/b&gt; (abstract) — never instantiated directly; Student and Teacher inherit from it."><rect x="240" y="10" width="190" height="96" rx="4" class="z4"/><text x="335" y="29" class="lb2" text-anchor="middle" font-size="12">«abstract» Person</text><line x1="240" y1="38" x2="430" y2="38" class="thin"/><text x="248" y="53" class="cd" text-anchor="start" font-size="11">- name: String</text><text x="248" y="71" class="cd" text-anchor="start" font-size="11">- email: String</text><line x1="240" y1="80" x2="430" y2="80" class="thin"/><text x="248" y="95" class="cd" text-anchor="start" font-size="11">+ getInfo(): String</text></g><g data-g="s p sc" data-info="&lt;b&gt;Student&lt;/b&gt; — a child of Person: it also has a name and email."><rect x="40" y="190" width="190" height="96" rx="4" class="z4"/><text x="135" y="209" class="lb2" text-anchor="middle" font-size="12">Student</text><line x1="40" y1="218" x2="230" y2="218" class="thin"/><text x="48" y="233" class="cd" text-anchor="start" font-size="11">- studentNo: String</text><text x="48" y="251" class="cd" text-anchor="start" font-size="11">- gpa: double</text><line x1="40" y1="260" x2="230" y2="260" class="thin"/><text x="48" y="275" class="cd" text-anchor="start" font-size="11">+ enroll(c: Course)</text></g><g data-g="t p tc" data-info="&lt;b&gt;Teacher&lt;/b&gt; — a child of Person."><rect x="440" y="190" width="190" height="78" rx="4" class="z4"/><text x="535" y="209" class="lb2" text-anchor="middle" font-size="12">Teacher</text><line x1="440" y1="218" x2="630" y2="218" class="thin"/><text x="448" y="233" class="cd" text-anchor="start" font-size="11">- employeeNo: String</text><line x1="440" y1="242" x2="630" y2="242" class="thin"/><text x="448" y="257" class="cd" text-anchor="start" font-size="11">+ teach(c: Course)</text></g><g data-g="c sc tc cl" data-info="&lt;b&gt;Course&lt;/b&gt; — has Lessons (composition) and students (association)."><rect x="240" y="330" width="190" height="96" rx="4" class="z4"/><text x="335" y="349" class="lb2" text-anchor="middle" font-size="12">Course</text><line x1="240" y1="358" x2="430" y2="358" class="thin"/><text x="248" y="373" class="cd" text-anchor="start" font-size="11">- code: String</text><text x="248" y="391" class="cd" text-anchor="start" font-size="11">- units: int</text><line x1="240" y1="400" x2="430" y2="400" class="thin"/><text x="248" y="415" class="cd" text-anchor="start" font-size="11">+ addLesson(l: Lesson)</text></g><g data-g="l cl" data-info="&lt;b&gt;Lesson&lt;/b&gt; — part of one Course."><rect x="470" y="340" width="190" height="60" rx="4" class="z4"/><text x="565" y="359" class="lb2" text-anchor="middle" font-size="12">Lesson</text><line x1="470" y1="368" x2="660" y2="368" class="thin"/><text x="478" y="383" class="cd" text-anchor="start" font-size="11">- title: String</text><line x1="470" y1="392" x2="660" y2="392" class="thin"/></g><g data-g="p" data-info="&lt;b&gt;Inheritance&lt;/b&gt; (hollow triangle): Student and Teacher &lt;i&gt;are&lt;/i&gt; Persons."><path d="M135 190 L135 150 L335 150 L335 116" class="thin" fill="none"/><path d="M535 190 L535 150 L335 150" class="thin" fill="none"/><polygon points="335,100 325,118 345,118" class="z4"/></g><g data-g="sc" data-info="&lt;b&gt;Many-to-many association&lt;/b&gt;: one Student, many Courses; one Course, many Students (* = many)."><line x1="230" y1="260" x2="240" y2="360" class="thin"/><line x1="135" y1="266" x2="240" y2="370" class="thin"/><text x="160" y="300" class="lb" text-anchor="middle" font-size="13">*</text><text x="225" y="372" class="lb" text-anchor="middle" font-size="13">*</text><text x="150" y="345" class="mt" text-anchor="middle" font-size="11">enrolls</text></g><g data-g="tc" data-info="&lt;b&gt;Association&lt;/b&gt;: one Teacher, many Courses."><line x1="500" y1="252" x2="430" y2="340" class="thin"/><text x="505" y="270" class="lb" text-anchor="middle" font-size="13">1</text><text x="440" y="335" class="lb" text-anchor="middle" font-size="13">*</text><text x="480" y="300" class="mt" text-anchor="start" font-size="11">teaches</text></g><g data-g="cl" data-info="&lt;b&gt;Composition&lt;/b&gt; (filled diamond): delete the Course and its Lessons go with it."><line x1="430" y1="365" x2="470" y2="365" class="thin"/><polygon points="430,365 442,359 454,365 442,371" class="fillink"/><text x="462" y="358" class="lb" text-anchor="middle" font-size="12">*</text></g></svg><div class="ix-info">Hover over or tap a class or line. <code>-</code> = private, <code>+</code> = public.</div></div>
+
+<h3>The class box</h3>
+<div class="codecard plain"><pre><code class="language-text">┌──────────────────────┐
+│ Student              │  &lt;- name
+├──────────────────────┤
+│ - studentNo: String  │  &lt;- fields (attributes)
+│ - gpa: double        │
+├──────────────────────┤
+│ + enroll(c: Course)  │  &lt;- methods
+└──────────────────────┘
+</code></pre></div>
+<p><code>+</code> public · <code>-</code> private · <code>#</code> protected · <em>italic</em> or «abstract» = abstract.</p>
+<h3>Relationships</h3>
+<table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Looks like</th>
+<th>Meaning</th>
+<th>In code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inheritance</strong></td>
+<td>▷ (hollow triangle)</td>
+<td>"is a" (Student <em>is a</em> Person)</td>
+<td><code>extends</code> / <code>:</code></td>
+</tr>
+<tr>
+<td><strong>Implementation</strong></td>
+<td>dashed ▷</td>
+<td>implements an interface</td>
+<td><code>implements</code></td>
+</tr>
+<tr>
+<td><strong>Association</strong></td>
+<td>line</td>
+<td>"is related to"</td>
+<td>a field holding a reference</td>
+</tr>
+<tr>
+<td><strong>Aggregation</strong></td>
+<td>◇ (hollow diamond)</td>
+<td>"has", but the parts can live alone</td>
+<td>a list of objects from outside</td>
+</tr>
+<tr>
+<td><strong>Composition</strong></td>
+<td>◆ (filled)</td>
+<td>"is made of"; they disappear together</td>
+<td>objects created inside</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers at the ends of a line (<code>1</code>, <code>*</code>, <code>0..1</code>) are <strong>multiplicity</strong> — like cardinality in an ERD.</p>
+<h3>As text (Mermaid)</h3>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-mermaid">Mermaid</span><span class="cc-file">diagram.mmd</span><span class="cc-sp"></span></div><pre><code class="language-mermaid">classDiagram
+    class Person {
+        &lt;&lt;abstract&gt;&gt;
+        -String name
+        +getInfo() String
+    }
+    class Student {
+        -String studentNo
+        +enroll(Course c)
+    }
+    Person &lt;|-- Student
+    Person &lt;|-- Teacher
+    Teacher "1" --&gt; "*" Course : teaches
+    Course "1" *-- "*" Lesson
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is <b>Mermaid</b> — a diagram written as text. Offline: in <b>draw.io desktop</b> → Arrange → Insert → Advanced → Mermaid, paste it in; or in VS Code with the <i>Markdown Preview Mermaid Support</i> extension (put it inside <code>```mermaid</code> in a <code>.md</code> file). It also renders in GitHub READMEs.</div></div></div><div class="pager"><a class="pv" href="#use-case-diagram"><small>← Previous</small><span>7. Use case diagrams</span></a><a class="nx" href="#activity-diagram"><small>Next →</small><span>9. Activity diagrams</span></a></div></section><section class="lesson" id="activity-diagram" data-part="part-intermediate"><h2><span class="secno">9.</span>Activity diagrams</h2><p>An <strong>activity diagram</strong> (UML) is a more powerful flowchart: it has <strong>swimlanes</strong> (who does what), <strong>parallel work</strong> (fork/join), and standard UML symbols. It fits business processes and the flow of a use case.</p>
+<div class="ix" data-steps="[&quot;&lt;b&gt;Initial node&lt;/b&gt; (filled circle): the start.&quot;, &quot;&lt;b&gt;Action&lt;/b&gt; (rounded rectangle) in the &lt;b&gt;Student&lt;/b&gt; lane.&quot;, &quot;Submit — the next action moves to another lane.&quot;, &quot;The &lt;b&gt;System&lt;/b&gt; validates. &lt;b&gt;Swimlanes&lt;/b&gt; show WHO does each action.&quot;, &quot;&lt;b&gt;Decision&lt;/b&gt; (diamond).&quot;, &quot;If it&#x27;s invalid, it goes back to the student to fix the form (a loop).&quot;, &quot;If valid, it&#x27;s saved.&quot;, &quot;&lt;b&gt;Fork&lt;/b&gt; (thick bar): two actions happen at the same time.&quot;, &quot;&lt;b&gt;Final node&lt;/b&gt; (circle with a dot): the end.&quot;]"><svg class="dg" viewBox="0 0 620 490" role="img" aria-label="Activity diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="10" y="10" width="300" height="470" rx="0" class="bx"/><rect x="10" y="10" width="300" height="470" class="thin"/><rect x="310" y="10" width="300" height="470" class="thin"/><text x="160" y="32" class="lb2" text-anchor="middle" font-size="13">Student</text><text x="460" y="32" class="lb2" text-anchor="middle" font-size="13">System</text><line x1="10" y1="44" x2="610" y2="44" class="thin"/><g data-step="0"><circle cx="160" cy="70" r="11" class="fillink"/></g><g data-step="1"><line x1="160" y1="82" x2="160" y2="100" class="ar" marker-end="url(#ah)"/><rect x="80" y="102" width="160" height="38" rx="16" class="z4"/><text x="160" y="126" class="cd" text-anchor="middle" font-size="12">Fill in the form</text></g><g data-step="2"><line x1="160" y1="142" x2="160" y2="160" class="ar" marker-end="url(#ah)"/><rect x="80" y="162" width="160" height="38" rx="16" class="z4"/><text x="160" y="186" class="cd" text-anchor="middle" font-size="12">Submit</text></g><g data-step="3"><path d="M240 181 L460 181 L460 218" class="ar a1" fill="none" marker-end="url(#ah)"/><rect x="380" y="220" width="160" height="38" rx="16" class="z4"/><text x="460" y="244" class="cd" text-anchor="middle" font-size="12">Validate</text></g><g data-step="4"><line x1="460" y1="260" x2="460" y2="276" class="ar" marker-end="url(#ah)"/><polygon points="460,279.0 515.0,302 460,325.0 405.0,302" class="z1"/><text x="460" y="306" class="cd" text-anchor="middle" font-size="12">valid?</text></g><g data-step="5"><path d="M405 302 L160 302 L160 202" class="ar a2" fill="none" marker-end="url(#ah)"/><text x="280" y="294" class="mt" text-anchor="middle" font-size="11">no: show errors</text></g><g data-step="6"><line x1="460" y1="326" x2="460" y2="344" class="ar" marker-end="url(#ah)"/><rect x="380" y="346" width="160" height="36" rx="16" class="z4"/><text x="460" y="369" class="cd" text-anchor="middle" font-size="11">Save to the database</text><text x="472" y="340" class="mt" text-anchor="start" font-size="11">yes</text></g><g data-step="7"><line x1="400" y1="398" x2="520" y2="398" class="ln l1"/><line x1="460" y1="384" x2="460" y2="396" class="ar" marker-end="url(#ah)"/><path d="M430 400 L430 428" class="ar a1" fill="none" marker-end="url(#ah)"/><path d="M490 400 L490 428" class="ar a1" fill="none" marker-end="url(#ah)"/><rect x="370" y="430" width="110" height="32" rx="14" class="z3"/><text x="425" y="451" class="cd" text-anchor="middle" font-size="11">Email</text><rect x="490" y="430" width="110" height="32" rx="14" class="z3"/><text x="545" y="451" class="cd" text-anchor="middle" font-size="11">Log</text><text x="530" y="394" class="mt" text-anchor="start" font-size="11">fork</text></g><g data-step="8"><path d="M370 446 L160 446 L160 470" class="ar a1" fill="none" marker-end="url(#ah)"/><circle cx="160" cy="470" r="9" class="thin"/><circle cx="160" cy="470" r="5" class="fillink"/></g></svg></div>
+
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>●</td>
+<td>initial node (start)</td>
+</tr>
+<tr>
+<td>◉</td>
+<td>final node (end)</td>
+</tr>
+<tr>
+<td>Rounded rectangle</td>
+<td>an action</td>
+</tr>
+<tr>
+<td>◇</td>
+<td>decision / merge</td>
+</tr>
+<tr>
+<td>Thick bar</td>
+<td>fork (split into parallel work) / join (wait for all)</td>
+</tr>
+<tr>
+<td>Swimlane (column)</td>
+<td>who does it</td>
+</tr>
+</tbody>
+</table>
+<h3>Activity diagram vs flowchart</h3>
+<ul>
+<li>A <strong>flowchart</strong> is for <strong>program logic</strong> (variables, loops).</li>
+<li>An <strong>activity diagram</strong> is for <strong>processes involving people and systems</strong> (who does what, what happens in parallel).</li>
+</ul>
+<h3>As text (PlantUML)</h3>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-plantuml">PlantUML</span><span class="cc-file">diagram.puml</span><span class="cc-sp"></span></div><pre><code class="language-plantuml">@startuml
+|Student|
+start
+:Fill in the form;
+:Submit;
+|System|
+:Validate;
+if (valid?) then (yes)
+  :Save to the database;
+  fork
+    :Send email;
+  fork again
+    :Write log;
+  end fork
+else (no)
+  |Student|
+  :Fix errors;
+endif
+stop
+@enduml
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is <b>PlantUML</b>. Offline: VS Code + the <i>PlantUML</i> extension (needs Java), save it as <code>diagram.puml</code> and press Alt+D to preview. You can also export it as PNG/SVG.</div></div></div><div class="pager"><a class="pv" href="#class-diagram"><small>← Previous</small><span>8. Class diagrams</span></a><a class="nx" href="#sequence-diagram"><small>Next →</small><span>10. Sequence diagrams</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="sequence-diagram" data-part="part-hard"><h2><span class="secno">10.</span>Sequence diagrams</h2><p>A <strong>sequence diagram</strong> (UML) shows <strong>the order of messages</strong> between the parts of a system over time. It's great for explaining a login, a payment, or an API call.</p>
+<div class="ix" data-steps="[&quot;The user types into the browser. Each box at the top is a &lt;b&gt;participant&lt;/b&gt;; the dashed line is its &lt;b&gt;lifeline&lt;/b&gt; (time flows down).&quot;, &quot;The browser sends a request to the server (solid arrow = a call/message).&quot;, &quot;The server queries the database.&quot;, &quot;The answer comes back (dashed arrow = &lt;b&gt;return&lt;/b&gt;).&quot;, &quot;&lt;b&gt;Self-message&lt;/b&gt;: the server calls one of its own functions.&quot;, &quot;The password is correct, so it redirects and sets a session.&quot;, &quot;The browser follows the redirect automatically.&quot;, &quot;The dashboard is shown. Read a sequence diagram from &lt;b&gt;top to bottom&lt;/b&gt;.&quot;]"><svg class="dg" viewBox="0 0 640 420" role="img" aria-label="Sequence diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="5" y="10" width="110" height="34" rx="6" class="z4"/><text x="60" y="32" class="lb2" text-anchor="middle" font-size="12">User</text><line x1="60" y1="46" x2="60" y2="410" class="thin dash"/><rect x="155" y="10" width="110" height="34" rx="6" class="z4"/><text x="210" y="32" class="lb2" text-anchor="middle" font-size="12">Browser</text><line x1="210" y1="46" x2="210" y2="410" class="thin dash"/><rect x="315" y="10" width="110" height="34" rx="6" class="z4"/><text x="370" y="32" class="lb2" text-anchor="middle" font-size="12">Server</text><line x1="370" y1="46" x2="370" y2="410" class="thin dash"/><rect x="475" y="10" width="110" height="34" rx="6" class="z3"/><text x="530" y="32" class="lb2" text-anchor="middle" font-size="12">Database</text><line x1="530" y1="46" x2="530" y2="410" class="thin dash"/><g data-step="0"><line x1="60" y1="80" x2="206" y2="80" class="ar a1" marker-end="url(#ah)"/><text x="135.0" y="73" class="cd" text-anchor="middle" font-size="11">1. Types email and password</text></g><g data-step="1"><line x1="210" y1="120" x2="366" y2="120" class="ar a1" marker-end="url(#ah)"/><text x="290.0" y="113" class="cd" text-anchor="middle" font-size="11">2. POST /login</text></g><g data-step="2"><line x1="370" y1="160" x2="526" y2="160" class="ar a1" marker-end="url(#ah)"/><text x="450.0" y="153" class="cd" text-anchor="middle" font-size="11">3. SELECT * FROM users WHERE email=?</text></g><g data-step="3"><line x1="530" y1="200" x2="374" y2="200" class="ar a2" marker-end="url(#ah)"/><text x="450.0" y="193" class="cd" text-anchor="middle" font-size="11">4. user row (with password hash)</text></g><g data-step="4"><path d="M370 232 L420 232 L420 248 L374 248" class="ar a1" fill="none" marker-end="url(#ah)"/><text x="426" y="244" class="cd" text-anchor="start" font-size="11">5. password_verify()</text></g><g data-step="5"><line x1="370" y1="290" x2="214" y2="290" class="ar a2" marker-end="url(#ah)"/><text x="290.0" y="283" class="cd" text-anchor="middle" font-size="11">6. 302 Redirect + session cookie</text></g><g data-step="6"><line x1="210" y1="330" x2="366" y2="330" class="ar a1" marker-end="url(#ah)"/><text x="290.0" y="323" class="cd" text-anchor="middle" font-size="11">7. GET /dashboard</text></g><g data-step="7"><line x1="370" y1="370" x2="214" y2="370" class="ar a2" marker-end="url(#ah)"/><text x="290.0" y="363" class="cd" text-anchor="middle" font-size="11">8. 200 OK (HTML)</text></g></svg></div>
+
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Participant</strong></td>
+<td>a box at the top (actor, browser, server, database)</td>
+</tr>
+<tr>
+<td><strong>Lifeline</strong></td>
+<td>a dashed line going down (time)</td>
+</tr>
+<tr>
+<td><strong>Message / call</strong></td>
+<td>a solid arrow</td>
+</tr>
+<tr>
+<td><strong>Return</strong></td>
+<td>a dashed arrow</td>
+</tr>
+<tr>
+<td><strong>Self-message</strong></td>
+<td>an arrow looping back to itself</td>
+</tr>
+<tr>
+<td><strong>Activation bar</strong></td>
+<td>a thin box on the lifeline while it's active</td>
+</tr>
+<tr>
+<td><strong>alt / loop / opt</strong></td>
+<td>a frame around messages for if / loop / optional</td>
+</tr>
+</tbody>
+</table>
+<h3>As text (Mermaid)</h3>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-mermaid">Mermaid</span><span class="cc-file">diagram.mmd</span><span class="cc-sp"></span></div><pre><code class="language-mermaid">sequenceDiagram
+    autonumber
+    actor U as User
+    participant B as Browser
+    participant S as Server
+    participant D as Database
+    U-&gt;&gt;B: Types email and password
+    B-&gt;&gt;S: POST /login
+    S-&gt;&gt;D: SELECT * FROM users WHERE email=?
+    D--&gt;&gt;S: user row
+    S-&gt;&gt;S: password_verify()
+    alt correct password
+        S--&gt;&gt;B: 302 Redirect + session
+    else wrong password
+        S--&gt;&gt;B: 401 "Wrong email or password"
+    end
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is <b>Mermaid</b> — a diagram written as text. Offline: in <b>draw.io desktop</b> → Arrange → Insert → Advanced → Mermaid, paste it in; or in VS Code with the <i>Markdown Preview Mermaid Support</i> extension (put it inside <code>```mermaid</code> in a <code>.md</code> file). It also renders in GitHub READMEs.</div></div></div><div class="pager"><a class="pv" href="#activity-diagram"><small>← Previous</small><span>9. Activity diagrams</span></a><a class="nx" href="#dfd-data-flow-diagram"><small>Next →</small><span>11. DFD: Data Flow Diagrams</span></a></div></section><section class="lesson" id="dfd-data-flow-diagram" data-part="part-hard"><h2><span class="secno">11.</span>DFD: Data Flow Diagrams</h2><p>A <strong>DFD</strong> shows <strong>where data comes from, where it passes through, and where it ends up</strong> — not the order or the logic. It's often required in Systems Analysis and Design.</p>
+<div class="ix" data-steps="[&quot;&lt;b&gt;Context diagram (Level 0)&lt;/b&gt;: the whole system is one circle. It only shows who talks to it and what data goes in and out.&quot;, &quot;&lt;b&gt;Level 1&lt;/b&gt;: the circle is opened up — showing the main processes (1.0, 2.0, 3.0).&quot;, &quot;&lt;b&gt;Data stores&lt;/b&gt; (D1, D2) appear. Rule: data always passes through a process; no arrow goes straight from an entity to a data store.&quot;]"><svg class="dg" viewBox="0 0 670 415" role="img" aria-label="Data flow diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><g data-only="0"><rect x="20" y="160" width="120" height="46" rx="2" class="z2"/><text x="80" y="188" class="lb2" text-anchor="middle" font-size="12">Student</text><rect x="520" y="160" width="120" height="46" rx="2" class="z2"/><text x="580" y="188" class="lb2" text-anchor="middle" font-size="12">Librarian</text><circle cx="330" cy="183" r="70" class="z4"/><text x="330" y="177" class="mt" text-anchor="middle" font-size="11">0</text><text x="330" y="195" class="lb2" text-anchor="middle" font-size="12">Library System</text><line x1="140" y1="172" x2="258" y2="172" class="ar" marker-end="url(#ah)"/><text x="200" y="164" class="mt" text-anchor="middle" font-size="11">request</text><line x1="258" y1="196" x2="142" y2="196" class="ar a2" marker-end="url(#ah)"/><text x="200" y="214" class="mt" text-anchor="middle" font-size="11">receipt, due date</text><line x1="518" y1="172" x2="402" y2="172" class="ar" marker-end="url(#ah)"/><text x="460" y="164" class="mt" text-anchor="middle" font-size="11">new books</text><line x1="402" y1="196" x2="518" y2="196" class="ar a2" marker-end="url(#ah)"/><text x="460" y="214" class="mt" text-anchor="middle" font-size="11">reports</text></g><g data-only="1,2"><rect x="10" y="40" width="120" height="46" rx="2" class="z2"/><text x="70" y="68" class="lb2" text-anchor="middle" font-size="12">Student</text><rect x="520" y="40" width="120" height="46" rx="2" class="z2"/><text x="580" y="68" class="lb2" text-anchor="middle" font-size="12">Librarian</text><circle cx="170" cy="200" r="50" class="z4"/><text x="170" y="194" class="mt" text-anchor="middle" font-size="11">1.0</text><text x="170" y="212" class="lb2" text-anchor="middle" font-size="12">Borrow</text><circle cx="330" cy="90" r="50" class="z4"/><text x="330" y="84" class="mt" text-anchor="middle" font-size="11">2.0</text><text x="330" y="102" class="lb2" text-anchor="middle" font-size="12">Return</text><circle cx="480" cy="210" r="50" class="z4"/><text x="480" y="204" class="mt" text-anchor="middle" font-size="11">3.0</text><text x="480" y="222" class="lb2" text-anchor="middle" font-size="12">Reports</text><line x1="90" y1="320" x2="240" y2="320" class="thin"/><line x1="90" y1="350" x2="240" y2="350" class="thin"/><line x1="126" y1="320" x2="126" y2="350" class="thin"/><text x="108" y="340" class="mt" text-anchor="middle" font-size="11">D1</text><text x="183" y="340" class="cd" text-anchor="middle" font-size="12">Books</text><line x1="320" y1="320" x2="470" y2="320" class="thin"/><line x1="320" y1="350" x2="470" y2="350" class="thin"/><line x1="356" y1="320" x2="356" y2="350" class="thin"/><text x="338" y="340" class="mt" text-anchor="middle" font-size="11">D2</text><text x="413" y="340" class="cd" text-anchor="middle" font-size="12">Loans</text><line x1="70" y1="88" x2="140" y2="158" class="ar" marker-end="url(#ah)"/><text x="80" y="130" class="mt" text-anchor="end" font-size="11">book id</text><line x1="130" y1="64" x2="280" y2="82" class="ar" marker-end="url(#ah)"/><text x="205" y="64" class="mt" text-anchor="middle" font-size="11">book id</text><line x1="170" y1="252" x2="170" y2="316" class="ar" marker-end="url(#ah)"/><text x="176" y="290" class="mt" text-anchor="start" font-size="11">check</text><line x1="205" y1="238" x2="340" y2="316" class="ar" marker-end="url(#ah)"/><text x="290" y="270" class="mt" text-anchor="start" font-size="11">loan</text><line x1="350" y1="142" x2="390" y2="316" class="ar a2" marker-end="url(#ah)"/><text x="380" y="230" class="mt" text-anchor="start" font-size="11">update</text><line x1="440" y1="318" x2="470" y2="262" class="ar" marker-end="url(#ah)"/><line x1="520" y1="160" x2="572" y2="88" class="ar a2" marker-end="url(#ah)"/><text x="560" y="140" class="mt" text-anchor="start" font-size="11">reports</text></g><g data-step="2"><text x="330" y="400" class="mt" text-anchor="middle" font-size="12">Data store (D1, D2) — the open-ended rectangle</text></g></svg></div>
+
+<table>
+<thead>
+<tr>
+<th>Symbol (Yourdon/DeMarco)</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rectangle</td>
+<td><strong>External entity</strong> — a person or system outside (Student, Bank)</td>
+</tr>
+<tr>
+<td>Circle</td>
+<td><strong>Process</strong> — does something to data; has a number (1.0, 2.0) and a verb</td>
+</tr>
+<tr>
+<td>Open-ended rectangle</td>
+<td><strong>Data store</strong> — where data is kept (D1 Books)</td>
+</tr>
+<tr>
+<td>Labeled arrow</td>
+<td><strong>Data flow</strong> — what data is moving</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>In <strong>Gane &amp; Sarson</strong> notation, a process is a rounded rectangle and a data store has a small box. They mean the same; follow whichever your teacher uses.</p>
+</blockquote>
+<h3>Rules</h3>
+<ul>
+<li>Data <strong>always passes through a process</strong>. No arrow goes straight from entity to entity, entity to data store, or data store to data store.</li>
+<li>Every process has data <strong>going in and coming out</strong> (no "black holes" or "miracles").</li>
+<li>Level 1 must be <strong>balanced</strong> with Level 0: the same entities and the same outside data flows.</li>
+<li>Process label = <strong>verb</strong> ("Record loan"); arrow label = <strong>noun</strong> ("loan details").</li>
+</ul>
+<h3>How to make one</h3>
+<ol>
+<li><strong>Context diagram</strong>: one circle (the system), all external entities, and the data flowing in and out.</li>
+<li><strong>Level 1</strong>: split the system into 3–7 main processes; add the data stores.</li>
+<li><strong>Level 2</strong> (if needed): break down one complex process (e.g. 2.1, 2.2).</li>
+</ol><div class="pager"><a class="pv" href="#sequence-diagram"><small>← Previous</small><span>10. Sequence diagrams</span></a><a class="nx" href="#system-architecture-at-network-diagram"><small>Next →</small><span>12. System architecture and network diagrams</span></a></div></section><section class="lesson" id="system-architecture-at-network-diagram" data-part="part-hard"><h2><span class="secno">12.</span>System architecture and network diagrams</h2><p>An <strong>architecture diagram</strong> shows the <strong>parts of a system and how they're connected</strong>: devices, servers, the database, the network, and outside services.</p>
+<div class="ix"><svg class="dg" viewBox="0 0 660 330" role="img" aria-label="System architecture"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><g data-g="c" data-info="&lt;b&gt;Clients&lt;/b&gt; — the users&#x27; devices. No data lives here; they just send requests."><rect x="10" y="40" width="120" height="54" rx="10" class="z4"/><text x="70.0" y="65.0" class="lb2" text-anchor="middle" font-size="12">📱 Phone</text><text x="70.0" y="82.0" class="mt" text-anchor="middle" font-size="11">browser / app</text></g><g data-g="c" data-info="&lt;b&gt;Clients&lt;/b&gt; — any number of devices can connect."><rect x="10" y="150" width="120" height="54" rx="10" class="z4"/><text x="70.0" y="175.0" class="lb2" text-anchor="middle" font-size="12">💻 Laptop</text><text x="70.0" y="192.0" class="mt" text-anchor="middle" font-size="11">browser</text></g><g data-g="c n" data-info="&lt;b&gt;Network&lt;/b&gt; — use HTTPS so data is encrypted."><rect x="170" y="95" width="110" height="54" rx="10" class="z1"/><text x="225.0" y="120.0" class="lb2" text-anchor="middle" font-size="12">🌐 Internet</text><text x="225.0" y="137.0" class="mt" text-anchor="middle" font-size="11">HTTPS</text></g><g data-g="n w" data-info="&lt;b&gt;Firewall&lt;/b&gt; — lets in only the ports that are needed."><rect x="320" y="95" width="120" height="54" rx="10" class="z2"/><text x="380.0" y="120.0" class="lb2" text-anchor="middle" font-size="12">🛡 Firewall</text><text x="380.0" y="137.0" class="mt" text-anchor="middle" font-size="11">ports 80/443 only</text></g><g data-g="w d" data-info="&lt;b&gt;Application tier&lt;/b&gt; — where your code runs (the logic)."><rect x="480" y="40" width="170" height="54" rx="10" class="z4"/><text x="565.0" y="65.0" class="lb2" text-anchor="middle" font-size="12">Web server</text><text x="565.0" y="82.0" class="mt" text-anchor="middle" font-size="11">Nginx + PHP / Node</text></g><g data-g="d b" data-info="&lt;b&gt;Data tier&lt;/b&gt; — where the data is stored. It&#x27;s never reachable straight from the internet."><rect x="480" y="160" width="170" height="54" rx="10" class="z3"/><text x="565.0" y="185.0" class="lb2" text-anchor="middle" font-size="12">🗄 Database</text><text x="565.0" y="202.0" class="mt" text-anchor="middle" font-size="11">MySQL / PostgreSQL</text></g><g data-g="b" data-info="&lt;b&gt;Backup&lt;/b&gt; — a copy of the database somewhere else; test the restore!"><rect x="480" y="270" width="170" height="46" rx="10" class="z1"/><text x="565.0" y="291.0" class="lb2" text-anchor="middle" font-size="12">💾 Backup</text><text x="565.0" y="308.0" class="mt" text-anchor="middle" font-size="11">daily, off-site</text></g><g data-g="c"><line x1="132" y1="67" x2="168" y2="112" class="ar" marker-end="url(#ah)"/><line x1="132" y1="177" x2="168" y2="132" class="ar" marker-end="url(#ah)"/></g><g data-g="n"><line x1="282" y1="122" x2="318" y2="122" class="ar" marker-end="url(#ah)"/></g><g data-g="w"><line x1="442" y1="112" x2="478" y2="75" class="ar" marker-end="url(#ah)"/></g><g data-g="d"><line x1="565" y1="96" x2="565" y2="158" class="ar" marker-end="url(#ah)"/></g><g data-g="b"><line x1="565" y1="216" x2="565" y2="268" class="ar a2" marker-end="url(#ah)"/></g><text x="70" y="250" class="mt" text-anchor="middle" font-size="11">Presentation</text><text x="565" y="25" class="mt" text-anchor="middle" font-size="11">Application</text><text x="420" y="190" class="mt" text-anchor="end" font-size="11">Data</text></svg><div class="ix-info">Hover over or tap each part. This is the common <b>3-tier architecture</b>: presentation → application → data.</div></div>
+
+<h3>Common parts</h3>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client</td>
+<td>browser, mobile app, kiosk</td>
+</tr>
+<tr>
+<td>Web / app server</td>
+<td>Apache, Nginx, Node, PHP, ASP.NET</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MySQL, PostgreSQL, SQLite</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>file uploads, images</td>
+</tr>
+<tr>
+<td>Outside services</td>
+<td>SMS gateway, payments (GCash/PayMaya), email</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>router, firewall, LAN, internet, VPN</td>
+</tr>
+</tbody>
+</table>
+<h3>Tips</h3>
+<ul>
+<li><strong>Show the direction</strong> of each connection and its <strong>protocol</strong> (HTTPS, SQL, SSH).</li>
+<li><strong>Group</strong> things that live in the same place (e.g. "School server room", "Cloud").</li>
+<li>Use <strong>consistent icons</strong>. In draw.io: <em>More Shapes</em> → <strong>Networking</strong>, <strong>AWS</strong>, <strong>Azure</strong>, <strong>Google Cloud</strong>, or <strong>Cisco</strong>.</li>
+<li>For a capstone: show the <strong>deployment</strong> (where the system runs) and the <strong>backup</strong>.</li>
+</ul><div class="pager"><a class="pv" href="#dfd-data-flow-diagram"><small>← Previous</small><span>11. DFD: Data Flow Diagrams</span></a><a class="nx" href="#paano-mag-present-ng-diagram"><small>Next →</small><span>13. How to present a diagram</span></a></div></section><section class="lesson" id="paano-mag-present-ng-diagram" data-part="part-hard"><h2><span class="secno">13.</span>How to present a diagram</h2><p>Even a correct diagram can confuse an audience when it's shown all at once. The secret is <strong>progressive disclosure</strong>: reveal it bit by bit while you explain.</p>
+<div class="ix" data-steps="[&quot;Slide 1: show only the &lt;b&gt;problem&lt;/b&gt; first. Talk about it before moving on.&quot;, &quot;Click: add the &lt;b&gt;solution&lt;/b&gt;. The audience focuses on the new part.&quot;, &quot;Click: the &lt;b&gt;result&lt;/b&gt;.&quot;, &quot;Click: the one message to remember. This is called &lt;b&gt;progressive disclosure&lt;/b&gt;.&quot;]"><svg class="dg" viewBox="0 0 580 190" role="img" aria-label="Build-up presentation"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><g data-step="0"><rect x="20" y="60" width="140" height="60" rx="10" class="z4"/><text x="90" y="95" class="lb2" text-anchor="middle" font-size="13">Problem</text></g><g data-step="1"><line x1="162" y1="90" x2="218" y2="90" class="ar" marker-end="url(#ah)"/><rect x="220" y="60" width="140" height="60" rx="10" class="z2"/><text x="290" y="95" class="lb2" text-anchor="middle" font-size="13">The system</text></g><g data-step="2"><line x1="362" y1="90" x2="418" y2="90" class="ar" marker-end="url(#ah)"/><rect x="420" y="60" width="140" height="60" rx="10" class="z3"/><text x="490" y="95" class="lb2" text-anchor="middle" font-size="13">Result</text></g><g data-step="3"><text x="290" y="160" class="lb" text-anchor="middle" font-size="14">“From a 2-hour queue → 10 minutes”</text></g></svg></div>
+
+<h3>Before presenting</h3>
+<ul>
+<li><strong>One message per slide.</strong> Write that message as the title ("The system cuts the queue").</li>
+<li><strong>Big and clear</strong>: at least ~18pt text on slides; export as <strong>SVG or high-resolution PNG</strong>.</li>
+<li><strong>Highlight what matters</strong> with color; gray out the rest.</li>
+<li>A <strong>legend</strong> for colors or symbols that aren't obvious.</li>
+<li>Prepare a <strong>simpler version</strong> for non-technical audiences (e.g. only the context diagram, not Level 2).</li>
+</ul>
+<h3>How to animate</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PowerPoint / Impress</strong></td>
+<td>Paste the diagram as separate shapes (or <em>Ungroup</em> the SVG), then <strong>Animations → Appear/Fade</strong> on each part, in order. The <strong>Morph</strong> transition works well for going from Level 0 to Level 1.</td>
+</tr>
+<tr>
+<td><strong>draw.io</strong></td>
+<td>Use <strong>Layers</strong> (View → Layers): switch them on one at a time while presenting, or make a separate <strong>page</strong> per step. <strong>Edit → Edit Style → flowAnimation=1</strong> gives a moving line.</td>
+</tr>
+<tr>
+<td><strong>HTML</strong></td>
+<td>Like this guide: SVG + a little JavaScript for the steps.</td>
+</tr>
+</tbody>
+</table>
+<h3>While presenting</h3>
+<ol>
+<li><strong>First say what they're looking at</strong>: "This is the login flow, from left to right."</li>
+<li><strong>Point</strong> at the part you're talking about (laser pointer, cursor, or highlight).</li>
+<li><strong>Walk through one example</strong> from start to finish ("Ana logs in…").</li>
+<li><strong>End with a summary</strong>: what to remember.</li>
+<li>Expect <strong>"What if…?"</strong> questions — point to where the diagram answers them (e.g. the "no" branch).</li>
+</ol><div class="pager"><a class="pv" href="#system-architecture-at-network-diagram"><small>← Previous</small><span>12. System architecture and network diagrams</span></a><a class="nx" href="#practice-project-documentation-set-para-sa-capston"><small>Next →</small><span>14. Practice project: a capstone documentation set</span></a></div></section><section class="lesson" id="practice-project-documentation-set-para-sa-capston" data-part="part-hard"><h2><span class="secno">14.</span>Practice project: a capstone documentation set</h2><p>Build a complete set of diagrams for a small system. This is what the <em>System Design</em> chapter of a capstone usually asks for.</p>
+<p><strong>The system:</strong> <em>Barangay Health Center Appointment System.</em> Residents can register, book an appointment, and get an SMS reminder. A nurse confirms or reschedules appointments and records consultations. An admin manages the doctors' schedules and produces a monthly report.</p>
+<p><strong>What to make (in this order):</strong></p>
+<ol>
+<li><strong>Use case diagram</strong> — three actors (Resident, Nurse, Admin) plus the SMS Gateway as a system actor.</li>
+<li><strong>Context diagram (DFD Level 0)</strong>, then <strong>Level 1</strong> with 4–5 processes and data stores.</li>
+<li><strong>ERD</strong> — at least 5 entities (Resident, Appointment, Doctor, Schedule, Consultation), with cardinality.</li>
+<li><strong>Activity diagram</strong> of "Book an appointment" with swimlanes (Resident | System | Nurse).</li>
+<li><strong>Sequence diagram</strong> of sending the SMS reminder one day before the appointment.</li>
+<li><strong>Wireframes</strong> of 3 screens: Booking (phone), Nurse queue (desktop), Monthly report (desktop).</li>
+<li><strong>Architecture diagram</strong> — where the system runs, and how it's backed up.</li>
+</ol>
+<p><strong>Checklist before submitting:</strong></p>
+<ul>
+<li>[ ] Every diagram has a <strong>title</strong>, and names match (e.g. "Appointment" in the ERD = "Appointment" in the DFD).</li>
+<li>[ ] No DFD arrow goes straight from an entity to a data store.</li>
+<li>[ ] Every many-to-many in the ERD has a bridge table.</li>
+<li>[ ] Every decision in the activity diagram has <strong>yes/no</strong> labels.</li>
+<li>[ ] Exported as PNG/SVG and readable when printed.</li>
+<li>[ ] You can explain each diagram in <strong>under 2 minutes</strong>.</li>
+</ul>
+<p><strong>Starter code (Mermaid) for the ERD:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-mermaid">Mermaid</span><span class="cc-file">diagram.mmd</span><span class="cc-sp"></span></div><pre><code class="language-mermaid">erDiagram
+    RESIDENT ||--o{ APPOINTMENT : books
+    DOCTOR ||--o{ SCHEDULE : has
+    SCHEDULE ||--o{ APPOINTMENT : "fills"
+    APPOINTMENT ||--o| CONSULTATION : "results in"
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is <b>Mermaid</b> — a diagram written as text. Offline: in <b>draw.io desktop</b> → Arrange → Insert → Advanced → Mermaid, paste it in; or in VS Code with the <i>Markdown Preview Mermaid Support</i> extension (put it inside <code>```mermaid</code> in a <code>.md</code> file). It also renders in GitHub READMEs.</div></div></div><div class="pager"><a class="pv" href="#paano-mag-present-ng-diagram"><small>← Previous</small><span>13. How to present a diagram</span></a><a class="nx" href="#diagrams-quick-reference"><small>Next →</small><span>15. Diagrams quick reference</span></a></div></section><div class="part-title" id="part-cheat-sheet">Cheat Sheet</div><section class="lesson cheat" id="diagrams-quick-reference" data-part="part-cheat-sheet"><h2><span class="secno">15.</span>Diagrams quick reference</h2><table>
+<thead>
+<tr>
+<th>Diagram</th>
+<th>Answers</th>
+<th>Main symbols</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flowchart</td>
+<td>How does the logic work?</td>
+<td>oval (start/end), rectangle (process), diamond (decision), parallelogram (I/O)</td>
+</tr>
+<tr>
+<td>Pseudocode</td>
+<td>What are the steps?</td>
+<td><code>INPUT</code>, <code>SET</code>, <code>IF</code>, <code>WHILE</code>, <code>OUTPUT</code></td>
+</tr>
+<tr>
+<td>Wireframe</td>
+<td>What does the screen look like?</td>
+<td>boxes, X = image, lines = text</td>
+</tr>
+<tr>
+<td>ERD</td>
+<td>How is the data structured?</td>
+<td>entity box, PK/FK, crow's foot</td>
+</tr>
+<tr>
+<td>Use case</td>
+<td>Who uses it and for what?</td>
+<td>stick figure, oval, boundary</td>
+</tr>
+<tr>
+<td>Class</td>
+<td>Which classes and relationships?</td>
+<td>3-part box, ▷ inheritance, ◆ composition</td>
+</tr>
+<tr>
+<td>Activity</td>
+<td>Who does what, what's parallel?</td>
+<td>● start, rounded action, swimlanes, fork bar</td>
+</tr>
+<tr>
+<td>Sequence</td>
+<td>Which messages, in what order?</td>
+<td>lifelines, → call, ⇢ return</td>
+</tr>
+<tr>
+<td>DFD</td>
+<td>Where does the data flow?</td>
+<td>○ process, ▭ entity, data store, labeled arrows</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>What are the parts and connections?</td>
+<td>servers, DB, network icons</td>
+</tr>
+</tbody>
+</table>
+<h3>Mermaid syntax</h3>
+<table>
+<thead>
+<tr>
+<th>Diagram</th>
+<th>Starts with</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flowchart</td>
+<td><code>flowchart TD</code></td>
+<td><code>A[Process] --&gt; B{Decision}</code></td>
+</tr>
+<tr>
+<td>Sequence</td>
+<td><code>sequenceDiagram</code></td>
+<td><code>A-&gt;&gt;B: message</code> · <code>B--&gt;&gt;A: reply</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>classDiagram</code></td>
+<td><code>Animal &lt;|-- Dog</code></td>
+</tr>
+<tr>
+<td>ERD</td>
+<td><code>erDiagram</code></td>
+<td><code>A ||--o{ B : has</code></td>
+</tr>
+<tr>
+<td>State</td>
+<td><code>stateDiagram-v2</code></td>
+<td><code>[*] --&gt; Idle</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Offline tools:</strong> draw.io desktop · VS Code + <em>Markdown Preview Mermaid Support</em> · VS Code + <em>PlantUML</em> (needs Java) · pen and paper.</p><div class="pager"><a class="pv" href="#practice-project-documentation-set-para-sa-capston"><small>← Previous</small><span>14. Practice project: a capstone documentation set</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+<aside class="settings" id="settings" aria-label="Settings">
+<div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
+<div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>
+<div class="set-row"><div class="set-l">Theme</div><div class="seg" data-k="theme" data-def="dark"><button type="button" data-v="dark">Dark</button><button type="button" data-v="light">Light</button><button type="button" data-v="auto">Auto</button></div></div>
+<div class="set-note">Auto = follows your computer's setting.</div>
+<div class="set-row"><div class="set-l">Text size</div><div class="seg" data-k="fs" data-def="m"><button type="button" data-v="s">A−</button><button type="button" data-v="m">A</button><button type="button" data-v="l">A+</button><button type="button" data-v="xl">A++</button></div></div>
+<div class="set-row"><div class="set-l">Code size</div><div class="seg" data-k="cs" data-def="m"><button type="button" data-v="s">S</button><button type="button" data-v="m">M</button><button type="button" data-v="l">L</button></div></div>
+<div class="set-row"><div class="set-l">Effects (glass and animation)</div><div class="seg" data-k="fx" data-def="on"><button type="button" data-v="on">On</button><button type="button" data-v="off">Off</button></div></div>
+<div class="set-note">Turn off if your computer feels slow.</div>
+<div class="set-row"><div class="set-l">Output boxes</div><div class="seg" data-k="out" data-def="auto"><button type="button" data-v="auto">Auto</button><button type="button" data-v="open">Always open</button><button type="button" data-v="folded">Always folded</button></div></div>
+<div class="set-row"><div class="set-l">Sidebar</div><div class="seg" data-k="side" data-def="show"><button type="button" data-v="show">Show</button><button type="button" data-v="hide">Hide</button></div></div>
+<button class="set-reset" id="sreset">Reset to defaults</button>
+<div class="set-note">Settings are saved in this browser and apply to every guide.</div>
+</aside><script>
+const KW={
+python:'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield print len range self',
+javascript:'async await break case catch class const continue default delete do else export extends finally for function if import in instanceof let new of return static super switch this throw try typeof var void while yield null undefined true false console document',
+php:'abstract and array as break case catch class const continue default do echo else elseif empty endforeach endif extends false final finally fn for foreach function if implements include interface isset match namespace new null or private protected public readonly require require_once return static switch throw true try unset use while print',
+java:'abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws try void while true false var record String System',
+c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
+cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
+typescript:'abstract any as async await boolean break case catch class const continue declare default do else enum export extends false finally for from function if implements import in infer instanceof interface keyof let namespace never new null number object of private protected public readonly return satisfies static string super switch this throw true try type typeof undefined unknown var void while console',
+mermaid:'flowchart graph TD LR TB BT RL sequenceDiagram participant actor erDiagram classDiagram stateDiagram activate deactivate note loop alt else opt end class subgraph direction autonumber',
+plantuml:'@startuml @enduml actor usecase rectangle package class interface abstract enum participant database start stop if then else endif while endwhile fork end note left right of include extends',
+csharp:'abstract as base bool break byte case catch char class const continue decimal default do double else enum event false finally float for foreach if in int interface internal is long namespace new null object out override params private protected public readonly record ref return sealed short static string struct switch this throw true try typeof using var virtual void while async await get set init var Console Math List Dictionary',
+bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
+sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hlMarkup(code){ // HTML
+  return code.replace(/(<!--[\s\S]*?-->)|(<\/?)([a-zA-Z0-9-]+)([^>]*)(>)|([^<]+)/g,(m,cm,o,tag,attrs,cl,txt)=>{
+    if(cm)return '<span class=c>'+esc(cm)+'</span>';
+    if(txt!==undefined)return esc(txt);
+    const a=attrs.replace(/([\w:@.-]+)(=)?("[^"]*"|'[^']*')?/g,(x,n,eq,v)=>'<span class=a>'+n+'</span>'+(eq||'')+(v?'<span class=s>'+esc(v)+'</span>':''));
+    return '&lt;'+(o.length>1?'/':'')+'<span class=t>'+tag+'</span>'+a+'&gt;';});
+}
+function hlCSS(code){
+  return code.replace(/(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|([a-z-]+)(\s*:)(?=[^{]*;)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms|fr|deg)?\b)|([^/"'a-z#\d]+|[\s\S])/gi,
+   (m,cm,str,prop,colon,num,other)=>cm?'<span class=c>'+esc(cm)+'</span>':str?'<span class=s>'+esc(str)+'</span>':prop?'<span class=f>'+prop+'</span>'+colon:num?'<span class=n>'+num+'</span>':esc(m));
+}
+function hl(code,lang){
+  if(lang==='html'||lang==='xml')return hlMarkup(code);
+  if(lang==='css')return hlCSS(code);
+  const ci=lang==='sql';
+  const kw=new Set((KW[lang]||KW.bash).split(' '));
+  const cm=lang==='python'||lang==='bash'?'#[^\\n]*':lang==='sql'?'--[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':lang==='php'?'\\/\\/[^\\n]*|#[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':'\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/';
+  const re=new RegExp('('+cm+')|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`[^`]*`)|(\\b\\d+(?:\\.\\d+)?\\b)|(\\$?[A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()|(\\$?[A-Za-z_][A-Za-z0-9_]*)','g');
+  let out='',last=0,m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));last=re.lastIndex;
+    if(m[1]){const pc=m.index>0?code[m.index-1]:'\n';
+      if(m[1][0]==='#'&&!/\s/.test(pc)){out+='#';re.lastIndex=m.index+1;} else out+='<span class=c>'+esc(m[1])+'</span>';}
+    else if(m[2])out+='<span class=s>'+esc(m[2])+'</span>';
+    else if(m[3])out+='<span class=n>'+m[3]+'</span>';
+    else{const w=m[4]||m[5];const isK=kw.has(ci?w.toLowerCase():w);
+      out+=isK?'<span class=k>'+w+'</span>':(m[4]?'<span class=f>'+w+'</span>':(w[0]==='$'&&lang==='php'?'<span class=a>'+w+'</span>':w));}
+  }
+  return out+esc(code.slice(last));
+}
+document.querySelectorAll('pre code').forEach(el=>{
+  const lang=(el.className.match(/language-(\w+)/)||[])[1]||document.body.dataset.lang;
+  if(lang!=='text')el.innerHTML=hl(el.textContent,lang);
+  const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=()=>{const t=el.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied!'},()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'});setTimeout(()=>b.textContent='Copy',1500)};
+  const sp=el.closest('.codecard')&&el.closest('.codecard').querySelector('.cc-sp');if(sp)sp.after(b);else el.parentNode.appendChild(b);
+});
+const KEY='offlinelearn:';
+const D=document.documentElement, PAGE=document.body.dataset.page||'index';
+function getS(){try{return JSON.parse(localStorage.getItem(KEY+'settings')||'{}')}catch(e){return {}}}
+function putS(s){try{localStorage.setItem(KEY+'settings',JSON.stringify(s))}catch(e){}}
+/* ---------- settings ---------- */
+function applyOutputs(mode){document.querySelectorAll('details.outd').forEach(d=>{
+  if(mode==='open')d.open=true;else if(mode==='folded')d.open=false;else d.open=!d.dataset.long;});}
+function applyS(){const s=getS();let t=s.theme||'dark';
+  if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  D.dataset.theme=t;D.dataset.fs=s.fs||'m';D.dataset.cs=s.cs||'m';D.dataset.fx=s.fx||'on';D.dataset.out=s.out||'auto';D.dataset.side=s.side||'show';
+  applyOutputs(s.out||'auto');
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.dataset.k;const v=(s[k]||b.parentNode.dataset.def);b.classList.toggle('on',b.dataset.v===v)});
+  setTimeout(setHH,0);}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentNode.dataset.k,v=b.dataset.v,s=getS();s[k]=v;putS(s);
+  if(k==='lang'&&v!==D.dataset.pl){location.href=D.dataset.alt+location.hash;return;}applyS();}));
+const sp=document.getElementById('settings'),sbtn=document.getElementById('sbtn'),scrim=document.getElementById('scrim');
+function openS(o){sp.classList.toggle('open',o);scrim.classList.toggle('on',o);sbtn.setAttribute('aria-expanded',o);if(o)sp.querySelector('button').focus();}
+sbtn.onclick=()=>openS(!sp.classList.contains('open'));
+scrim.onclick=()=>{openS(false);closeG();};
+document.getElementById('sclose').onclick=()=>openS(false);
+document.getElementById('sreset').onclick=()=>{const keep=getS().lang;putS(keep?{lang:keep}:{});applyS();};
+addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);closeG();}});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyS);
+/* ---------- guide switcher ---------- */
+const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
+function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
+gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
+document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc=1;d.open=true}}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc}));
+/* ---------- header height ---------- */
+function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
+setHH();addEventListener('resize',setHH);
+/* ---------- guide page features ---------- */
+const nav=document.querySelector('.layout>nav');
+if(nav){
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const VK=KEY+'visited:'+PAGE;let seen={};try{seen=JSON.parse(localStorage.getItem(VK)||'{}')}catch(e){}
+  const total=document.querySelectorAll('section.lesson').length;
+  function prog(){const n=Object.keys(seen).length;const b=document.querySelector('.side-prog i');if(b)b.style.width=Math.min(100,100*n/total)+'%';
+    const t=document.querySelector('.side-prog span');if(t)t.textContent=t.dataset.tpl.replace('{n}',n).replace('{t}',total);
+    links.forEach(a=>a.classList.toggle('seen',!!seen[a.getAttribute('href').slice(1)]));}
+  prog();
+  const chips=[...document.querySelectorAll('.tn-chip')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;
+    links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+    const cur=nav.querySelector('a.cur');
+    if(cur){const g=cur.closest('details');if(g&&!g.open)g.open=true;const r=cur.offsetTop;if(r<nav.scrollTop+60||r>nav.scrollTop+nav.clientHeight-60)nav.scrollTop=r-140;}
+    const p=id==='roadmap'?'roadmap':e.target.dataset.part;
+    chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
+    const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
+    if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+    if(id!=='roadmap'){const h=e.target.querySelector('h2');try{localStorage.setItem(KEY+'recent',JSON.stringify({g:PAGE,id:id,t:h?h.textContent:''}))}catch(err){}}
+  })},{rootMargin:'-110px 0px -65% 0px'});
+  document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
+  document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};
+  /* search */
+  const fi=document.getElementById('filter');
+  fi.addEventListener('input',()=>{const q=fi.value.trim().toLowerCase();
+    nav.querySelectorAll('details.grp').forEach(g=>{let any=false;
+      g.querySelectorAll('a').forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));
+        const hit=!q||a.textContent.toLowerCase().includes(q)||(sec&&sec.textContent.toLowerCase().includes(q));a.classList.toggle('hide',!hit);any=any||hit;});
+      g.classList.toggle('hide',!any);if(q&&any)g.open=true;});});
+  /* sidebar toggle (mobile drawer / desktop collapse) */
+  const mb=document.getElementById('menu');
+  mb.onclick=()=>{if(innerWidth<=860)nav.classList.toggle('open');else{const s=getS();s.side=(s.side==='hide')?'show':'hide';putS(s);applyS();}};
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+  document.getElementById('sidehide').onclick=()=>{if(innerWidth<=860){nav.classList.remove('open');return;}const s=getS();s.side='hide';putS(s);applyS();};
+  /* progress bar + back to top */
+  const pb=document.getElementById('prog'),tt=document.getElementById('totop');
+  addEventListener('scroll',()=>{const h=document.documentElement;const r=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    pb.style.width=(r*100)+'%';tt.classList.toggle('on',h.scrollTop>800);},{passive:true});
+  tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+}
+applyS();
+</script><script>
+(function(){
+const EN=document.documentElement.lang==='en';const T=(a,b)=>EN?b:a;
+const K='offlinelearn:';const page=document.body.dataset.page;
+const load=k=>{try{return JSON.parse(localStorage.getItem(K+k)||'{}')}catch(e){return {}}};
+const save=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+/* ---------- playground ---------- */
+const NODE=/\brequire\(|^\s*import\s|process\.|\bfs\.|readline|module\.exports|export\s/m;
+document.querySelectorAll('.codecard').forEach((card,ci)=>{
+  const code=card.querySelector('pre code');if(!code)return;
+  const lang=(code.className.match(/language-(\w+)/)||[])[1];
+  const src=code.textContent;
+  if(!(lang==='html'||(lang==='javascript'&&!NODE.test(src))))return;
+  const head=card.querySelector('.cc-head');if(!head)return;
+  const btn=document.createElement('button');btn.className='copy pg-btn';btn.textContent=T('✏️ Subukan','✏️ Try it');
+  head.querySelector('.cc-sp').after(btn);
+  btn.onclick=()=>{
+    if(card.querySelector('.pg'))return card.querySelector('.pg textarea').focus();
+    const pre=card.querySelector('pre');const box=document.createElement('div');box.className='pg';
+    box.innerHTML='<textarea spellcheck="false" aria-label="'+T('I-edit ang code','Edit the code')+'"></textarea><div class="pg-bar"><button class="pg-run">▶ '+T('Patakbuhin','Run')+'</button><button class="pg-reset">↺ '+T('Ibalik','Reset')+'</button><button class="pg-close">✕ '+T('Isara','Close')+'</button><span class="pg-hint">Ctrl+Enter</span></div><div class="pg-out"></div>';
+    pre.after(box);pre.hidden=true;btn.hidden=true;
+    const ta=box.querySelector('textarea'),out=box.querySelector('.pg-out');ta.value=src;
+    const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(560,ta.scrollHeight+4)+'px'};fit();ta.addEventListener('input',fit);
+    ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end')}
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+    const id='pg'+ci+'_'+Math.random().toString(36).slice(2);
+    function run(){out.innerHTML='';
+      if(lang==='html'){const f=document.createElement('iframe');f.className='pg-frame';f.setAttribute('sandbox','allow-scripts allow-forms allow-modals');f.srcdoc=ta.value;out.append(f);return}
+      const log=document.createElement('pre');log.className='pg-log';out.append(log);
+      const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.style.display='none';
+      const runner='<script>const P=(t,a)=>parent.postMessage({id:"'+id+'",t:t,m:a.map(x=>{try{if(typeof x==="string")return x;if(x===undefined)return "undefined";if(typeof x==="function")return String(x);const s=JSON.stringify(x);return s.length>80?JSON.stringify(x,null,2):s.replace(/,(?=["\\[{\\d])/g,", ")}catch(e){return String(x)}}).join(" ")},"*");'
+        +'["log","info","warn","error","table"].forEach(k=>{console[k]=(...a)=>P(k,a)});'
+        +'onerror=(m,s,l)=>{P("error",[String(m)+(l?" (line "+l+")":"")]);return true};onunhandledrejection=e=>P("error",[String(e.reason)]);'
+        +'<\/script><script>'+ta.value.replace(/<\/script/gi,'<\\/script')+'\n;setTimeout(()=>P("done",[]),1500)<\/script>';
+      f.srcdoc=runner;out.append(f);
+      let any=false;
+      function on(e){if(!e.data||e.data.id!==id)return;
+        if(e.data.t==='done'){if(!any)log.textContent=T('(walang output)','(no output)');removeEventListener('message',on);return}
+        any=true;const line=document.createElement('div');if(e.data.t==='error'||e.data.t==='warn')line.className='pg-'+e.data.t;line.textContent=e.data.m;log.append(line)}
+      addEventListener('message',on);
+    }
+    box.querySelector('.pg-run').onclick=run;
+    box.querySelector('.pg-reset').onclick=()=>{ta.value=src;fit();out.innerHTML=''};
+    box.querySelector('.pg-close').onclick=()=>{box.remove();pre.hidden=false;btn.hidden=false};
+    ta.focus();run();
+  };
+});
+/* ---------- interactive diagrams ---------- */
+document.querySelectorAll('.ix').forEach(ix=>{
+  const steps=JSON.parse(ix.dataset.steps||'[]');const info=ix.querySelector('.ix-info');
+  if(steps.length){
+    const bar=document.createElement('div');bar.className='ix-bar';
+    bar.innerHTML='<button class="ix-prev">‹ '+T('Bumalik','Back')+'</button><button class="ix-play">▶ '+T('Simulan','Play')+'</button><button class="ix-next">'+T('Susunod','Next')+' ›</button><button class="ix-reset">↺ '+T('Ulitin','Reset')+'</button><span class="ix-n"></span>';
+    const cap=document.createElement('div');cap.className='ix-cap';cap.setAttribute('aria-live','polite');
+    ix.prepend(bar);bar.after(cap);
+    let k=-1,timer=null;
+    function show(n){k=Math.max(-1,Math.min(steps.length-1,n));
+      ix.querySelectorAll('[data-step]').forEach(el=>{const s=+el.dataset.step;el.classList.toggle('on',s<=k);el.classList.toggle('cur',s===k)});
+      ix.querySelectorAll('[data-only]').forEach(el=>{const o=el.dataset.only.split(',').map(Number);el.classList.toggle('gone',!o.includes(Math.max(k,0)))});
+      cap.innerHTML=k<0?T('Pindutin ang ▶ para makita ang daloy, hakbang-hakbang.','Press ▶ to see the flow, step by step.'):steps[k];
+      bar.querySelector('.ix-n').textContent=(k+1)+' / '+steps.length;}
+    function stop(){clearInterval(timer);timer=null;bar.querySelector('.ix-play').textContent='▶ '+T('Simulan','Play')}
+    bar.querySelector('.ix-next').onclick=()=>{stop();show(k+1)};
+    bar.querySelector('.ix-prev').onclick=()=>{stop();show(k-1)};
+    bar.querySelector('.ix-reset').onclick=()=>{stop();show(-1)};
+    bar.querySelector('.ix-play').onclick=()=>{if(timer)return stop();if(k>=steps.length-1)show(-1);
+      bar.querySelector('.ix-play').textContent='⏸ '+T('Ihinto','Pause');show(k+1);
+      timer=setInterval(()=>{if(k>=steps.length-1)return stop();show(k+1)},1700)};
+    show(-1);
+  }
+  const hs=ix.querySelectorAll('[data-g]');
+  if(hs.length){const def=info?info.innerHTML:'';
+    const on=el=>{const gs=el.dataset.g.split(' ');ix.classList.add('hl');
+      hs.forEach(x=>x.classList.toggle('hot',x.dataset.g.split(' ').some(g=>gs.includes(g))));
+      if(info&&el.dataset.info)info.innerHTML=el.dataset.info};
+    const off=()=>{ix.classList.remove('hl');hs.forEach(x=>x.classList.remove('hot'));if(info)info.innerHTML=def};
+    hs.forEach(el=>{if(!el.dataset.info)return;el.setAttribute('tabindex','0');el.style.cursor='pointer';
+      el.addEventListener('mouseenter',()=>on(el));el.addEventListener('mouseleave',off);
+      el.addEventListener('focus',()=>on(el));el.addEventListener('blur',off);
+      el.addEventListener('click',e=>{e.stopPropagation();on(el)})});
+    ix.addEventListener('click',off);
+  }
+});
+/* ---------- bookmarks & notes ---------- */
+if(!document.querySelector('section.lesson'))return;
+let bm=load('bm'),notes=load('notes');
+const navA=id=>document.querySelector('.layout>nav a[href="#'+id+'"]');
+document.querySelectorAll('section.lesson').forEach(sec=>{
+  const id=sec.id;if(id==='roadmap')return;const h=sec.querySelector('h2');if(!h)return;
+  const key=page+'#'+id,title=h.textContent.replace(/^\s*\d+\.\s*/,'');
+  const bar=document.createElement('div');bar.className='sec-tools';
+  bar.innerHTML='<button class="st-bm" aria-pressed="false"></button><button class="st-nt"></button>';
+  h.after(bar);
+  const bb=bar.querySelector('.st-bm'),nb=bar.querySelector('.st-nt');
+  function paint(){const on=!!bm[key];bb.textContent=(on?'★ ':'☆ ')+(on?T('Naka-bookmark','Bookmarked'):'Bookmark');bb.classList.toggle('on',on);bb.setAttribute('aria-pressed',on);
+    const has=notes[key]&&notes[key].text.trim();nb.textContent='📝 '+(has?T('May note','Has a note'):T('Note','Note'));nb.classList.toggle('on',!!has);
+    const a=navA(id);if(a){a.classList.toggle('bm',on);a.classList.toggle('nt',!!has)}}
+  bb.onclick=()=>{bm=load('bm');if(bm[key])delete bm[key];else bm[key]={g:page,id:id,t:title,at:Date.now()};save('bm',bm);paint()};
+  nb.onclick=()=>{let box=sec.querySelector('.st-note');if(box){box.remove();return}
+    box=document.createElement('div');box.className='st-note';
+    box.innerHTML='<textarea placeholder="'+T('Isulat ang sarili mong notes dito… (kusang nase-save sa browser na ito)','Write your own notes here… (saved automatically in this browser)')+'"></textarea><small></small>';
+    bar.after(box);const ta=box.querySelector('textarea'),st=box.querySelector('small');ta.value=(notes[key]||{}).text||'';ta.focus();
+    let tm;ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{notes=load('notes');
+      if(ta.value.trim())notes[key]={g:page,id:id,t:title,text:ta.value,at:Date.now()};else delete notes[key];
+      save('notes',notes);st.textContent=T('✓ Na-save','✓ Saved');paint()},400)})};
+  paint();
+});
+})();
+</script></body></html>
