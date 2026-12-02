@@ -40,6 +40,8 @@ How to make and present flowcharts, pseudocode, ERDs, UML, DFDs, system architec
 
 **Cheat Sheet**
 - Diagrams quick reference
+- Common mistakes
+- Glossary
 
 ---
 
