@@ -114,6 +114,32 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
 .cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
 .cpt{color:var(--accent);font-weight:600}
+.ix{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.ix .dg{max-width:760px}
+.ix-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ix-bar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 11px;font-weight:600;cursor:pointer}
+.ix-bar .ix-play{background:var(--accent);color:#06121f;border-color:var(--accent)}
+.ix-n{margin-left:auto;font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.ix-cap,.ix-info{min-height:2.6em;padding:8px 12px;margin:0 0 8px;border-radius:10px;background:var(--accent-soft);font-size:.95em;line-height:1.5}
+.ix-info{margin:8px 0 0}
+.ix [data-step]{opacity:.12;transition:opacity .35s}
+.ix [data-step].on{opacity:1}
+.ix [data-step].cur{filter:drop-shadow(0 0 6px var(--accent))}
+.ix tr[data-step].cur td{background:var(--accent-soft)}
+.ix .gone{display:none}
+.ix.hl [data-g]{opacity:.22;transition:opacity .2s}
+.ix.hl [data-g].hot{opacity:1}
+.ix [data-g][data-info]:focus{outline:none}
+.ix table.trace{margin:10px 0 0;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.ix table.trace td,.ix table.trace th{padding:4px 10px}
+.dg .bx{fill:transparent;stroke:var(--line)}
+.dg .hlbox{fill:none;stroke:var(--accent);stroke-width:3}
+.dg .db{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.dg .dash{stroke-dasharray:6 4}
+.dg .thin{stroke:var(--ink);stroke-width:1.4;fill:none}
+.dg .fillink{fill:var(--ink)}
+.dg .wf{fill:none;stroke:var(--muted);stroke-width:1.5}
+.dg .wf2{fill:var(--line);stroke:none}
 .pg-btn{margin-right:6px}
 .pg textarea{display:block;width:100%;box-sizing:border-box;min-height:120px;padding:14px;border:0;border-top:1px solid var(--line);background:var(--code-bg);color:#e6edf3;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical;outline:none;tab-size:2}
 .pg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
@@ -490,7 +516,7 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 }
 </style></head>
 <body data-lang="php" data-page="php"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
-<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🐘</span><span class="gs-name">PHP</span><span class="tier t-intermediate">Intermediate</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="typescript.en.html"><span class="ic">🔷</span><span class="gm-t"><b>TypeScript</b><small>JavaScript with types. Catches mistakes before the code even runs; used in almost every modern web and Node project.</small></span></a><a class="gm-item cur" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="csharp.en.html"><span class="ic">🟪</span><span class="gm-t"><b>C#</b><small>Microsoft&#x27;s modern, strongly typed language. Used for Windows apps, Unity games, the web (ASP.NET) and enterprise systems.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
+<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🐘</span><span class="gs-name">PHP</span><span class="tier t-intermediate">Intermediate</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a><a class="gm-item" href="diagrams.en.html"><span class="ic">📐</span><span class="gm-t"><b>Diagrams</b><small>How to make and present flowcharts, pseudocode, ERDs, UML, DFDs, system architecture and wireframes.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="typescript.en.html"><span class="ic">🔷</span><span class="gm-t"><b>TypeScript</b><small>JavaScript with types. Catches mistakes before the code even runs; used in almost every modern web and Node project.</small></span></a><a class="gm-item cur" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="csharp.en.html"><span class="ic">🟪</span><span class="gm-t"><b>C#</b><small>Microsoft&#x27;s modern, strongly typed language. Used for Windows apps, Unity games, the web (ASP.NET) and enterprise systems.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
 <div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-real-world" data-p="part-real-world">Real-world</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
 <div class="side-card"><span class="ic">🐘</span><div><b>PHP</b><small><span class="tier t-intermediate">Intermediate</span> 33 sections</small></div>
 <button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
@@ -1357,7 +1383,7 @@ require __DIR__ . "/../src/StudentRepository.php";
 $students = (new StudentRepository($pdo))-&gt;findAll();
 require __DIR__ . "/../templates/students.php";   // view that uses $students
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a web page: save it as <code>index.php</code> in <code>C:\xampp\htdocs\myapp\</code>, Start <b>Apache</b> and <b>MySQL</b> in the XAMPP Control Panel, then open <code>http://localhost/myapp/index.php</code> in a browser. (Or in that folder: <code>php -S localhost:8000</code> → <code>http://localhost:8000/index.php</code>.)</div></div></div>
-<p>Frameworks like <strong>Laravel</strong> work the same way — you'll learn them faster once you understand this.</p><div class="pager"><a class="pv" href="#error-handling"><small>← Previous</small><span>19. Error handling</span></a><a class="nx" href="#json-at-simpleng-api"><small>Next →</small><span>21. JSON and a simple API</span></a></div></section><section class="lesson" id="json-at-simpleng-api" data-part="part-hard"><h2><span class="secno">21.</span>JSON and a simple API</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
+<p>Frameworks like <strong>Laravel</strong> work the same way — you'll learn them faster once you understand this.</p><div class="callout tip"><div class="co-h">💡 Tip</div><p>To explain how a request moves through your app (browser → controller → model → database), draw a <strong>sequence diagram</strong> or an <strong>architecture diagram</strong>. See the <strong>📐 Diagrams</strong> guide.</p></div><div class="pager"><a class="pv" href="#error-handling"><small>← Previous</small><span>19. Error handling</span></a><a class="nx" href="#json-at-simpleng-api"><small>Next →</small><span>21. JSON and a simple API</span></a></div></section><section class="lesson" id="json-at-simpleng-api" data-part="part-hard"><h2><span class="secno">21.</span>JSON and a simple API</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-php">PHP</span><span class="cc-file">index.php</span><span class="cc-sp"></span></div><pre><code class="language-php">&lt;?php
 // api/students.php — returns JSON for JavaScript (fetch)
 header("Content-Type: application/json");
 require_once __DIR__ . "/../includes/db.php";
@@ -1788,6 +1814,8 @@ java:'abstract boolean break byte case catch char class continue default do doub
 c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
 cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
 typescript:'abstract any as async await boolean break case catch class const continue declare default do else enum export extends false finally for from function if implements import in infer instanceof interface keyof let namespace never new null number object of private protected public readonly return satisfies static string super switch this throw true try type typeof undefined unknown var void while console',
+mermaid:'flowchart graph TD LR TB BT RL sequenceDiagram participant actor erDiagram classDiagram stateDiagram activate deactivate note loop alt else opt end class subgraph direction autonumber',
+plantuml:'@startuml @enduml actor usecase rectangle package class interface abstract enum participant database start stop if then else endif while endwhile fork end note left right of include extends',
 csharp:'abstract as base bool break byte case catch char class const continue decimal default do double else enum event false finally float for foreach if in int interface internal is long namespace new null object out override params private protected public readonly record ref return sealed short static string struct switch this throw true try typeof using var virtual void while async await get set init var Console Math List Dictionary',
 bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
 sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
@@ -1950,6 +1978,42 @@ document.querySelectorAll('.codecard').forEach((card,ci)=>{
     box.querySelector('.pg-close').onclick=()=>{box.remove();pre.hidden=false;btn.hidden=false};
     ta.focus();run();
   };
+});
+/* ---------- interactive diagrams ---------- */
+document.querySelectorAll('.ix').forEach(ix=>{
+  const steps=JSON.parse(ix.dataset.steps||'[]');const info=ix.querySelector('.ix-info');
+  if(steps.length){
+    const bar=document.createElement('div');bar.className='ix-bar';
+    bar.innerHTML='<button class="ix-prev">‹ '+T('Bumalik','Back')+'</button><button class="ix-play">▶ '+T('Simulan','Play')+'</button><button class="ix-next">'+T('Susunod','Next')+' ›</button><button class="ix-reset">↺ '+T('Ulitin','Reset')+'</button><span class="ix-n"></span>';
+    const cap=document.createElement('div');cap.className='ix-cap';cap.setAttribute('aria-live','polite');
+    ix.prepend(bar);bar.after(cap);
+    let k=-1,timer=null;
+    function show(n){k=Math.max(-1,Math.min(steps.length-1,n));
+      ix.querySelectorAll('[data-step]').forEach(el=>{const s=+el.dataset.step;el.classList.toggle('on',s<=k);el.classList.toggle('cur',s===k)});
+      ix.querySelectorAll('[data-only]').forEach(el=>{const o=el.dataset.only.split(',').map(Number);el.classList.toggle('gone',!o.includes(Math.max(k,0)))});
+      cap.innerHTML=k<0?T('Pindutin ang ▶ para makita ang daloy, hakbang-hakbang.','Press ▶ to see the flow, step by step.'):steps[k];
+      bar.querySelector('.ix-n').textContent=(k+1)+' / '+steps.length;}
+    function stop(){clearInterval(timer);timer=null;bar.querySelector('.ix-play').textContent='▶ '+T('Simulan','Play')}
+    bar.querySelector('.ix-next').onclick=()=>{stop();show(k+1)};
+    bar.querySelector('.ix-prev').onclick=()=>{stop();show(k-1)};
+    bar.querySelector('.ix-reset').onclick=()=>{stop();show(-1)};
+    bar.querySelector('.ix-play').onclick=()=>{if(timer)return stop();if(k>=steps.length-1)show(-1);
+      bar.querySelector('.ix-play').textContent='⏸ '+T('Ihinto','Pause');show(k+1);
+      timer=setInterval(()=>{if(k>=steps.length-1)return stop();show(k+1)},1700)};
+    show(-1);
+  }
+  const hs=ix.querySelectorAll('[data-g]');
+  if(hs.length){const def=info?info.innerHTML:'';
+    const on=el=>{const gs=el.dataset.g.split(' ');ix.classList.add('hl');
+      hs.forEach(x=>x.classList.toggle('hot',x.dataset.g.split(' ').some(g=>gs.includes(g))));
+      if(info&&el.dataset.info)info.innerHTML=el.dataset.info};
+    const off=()=>{ix.classList.remove('hl');hs.forEach(x=>x.classList.remove('hot'));if(info)info.innerHTML=def};
+    hs.forEach(el=>{if(!el.dataset.info)return;el.setAttribute('tabindex','0');el.style.cursor='pointer';
+      el.addEventListener('mouseenter',()=>on(el));el.addEventListener('mouseleave',off);
+      el.addEventListener('focus',()=>on(el));el.addEventListener('blur',off);
+      el.addEventListener('click',e=>{e.stopPropagation();on(el)})});
+    ix.addEventListener('click',off);
+  }
 });
 /* ---------- bookmarks & notes ---------- */
 if(!document.querySelector('section.lesson'))return;
