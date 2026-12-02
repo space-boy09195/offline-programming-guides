@@ -32,6 +32,7 @@ Version control: save your code's history, go back to earlier versions, and coll
 - GitHub: remote, push, pull
 - Group workflow: fork, pull request, code review
 - git stash: set work aside temporarily
+- READMEs and Markdown for GitHub
 
 **Part 3 · Advanced**
 - Rebase, cherry-pick and a clean history
@@ -39,6 +40,7 @@ Version control: save your code's history, go back to earlier versions, and coll
 - Debugging with Git: bisect
 - Common problems and solutions
 - Git config, aliases and good habits
+- Practice project: a team workflow simulation
 - Next steps
 
 **Cheat Sheet**
