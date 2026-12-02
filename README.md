@@ -34,6 +34,7 @@ The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, respons
 - Cascade, specificity and inheritance
 - Responsive design and media queries
 - Pseudo-elements and modern selectors
+- Common layout patterns
 
 **Part 3 · Advanced**
 - CSS variables (custom properties)
@@ -41,6 +42,7 @@ The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, respons
 - How to organize CSS in a real project
 - How to debug layouts
 - Modern sizing: clamp(), aspect-ratio and object-fit
+- Practice project: pricing cards
 
 **Part 4 · Real-world tools**
 - Tailwind CSS: a utility-first framework
