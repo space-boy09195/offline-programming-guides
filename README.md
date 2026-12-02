@@ -34,6 +34,7 @@ The language of the web. Runs in the browser and on the server (Node.js).
 - Error handling and input in Node
 - Scope, closures and higher-order functions
 - Modern syntax: destructuring, spread and optional chaining
+- Regular expressions (regex)
 
 **Part 3 · Advanced**
 - Asynchronous JS: callbacks, Promises, async/await
@@ -41,6 +42,7 @@ The language of the web. Runs in the browser and on the server (Node.js).
 - Data structures and algorithms
 - Node.js: files, modules and a simple server
 - Map, Set and more string methods
+- Practice project: an inventory report
 
 **Part 4 · Real-world tools**
 - Modules, npm and project setup
