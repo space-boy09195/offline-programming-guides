@@ -39,6 +39,8 @@ The structure of every web page. Your first step into web development.
 - Combining HTML, CSS and JavaScript
 - Accessibility (a11y) and SEO basics
 - How to debug and validate HTML
+- Responsive images and page speed
+- Practice project: a personal portfolio page
 
 **Part 4 · Real-world tools**
 - SVG: vector graphics inside HTML
