@@ -295,6 +295,9 @@ def head(title, page, alt):
 <html lang="{'en' if i18n.LANG == 'en' else 'tl'}" data-pl="{i18n.LANG}" data-alt="{alt}" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
 <title>{html.escape(title)}</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1020">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <script>(function(){{var s={{}};try{{s=JSON.parse(localStorage.getItem('offlinelearn:settings')||'{{}}');
 var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){{s.theme=old;localStorage.setItem('offlinelearn:settings',JSON.stringify(s));}}}}catch(e){{}}
 var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){{location.replace(d.dataset.alt+location.hash);}}
@@ -490,6 +493,17 @@ document.querySelectorAll('.codecard').forEach((card,ci)=>{
     ta.focus();run();
   };
 });
+/* ---------- offline app (service worker) ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  navigator.serviceWorker.register('sw.js').then(()=>{const st=document.getElementById('offline-st');
+    if(st)navigator.serviceWorker.ready.then(()=>{st.hidden=false})}).catch(()=>{});
+}
+let deferredInstall=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('install-btn');if(b)b.hidden=false});
+const ib=document.getElementById('install-btn');
+if(ib)ib.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;ib.hidden=true};
+const ios=document.getElementById('ios-tip');
+if(ios&&/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone&&location.protocol==='https:')ios.hidden=false;
 /* ---------- keyboard access for scrollable boxes ---------- */
 function kb(){document.querySelectorAll('pre, main table, .gres').forEach(el=>{
   const sc=el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2;
@@ -560,7 +574,33 @@ document.querySelectorAll('section.lesson').forEach(sec=>{
 })();
 """
 
-UI_CSS = """
+UI_CSS = """.appbox{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;max-width:720px}
+.install-btn{border:0;border-radius:10px;padding:9px 16px;font-weight:700;background:var(--accent);color:#06121f;cursor:pointer}
+.offline-st{font-size:13px;color:var(--easy)}
+.zip-link{font-size:13.5px;color:var(--accent);text-decoration:none;font-weight:600}
+.zip-link:hover{text-decoration:underline}
+.paths{margin:26px 0 8px}
+.paths h2,.all-h{font-size:1.35rem;margin:0 0 6px}
+.all-h{margin-top:30px}
+.paths-sub{color:var(--muted);max-width:760px;margin:0 0 14px}
+.path-grid{display:grid;gap:12px}
+.path{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px}
+.path-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.path-ic{font-size:26px;line-height:1}
+.path-h b{display:block;font-size:1.02rem}.path-h small{color:var(--muted)}
+.path-steps{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+.path-steps .alt{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.path-steps .or{color:var(--muted);font-size:12px;font-style:italic}
+.path-steps .arr{color:var(--muted);font-size:13px}
+.pchip{position:relative;display:inline-flex;gap:6px;align-items:center;padding:7px 12px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;overflow:hidden;min-height:24px}
+.pchip:hover{border-color:var(--accent)}
+.pchip.done{border-color:var(--easy)}
+.pchip.done::after{content:"✓";color:var(--easy);margin-left:2px}
+.pc-bar{position:absolute;left:10px;right:10px;bottom:3px;height:3px;border-radius:3px;background:transparent}
+.pc-bar.on{background:var(--line)}
+.pc-bar b{display:block;height:100%;width:0;border-radius:3px;background:var(--accent)}
+@media (min-width:900px){.path-grid{grid-template-columns:1fr 1fr}}
+
 .gsearch{position:relative;margin-top:18px;max-width:720px}
 .gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
 .gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -654,6 +694,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 document.querySelectorAll('.cpt').forEach(el=>{const g=el.dataset.g,tot=+el.dataset.total;const seen=get('visited:'+g)||{};
   const n=Math.min(tot,Object.keys(seen).length);if(!n)return;const pct=Math.round(100*n/tot);
   el.textContent='· '+pct+'%';const bar=document.querySelector('.cprog i[data-g="'+g+'"]');if(bar){bar.style.width=pct+'%';bar.parentNode.classList.add('on');}});
+document.querySelectorAll('.pc-bar b').forEach(b=>{const el=document.querySelector('.cpt[data-g="'+b.dataset.g+'"]');if(!el)return;
+  const seen=get('visited:'+b.dataset.g)||{};const n=Math.min(+el.dataset.total,Object.keys(seen).length);
+  if(n){b.style.width=Math.round(100*n/(+el.dataset.total))+'%';b.parentNode.classList.add('on');if(n>=+el.dataset.total)b.closest('.pchip').classList.add('done')}});
 /* resume */
 const r=get('recent');
 if(r&&r.g&&r.id){const gi=data.g.findIndex(x=>x[0].replace(/(\.en)?\.html$/,'')===r.g);
@@ -741,15 +784,44 @@ def render_index(tracks):
 <li><b>Linux</b>: <code>man</code> pages are built in (e.g. <code>man 3 printf</code>, <code>man grep</code>). Python: <code>python -m pydoc -b</code> for offline docs in a browser.</li></ul>""")
     intro = L("Isang guide kada language: paano mag-setup, paano basahin at isulat ang syntax, paano gamitin ang bawat feature, paano mag-isip habang nagco-code, at ang mga tool na ginagamit sa totoong projects (frameworks, databases, GUI, testing, deployment). Nakaayos ayon sa hirap aralin ang mga language. Gumagana kahit walang internet.",
               "One guide per language: how to set up, how to read and write the syntax, how to use every feature, how to think while coding, and the tools used in real projects (frameworks, databases, GUI, testing, deployment). Languages are grouped by how hard they are to learn. Works without internet.")
+    PATHS = [
+        ("🌐", L("Web developer", "Web developer"), L("Gumawa ng websites at web apps.", "Build websites and web apps."),
+         ["html", "css", "javascript", "typescript", "php", "sql", "git"]),
+        ("🎓", L("Capstone / thesis", "Capstone / thesis"), L("Mula disenyo hanggang gumaganang system.", "From design to a working system."),
+         ["diagrams", "sql", "html", "css", ("php", "python"), "git"]),
+        ("📊", L("Data at automation", "Data and automation"), L("Scripts, reports at pagproseso ng data.", "Scripts, reports and data processing."),
+         ["python", "sql", "linux", "git"]),
+        ("🏢", L("Software engineering (OOP)", "Software engineering (OOP)"), L("Malalaking program, classes at teamwork.", "Large programs, classes and teamwork."),
+         ["python", ("java", "csharp"), "diagrams", "git"]),
+        ("⚙️", L("Systems at low-level", "Systems and low-level"), L("Paano talaga gumagana ang computer.", "How the computer really works."),
+         ["linux", "c", "cpp", "git"]),
+    ]
+    tmap = {t["file"]: t for t in tracks}
+    def chip(f):
+        if isinstance(f, tuple):
+            return f'<span class="alt">' + f'<span class="or">{L("o", "or")}</span>'.join(chip(x) for x in f) + '</span>'
+        t = tmap[f]
+        return (f'<a class="pchip" href="{href(f)}"><span>{t["icon"]}</span>{html.escape(t["title"])}'
+                f'<i class="pc-bar"><b data-g="{f}"></b></i></a>')
+    paths = "".join(f'<div class="path"><div class="path-h"><span class="path-ic">{ic}</span><div><b>{html.escape(name)}</b><small>{html.escape(desc)}</small></div></div>'
+                    f'<div class="path-steps">' + '<span class="arr">→</span>'.join(chip(f) for f in fs) + '</div></div>' for ic, name, desc, fs in PATHS)
+    paths_html = (f'<section class="paths" aria-labelledby="paths-h"><h2 id="paths-h">{L("Saan magsisimula? Pumili ng path", "Where to start? Pick a path")}</h2>'
+                  f'<p class="paths-sub">{L("Hindi mo kailangang aralin lahat. Pumili ng layunin at sundan ang pagkakasunod — puwede kang lumipat anumang oras. Kung hindi ka sigurado, magsimula sa <b>Python</b> o <b>HTML</b>.", "You don&#x27;t need to learn everything. Pick a goal and follow the order — you can switch anytime. If you&#x27;re not sure, start with <b>Python</b> or <b>HTML</b>.")}</p>'
+                  f'<div class="path-grid">{paths}</div></section>')
     sidx = search_index(tracks)
     sbox = f"""<div class="gsearch"><input id="gq" type="search" autocomplete="off" placeholder="{L('🔎 Hanapin sa lahat ng guide (hal. loop, JOIN, pointer, flexbox)…', '🔎 Search all guides (e.g. loop, JOIN, pointer, flexbox)…')}" aria-label="{L('Hanapin sa lahat ng guide', 'Search all guides')}">
 <div id="gres" class="gres" hidden></div></div>
+<div class="appbox"><button id="install-btn" class="install-btn" hidden>📲 {L("I-install bilang app", "Install as an app")}</button>
+<span id="offline-st" class="offline-st" hidden>✓ {L("Naka-save na para magamit offline", "Saved for offline use")}</span>
+<span id="ios-tip" class="offline-st" hidden>{L("iPhone: pindutin ang Share → <b>Add to Home Screen</b>", "iPhone: tap Share → <b>Add to Home Screen</b>")}</span>
+<a class="zip-link" href="https://github.com/space-boy09195/offline-programming-guides/archive/refs/heads/main.zip">⬇ {L("I-download lahat (ZIP)", "Download everything (ZIP)")}</a></div>
 <div id="saved" class="saved" hidden></div><div id="resume" class="resume" hidden><span>{L('Ituloy kung saan ka huminto', 'Continue where you left off')}</span></div>"""
     page = (head("Offline Programming Guides", "index", alt_href("index")) + topbar("index")
             + f"""<main class="wrap"><div class="hero"><h1><span class="ico">📚</span> <span class="grad">Offline Programming Guides</span></h1><p>{intro}</p>{sbox}</div>
+{paths_html}
+<h2 class="all-h">{L("Lahat ng guide", "All guides")}</h2>
 {groups}
-<div class="how"><h3>{L("Suggested na pagkakasunod-sunod", "Suggested order")}</h3><ol>{order}</ol>
-<h3>{L("Paano mag-aral gamit ang mga guide", "How to study with these guides")}</h3><ol>{howto}</ol>{docs}</div></main>"""
+<div class="how"><h3>{L("Paano mag-aral gamit ang mga guide", "How to study with these guides")}</h3><ol>{howto}</ol>{docs}</div></main>"""
             + f'<script id="sidx" type="application/json">{sidx}</script><script>{INDEX_JS.replace("@@NONE@@", L("Walang nahanap. Subukan ang ibang salita.", "No results. Try a different word.")).replace("@@SAVED@@", L("Mga bookmark at notes mo", "Your bookmarks and notes"))}</script>'
             + foot())
     with open(os.path.join(OUT, href("index")), "w", encoding="utf-8") as f:
@@ -766,6 +838,8 @@ if __name__ == "__main__":
         tracks = [render_track(x) for x in mods]
         render_index(tracks)
         print(lang, sum(t["sections"] for t in tracks), "sections")
+    import make_pwa
+    print("pwa", make_pwa.build(OUT))
     if i18n.MISSING:
         print("UNTRANSLATED:", len(i18n.MISSING))
         for x in sorted(i18n.MISSING)[:40]:

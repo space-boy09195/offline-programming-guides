@@ -41,7 +41,7 @@ ibalik ang max
 - **Accumulator** — `total = 0`, tapos sa loop `total = total + x` (sum, count, product).
 - **Max/Min tracker** — tulad ng nasa taas.
 - **Counter / frequency map** — bilangin kung ilang beses lumabas ang bawat item.
-- **Flag** — `found = false`, gawing `true` kapag may nahanap.
+- **Flag** — `found = false` (sa Python: `False`), gawing `true` kapag may nahanap.
 - **Two pointers** — isang index sa simula, isa sa dulo, palapitin (hal. palindrome check).
 - **Divide the problem** — hatiin sa maliliit na functions.
 

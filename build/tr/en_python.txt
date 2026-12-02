@@ -44,7 +44,7 @@ Almost every problem is just a combination of these. When you're stuck, ask: *"W
 - **Accumulator** — `total = 0`, then in the loop `total = total + x` (sum, count, product).
 - **Max/Min tracker** — like the example above.
 - **Counter / frequency map** — count how many times each item appears.
-- **Flag** — `found = false`, set it to `true` when something is found.
+- **Flag** — `found = false` (in Python: `False`), set it to `true` when something is found.
 - **Two pointers** — one index at the start, one at the end, move them toward each other (e.g. palindrome check).
 - **Divide the problem** — split it into small functions.
 
@@ -203,7 +203,7 @@ List comprehension, lambda and built-ins
 @@ 73
 Filter and transform
 @@ 74
-From `[1..30]`, build a list of the squares of the numbers divisible by 3, using **one** comprehension.
+From the numbers 1 to 30, build a list of the squares of the numbers divisible by 3, using **one** comprehension.
 @@ 75
 Error handling (try/except)
 @@ 76
@@ -268,7 +268,7 @@ Algorithms: searching, sorting, Big-O
 | O(1) | constant | `d[key]`, `lst[i]` |
 | O(log n) | logarithmic | binary search |
 | O(n) | linear | one loop |
-| O(n log n) | | `sorted()`, merge sort |
+| O(n log n) | linearithmic | `sorted()`, merge sort |
 | O(n²) | quadratic | nested loops, bubble sort |
 @@ 101
 **Optimization trick:** replace a nested loop with a `set`/`dict` lookup.
@@ -311,7 +311,7 @@ Regex and datetime
 @@ 120
 **Regular expressions (`re`):**
 @@ 121
-Use a raw string `r"..."` so you don't have to double every backslash. (See the JavaScript guide → Regular expressions for a pattern table — the syntax is the same.)
+Use a raw string `r"..."` so you don't have to double every backslash. (There's a full section on this: **Regular expressions (re)**, in the Going deeper part of this guide.)
 
 **datetime:**
 @@ 122

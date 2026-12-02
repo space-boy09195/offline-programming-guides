@@ -2,6 +2,9 @@
 <html lang="en" data-pl="en" data-alt="javascript.html" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
 <title>JavaScript Guide</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1020">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <script>(function(){var s={};try{s=JSON.parse(localStorage.getItem('offlinelearn:settings')||'{}');
 var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){s.theme=old;localStorage.setItem('offlinelearn:settings',JSON.stringify(s));}}catch(e){}
 var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){location.replace(d.dataset.alt+location.hash);}
@@ -96,6 +99,32 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .dg .br{stroke:var(--muted);stroke-width:1.5}
 .dgfig figcaption code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
 .dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
+.appbox{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;max-width:720px}
+.install-btn{border:0;border-radius:10px;padding:9px 16px;font-weight:700;background:var(--accent);color:#06121f;cursor:pointer}
+.offline-st{font-size:13px;color:var(--easy)}
+.zip-link{font-size:13.5px;color:var(--accent);text-decoration:none;font-weight:600}
+.zip-link:hover{text-decoration:underline}
+.paths{margin:26px 0 8px}
+.paths h2,.all-h{font-size:1.35rem;margin:0 0 6px}
+.all-h{margin-top:30px}
+.paths-sub{color:var(--muted);max-width:760px;margin:0 0 14px}
+.path-grid{display:grid;gap:12px}
+.path{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px}
+.path-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.path-ic{font-size:26px;line-height:1}
+.path-h b{display:block;font-size:1.02rem}.path-h small{color:var(--muted)}
+.path-steps{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+.path-steps .alt{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.path-steps .or{color:var(--muted);font-size:12px;font-style:italic}
+.path-steps .arr{color:var(--muted);font-size:13px}
+.pchip{position:relative;display:inline-flex;gap:6px;align-items:center;padding:7px 12px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;overflow:hidden;min-height:24px}
+.pchip:hover{border-color:var(--accent)}
+.pchip.done{border-color:var(--easy)}
+.pchip.done::after{content:"✓";color:var(--easy);margin-left:2px}
+.pc-bar{position:absolute;left:10px;right:10px;bottom:3px;height:3px;border-radius:3px;background:transparent}
+.pc-bar.on{background:var(--line)}
+.pc-bar b{display:block;height:100%;width:0;border-radius:3px;background:var(--accent)}
+@media (min-width:900px){.path-grid{grid-template-columns:1fr 1fr}}
 
 .gsearch{position:relative;margin-top:18px;max-width:720px}
 .gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
@@ -617,7 +646,7 @@ console.log(biggest); // 23
 <li><strong>Accumulator</strong> — <code>total = 0</code>, then in the loop <code>total = total + x</code> (sum, count, product).</li>
 <li><strong>Max/Min tracker</strong> — like the example above.</li>
 <li><strong>Counter / frequency map</strong> — count how many times each item appears.</li>
-<li><strong>Flag</strong> — <code>found = false</code>, set it to <code>true</code> when something is found.</li>
+<li><strong>Flag</strong> — <code>found = false</code> (in Python: <code>False</code>), set it to <code>true</code> when something is found.</li>
 <li><strong>Two pointers</strong> — one index at the start, one at the end, move them toward each other (e.g. palindrome check).</li>
 <li><strong>Divide the problem</strong> — split it into small functions.</li>
 </ul>
@@ -2018,6 +2047,17 @@ document.querySelectorAll('.codecard').forEach((card,ci)=>{
     ta.focus();run();
   };
 });
+/* ---------- offline app (service worker) ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  navigator.serviceWorker.register('sw.js').then(()=>{const st=document.getElementById('offline-st');
+    if(st)navigator.serviceWorker.ready.then(()=>{st.hidden=false})}).catch(()=>{});
+}
+let deferredInstall=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('install-btn');if(b)b.hidden=false});
+const ib=document.getElementById('install-btn');
+if(ib)ib.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;ib.hidden=true};
+const ios=document.getElementById('ios-tip');
+if(ios&&/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone&&location.protocol==='https:')ios.hidden=false;
 /* ---------- keyboard access for scrollable boxes ---------- */
 function kb(){document.querySelectorAll('pre, main table, .gres').forEach(el=>{
   const sc=el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2;

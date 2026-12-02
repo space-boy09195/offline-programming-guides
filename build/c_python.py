@@ -368,7 +368,7 @@ print(any(x > 3 for x in [1, 5]), all(x > 0 for x in [1, 5]))
 ```
 > Huwag gawing sobrang haba ang comprehension. Kung mahirap basahin, gumamit ng normal na loop.
 """, ex=[
-dict(t="Filter at transform", q="Mula sa `[1..30]`, gumawa ng list ng squares ng mga number na divisible by 3, gamit ang **isang** comprehension.",
+dict(t="Filter at transform", q="Mula sa mga number na 1 hanggang 30, gumawa ng list ng squares ng mga number na divisible by 3, gamit ang **isang** comprehension.",
      sol="""```python
 print([x * x for x in range(1, 31) if x % 3 == 0])
 ```"""),
@@ -622,7 +622,7 @@ dict(title="Algorithms: searching, sorting, Big-O", body="""
 | O(1) | constant | `d[key]`, `lst[i]` |
 | O(log n) | logarithmic | binary search |
 | O(n) | linear | isang loop |
-| O(n log n) | | `sorted()`, merge sort |
+| O(n log n) | linearithmic | `sorted()`, merge sort |
 | O(n²) | quadratic | nested loops, bubble sort |
 
 ```python

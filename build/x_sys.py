@@ -37,7 +37,7 @@ print(m.group(1))                                       # 0042
 print(re.sub(r"\\s+", " ", "sobrang   daming    space")) # palitan
 print(re.split(r"[,;]\\s*", "a, b;c"))                   # ['a', 'b', 'c']
 ```
-Gumamit ng raw string `r"..."` para hindi na kailangang i-double ang backslash. (Tingnan ang JavaScript guide → Regular expressions para sa table ng patterns — pareho ang syntax.)
+Gumamit ng raw string `r"..."` para hindi na kailangang i-double ang backslash. (May buong section tungkol dito: **Regular expressions (re)**, sa Mas malalim na bahagi ng guide na ito.)
 
 **datetime:**
 ```python

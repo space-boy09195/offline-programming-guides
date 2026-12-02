@@ -40,6 +40,8 @@ The guides are arranged by difficulty, from the easiest language to learn to the
 - **Glossary** — short definitions of the key terms used in each guide.
 - **Interactive Diagrams** — step-by-step, animated and hoverable explanations; plus a full guide on making and presenting flowcharts, ERDs, UML, DFDs and wireframes. Visual explanations of difficult concepts such as the CSS box model, pointers, Git branches and SQL joins.
 - **Search and Progress** — search across all guides from the home page, track your progress, and continue where you left off.
+- **Learning Paths** — suggested orders on the home page for web development, capstone projects, data, OOP and systems programming.
+- **Installable App** — when opened online, the guides can be installed on a phone or computer and keep working offline.
 - **Code Playground** — edit and run the HTML and JavaScript examples directly on the page, even offline.
 - **Bookmarks and Notes** — bookmark any section and write your own notes; both are saved in your browser.
 - **Practice Projects** — a guided mini-project for each language, with steps and a complete solution.
@@ -52,6 +54,15 @@ The guides are arranged by difficulty, from the easiest language to learn to the
 3. Open **`index.html`** in any web browser.
 
 No internet connection is required after downloading.
+
+### Installing as an App
+
+When you open the guides online, you can also install them as an app that works offline:
+
+- **Android / Chrome / Edge:** open the home page and press **📲 Install as an app** (or use the browser menu → *Install app*).
+- **iPhone / iPad (Safari):** tap **Share → Add to Home Screen**.
+
+After the first visit, every guide is saved on the device and opens without an internet connection.
 
 ## Downloading a Single Guide
 

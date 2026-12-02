@@ -32,8 +32,8 @@
 "text": "**Sa Python:**"
 },
 {
-"hash": "f3e824b25b26",
-"text": "### Common patterns na paulit-ulit mong gagamitin\n- **Accumulator** — `total = 0`, tapos sa loop `total = total + x` (sum, count, product).\n- **Max/Min tracker** — tulad ng nasa taas.\n- **Counter / frequency map** — bilangin kung ilang beses lumabas ang bawat item.\n- **Flag** — `found = false`, gawing `true` kapag may nahanap.\n- **Two pointers** — isang index sa simula, isa sa dulo, palapitin (hal. palindrome check).\n- **Divide the problem** — hatiin sa maliliit na functions.\n\n### Kapag may error (debugging)\n1. **Basahin ang error message** — sinasabi nito ang *line number* at uri ng error.\n2. **Print debugging** — mag-print ng values sa gitna ng code para makita kung saan nag-iba sa inaasahan mo.\n3. **Rubber duck** — ipaliwanag ang code line by line nang malakas. Madalas makikita mo ang mali habang nagpapaliwanag.\n4. **Bawasan ang problem** — i-comment out ang parts hanggang mahanap kung aling line ang may problema.\n5. Kung 30+ minutes ka nang stuck, magpahinga muna. Seryoso — gumagana ito.\n\n> **Golden rule:** Mag-code araw-araw kahit 30 minutes. Mas mabuti ang consistent kaysa sa isang mahabang session kada linggo."
+"hash": "20583fc0681c",
+"text": "### Common patterns na paulit-ulit mong gagamitin\n- **Accumulator** — `total = 0`, tapos sa loop `total = total + x` (sum, count, product).\n- **Max/Min tracker** — tulad ng nasa taas.\n- **Counter / frequency map** — bilangin kung ilang beses lumabas ang bawat item.\n- **Flag** — `found = false` (sa Python: `False`), gawing `true` kapag may nahanap.\n- **Two pointers** — isang index sa simula, isa sa dulo, palapitin (hal. palindrome check).\n- **Divide the problem** — hatiin sa maliliit na functions.\n\n### Kapag may error (debugging)\n1. **Basahin ang error message** — sinasabi nito ang *line number* at uri ng error.\n2. **Print debugging** — mag-print ng values sa gitna ng code para makita kung saan nag-iba sa inaasahan mo.\n3. **Rubber duck** — ipaliwanag ang code line by line nang malakas. Madalas makikita mo ang mali habang nagpapaliwanag.\n4. **Bawasan ang problem** — i-comment out ang parts hanggang mahanap kung aling line ang may problema.\n5. Kung 30+ minutes ka nang stuck, magpahinga muna. Seryoso — gumagana ito.\n\n> **Golden rule:** Mag-code araw-araw kahit 30 minutes. Mas mabuti ang consistent kaysa sa isang mahabang session kada linggo."
 },
 {
 "hash": "337df3e47ffc",
@@ -296,8 +296,8 @@
 "text": "Filter at transform"
 },
 {
-"hash": "4705146218e1",
-"text": "Mula sa `[1..30]`, gumawa ng list ng squares ng mga number na divisible by 3, gamit ang **isang** comprehension."
+"hash": "fe80e7b1c19d",
+"text": "Mula sa mga number na 1 hanggang 30, gumawa ng list ng squares ng mga number na divisible by 3, gamit ang **isang** comprehension."
 },
 {
 "hash": "70e1894346e0",
@@ -400,8 +400,8 @@
 "text": "Algorithms: searching, sorting, Big-O"
 },
 {
-"hash": "100ea594c6e5",
-"text": "**Big-O** — gaano bumabagal ang algorithm habang lumalaki ang input (n).\n\n| Big-O | Pangalan | Halimbawa |\n|---|---|---|\n| O(1) | constant | `d[key]`, `lst[i]` |\n| O(log n) | logarithmic | binary search |\n| O(n) | linear | isang loop |\n| O(n log n) | | `sorted()`, merge sort |\n| O(n²) | quadratic | nested loops, bubble sort |"
+"hash": "0a04a52abaa6",
+"text": "**Big-O** — gaano bumabagal ang algorithm habang lumalaki ang input (n).\n\n| Big-O | Pangalan | Halimbawa |\n|---|---|---|\n| O(1) | constant | `d[key]`, `lst[i]` |\n| O(log n) | logarithmic | binary search |\n| O(n) | linear | isang loop |\n| O(n log n) | linearithmic | `sorted()`, merge sort |\n| O(n²) | quadratic | nested loops, bubble sort |"
 },
 {
 "hash": "fdfac6023a38",
@@ -484,8 +484,8 @@
 "text": "**Regular expressions (`re`):**"
 },
 {
-"hash": "c980b453a783",
-"text": "Gumamit ng raw string `r\"...\"` para hindi na kailangang i-double ang backslash. (Tingnan ang JavaScript guide → Regular expressions para sa table ng patterns — pareho ang syntax.)\n\n**datetime:**"
+"hash": "27b4af30d35f",
+"text": "Gumamit ng raw string `r\"...\"` para hindi na kailangang i-double ang backslash. (May buong section tungkol dito: **Regular expressions (re)**, sa Mas malalim na bahagi ng guide na ito.)\n\n**datetime:**"
 },
 {
 "hash": "9a063ec0c62f",
