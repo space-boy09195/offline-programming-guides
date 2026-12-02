@@ -114,6 +114,8 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
 .cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
 .cpt{color:var(--accent);font-weight:600}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ix{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
 .ix .dg{max-width:760px}
 .ix-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
@@ -522,7 +524,7 @@ h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-item
 <button class="tool side-x" id="sidehide" title="Itago ang sidebar" aria-label="Itago ang sidebar">«</button></div>
 <div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} nabasa"></span><button id="preset" title="I-reset ang progress">↺</button></div>
 <input class="filter" id="filter" placeholder="🔍 Hanapin ang topic o salita..." aria-label="Hanapin">
-<details class="grp" open data-part="part-start-here"><summary><span>Simula</span><em>2</em></summary><a href="#setup-jdk-at-pag-run"><b>01</b><span>Setup: JDK at pag-run</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>Paano mag-isip kapag nagco-code (Problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: paano aralin</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#variables-at-data-types"><b>03</b><span>Variables at data types</span><i class="ck">✓</i></a><a href="#input-gamit-ang-scanner"><b>04</b><span>Input gamit ang Scanner</span><i class="ck">✓</i></a><a href="#conditions-at-switch"><b>05</b><span>Conditions at switch</span><i class="ck">✓</i></a><a href="#loops"><b>06</b><span>Loops</span><i class="ck">✓</i></a><a href="#arrays"><b>07</b><span>Arrays</span><i class="ck">✓</i></a><a href="#methods"><b>08</b><span>Methods</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Mas malalim</span><em>7</em></summary><a href="#classes-at-objects"><b>09</b><span>Classes at objects</span><i class="ck">✓</i></a><a href="#strings-at-stringbuilder"><b>10</b><span>Strings at StringBuilder</span><i class="ck">✓</i></a><a href="#collections-arraylist-hashmap-hashset"><b>11</b><span>Collections: ArrayList, HashMap, HashSet</span><i class="ck">✓</i></a><a href="#exceptions"><b>12</b><span>Exceptions</span><i class="ck">✓</i></a><a href="#file-i-o"><b>13</b><span>File I/O</span><i class="ck">✓</i></a><a href="#enums-at-records"><b>14</b><span>Enums at records</span><i class="ck">✓</i></a><a href="#petsa-at-oras-java-time"><b>15</b><span>Petsa at oras: java.time</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>7</em></summary><a href="#inheritance-abstract-classes-at-interfaces"><b>16</b><span>Inheritance, abstract classes at interfaces</span><i class="ck">✓</i></a><a href="#generics"><b>17</b><span>Generics</span><i class="ck">✓</i></a><a href="#lambdas-comparator-at-streams"><b>18</b><span>Lambdas, Comparator at Streams</span><i class="ck">✓</i></a><a href="#algorithms-at-data-structures"><b>19</b><span>Algorithms at data structures</span><i class="ck">✓</i></a><a href="#concurrency-basics"><b>20</b><span>Concurrency basics</span><i class="ck">✓</i></a><a href="#optional-at-pag-iwas-sa-null"><b>21</b><span>Optional at pag-iwas sa null</span><i class="ck">✓</i></a><a href="#practice-project-bank-account-system"><b>22</b><span>Practice project: bank account system</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>6</em></summary><a href="#database-gamit-ang-jdbc"><b>23</b><span>Database gamit ang JDBC</span><i class="ck">✓</i></a><a href="#gui-gamit-ang-swing"><b>24</b><span>GUI gamit ang Swing</span><i class="ck">✓</i></a><a href="#maven-at-gradle-build-tools"><b>25</b><span>Maven at Gradle: build tools</span><i class="ck">✓</i></a><a href="#unit-testing-gamit-ang-junit-5"><b>26</b><span>Unit testing gamit ang JUnit 5</span><i class="ck">✓</i></a><a href="#pag-package-at-pagpapatakbo-ng-java-app"><b>27</b><span>Pag-package at pagpapatakbo ng Java app</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>28</b><span>Susunod na hakbang: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#java-quick-reference"><b>29</b><span>Java quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>30</b><span>Mga karaniwang pagkakamali</span><i class="ck">✓</i></a><a href="#glossary"><b>31</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Simula</div><section class="lesson" id="setup-jdk-at-pag-run" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: JDK at pag-run</h2><p>I-install ang <strong>JDK 17 o 21</strong> (Temurin / Oracle). IDE: <strong>IntelliJ IDEA Community</strong>, NetBeans, o VS Code + Java Extension Pack.</p>
+<details class="grp" open data-part="part-start-here"><summary><span>Simula</span><em>2</em></summary><a href="#setup-jdk-at-pag-run"><b>01</b><span>Setup: JDK at pag-run</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>Paano mag-isip kapag nagco-code (Problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: paano aralin</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#variables-at-data-types"><b>03</b><span>Variables at data types</span><i class="ck">✓</i></a><a href="#input-gamit-ang-scanner"><b>04</b><span>Input gamit ang Scanner</span><i class="ck">✓</i></a><a href="#conditions-at-switch"><b>05</b><span>Conditions at switch</span><i class="ck">✓</i></a><a href="#loops"><b>06</b><span>Loops</span><i class="ck">✓</i></a><a href="#arrays"><b>07</b><span>Arrays</span><i class="ck">✓</i></a><a href="#methods"><b>08</b><span>Methods</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Mas malalim</span><em>7</em></summary><a href="#classes-at-objects"><b>09</b><span>Classes at objects</span><i class="ck">✓</i></a><a href="#strings-at-stringbuilder"><b>10</b><span>Strings at StringBuilder</span><i class="ck">✓</i></a><a href="#collections-arraylist-hashmap-hashset"><b>11</b><span>Collections: ArrayList, HashMap, HashSet</span><i class="ck">✓</i></a><a href="#exceptions"><b>12</b><span>Exceptions</span><i class="ck">✓</i></a><a href="#file-i-o"><b>13</b><span>File I/O</span><i class="ck">✓</i></a><a href="#enums-at-records"><b>14</b><span>Enums at records</span><i class="ck">✓</i></a><a href="#petsa-at-oras-java-time"><b>15</b><span>Petsa at oras: java.time</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>7</em></summary><a href="#inheritance-abstract-classes-at-interfaces"><b>16</b><span>Inheritance, abstract classes at interfaces</span><i class="ck">✓</i></a><a href="#generics"><b>17</b><span>Generics</span><i class="ck">✓</i></a><a href="#lambdas-comparator-at-streams"><b>18</b><span>Lambdas, Comparator at Streams</span><i class="ck">✓</i></a><a href="#algorithms-at-data-structures"><b>19</b><span>Algorithms at data structures</span><i class="ck">✓</i></a><a href="#concurrency-basics"><b>20</b><span>Concurrency basics</span><i class="ck">✓</i></a><a href="#optional-at-pag-iwas-sa-null"><b>21</b><span>Optional at pag-iwas sa null</span><i class="ck">✓</i></a><a href="#practice-project-bank-account-system"><b>22</b><span>Practice project: bank account system</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-real-world"><summary><span>Part 4 · Real-world tools</span><em>6</em></summary><a href="#database-gamit-ang-jdbc"><b>23</b><span>Database gamit ang JDBC</span><i class="ck">✓</i></a><a href="#gui-gamit-ang-swing"><b>24</b><span>GUI gamit ang Swing</span><i class="ck">✓</i></a><a href="#maven-at-gradle-build-tools"><b>25</b><span>Maven at Gradle: build tools</span><i class="ck">✓</i></a><a href="#unit-testing-gamit-ang-junit-5"><b>26</b><span>Unit testing gamit ang JUnit 5</span><i class="ck">✓</i></a><a href="#pag-package-at-pagpapatakbo-ng-java-app"><b>27</b><span>Pag-package at pagpapatakbo ng Java app</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>28</b><span>Susunod na hakbang: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#java-quick-reference"><b>29</b><span>Java quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>30</b><span>Mga karaniwang pagkakamali</span><i class="ck">✓</i></a><a href="#glossary"><b>31</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><h1 class="sr-only">Java — Offline na gabay</h1><div class="part-title" id="part-start-here">Simula</div><section class="lesson" id="setup-jdk-at-pag-run" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: JDK at pag-run</h2><p>I-install ang <strong>JDK 17 o 21</strong> (Temurin / Oracle). IDE: <strong>IntelliJ IDEA Community</strong>, NetBeans, o VS Code + Java Extension Pack.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">java --version
 javac Main.java     # compile -&gt; Main.class
 java Main           # run
@@ -758,17 +760,19 @@ public class Main {
     }
 }
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ Paano i-run</span> I-save bilang <code>Main.java</code>, tapos sa terminal: <code>java Main.java</code> (Java 11+ — compile at run nang sabay). O kaya: <code>javac Main.java</code> tapos <code>java Main</code>.</div><details class="outd" open><summary>Takbo sa terminal <span class="muted">(ang <b class="typed">naka-highlight</b> ay ang tinype ng user)</span></summary><pre class="out">Hula: <b class="typed">50</b>
+Too low
+Hula: <b class="typed">75</b>
 Too high
-Hula: <b class="typed">25</b>
+Hula: <b class="typed">62</b>
+Too high
+Hula: <b class="typed">56</b>
 Too low
-Hula: <b class="typed">37</b>
+Hula: <b class="typed">59</b>
+Too high
+Hula: <b class="typed">57</b>
 Too low
-Hula: <b class="typed">43</b>
-Too low
-Hula: <b class="typed">46</b>
-Too low
-Hula: <b class="typed">48</b>
-Tama! 6 tries</pre></details><div class="muted small">Maaaring iba nang kaunti ang output mo (gumagamit ng random, oras/petsa, o threads).</div></div></div></div><div class="pager"><a class="pv" href="#conditions-at-switch"><small>← Nakaraan</small><span>5. Conditions at switch</span></a><a class="nx" href="#arrays"><small>Susunod →</small><span>7. Arrays</span></a></div></section><section class="lesson" id="arrays" data-part="part-easy"><h2><span class="secno">7.</span>Arrays</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-java">Java</span><span class="cc-file">Main.java</span><span class="cc-sp"></span></div><pre><code class="language-java">int[] nums = {5, 3, 9, 1};
+Hula: <b class="typed">58</b>
+Tama! 7 tries</pre></details><div class="muted small">Maaaring iba nang kaunti ang output mo (gumagamit ng random, oras/petsa, o threads).</div></div></div></div><div class="pager"><a class="pv" href="#conditions-at-switch"><small>← Nakaraan</small><span>5. Conditions at switch</span></a><a class="nx" href="#arrays"><small>Susunod →</small><span>7. Arrays</span></a></div></section><section class="lesson" id="arrays" data-part="part-easy"><h2><span class="secno">7.</span>Arrays</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-java">Java</span><span class="cc-file">Main.java</span><span class="cc-sp"></span></div><pre><code class="language-java">int[] nums = {5, 3, 9, 1};
 int[] scores = new int[5];          // lahat 0
 System.out.println(nums.length);    // property, hindi method
 nums[0] = 10;
@@ -1186,7 +1190,7 @@ for (Shape s : shapes) System.out.println(s.describe());
 <table>
 <thead>
 <tr>
-<th></th>
+<th><span class="sr-only">Item</span></th>
 <th>abstract class</th>
 <th>interface</th>
 </tr>
@@ -1974,9 +1978,9 @@ document.querySelectorAll('.codecard').forEach((card,ci)=>{
       if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
     const id='pg'+ci+'_'+Math.random().toString(36).slice(2);
     function run(){out.innerHTML='';
-      if(lang==='html'){const f=document.createElement('iframe');f.className='pg-frame';f.setAttribute('sandbox','allow-scripts allow-forms allow-modals');f.srcdoc=ta.value;out.append(f);return}
+      if(lang==='html'){const f=document.createElement('iframe');f.className='pg-frame';f.title=T('Resulta ng code','Code result');f.setAttribute('sandbox','allow-scripts allow-forms allow-modals');f.srcdoc=ta.value;out.append(f);return}
       const log=document.createElement('pre');log.className='pg-log';out.append(log);
-      const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.style.display='none';
+      const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.title='runner';f.style.display='none';
       const runner='<script>const P=(t,a)=>parent.postMessage({id:"'+id+'",t:t,m:a.map(x=>{try{if(typeof x==="string")return x;if(x===undefined)return "undefined";if(typeof x==="function")return String(x);const s=JSON.stringify(x);return s.length>80?JSON.stringify(x,null,2):s.replace(/,(?=["\\[{\\d])/g,", ")}catch(e){return String(x)}}).join(" ")},"*");'
         +'["log","info","warn","error","table"].forEach(k=>{console[k]=(...a)=>P(k,a)});'
         +'onerror=(m,s,l)=>{P("error",[String(m)+(l?" (line "+l+")":"")]);return true};onunhandledrejection=e=>P("error",[String(e.reason)]);'
@@ -1994,6 +1998,13 @@ document.querySelectorAll('.codecard').forEach((card,ci)=>{
     ta.focus();run();
   };
 });
+/* ---------- keyboard access for scrollable boxes ---------- */
+function kb(){document.querySelectorAll('pre, main table, .gres').forEach(el=>{
+  const sc=el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2;
+  if(sc&&!el.hasAttribute('tabindex')){el.tabIndex=0;el.dataset.kb=1;if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',T('Naka-scroll na laman','Scrollable content'))}
+  else if(!sc&&el.dataset.kb){el.removeAttribute('tabindex');delete el.dataset.kb}})}
+kb();let kbT;addEventListener('resize',()=>{clearTimeout(kbT);kbT=setTimeout(kb,250)});
+document.addEventListener('toggle',()=>setTimeout(kb,50),true);
 /* ---------- interactive diagrams ---------- */
 document.querySelectorAll('.ix').forEach(ix=>{
   const steps=JSON.parse(ix.dataset.steps||'[]');const info=ix.querySelector('.ix-info');
