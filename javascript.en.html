@@ -77,6 +77,52 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .callout .co-h{font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
 .callout p{margin:4px 0 8px}
 
+.dgfig{margin:16px 0;padding:14px 14px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.dg{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.dg text{fill:var(--ink);font-family:inherit}
+.dg .lb{font-weight:700}.dg .lb2{font-weight:700}.dg .mt{fill:var(--muted)}
+.dg .cd{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.dg .bx,.dg .z1,.dg .z2,.dg .z3,.dg .z4{stroke-width:1.5}
+.dg .z1{fill:rgba(229,165,10,.10);stroke:#e5a50a}
+.dg .z2{fill:rgba(139,92,246,.10);stroke:#8b5cf6}
+.dg .z3{fill:rgba(16,185,129,.12);stroke:#10b981}
+.dg .z4{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .ar{stroke:var(--accent);stroke-width:2}.dg .ar.a2{stroke:#8b5cf6;stroke-dasharray:5 4}
+.dg .ah{fill:var(--accent)}
+.dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
+.dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
+
+.gsearch{position:relative;margin-top:18px;max-width:720px}
+.gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
+.gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gres{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--menu-bg,var(--panel-strong));padding:6px}
+.gres .gr{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.gres .gr:hover,.gres .gr:focus{background:var(--accent-soft)}
+.gres .gr-g{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.gres .gr b{display:block;font-size:15px}
+.gres .gr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.gres mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.gres .none{color:var(--muted);padding:8px 12px;margin:0}
+.resume{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);max-width:720px;box-sizing:border-box}
+.resume span{font-size:13px;color:var(--muted)}
+.resume a{color:var(--accent);font-weight:600;text-decoration:none}
+.cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
+.cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
+.cpt{color:var(--accent);font-weight:600}
+@media print{
+  header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
+  .lesson{break-inside:auto;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 18px!important}
+  .lesson h2{break-after:avoid}
+  pre,.codecard,.dgfig,.callout,.mist,table{break-inside:avoid}
+  pre,pre code{white-space:pre-wrap!important;word-break:break-word}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;animation:none!important}
+}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -939,15 +985,13 @@ Too high
 Guess: 25
 Too low
 Guess: 37
-Too high
-Guess: 31
 Too low
-Guess: 34
-Too high
-Guess: 32
+Guess: 43
 Too low
-Guess: 33
-Correct! 7 tries</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div></div><div class="pager"><a class="pv" href="#dom-at-events-browser"><small>← Previous</small><span>10. DOM and events (browser)</span></a><a class="nx" href="#scope-closures-at-higher-order-functions"><small>Next →</small><span>12. Scope, closures and higher-order functions</span></a></div></section><section class="lesson" id="scope-closures-at-higher-order-functions" data-part="part-intermediate"><h2><span class="secno">12.</span>Scope, closures and higher-order functions</h2><p><strong>Closure</strong> — a function remembers the variables from the place where it was created.</p>
+Guess: 46
+Too low
+Guess: 48
+Correct! 6 tries</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div></div><div class="pager"><a class="pv" href="#dom-at-events-browser"><small>← Previous</small><span>10. DOM and events (browser)</span></a><a class="nx" href="#scope-closures-at-higher-order-functions"><small>Next →</small><span>12. Scope, closures and higher-order functions</span></a></div></section><section class="lesson" id="scope-closures-at-higher-order-functions" data-part="part-intermediate"><h2><span class="secno">12.</span>Scope, closures and higher-order functions</h2><p><strong>Closure</strong> — a function remembers the variables from the place where it was created.</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">function makeCounter() {
   let count = 0;                // "private" variable
   return () =&gt; ++count;
@@ -1139,7 +1183,7 @@ fakeFetchUser(1)
 }
 main();
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.js</code>, then in a terminal: <code>node app.js</code>. Or paste it into the browser Console (<code>F12</code> → Console). Continue it in the same file as the previous example in this section.</div><details class="outd" open><summary>Output</summary><pre class="out">User 1 User 2 User 3</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
-<p><code>fetch(url)</code> (when there's internet) also returns a Promise: <code>const data = await (await fetch(url)).json();</code></p><div class="callout why"><div class="co-h">🧠 Why?</div><p>JavaScript doesn't wait: for slow work (network, files) it keeps going and comes back when it's done. That's why you need <code>await</code> to get the result.</p></div><div class="example"><div class="ex-kicker">Example program</div><h3>Sequential vs parallel</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>task(name, ms)</code> that resolves after <code>ms</code>. Run 3 tasks (1000, 1000, 1000ms) <strong>one after another</strong> and <strong>at the same time</strong>, and log how long each approach takes.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const task = (name, ms) =&gt; new Promise(r =&gt; setTimeout(() =&gt; r(name), ms));
+<p><code>fetch(url)</code> (when there's internet) also returns a Promise: <code>const data = await (await fetch(url)).json();</code></p><figure class="dgfig"><svg class="dg" viewBox="0 0 590 185" role="img" aria-label="JavaScript event loop"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="20" y="20" width="170" height="150" rx="8" class="z4"/><text x="105" y="42" class="lb2" text-anchor="middle" font-size="13">Call stack</text><rect x="40" y="120" width="130" height="28" rx="8" class="z3"/><text x="105" y="139" class="cd" text-anchor="middle" font-size="12">main()</text><rect x="230" y="20" width="170" height="70" rx="8" class="z2"/><text x="315" y="42" class="lb2" text-anchor="middle" font-size="12">Browser / Node APIs</text><text x="315" y="66" class="mt" text-anchor="middle" font-size="12">setTimeout, fetch, fs</text><rect x="230" y="120" width="170" height="50" rx="8" class="z2"/><text x="315" y="142" class="lb2" text-anchor="middle" font-size="12">Task queue</text><text x="315" y="160" class="mt" text-anchor="middle" font-size="11">callback → callback</text><line x1="190" y1="55" x2="228" y2="55" class="ar a1" marker-end="url(#ah)"/><line x1="315" y1="92" x2="315" y2="118" class="ar a1" marker-end="url(#ah)"/><path d="M230 150 C205 150 205 150 192 140" class="ar a2" fill="none" marker-end="url(#ah)"/><text x="420" y="150" class="cd" text-anchor="start" font-size="12">event loop: when the</text><text x="420" y="166" class="cd" text-anchor="start" font-size="12">stack is empty</text></svg><figcaption>Slow work is handed to the APIs. When it finishes, its callback waits in the queue and only enters the call stack once nothing else is running.</figcaption></figure><div class="callout why"><div class="co-h">🧠 Why?</div><p>JavaScript doesn't wait: for slow work (network, files) it keeps going and comes back when it's done. That's why you need <code>await</code> to get the result.</p></div><div class="example"><div class="ex-kicker">Example program</div><h3>Sequential vs parallel</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Write <code>task(name, ms)</code> that resolves after <code>ms</code>. Run 3 tasks (1000, 1000, 1000ms) <strong>one after another</strong> and <strong>at the same time</strong>, and log how long each approach takes.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-javascript">JavaScript</span><span class="cc-file">app.js</span><span class="cc-sp"></span></div><pre><code class="language-javascript">const task = (name, ms) =&gt; new Promise(r =&gt; setTimeout(() =&gt; r(name), ms));
 async function main() {
   let t = Date.now();
   await task("A", 1000); await task("B", 1000); await task("C", 1000);
@@ -1483,7 +1527,7 @@ Tue Dec 08 2026
 0.3</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
 <blockquote>
 <p>For money, it's safer to compute in <strong>centavos as integers</strong> (<code>12345</code> = ₱123.45) to avoid floating-point errors.</p>
-</blockquote><div class="pager"><a class="pv" href="#regular-expressions-regex"><small>← Previous</small><span>22. Regular expressions (regex)</span></a><a class="nx" href="#typescript-javascript-na-may-types"><small>Next →</small><span>24. TypeScript: JavaScript with types</span></a></div></section><section class="lesson" id="typescript-javascript-na-may-types" data-part="part-real-world"><h2><span class="secno">24.</span>TypeScript: JavaScript with types</h2><p><strong>TypeScript</strong> is JavaScript with type annotations; it catches many bugs before the code runs. It compiles to normal JS.</p>
+</blockquote><div class="callout why"><div class="co-h">🧠 Why?</div><p>JavaScript has one number type (64-bit floating point), so <code>0.1 + 0.2</code> is <code>0.30000000000000004</code>. For money, count in <strong>centavos</strong> as integers, or use <code>toFixed(2)</code> only for display.</p></div><div class="callout warn"><div class="co-h">⚠️ Watch out</div><p>In <code>new Date(2026, 0, 15)</code>, months start at <strong>0</strong> (0 = January). But <code>new Date("2026-01-15")</code> is parsed as UTC. For serious date work, a small library (e.g. date-fns) is safer.</p></div><div class="pager"><a class="pv" href="#regular-expressions-regex"><small>← Previous</small><span>22. Regular expressions (regex)</span></a><a class="nx" href="#typescript-javascript-na-may-types"><small>Next →</small><span>24. TypeScript: JavaScript with types</span></a></div></section><section class="lesson" id="typescript-javascript-na-may-types" data-part="part-real-world"><h2><span class="secno">24.</span>TypeScript: JavaScript with types</h2><p><strong>TypeScript</strong> is JavaScript with type annotations; it catches many bugs before the code runs. It compiles to normal JS.</p>
 <div class="codecard plain"><pre><code class="language-text">// student.ts
 interface Student {
     id: number;
@@ -1562,7 +1606,7 @@ console.time("loop"); /* ... */ console.timeEnd("loop");
 │ 0       │ &#x27;Ana&#x27; │ 1.5 │
 │ 1       │ &#x27;Ben&#x27; │ 2   │
 └─────────┴───────┴─────┘
-loop: 0.005ms</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
+loop: 0.004ms</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
 <p><strong>Unit testing with Vitest</strong> (or Jest):</p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">npm install -D vitest
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
@@ -1825,6 +1869,8 @@ const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
 function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
 gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
 document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc=1;d.open=true}}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc}));
 /* ---------- header height ---------- */
 function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
 setHH();addEventListener('resize',setHH);
@@ -1847,6 +1893,7 @@ if(nav){
     chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
     const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
     if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+    if(id!=='roadmap'){const h=e.target.querySelector('h2');try{localStorage.setItem(KEY+'recent',JSON.stringify({g:PAGE,id:id,t:h?h.textContent:''}))}catch(err){}}
   })},{rootMargin:'-110px 0px -65% 0px'});
   document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
   document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};
