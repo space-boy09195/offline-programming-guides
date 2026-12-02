@@ -36,6 +36,7 @@ Terminal commands → permissions and processes → Bash scripting, networking, 
 - Users, groups and ownership
 - Archives, compression and environment
 - Faster in the terminal: history, aliases and shortcuts
+- SSH in depth: keys, config, scp and rsync
 
 **Part 3 · Advanced**
 - Bash scripting: basics
@@ -44,6 +45,7 @@ Terminal commands → permissions and processes → Bash scripting, networking, 
 - Services, scheduling and logs
 - Disks and storage
 - Security hardening basics
+- Practice project: a backup script with rotation
 
 **Part 4 · Real-world tools**
 - Web server: Nginx and hosting a site
