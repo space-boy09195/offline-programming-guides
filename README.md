@@ -35,6 +35,7 @@ The most beginner-friendly language. A great first language for learning logic.
 - Error handling (try/except)
 - Files and modules
 - Standard library toolbox: collections, itertools, math, random
+- Regular expressions (re)
 
 **Part 3 · Advanced**
 - Object-Oriented Programming (OOP)
@@ -42,6 +43,7 @@ The most beginner-friendly language. A great first language for learning logic.
 - Algorithms: searching, sorting, Big-O
 - Advanced features: generators, decorators, dataclasses, typing
 - Structuring a bigger program
+- Practice project: an expense tracker
 
 **Part 4 · Real-world tools**
 - pip, virtual environments and requirements.txt
