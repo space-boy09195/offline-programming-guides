@@ -77,6 +77,52 @@ iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radiu
 .callout .co-h{font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
 .callout p{margin:4px 0 8px}
 
+.dgfig{margin:16px 0;padding:14px 14px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.dg{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.dg text{fill:var(--ink);font-family:inherit}
+.dg .lb{font-weight:700}.dg .lb2{font-weight:700}.dg .mt{fill:var(--muted)}
+.dg .cd{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.dg .bx,.dg .z1,.dg .z2,.dg .z3,.dg .z4{stroke-width:1.5}
+.dg .z1{fill:rgba(229,165,10,.10);stroke:#e5a50a}
+.dg .z2{fill:rgba(139,92,246,.10);stroke:#8b5cf6}
+.dg .z3{fill:rgba(16,185,129,.12);stroke:#10b981}
+.dg .z4{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .ar{stroke:var(--accent);stroke-width:2}.dg .ar.a2{stroke:#8b5cf6;stroke-dasharray:5 4}
+.dg .ah{fill:var(--accent)}
+.dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
+.dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
+
+.gsearch{position:relative;margin-top:18px;max-width:720px}
+.gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
+.gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gres{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--menu-bg,var(--panel-strong));padding:6px}
+.gres .gr{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.gres .gr:hover,.gres .gr:focus{background:var(--accent-soft)}
+.gres .gr-g{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.gres .gr b{display:block;font-size:15px}
+.gres .gr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.gres mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.gres .none{color:var(--muted);padding:8px 12px;margin:0}
+.resume{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);max-width:720px;box-sizing:border-box}
+.resume span{font-size:13px;color:var(--muted)}
+.resume a{color:var(--accent);font-weight:600;text-decoration:none}
+.cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
+.cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
+.cpt{color:var(--accent);font-weight:600}
+@media print{
+  header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
+  .lesson{break-inside:auto;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 18px!important}
+  .lesson h2{break-after:avoid}
+  pre,.codecard,.dgfig,.callout,.mist,table{break-inside:avoid}
+  pre,pre code{white-space:pre-wrap!important;word-break:break-word}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;animation:none!important}
+}
+
 /* ===== palette ===== */
 :root{
  --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
@@ -609,7 +655,7 @@ chmod u+w,g-w,o-r file      # u=user g=group o=others a=all
 chmod 755 script.sh         # rwx r-x r-x   (7=4+2+1, 5=4+1)
 chmod 644 notes.txt         # rw- r-- r--
 chmod 600 secret.key        # rw- --- ---   (owner only)
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="callout warn"><div class="co-h">⚠️ Watch out</div><p>Never use <code>chmod 777</code> to "fix" a permission error. Figure out who should own it (<code>chown</code>) and grant only what's needed (<code>644</code> for files, <code>755</code> for folders and scripts).</p></div><div class="example"><div class="ex-kicker">Example program</div><h3>Numeric permissions</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>What is the numeric value of <code>rw-r-----</code>? Set it on <code>grades.txt</code>.</p></div></div><p>rw- = 4+2 = 6, r-- = 4, --- = 0 → <strong>640</strong></p>
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><figure class="dgfig"><svg class="dg" viewBox="0 0 520 170" role="img" aria-label="Linux permissions"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="40" y="30" width="40" height="40" rx="6" class="z3"/><text x="60" y="56" class="lb2" text-anchor="middle" font-size="16">-</text><rect x="84" y="30" width="40" height="40" rx="6" class="z4"/><text x="104" y="56" class="lb2" text-anchor="middle" font-size="16">r</text><rect x="128" y="30" width="40" height="40" rx="6" class="z4"/><text x="148" y="56" class="lb2" text-anchor="middle" font-size="16">w</text><rect x="172" y="30" width="40" height="40" rx="6" class="z4"/><text x="192" y="56" class="lb2" text-anchor="middle" font-size="16">x</text><rect x="216" y="30" width="40" height="40" rx="6" class="z2"/><text x="236" y="56" class="lb2" text-anchor="middle" font-size="16">r</text><rect x="260" y="30" width="40" height="40" rx="6" class="z2"/><text x="280" y="56" class="lb2" text-anchor="middle" font-size="16">-</text><rect x="304" y="30" width="40" height="40" rx="6" class="z2"/><text x="324" y="56" class="lb2" text-anchor="middle" font-size="16">x</text><rect x="348" y="30" width="40" height="40" rx="6" class="z1"/><text x="368" y="56" class="lb2" text-anchor="middle" font-size="16">r</text><rect x="392" y="30" width="40" height="40" rx="6" class="z1"/><text x="412" y="56" class="lb2" text-anchor="middle" font-size="16">-</text><rect x="436" y="30" width="40" height="40" rx="6" class="z1"/><text x="456" y="56" class="lb2" text-anchor="middle" font-size="16">-</text><path d="M84 80 L84 88 L212 88 L212 80" class="br" fill="none"/><text x="148.0" y="108" class="lb" text-anchor="middle" font-size="13">owner</text><text x="148.0" y="126" class="cd" text-anchor="middle" font-size="13">7</text><path d="M216 80 L216 88 L344 88 L344 80" class="br" fill="none"/><text x="280.0" y="108" class="lb" text-anchor="middle" font-size="13">group</text><text x="280.0" y="126" class="cd" text-anchor="middle" font-size="13">5</text><path d="M348 80 L348 88 L476 88 L476 80" class="br" fill="none"/><text x="412.0" y="108" class="lb" text-anchor="middle" font-size="13">others</text><text x="412.0" y="126" class="cd" text-anchor="middle" font-size="13">4</text><text x="60" y="108" class="mt" text-anchor="middle" font-size="12">type</text><text x="260" y="155" class="cd" text-anchor="middle" font-size="12">r = 4   w = 2   x = 1     →   chmod 754 file</text></svg><figcaption>Three groups of <code>rwx</code>: owner, group and others. Add up the numbers per group: <code>rwx</code> = 4+2+1 = 7.</figcaption></figure><div class="callout warn"><div class="co-h">⚠️ Watch out</div><p>Never use <code>chmod 777</code> to "fix" a permission error. Figure out who should own it (<code>chown</code>) and grant only what's needed (<code>644</code> for files, <code>755</code> for folders and scripts).</p></div><div class="example"><div class="ex-kicker">Example program</div><h3>Numeric permissions</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>What is the numeric value of <code>rw-r-----</code>? Set it on <code>grades.txt</code>.</p></div></div><p>rw- = 4+2 = 6, r-- = 4, --- = 0 → <strong>640</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">chmod 640 grades.txt
 ls -l grades.txt
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div></div><div class="pager"><a class="pv" href="#pagbasa-ng-files"><small>← Previous</small><span>5. Reading files</span></a><a class="nx" href="#sudo-at-package-management"><small>Next →</small><span>7. sudo and package management</span></a></div></section><section class="lesson" id="sudo-at-package-management" data-part="part-easy"><h2><span class="secno">7.</span>sudo and package management</h2><p><strong>root</strong> is the admin account. <code>sudo</code> runs a single command as root.</p>
@@ -844,7 +890,7 @@ alias ll='ls -lah'
 source ~/.bashrc
 history | tail -20
 !!                                  # repeat the last command (sudo !! = with sudo)
-</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="pager"><a class="pv" href="#users-groups-at-ownership"><small>← Previous</small><span>13. Users, groups and ownership</span></a><a class="nx" href="#mas-mabilis-sa-terminal-history-aliases-at-shortcu"><small>Next →</small><span>15. Faster in the terminal: history, aliases and shortcuts</span></a></div></section><section class="lesson" id="mas-mabilis-sa-terminal-history-aliases-at-shortcu" data-part="part-intermediate"><h2><span class="secno">15.</span>Faster in the terminal: history, aliases and shortcuts</h2><h3>Keyboard shortcuts (Bash)</h3>
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div><div class="callout why"><div class="co-h">🧠 Why?</div><p>An <strong>archive</strong> and <strong>compression</strong> are different: <code>tar</code> bundles many files into one (archive), and <code>gzip</code>/<code>xz</code> make it smaller (compression). That's why it's <code>.tar.gz</code> — <code>tar -czf</code> does both at once. <code>.zip</code> does both in one step and is easier to open on Windows.</p></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>For environment variables: <code>VAR=value</code> is only for the current shell; <code>export VAR=value</code> is also visible to programs you run; put it in <code>~/.bashrc</code> to make it permanent.</p></div><div class="pager"><a class="pv" href="#users-groups-at-ownership"><small>← Previous</small><span>13. Users, groups and ownership</span></a><a class="nx" href="#mas-mabilis-sa-terminal-history-aliases-at-shortcu"><small>Next →</small><span>15. Faster in the terminal: history, aliases and shortcuts</span></a></div></section><section class="lesson" id="mas-mabilis-sa-terminal-history-aliases-at-shortcu" data-part="part-intermediate"><h2><span class="secno">15.</span>Faster in the terminal: history, aliases and shortcuts</h2><h3>Keyboard shortcuts (Bash)</h3>
 <table>
 <thead>
 <tr>
@@ -1123,7 +1169,7 @@ ln -s /long/path/file shortcut   # symbolic link (shortcut)
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type each line in a terminal (Linux, WSL, or a virtual machine). Anything after <code>#</code> is just an explanation. The output depends on your computer.</div></div></div>
 <blockquote>
 <p>When the disk is full: <code>df -h</code> to see which partition, then <code>du -sh /* 2&gt;/dev/null | sort -rh | head</code> and keep drilling down until you find the culprit (usually logs or caches).</p>
-</blockquote><div class="pager"><a class="pv" href="#services-scheduling-at-logs"><small>← Previous</small><span>20. Services, scheduling and logs</span></a><a class="nx" href="#security-hardening-basics"><small>Next →</small><span>22. Security hardening basics</span></a></div></section><section class="lesson" id="security-hardening-basics" data-part="part-hard"><h2><span class="secno">22.</span>Security hardening basics</h2><p>Common checks when securing a Linux server:</p>
+</blockquote><div class="callout why"><div class="co-h">🧠 Why?</div><p>Linux has no <code>C:</code> or <code>D:</code>. Everything lives in one tree starting at <code>/</code>, and each disk or USB drive is attached (<strong>mounted</strong>) to a folder, e.g. <code>/mnt/usb</code>. That's why <code>df -h</code> shows which folder lives on which disk.</p></div><div class="callout warn"><div class="co-h">⚠️ Watch out</div><p>Always <code>umount</code> (or eject) a USB drive before unplugging it. The last data may not be written yet, and files can get corrupted.</p></div><div class="pager"><a class="pv" href="#services-scheduling-at-logs"><small>← Previous</small><span>20. Services, scheduling and logs</span></a><a class="nx" href="#security-hardening-basics"><small>Next →</small><span>22. Security hardening basics</span></a></div></section><section class="lesson" id="security-hardening-basics" data-part="part-hard"><h2><span class="secno">22.</span>Security hardening basics</h2><p>Common checks when securing a Linux server:</p>
 <p><strong>1. Updates</strong></p>
 <div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade
 sudo apt install unattended-upgrades    # automatic security updates
@@ -1388,7 +1434,7 @@ find . -name "*.png" -print0 | xargs -0 -P 4 -I{} echo "processing {}"
 
 log "done"
 </code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>script.sh</code>, make it executable: <code>chmod +x script.sh</code>, then run: <code>./script.sh</code> (with arguments if needed).</div></div></div>
-<p><strong>ShellCheck</strong> — a linter that catches bugs in Bash scripts: <code>sudo apt install shellcheck &amp;&amp; shellcheck script.sh</code>.</p><div class="pager"><a class="pv" href="#docker-containers"><small>← Previous</small><span>26. Docker: containers</span></a><a class="nx" href="#performance-at-troubleshooting"><small>Next →</small><span>28. Performance and troubleshooting</span></a></div></section><section class="lesson" id="performance-at-troubleshooting" data-part="part-real-world"><h2><span class="secno">28.</span>Performance and troubleshooting</h2><table>
+<p><strong>ShellCheck</strong> — a linter that catches bugs in Bash scripts: <code>sudo apt install shellcheck &amp;&amp; shellcheck script.sh</code>.</p><div class="callout why"><div class="co-h">🧠 Why?</div><p><code>trap</code> runs cleanup even when the script fails or gets Ctrl+C, so temporary files aren't left behind. <code>getopts</code> is the standard way to read options like <code>-v</code> and <code>-o file</code>, so your script behaves like other Linux commands.</p></div><div class="callout tip"><div class="co-h">💡 Tip</div><p>Once a Bash script passes ~100 lines or needs complex data (lists of objects, JSON), it's usually easier to write it in Python.</p></div><div class="pager"><a class="pv" href="#docker-containers"><small>← Previous</small><span>26. Docker: containers</span></a><a class="nx" href="#performance-at-troubleshooting"><small>Next →</small><span>28. Performance and troubleshooting</span></a></div></section><section class="lesson" id="performance-at-troubleshooting" data-part="part-real-world"><h2><span class="secno">28.</span>Performance and troubleshooting</h2><table>
 <thead>
 <tr>
 <th>Symptom</th>
@@ -1668,6 +1714,8 @@ const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
 function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
 gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
 document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc=1;d.open=true}}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc}));
 /* ---------- header height ---------- */
 function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
 setHH();addEventListener('resize',setHH);
@@ -1690,6 +1738,7 @@ if(nav){
     chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
     const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
     if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+    if(id!=='roadmap'){const h=e.target.querySelector('h2');try{localStorage.setItem(KEY+'recent',JSON.stringify({g:PAGE,id:id,t:h?h.textContent:''}))}catch(err){}}
   })},{rootMargin:'-110px 0px -65% 0px'});
   document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
   document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};
