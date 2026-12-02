@@ -36,6 +36,7 @@ The language of databases: storing, searching, and connecting data.
 - Subqueries and CASE
 - Commonly used functions
 - Dates and times in SQL
+- UNION, INTERSECT and EXCEPT
 
 **Part 3 · Advanced**
 - Normalization: how to design a database
@@ -43,6 +44,7 @@ The language of databases: storing, searching, and connecting data.
 - Transactions
 - Views, window functions and CTEs
 - Security: SQL injection and users
+- Practice project: a library database
 
 **Part 4 · Real-world tools**
 - Stored procedures and functions (MySQL)
