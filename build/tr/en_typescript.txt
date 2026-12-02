@@ -1,0 +1,4 @@
+@@ 0
+**In TypeScript:**
+@@ 1
+JavaScript with types. Catches mistakes before the code even runs; used in almost every modern web and Node project.

@@ -276,6 +276,19 @@ def run_cs(code, d, stdin):
         return "compile", "", errs
     return run(["dotnet", os.path.join(CS_PROJ, "bin", "Debug", "net8.0", "csrun.dll")] + ARGV, d, stdin)
 
+TSC = shutil.which("tsc") or os.path.expanduser("~/.npm-global/bin/tsc")
+def run_ts(code, d, stdin):
+    src = code if re.search(r"^\s*(import|export)\b", code, re.M) else code + "\nexport {};\n"   # module scope: no clash with DOM globals
+    open(os.path.join(d, "app.ts"), "w").write(src)
+    rc, out, err = run([TSC, "app.ts", "--strict", "--target", "es2022", "--lib", "es2023,dom", "--module", "commonjs",
+                        "--skipLibCheck", "--noEmitOnError", "false", "--pretty", "false"], d, timeout=60)
+    tserr = "\n".join(l for l in (out + err).splitlines() if "error TS" in l)
+    if tserr:
+        if "// Error" in code or "// ❌" in code:
+            return 0, "$ tsc app.ts\n" + tserr + "\n", ""
+        return "compile", "", tserr
+    return run(["node", "app.js"] + ARGV, d, stdin)
+
 def run_java(code, d, stdin):
     m = re.search(r"public\s+(?:final\s+)?class\s+(\w+)", code)
     name = m.group(1) if m else "Main"
@@ -381,9 +394,11 @@ def execute(lang, code, stdin, companions):
             rc, out, err = run_java(code, d, stdin)
         elif lang == "csharp":
             rc, out, err = run_cs(code, d, stdin)
+        elif lang == "typescript":
+            rc, out, err = run_ts(code, d, stdin)
         else:
             rc, out, err = run_c(code, d, stdin, cpp=(lang == "cpp"))
-        junk = {"example.py", "_repl.py", "app.js", "app.mjs", "index.php", "main.c", "main.cpp", "prog", "Main.java", "__pycache__", ".pytest_cache"}
+        junk = {"app.ts", "app.js", "example.py", "_repl.py", "app.js", "app.mjs", "index.php", "main.c", "main.cpp", "prog", "Main.java", "__pycache__", ".pytest_cache"}
         created = sorted(x for x in set(os.listdir(d)) - before - junk if not x.endswith((".java", ".class")))
     finally:
         shutil.rmtree(d, ignore_errors=True)
@@ -440,13 +455,13 @@ def main():
                         info["status"] = "mysql" if re.search(r"DELIMITER|AUTO_INCREMENT|CURDATE|DATE_SUB|INTERVAL|CREATE USER|GRANT|REVOKE|START TRANSACTION|CONCAT\(|EXPLAIN SELECT|YEAR\(", code) else "fragment"
                         info["error"] = payload
                     continue
-                if lang not in ("python", "javascript", "php", "c", "cpp", "java", "csharp"):
+                if lang not in ("python", "javascript", "php", "c", "cpp", "java", "csharp", "typescript"):
                     info["status"] = "static"; continue
                 if interactive and stdin is None:
                     info["status"] = "interactive_nostdin"; continue
                 if lang == "php" and "<<<HTML" not in code and re.search(r"\$_(GET|POST|SERVER|SESSION|FILES|COOKIE)|header\(|session_start|new PDO|\$pdo|<html|<!DOCTYPE|<form|<table|\{\{|@foreach|Route::|vendor/autoload|PHPMailer|setcookie|^\s*<(?!\?php)", code, re.M):
                     info["status"] = "web"; continue
-                if lang == "javascript" and re.search(r"document\.|window\.|localStorage|useState", code):
+                if lang in ("javascript", "typescript") and re.search(r"document\.|window\.|localStorage|useState", code):
                     info["status"] = "browser"; continue
                 if lang == "javascript" and re.search(r"fetch\(|from \"vitest", code):
                     info["status"] = "fragment"; continue
@@ -459,7 +474,7 @@ def main():
                 rc, out, err, mode, created = execute(lang, run_code, stdin, {n: c for n, c in companions.items() if c != code})
                 # retry python/js fragments with the earlier blocks of the same section as context
                 prefix_used = False
-                if lang in ("python", "javascript", "php") and re.search(r"NameError|ReferenceError|is not defined|Undefined variable|must be of type array, null given", (err or "") + (out or "")) and (rc != 0 or not out.strip() or "Warning" in out):
+                if lang in ("python", "javascript", "php", "typescript") and re.search(r"NameError|ReferenceError|is not defined|Undefined variable|must be of type array, null given|Cannot find name", (err or "") + (out or "")) and (rc != 0 or not out.strip() or "Warning" in out):
                     prev = [c for l, c in sec[:idx] if l == lang]
                     if prev:
                         pre = "\n".join(prev)

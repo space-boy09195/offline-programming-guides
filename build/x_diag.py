@@ -185,16 +185,134 @@ def oop_inherit(en):
         "Ang mga anak na class ay namamana ang `Shape` at may sariling bersyon ng `Area()`. Isang listahan ng `Shape` ang puwedeng maglaman ng lahat (polymorphism).",
         "The child classes inherit from `Shape` and each has its own `Area()`. One list of `Shape` can hold them all (polymorphism).")
 
+def recursion(en):
+    L = (lambda a, b: b if en else a)
+    frames = ["factorial(3)", "factorial(2)", "factorial(1)"]
+    b = _t(20, 22, L("Call stack (tawag pababa)", "Call stack (calls going down)"), "lb", "start")
+    for i, f in enumerate(frames):
+        y = 40 + i * 52
+        b += _r(30 + i * 30, y, 190, 40, "z4" if i < 2 else "z3") + _t(125 + i * 30, y + 25, f, "cd", size=13)
+    rets = ["= 3 × 2 = 6", "= 2 × 1 = 2", "= 1  (base case)"]
+    for i, r in enumerate(rets):
+        y = 40 + i * 52
+        b += _t(250 + i * 30, y + 25, r, "cd", "start", 13)
+    b += _arrow(470, 150, 470, 50, "ar a2") + _t(484, 100, L("bumabalik", "returns"), "mt", "start", 12) + _t(484, 116, L("pataas", "upward"), "mt", "start", 12)
+    return svg(560, 205, b, "Recursion call stack"), L(
+        "Bawat tawag ay may sariling \"frame\" sa stack. Humihinto ang pagtawag sa **base case**, tapos isa-isang bumabalik ang mga sagot pataas.",
+        "Each call gets its own \"frame\" on the stack. Calls stop at the **base case**, then the answers return upward one by one.")
+
+def loop_flow(en):
+    L = (lambda a, b: b if en else a)
+    b = (_r(200, 10, 160, 36, "z2", 18) + _t(280, 33, "i = 1", "cd") +
+         _arrow(280, 48, 280, 72, "ar a1") +
+         '<polygon points="280,74 370,108 280,142 190,108" class="z1"/>' + _t(280, 112, "i <= 5 ?", "cd") +
+         _arrow(280, 144, 280, 168, "ar a1") + _t(292, 160, L("oo", "yes"), "mt", "start", 12) +
+         _r(200, 170, 160, 36, "z4") + _t(280, 193, "print(i)", "cd") +
+         _arrow(280, 208, 280, 228, "ar a1") +
+         _r(200, 230, 160, 36, "z4") + _t(280, 253, "i = i + 1", "cd") +
+         '<path d="M200 248 L140 248 L140 108 L188 108" class="ar a1" fill="none" marker-end="url(#ah)"/>' +
+         _t(130, 180, L("ulitin", "repeat"), "mt", "end", 12) +
+         _arrow(372, 108, 450, 108, "ar a2") + _t(380, 98, L("hindi", "no"), "mt", "start", 12) +
+         _r(452, 90, 90, 36, "z3", 18) + _t(497, 113, L("tapos", "done"), "lb2"))
+    return svg(560, 275, b, "Loop flowchart"), L(
+        "Ganito tumatakbo ang `for`/`while`: i-check ang kondisyon → kung totoo, gawin ang laman at baguhin ang counter → bumalik sa check. Kapag hindi na totoo, lalabas sa loop.",
+        "This is how `for`/`while` runs: check the condition → if true, run the body and update the counter → go back to the check. Once it's false, the loop ends.")
+
+def class_objects(en):
+    L = (lambda a, b: b if en else a)
+    b = (_r(190, 15, 180, 92, "z2") + _t(280, 38, L("class Student", "class Student"), "lb2") +
+         _t(280, 62, "name, gpa", "mt", size=12) + _t(280, 84, "average(), __str__()", "mt", size=12) +
+         _t(280, 128, L("blueprint", "blueprint"), "mt", size=12))
+    for i, (n, gpa) in enumerate([("Ana", "1.5"), ("Ben", "2.25"), ("Cy", "1.75")]):
+        x = 40 + i * 175
+        b += _r(x, 160, 150, 60, "z4") + _t(x + 75, 184, f'name = "{n}"', "cd", size=12) + _t(x + 75, 204, f"gpa = {gpa}", "cd", size=12)
+        b += _arrow(280, 132, x + 75, 157, "ar a1")
+    b += _t(280, 245, L("objects (instances) — ginawa gamit ang Student(...)", "objects (instances) — created with Student(...)"), "mt", size=12)
+    return svg(560, 255, b, "Class and objects"), L(
+        "Ang **class** ay blueprint; ang bawat **object** ay may sariling kopya ng data (`name`, `gpa`) pero pare-pareho ang methods.",
+        "A **class** is a blueprint; each **object** has its own copy of the data (`name`, `gpa`) but shares the same methods.")
+
+def http_flow(en):
+    L = (lambda a, b: b if en else a)
+    b = (_r(10, 40, 140, 120, "z4") + _t(80, 66, "Browser", "lb2") + _t(80, 92, "form / link", "mt", size=12) +
+         _r(430, 40, 140, 120, "z2") + _t(500, 66, L("Server (PHP)", "Server (PHP)"), "lb2") + _t(500, 92, "index.php", "mt", size=12) +
+         _r(455, 190, 90, 44, "z3") + _t(500, 217, "MySQL", "lb2") +
+         _arrow(152, 75, 428, 75, "ar a1") + _t(290, 64, "request: GET /grades?id=7", "cd", size=12) +
+         _arrow(428, 125, 152, 125, "ar a2") + _t(290, 147, "response: 200 OK + HTML", "cd", size=12) +
+         _arrow(500, 162, 500, 188, "ar a1") + _t(490, 180, "SQL", "mt", "end", 12))
+    return svg(580, 245, b, "HTTP request and response"), L(
+        "Nagpapadala ang browser ng **request**; pinapatakbo ng server ang PHP (kumukuha sa database kung kailangan) at nagbabalik ng **response** na HTML. Hindi kailanman nakikita ng browser ang PHP code.",
+        "The browser sends a **request**; the server runs the PHP (querying the database if needed) and returns a **response** of HTML. The browser never sees the PHP code.")
+
+def binary_search(en):
+    L = (lambda a, b: b if en else a)
+    nums = [3, 8, 12, 17, 23, 31, 42, 56]
+    b = ""
+    for row, (lo, hi, mid) in enumerate([(0, 7, 3), (4, 7, 5), (4, 4, 4)]):
+        y = 20 + row * 62
+        for i, n in enumerate(nums):
+            x = 30 + i * 52
+            cls = "z3" if (row == 2 and i == 4) else ("z4" if lo <= i <= hi else "bx off")
+            b += _r(x, y, 46, 36, cls, 6) + _t(x + 23, y + 23, str(n), "cd")
+        b += _t(470, y + 23, f"mid = {nums[mid]}", "cd", "start", 12)
+    b += _t(30, 212, L("Hinahanap: 23.  Bawat hakbang, kalahati ang natatanggal → O(log n)", "Looking for 23.  Each step removes half → O(log n)"), "mt", "start", 12)
+    return svg(580, 225, b, "Binary search"), L(
+        "Sa **sorted** na listahan, tingnan ang gitna: kung mas maliit ang hinahanap, sa kaliwa na lang; kung mas malaki, sa kanan. Sa 1,000,000 na item, mga 20 hakbang lang.",
+        "In a **sorted** list, look at the middle: if the target is smaller, keep only the left half; if bigger, the right. For 1,000,000 items, that's only about 20 steps.")
+
+def pipes(en):
+    L = (lambda a, b: b if en else a)
+    cmds = ["cat access.log", "grep 404", "sort", "uniq -c", "head -5"]
+    b = ""
+    for i, c in enumerate(cmds):
+        x = 8 + i * 122
+        b += _r(x, 40, 110, 44, "z4") + _t(x + 55, 66, c, "cd", size=11)
+        if i < 4:
+            b += _arrow(x + 111, 62, x + 121, 62, "ar a1")
+    b += _t(300, 26, L("stdout ng isa → stdin ng susunod ( | )", "one command's stdout → the next one's stdin ( | )"), "mt", size=12)
+    b += _r(430, 110, 160, 40, "z3") + _t(510, 135, "> report.txt", "cd", size=12) + _arrow(550, 86, 530, 108, "ar a2")
+    b += _t(20, 135, "2> errors.log   (stderr)", "cd", "start", 12)
+    return svg(620, 160, b, "Pipes and redirection"), L(
+        "Ang `|` ay ipinapasa ang output ng isang command bilang input ng susunod. Ang `>` ay isinusulat ang huling output sa file; ang `2>` ay para sa error messages.",
+        "`|` passes one command's output as the next command's input. `>` writes the final output to a file; `2>` is for error messages.")
+
+def grid_areas(en):
+    L = (lambda a, b: b if en else a)
+    b = (_r(20, 20, 520, 40, "z2") + _t(280, 45, "header", "cd") +
+         _r(20, 66, 140, 120, "z1") + _t(90, 130, "side", "cd") +
+         _r(166, 66, 374, 120, "z4") + _t(353, 130, "main", "cd") +
+         _r(20, 192, 520, 36, "z3") + _t(280, 215, "footer", "cd") +
+         _t(90, 250, "220px", "mt", size=12) + _t(353, 250, "1fr", "mt", size=12))
+    return svg(560, 260, b, "CSS grid areas"), L(
+        "`grid-template-areas` ay parang drawing ng layout: bawat pangalan ay isang lugar. Sa phone, isang column na lang gamit ang media query.",
+        "`grid-template-areas` is like a drawing of the layout: each name is a region. On phones, switch to one column with a media query.")
+
+def ts_narrow(en):
+    L = (lambda a, b: b if en else a)
+    b = (_r(200, 15, 160, 40, "z2") + _t(280, 40, "string | number", "cd") +
+         _r(205, 85, 150, 40, "z1", 20) + _t(280, 110, 'typeof x === "number"', "cd", size=11) +
+         _arrow(280, 57, 280, 83, "ar a1") +
+         _arrow(240, 127, 140, 165, "ar a1") + _arrow(320, 127, 420, 165, "ar a1") +
+         _t(170, 140, L("oo", "yes"), "mt", "end", 12) + _t(390, 140, L("hindi", "no"), "mt", "start", 12) +
+         _r(60, 167, 160, 40, "z4") + _t(140, 192, "x: number", "cd") +
+         _r(340, 167, 160, 40, "z4") + _t(420, 192, "x: string", "cd"))
+    return svg(560, 220, b, "Type narrowing"), L(
+        "Pagkatapos ng check, alam na ng TypeScript ang eksaktong type sa bawat sanga — kaya puwede nang gamitin ang `toFixed()` sa isa at `toUpperCase()` sa kabila.",
+        "After the check, TypeScript knows the exact type in each branch — so you can use `toFixed()` on one side and `toUpperCase()` on the other.")
+
 DIAG = {
     "html": {"Ano ang HTML at paano ito gumagana": html_dom},
-    "css": {"Ang Box Model": box_model, "Flexbox (1-dimensional layout)": flex_axes},
+    "css": {"Ang Box Model": box_model, "Flexbox (1-dimensional layout)": flex_axes, "CSS Grid (2-dimensional layout)": grid_areas},
     "git": {"Paano mag-isip sa Git: ang 3 lugar": git_areas, "Branches": git_branches},
     "sql": {"JOINs: pagsasama ng tables": sql_joins},
     "c": {"Pointers": c_pointer, "Linked list": c_linked},
     "cpp": {"Memory, RAII at smart pointers": cpp_memory, "Inheritance at polymorphism": oop_inherit},
     "javascript": {"Asynchronous JS: callbacks, Promises, async/await": js_event_loop},
-    "python": {"Lists": py_refs},
-    "linux": {"Permissions basics": linux_perms},
+    "python": {"Lists": py_refs, "Recursion": recursion, "Loops: for at while": loop_flow,
+               "Object-Oriented Programming (OOP)": class_objects, "Algorithms: searching, sorting, Big-O": binary_search},
+    "php": {"Ano ang PHP at paano mag-setup offline": http_flow},
+    "typescript": {"Union types at narrowing": ts_narrow},
+    "linux": {"Permissions basics": linux_perms, "Redirection at pipes": pipes},
     "java": {"Inheritance, abstract classes at interfaces": oop_inherit},
     "csharp": {"Inheritance, interfaces at polymorphism": oop_inherit},
 }
@@ -214,7 +332,9 @@ CSS = """
 .dg .ah{fill:var(--accent)}
 .dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
 .dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
-.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .bx.off{fill:none;stroke:var(--line);opacity:.6}
+.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
 .dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
 .dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
 """

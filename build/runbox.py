@@ -45,7 +45,7 @@ def en_code(code):
 
 PAT_ANY = re.compile(r'<pre><code>(.*?)</code></pre>', re.S)
 DEFAULT_FILE = {"python": "example.py", "javascript": "app.js", "php": "index.php", "c": "main.c", "cpp": "main.cpp",
-                "java": "Main.java", "csharp": "Program.cs", "html": "index.html", "css": "style.css", "bash": "script.sh", "sql": "query.sql"}
+                "java": "Main.java", "csharp": "Program.cs", "typescript": "app.ts", "html": "index.html", "css": "style.css", "bash": "script.sh", "sql": "query.sql"}
 
 def key(lang, code):
     return hashlib.sha1((lang + "\0" + code).encode()).hexdigest()[:16]
@@ -190,6 +190,13 @@ def how_to(lang, code, info, page):
             return "Test file ito: idagdag sa CMake project gaya ng ipinakita, tapos " + c("cmake --build build && ctest --test-dir build") + "."
         return base
 
+    if lang == "typescript":
+        if st == "fragment":
+            return f"Kailangan nito ang code mula sa naunang example sa section na ito. Ilagay sa iisang {c('app.ts')}, tapos {c('npx tsc app.ts')} at {c('node app.js')}."
+        if "// Error" in code or "// ❌" in code:
+            return f"I-save bilang {c(f)} at i-compile: {c('npx tsc ' + f + ' --strict')}. Sadyang may type error ang code na ito — ito ang lalabas na mensahe ng compiler (hindi na kailangang patakbuhin)."
+        return f"I-save bilang {c(f)}, i-compile: {c('npx tsc ' + f + ' --strict')} → gagawa ng {c(f[:-3] + '.js')}, tapos {c('node ' + f[:-3] + '.js')}. (O isang hakbang lang: {c('npx tsx ' + f)}.)"
+
     if lang == "csharp":
         proj = f"Gumawa ng console project: {c('dotnet new console -o MyApp')}, palitan ang laman ng {c('MyApp/Program.cs')} ng code na ito, tapos {c('cd MyApp')} at {c('dotnet run')}"
         if st == "definitions":
@@ -326,7 +333,7 @@ def add_runboxes(body_html, page):
         extra = output_html(lang, code, info) + preview_html(lang, en_code(code) if __import__("i18n").LANG == "en" else code)
         if __import__("i18n").LANG == "en":
             extra = extra.replace("(walang row)", "(no rows)").replace("... (may iba pang rows)", "... (more rows)")
-        names = {"python": "Python", "javascript": "JavaScript", "php": "PHP", "c": "C", "cpp": "C++", "java": "Java", "csharp": "C#", "html": "HTML", "css": "CSS", "bash": "Terminal", "sql": "SQL", "text": "", "xml": "XML"}
+        names = {"python": "Python", "javascript": "JavaScript", "php": "PHP", "c": "C", "cpp": "C++", "java": "Java", "csharp": "C#", "typescript": "TypeScript", "html": "HTML", "css": "CSS", "bash": "Terminal", "sql": "SQL", "text": "", "xml": "XML"}
         label = names.get(lang, lang.upper())
         f = info.get("file") or ""
         if not f and lang not in ("bash", "text", "sql") and tip:

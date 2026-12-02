@@ -84,6 +84,7 @@ php:'abstract and array as break case catch class const continue default do echo
 java:'abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws try void while true false var record String System',
 c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
 cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
+typescript:'abstract any as async await boolean break case catch class const continue declare default do else enum export extends false finally for from function if implements import in infer instanceof interface keyof let namespace never new null number object of private protected public readonly return satisfies static string super switch this throw true try type typeof undefined unknown var void while console',
 csharp:'abstract as base bool break byte case catch char class const continue decimal default do double else enum event false finally float for foreach if in int interface internal is long namespace new null object out override params private protected public readonly record ref return sealed short static string struct switch this throw true try typeof using var virtual void while async await get set init var Console Math List Dictionary',
 bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
 sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
@@ -340,7 +341,7 @@ def topbar(current, chips=""):
 def foot():
     credit = L("Ginawa ni <b>R. Nabong</b> para mas madaling matutunan ang basics ng programming.",
                "Created by <b>R. Nabong</b> to make learning the basics of programming easier.")
-    return f'<footer class="site-foot">{credit}</footer>{settings_panel()}<script>{JS}</script></body></html>'
+    return f'<footer class="site-foot">{credit}</footer>{settings_panel()}<script>{JS}</script><script>{JS2}</script></body></html>'
 
 # ---------------- pager ----------------
 def pager(body):
@@ -435,6 +436,81 @@ def search_index(tracks):
             rows.append([gi, sid, title, text[:900]])
     return _json.dumps({"g": guides, "s": rows}, ensure_ascii=False).replace("</", "<\\/")
 
+
+JS2 = r"""
+(function(){
+const EN=document.documentElement.lang==='en';const T=(a,b)=>EN?b:a;
+const K='offlinelearn:';const page=document.body.dataset.page;
+const load=k=>{try{return JSON.parse(localStorage.getItem(K+k)||'{}')}catch(e){return {}}};
+const save=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+/* ---------- playground ---------- */
+const NODE=/\brequire\(|^\s*import\s|process\.|\bfs\.|readline|module\.exports|export\s/m;
+document.querySelectorAll('.codecard').forEach((card,ci)=>{
+  const code=card.querySelector('pre code');if(!code)return;
+  const lang=(code.className.match(/language-(\w+)/)||[])[1];
+  const src=code.textContent;
+  if(!(lang==='html'||(lang==='javascript'&&!NODE.test(src))))return;
+  const head=card.querySelector('.cc-head');if(!head)return;
+  const btn=document.createElement('button');btn.className='copy pg-btn';btn.textContent=T('✏️ Subukan','✏️ Try it');
+  head.querySelector('.cc-sp').after(btn);
+  btn.onclick=()=>{
+    if(card.querySelector('.pg'))return card.querySelector('.pg textarea').focus();
+    const pre=card.querySelector('pre');const box=document.createElement('div');box.className='pg';
+    box.innerHTML='<textarea spellcheck="false" aria-label="'+T('I-edit ang code','Edit the code')+'"></textarea><div class="pg-bar"><button class="pg-run">▶ '+T('Patakbuhin','Run')+'</button><button class="pg-reset">↺ '+T('Ibalik','Reset')+'</button><button class="pg-close">✕ '+T('Isara','Close')+'</button><span class="pg-hint">Ctrl+Enter</span></div><div class="pg-out"></div>';
+    pre.after(box);pre.hidden=true;btn.hidden=true;
+    const ta=box.querySelector('textarea'),out=box.querySelector('.pg-out');ta.value=src;
+    const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(560,ta.scrollHeight+4)+'px'};fit();ta.addEventListener('input',fit);
+    ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end')}
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+    const id='pg'+ci+'_'+Math.random().toString(36).slice(2);
+    function run(){out.innerHTML='';
+      if(lang==='html'){const f=document.createElement('iframe');f.className='pg-frame';f.setAttribute('sandbox','allow-scripts allow-forms allow-modals');f.srcdoc=ta.value;out.append(f);return}
+      const log=document.createElement('pre');log.className='pg-log';out.append(log);
+      const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.style.display='none';
+      const runner='<script>const P=(t,a)=>parent.postMessage({id:"'+id+'",t:t,m:a.map(x=>{try{if(typeof x==="string")return x;if(x===undefined)return "undefined";if(typeof x==="function")return String(x);const s=JSON.stringify(x);return s.length>80?JSON.stringify(x,null,2):s.replace(/,(?=["\\[{\\d])/g,", ")}catch(e){return String(x)}}).join(" ")},"*");'
+        +'["log","info","warn","error","table"].forEach(k=>{console[k]=(...a)=>P(k,a)});'
+        +'onerror=(m,s,l)=>{P("error",[String(m)+(l?" (line "+l+")":"")]);return true};onunhandledrejection=e=>P("error",[String(e.reason)]);'
+        +'<\/script><script>'+ta.value.replace(/<\/script/gi,'<\\/script')+'\n;setTimeout(()=>P("done",[]),1500)<\/script>';
+      f.srcdoc=runner;out.append(f);
+      let any=false;
+      function on(e){if(!e.data||e.data.id!==id)return;
+        if(e.data.t==='done'){if(!any)log.textContent=T('(walang output)','(no output)');removeEventListener('message',on);return}
+        any=true;const line=document.createElement('div');if(e.data.t==='error'||e.data.t==='warn')line.className='pg-'+e.data.t;line.textContent=e.data.m;log.append(line)}
+      addEventListener('message',on);
+    }
+    box.querySelector('.pg-run').onclick=run;
+    box.querySelector('.pg-reset').onclick=()=>{ta.value=src;fit();out.innerHTML=''};
+    box.querySelector('.pg-close').onclick=()=>{box.remove();pre.hidden=false;btn.hidden=false};
+    ta.focus();run();
+  };
+});
+/* ---------- bookmarks & notes ---------- */
+if(!document.querySelector('section.lesson'))return;
+let bm=load('bm'),notes=load('notes');
+const navA=id=>document.querySelector('.layout>nav a[href="#'+id+'"]');
+document.querySelectorAll('section.lesson').forEach(sec=>{
+  const id=sec.id;if(id==='roadmap')return;const h=sec.querySelector('h2');if(!h)return;
+  const key=page+'#'+id,title=h.textContent.replace(/^\s*\d+\.\s*/,'');
+  const bar=document.createElement('div');bar.className='sec-tools';
+  bar.innerHTML='<button class="st-bm" aria-pressed="false"></button><button class="st-nt"></button>';
+  h.after(bar);
+  const bb=bar.querySelector('.st-bm'),nb=bar.querySelector('.st-nt');
+  function paint(){const on=!!bm[key];bb.textContent=(on?'★ ':'☆ ')+(on?T('Naka-bookmark','Bookmarked'):'Bookmark');bb.classList.toggle('on',on);bb.setAttribute('aria-pressed',on);
+    const has=notes[key]&&notes[key].text.trim();nb.textContent='📝 '+(has?T('May note','Has a note'):T('Note','Note'));nb.classList.toggle('on',!!has);
+    const a=navA(id);if(a){a.classList.toggle('bm',on);a.classList.toggle('nt',!!has)}}
+  bb.onclick=()=>{bm=load('bm');if(bm[key])delete bm[key];else bm[key]={g:page,id:id,t:title,at:Date.now()};save('bm',bm);paint()};
+  nb.onclick=()=>{let box=sec.querySelector('.st-note');if(box){box.remove();return}
+    box=document.createElement('div');box.className='st-note';
+    box.innerHTML='<textarea placeholder="'+T('Isulat ang sarili mong notes dito… (kusang nase-save sa browser na ito)','Write your own notes here… (saved automatically in this browser)')+'"></textarea><small></small>';
+    bar.after(box);const ta=box.querySelector('textarea'),st=box.querySelector('small');ta.value=(notes[key]||{}).text||'';ta.focus();
+    let tm;ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{notes=load('notes');
+      if(ta.value.trim())notes[key]={g:page,id:id,t:title,text:ta.value,at:Date.now()};else delete notes[key];
+      save('notes',notes);st.textContent=T('✓ Na-save','✓ Saved');paint()},400)})};
+  paint();
+});
+})();
+"""
+
 UI_CSS = """
 .gsearch{position:relative;margin-top:18px;max-width:720px}
 .gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
@@ -453,7 +529,33 @@ UI_CSS = """
 .cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
 .cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
 .cpt{color:var(--accent);font-weight:600}
+.pg-btn{margin-right:6px}
+.pg textarea{display:block;width:100%;box-sizing:border-box;min-height:120px;padding:14px;border:0;border-top:1px solid var(--line);background:var(--code-bg);color:#e6edf3;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical;outline:none;tab-size:2}
+.pg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+.pg-bar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 12px;font-weight:600;cursor:pointer}
+.pg-bar .pg-run{background:var(--accent);color:#06121f;border-color:var(--accent)}
+.pg-hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.pg-out{padding:0 12px 12px}
+.pg-frame{width:100%;height:340px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pg-log{margin:0;padding:10px 12px;border-radius:10px;background:var(--code-bg);color:#d1fae5;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-height:20px}
+.pg-log .pg-error{color:#fca5a5}.pg-log .pg-warn{color:#fcd34d}
+.sec-tools{display:flex;gap:8px;margin:-4px 0 12px;flex-wrap:wrap}
+.sec-tools button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:3px 11px;font-size:12.5px;cursor:pointer}
+.sec-tools button:hover{color:var(--ink);border-color:var(--accent)}
+.sec-tools button.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.st-note{margin:0 0 14px}
+.st-note textarea{width:100%;box-sizing:border-box;min-height:110px;padding:10px 12px;border-radius:12px;border:1px solid var(--accent);background:var(--panel-strong);color:var(--ink);font:inherit;resize:vertical;outline:none}
+.st-note small{color:var(--muted);font-size:12px}
+.layout>nav a.bm span::after{content:" ★";color:#f5b301}
+.layout>nav a.nt span::after{content:" 📝";font-size:11px}
+.layout>nav a.bm.nt span::after{content:" ★📝"}
+.saved{margin-top:14px;max-width:720px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 14px}
+.saved h3{margin:4px 0 8px;font-size:15px}
+.saved a{display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.saved a:hover{background:var(--accent-soft)}
+.saved a small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media print{
+  .sec-tools,.st-note:not(:has(textarea:not(:placeholder-shown))),.pg-btn,
   header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
   html,body{background:#fff!important;color:#000!important}
   .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
@@ -470,6 +572,7 @@ INDEX_JS = r"""
 const K='offlinelearn:';
 const data=JSON.parse(document.getElementById('sidx').textContent);
 const get=k=>{try{return JSON.parse(localStorage.getItem(K+k)||'null')}catch(e){return null}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* progress on cards */
 document.querySelectorAll('.cpt').forEach(el=>{const g=el.dataset.g,tot=+el.dataset.total;const seen=get('visited:'+g)||{};
   const n=Math.min(tot,Object.keys(seen).length);if(!n)return;const pct=Math.round(100*n/tot);
@@ -480,11 +583,19 @@ if(r&&r.g&&r.id){const gi=data.g.findIndex(x=>x[0].replace(/(\.en)?\.html$/,'')=
   if(gi>=0){const sec=data.s.find(s=>s[0]===gi&&s[1]===r.id);const a=document.getElementById('resume-a');
     a.href=data.g[gi][0]+'#'+r.id;a.textContent=data.g[gi][2]+' '+data.g[gi][1]+' → '+(sec?sec[2]:r.t||r.id);
     document.getElementById('resume').hidden=false;}}
+/* bookmarks & notes */
+(function(){const bm=get('bm')||{},nt=get('notes')||{};const items={};
+  for(const [k,v] of Object.entries(bm))items[k]={...v,bm:true};
+  for(const [k,v] of Object.entries(nt))items[k]={...(items[k]||v),note:v.text};
+  const list=Object.values(items).sort((a,b)=>(b.at||0)-(a.at||0));if(!list.length)return;
+  const box=document.getElementById('saved');
+  box.innerHTML='<h3>⭐ @@SAVED@@</h3>'+list.slice(0,20).map(it=>{const gi=data.g.findIndex(x=>x[0].replace(/(\.en)?\.html$/,'')===it.g);if(gi<0)return'';
+    return '<a href="'+data.g[gi][0]+'#'+it.id+'">'+(it.bm?'★ ':'')+(it.note?'📝 ':'')+data.g[gi][2]+' '+esc(data.g[gi][1])+' → '+esc(it.t||it.id)+(it.note?'<small>'+esc(it.note.slice(0,140))+'</small>':'')+'</a>'}).join('');
+  box.hidden=false;})();
 /* global search */
 const q=document.getElementById('gq'),box=document.getElementById('gres');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const idx=data.s.map(s=>[norm(s[2]),norm(s[3])]);
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function mark(s,ws){let o=esc(s);ws.forEach(w=>{if(w.length<2)return;o=o.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return o}
 function run(){const raw=q.value.trim();if(raw.length<2){box.hidden=true;box.innerHTML='';return}
   const ws=norm(raw).split(/\s+/).filter(Boolean);const res=[];
@@ -514,31 +625,33 @@ def render_index(tracks):
     order = L("""<li><b>HTML → CSS</b>: para makita mo agad ang resulta ng ginagawa mo.</li>
 <li><b>Python</b>: dito mo matututunan ang tunay na programming logic (variables, if, loops, functions).</li>
 <li><b>SQL</b>: paano mag-imbak at kumuha ng data sa database.</li>
-<li><b>JavaScript</b>: gawing interactive ang HTML/CSS mo. Pagkatapos, <b>PHP</b> para sa backend na kumokonekta sa SQL.</li>
+<li><b>JavaScript</b>: gawing interactive ang HTML/CSS mo. Pagkatapos, <b>TypeScript</b> para mahuli ang mga mali bago tumakbo, at <b>PHP</b> para sa backend na kumokonekta sa SQL.</li>
 <li><b>Git</b>: simulan nang maaga at gamitin sa lahat ng project mo.</li>
 <li><b>Linux/Bash</b>: kasabay ng kahit alin; kailangan ito sa servers at development.</li>
-<li><b>Java</b>: OOP nang mas malalim. Pagkatapos, <b>C → C++</b> para maintindihan ang memory at kung paano talaga gumagana ang computer.</li>""",
+<li><b>Java</b> o <b>C#</b>: OOP nang mas malalim (magkahawig sila). Pagkatapos, <b>C → C++</b> para maintindihan ang memory at kung paano talaga gumagana ang computer.</li>""",
 """<li><b>HTML → CSS</b>: so you see the result of your work right away.</li>
 <li><b>Python</b>: where you learn real programming logic (variables, if, loops, functions).</li>
 <li><b>SQL</b>: how to store and retrieve data in a database.</li>
-<li><b>JavaScript</b>: make your HTML/CSS interactive. Then <b>PHP</b> for a backend that talks to SQL.</li>
+<li><b>JavaScript</b>: make your HTML/CSS interactive. Then <b>TypeScript</b> to catch mistakes before the code runs, and <b>PHP</b> for a backend that talks to SQL.</li>
 <li><b>Git</b>: start early and use it in every project.</li>
 <li><b>Linux/Bash</b>: alongside any of the others; you need it for servers and development.</li>
-<li><b>Java</b>: OOP in more depth. Then <b>C → C++</b> to understand memory and how the computer really works.</li>""")
+<li><b>Java</b> or <b>C#</b>: OOP in more depth (they're very similar). Then <b>C → C++</b> to understand memory and how the computer really works.</li>""")
     howto = L("""<li>Sa ilalim ng bawat code example ay may <b>▶ Paano i-run</b> (saan ise-save at anong command ang gagamitin) at ang <b>totoong output</b> nito. Pinatakbo talaga ang mga program para makuha ang output, kaya puwede mong ikumpara ang resulta mo.</li>
 <li><b>I-type ang bawat example</b>, huwag lang i-copy-paste. Mas natatandaan ng kamay at utak ang syntax kapag tinatype.</li>
 <li><b>Baguhin ang example</b>: ibahin ang values, tanggalin ang isang linya, sadyang gumawa ng mali, at basahin ang error message.</li>
 <li><b>Ipaliwanag sa sarili</b> ang bawat linya bago lumipat sa susunod na section.</li>
 <li><b>Gumawa ng maliit na sariling project</b> pagkatapos ng bawat Part, gamit lang ang natutunan mo.</li>
 <li>Kapag nakalimutan ang syntax, tingnan ang <b>Cheat Sheet</b> sa dulo ng bawat guide. Normal lang iyon; walang nagme-memorize ng lahat.</li>
-<li>Gamitin ang <b>search box</b> sa sidebar para hanapin ang topic o kahit anong salita, at ang <b>⚙ Settings</b> para palitan ang language, theme at laki ng text.</li>""",
+<li>Gamitin ang <b>search box</b> sa sidebar para hanapin ang topic o kahit anong salita, at ang <b>⚙ Settings</b> para palitan ang language, theme at laki ng text.</li>
+<li>Pindutin ang <b>✏️ Subukan</b> sa HTML at JavaScript examples para i-edit at patakbuhin ang code mismo sa page. Gamitin ang <b>☆ Bookmark</b> at <b>📝 Note</b> sa bawat section; makikita mo sila rito sa home page.</li>""",
 """<li>Under every code example there's <b>▶ How to run</b> (where to save it and which command to use) and its <b>real output</b>. The programs were actually run to get the output, so you can compare your result.</li>
 <li><b>Type every example</b> instead of just copy-pasting. Your hands and brain remember syntax better when you type it.</li>
 <li><b>Change the example</b>: tweak values, delete a line, make a deliberate mistake, and read the error message.</li>
 <li><b>Explain every line to yourself</b> before moving to the next section.</li>
 <li><b>Build a small project of your own</b> after each Part, using only what you've learned.</li>
 <li>When you forget the syntax, check the <b>Cheat Sheet</b> at the end of each guide. That's normal; nobody memorizes everything.</li>
-<li>Use the <b>search box</b> in the sidebar to find a topic or any word, and <b>⚙ Settings</b> to change the language, theme and text size.</li>""")
+<li>Use the <b>search box</b> in the sidebar to find a topic or any word, and <b>⚙ Settings</b> to change the language, theme and text size.</li>
+<li>Press <b>✏️ Try it</b> on HTML and JavaScript examples to edit and run the code right on the page. Use <b>☆ Bookmark</b> and <b>📝 Note</b> on any section; they show up here on the home page.</li>""")
     docs = L("""<h3>Para sa mga bagay na wala rito: offline documentation</h3>
 <p>Walang guide na kayang isama ang bawat function ng bawat library. Habang may internet, i-download ang official docs para magamit offline:</p><ul>
 <li><b>DevDocs.io</b>: buksan sa browser, piliin ang docs (HTML, CSS, JS, Python, PHP, Java, C, C++, SQL, Git…), tapos i-enable ang offline mode sa Preferences.</li>
@@ -554,19 +667,19 @@ def render_index(tracks):
     sidx = search_index(tracks)
     sbox = f"""<div class="gsearch"><input id="gq" type="search" autocomplete="off" placeholder="{L('🔎 Hanapin sa lahat ng guide (hal. loop, JOIN, pointer, flexbox)…', '🔎 Search all guides (e.g. loop, JOIN, pointer, flexbox)…')}" aria-label="{L('Hanapin sa lahat ng guide', 'Search all guides')}">
 <div id="gres" class="gres" hidden></div></div>
-<div id="resume" class="resume" hidden><span>{L('Ituloy kung saan ka huminto', 'Continue where you left off')}</span><a id="resume-a" href="#"></a></div>"""
+<div id="saved" class="saved" hidden></div><div id="resume" class="resume" hidden><span>{L('Ituloy kung saan ka huminto', 'Continue where you left off')}</span><a id="resume-a" href="#"></a></div>"""
     page = (head("Offline Programming Guides", "index", alt_href("index")) + topbar("index")
             + f"""<div class="wrap"><div class="hero"><h1><span class="ico">📚</span> <span class="grad">Offline Programming Guides</span></h1><p>{intro}</p>{sbox}</div>
 {groups}
 <div class="how"><h3>{L("Suggested na pagkakasunod-sunod", "Suggested order")}</h3><ol>{order}</ol>
 <h3>{L("Paano mag-aral gamit ang mga guide", "How to study with these guides")}</h3><ol>{howto}</ol>{docs}</div></div>"""
-            + f'<script id="sidx" type="application/json">{sidx}</script><script>{INDEX_JS.replace("@@NONE@@", L("Walang nahanap. Subukan ang ibang salita.", "No results. Try a different word."))}</script>'
+            + f'<script id="sidx" type="application/json">{sidx}</script><script>{INDEX_JS.replace("@@NONE@@", L("Walang nahanap. Subukan ang ibang salita.", "No results. Try a different word.")).replace("@@SAVED@@", L("Mga bookmark at notes mo", "Your bookmarks and notes"))}</script>'
             + foot())
     with open(os.path.join(OUT, href("index")), "w", encoding="utf-8") as f:
         f.write(page)
 
 if __name__ == "__main__":
-    mods = ["c_html", "c_css", "c_python", "c_sql", "c_git", "c_javascript", "c_php", "c_java", "c_csharp", "c_linux", "c_c", "c_cpp"]
+    mods = ["c_html", "c_css", "c_python", "c_sql", "c_git", "c_javascript", "c_typescript", "c_php", "c_java", "c_csharp", "c_linux", "c_c", "c_cpp"]
     i18n.load()
     for x in mods:
         mm = importlib.import_module(x)

@@ -1,8 +1,8 @@
 # Aggregates the new sections (NEW) and Tip/Watch-out boxes (TIPS) for every guide.
-import more_web, more_core, more_sys, more2_a, more2_b, more3
+import more_web, more_core, more_sys, more2_a, more2_b, more3, more4
 
 NEW, TIPS = {}, {}
-for _m in (more_web, more_core, more_sys, more2_a, more2_b, more3):
+for _m in (more_web, more_core, more_sys, more2_a, more2_b, more3, more4):
     for f, items in _m.NEW.items():
         NEW.setdefault(f, []).extend(items)
     for f, d in _m.TIPS.items():

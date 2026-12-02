@@ -106,6 +106,13 @@ def how_to_en(lang, code, info, page):
             return "This is a test file: add it to the CMake project as shown, then " + c("cmake --build build && ctest --test-dir build") + "."
         return f"Save as {c(src)}, compile: {c(cc + ' ' + src + extra + ' -o prog')}, then run: {c('./prog' + args)} (Windows: {c('prog.exe' + args)})."
 
+    if lang == "typescript":
+        if st == "fragment":
+            return f"This needs the code from the earlier example in this section. Put them in one {c('app.ts')}, then {c('npx tsc app.ts')} and {c('node app.js')}."
+        if "// Error" in code or "// ❌" in code:
+            return f"Save as {c(f)} and compile: {c('npx tsc ' + f + ' --strict')}. This code has a deliberate type error — this is the compiler's message (no need to run it)."
+        return f"Save as {c(f)}, compile: {c('npx tsc ' + f + ' --strict')} → creates {c(f[:-3] + '.js')}, then {c('node ' + f[:-3] + '.js')}. (Or in one step: {c('npx tsx ' + f)}.)"
+
     if lang == "csharp":
         proj = f"Create a console project: {c('dotnet new console -o MyApp')}, replace the contents of {c('MyApp/Program.cs')} with this code, then {c('cd MyApp')} and {c('dotnet run')}"
         if st == "definitions":

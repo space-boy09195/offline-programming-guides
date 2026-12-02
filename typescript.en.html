@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en" data-pl="en" data-alt="typescript.html" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>TypeScript Guide</title>
+<script>(function(){var s={};try{s=JSON.parse(localStorage.getItem('offlinelearn:settings')||'{}');
+var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){s.theme=old;localStorage.setItem('offlinelearn:settings',JSON.stringify(s));}}catch(e){}
+var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){location.replace(d.dataset.alt+location.hash);}
+var t=s.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+d.dataset.theme=t;d.dataset.fs=s.fs||'m';d.dataset.cs=s.cs||'m';d.dataset.fx=s.fx||'on';d.dataset.out=s.out||'auto';d.dataset.side=s.side||'show';})();</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d1f23;--muted:#5d6470;--line:#e3e1da;--accent:#2d6cdf;--accent-soft:#e6eefc;
+--code-bg:#1e2128;--code-ink:#e6e6e6;--easy:#2e8b57;--intermediate:#c7841f;--hard:#c0392b;--tip:#eaf6ee}
+[data-theme=dark]{--bg:#15171b;--panel:#1d2025;--ink:#e7e7e7;--muted:#9aa1ab;--line:#2c3038;--accent:#6ea0ff;--accent-soft:#22304a;--code-bg:#0f1115;--tip:#1b2a20}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px}
+header h1{font-size:18px;margin:0}header a.home{color:var(--muted);text-decoration:none;font-size:14px}
+.tier{font-size:12px;font-weight:600;color:#fff;padding:2px 10px;border-radius:20px}
+.t-easy{background:var(--easy)}.t-intermediate{background:var(--intermediate)}.t-hard{background:var(--hard)}
+.spacer{flex:1}.tool{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+.layout{display:grid;grid-template-columns:280px 1fr;max-width:1280px;margin:0 auto}
+nav{position:sticky;top:55px;align-self:start;height:calc(100vh - 55px);overflow:auto;padding:14px 10px 40px 16px;border-right:1px solid var(--line)}
+nav .part{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 8px 4px}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--accent-soft)}nav a.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:26px 36px 80px;min-width:0}
+.part-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.part-title:first-child{margin-top:0}
+section.lesson{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 22px;scroll-margin-top:70px}
+section.lesson h2{margin:0 0 10px;font-size:22px}section.lesson h3{margin:22px 0 8px;font-size:17px}
+p code,li code,td code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 6px;border-radius:4px;font-size:.92em}
+pre{position:relative;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow:auto;font:14px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace}
+pre .copy{position:absolute;top:6px;right:6px;background:#ffffff1a;color:#ddd;border:0;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;opacity:.7}
+pre .copy:hover{opacity:1}
+.k{color:#c792ea}.s{color:#c3e88d}.c{color:#7f8a99;font-style:italic}.n{color:#f78c6c}.f{color:#82aaff}.t{color:#f07178}.a{color:#ffcb6b}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--accent-soft)}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--easy);background:var(--tip);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}
+.cheat table td:first-child{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.roadmap ol{margin:6px 0}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:10}
+.filter{width:calc(100% - 8px);margin:2px 4px 6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+nav a.hide,nav .part.hide{display:none}
+#totop{position:fixed;right:18px;bottom:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#totop.on{opacity:1;pointer-events:auto}
+.secno{color:var(--muted);font-weight:500;margin-right:6px}
+.meta-line{color:var(--muted);font-size:14px;margin:-4px 0 16px}
+#menu{display:none}
+@media (max-width:860px){section.lesson table{display:block;overflow-x:auto}#menu{display:inline-block}.home .lbl{display:none}header{gap:8px;padding:8px 12px;z-index:20}header h1{font-size:16px}.layout{grid-template-columns:1fr}nav{display:none;position:fixed;top:48px;left:0;right:0;height:calc(100vh - 48px);overflow:auto;z-index:8;background:var(--panel);border-right:0}nav.open{display:block}main{padding:18px 14px}section.lesson{padding:16px}}
+@media print{header,nav,.copy{display:none}.layout{display:block}}
+
+.runbox{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;margin:-14px 0 16px;padding:12px 14px 10px;background:var(--bg);font-size:14.5px}
+.runbox .how{line-height:1.6}.runbox .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--easy);border-radius:6px;padding:1px 8px;margin-right:4px}
+.runbox code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.out-label{margin:10px 0 4px;font-weight:600;font-size:13.5px}
+pre.out{background:#0b0d10;color:#d7f7d7;margin:0 0 6px;padding:10px 14px;border-radius:8px;font-size:13.5px;white-space:pre;overflow:auto}
+pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d10;color:#ffd866;padding:0 4px;border-radius:4px}
+.muted{color:var(--muted);font-weight:400}.small{font-size:13px}
+iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
+.callout{margin:14px 0;padding:10px 14px 4px;border:1px solid var(--line);border-left:4px solid var(--easy);border-radius:10px;background:var(--accent-soft)}
+.callout.warn{border-left-color:#e5a50a;background:rgba(229,165,10,.08)}
+.callout.why{border-left-color:#8b5cf6;background:rgba(139,92,246,.08)}
+.callout .co-h{font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
+.callout p{margin:4px 0 8px}
+
+.dgfig{margin:16px 0;padding:14px 14px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel-strong)}
+.dg{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.dg text{fill:var(--ink);font-family:inherit}
+.dg .lb{font-weight:700}.dg .lb2{font-weight:700}.dg .mt{fill:var(--muted)}
+.dg .cd{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.dg .bx,.dg .z1,.dg .z2,.dg .z3,.dg .z4{stroke-width:1.5}
+.dg .z1{fill:rgba(229,165,10,.10);stroke:#e5a50a}
+.dg .z2{fill:rgba(139,92,246,.10);stroke:#8b5cf6}
+.dg .z3{fill:rgba(16,185,129,.12);stroke:#10b981}
+.dg .z4{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .ar{stroke:var(--accent);stroke-width:2}.dg .ar.a2{stroke:#8b5cf6;stroke-dasharray:5 4}
+.dg .ah{fill:var(--accent)}
+.dg .ln{stroke-width:3}.dg .l1{stroke:var(--accent)}.dg .l2{stroke:#8b5cf6}
+.dg .cm{fill:var(--accent);stroke:var(--panel-strong);stroke-width:3}.dg .cm.f{fill:#8b5cf6}.dg .cm.mg{fill:#10b981}
+.dg .vn.on{fill:var(--accent);opacity:.45}.dg .vn.off{fill:none}.dg .bx.off{fill:none;stroke:var(--line);opacity:.6}
+.dg .vo{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dg .br{stroke:var(--muted);stroke-width:1.5}
+.dgfig figcaption code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.dgfig figcaption{font-size:.9em;color:var(--muted);margin-top:8px;text-align:center}
+
+.gsearch{position:relative;margin-top:18px;max-width:720px}
+.gsearch input{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel-strong);color:var(--ink);outline:none;box-sizing:border-box}
+.gsearch input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gres{margin-top:8px;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--menu-bg,var(--panel-strong));padding:6px}
+.gres .gr{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.gres .gr:hover,.gres .gr:focus{background:var(--accent-soft)}
+.gres .gr-g{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.gres .gr b{display:block;font-size:15px}
+.gres .gr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.gres mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.gres .none{color:var(--muted);padding:8px 12px;margin:0}
+.resume{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);max-width:720px;box-sizing:border-box}
+.resume span{font-size:13px;color:var(--muted)}
+.resume a{color:var(--accent);font-weight:600;text-decoration:none}
+.cprog{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden;opacity:0}
+.cprog.on{opacity:1}.cprog i{display:block;height:100%;width:0;background:var(--accent)}
+.cpt{color:var(--accent);font-weight:600}
+.pg-btn{margin-right:6px}
+.pg textarea{display:block;width:100%;box-sizing:border-box;min-height:120px;padding:14px;border:0;border-top:1px solid var(--line);background:var(--code-bg);color:#e6edf3;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical;outline:none;tab-size:2}
+.pg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+.pg-bar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 12px;font-weight:600;cursor:pointer}
+.pg-bar .pg-run{background:var(--accent);color:#06121f;border-color:var(--accent)}
+.pg-hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.pg-out{padding:0 12px 12px}
+.pg-frame{width:100%;height:340px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pg-log{margin:0;padding:10px 12px;border-radius:10px;background:var(--code-bg);color:#d1fae5;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-height:20px}
+.pg-log .pg-error{color:#fca5a5}.pg-log .pg-warn{color:#fcd34d}
+.sec-tools{display:flex;gap:8px;margin:-4px 0 12px;flex-wrap:wrap}
+.sec-tools button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:3px 11px;font-size:12.5px;cursor:pointer}
+.sec-tools button:hover{color:var(--ink);border-color:var(--accent)}
+.sec-tools button.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.st-note{margin:0 0 14px}
+.st-note textarea{width:100%;box-sizing:border-box;min-height:110px;padding:10px 12px;border-radius:12px;border:1px solid var(--accent);background:var(--panel-strong);color:var(--ink);font:inherit;resize:vertical;outline:none}
+.st-note small{color:var(--muted);font-size:12px}
+.layout>nav a.bm span::after{content:" ★";color:#f5b301}
+.layout>nav a.nt span::after{content:" 📝";font-size:11px}
+.layout>nav a.bm.nt span::after{content:" ★📝"}
+.saved{margin-top:14px;max-width:720px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 14px}
+.saved h3{margin:4px 0 8px;font-size:15px}
+.saved a{display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.saved a:hover{background:var(--accent-soft)}
+.saved a small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media print{
+  .sec-tools,.st-note:not(:has(textarea:not(:placeholder-shown))),.pg-btn,
+  header,.topnav,.layout>nav,.sp-wrap,#settings,.settings,.copy,.pager,.gsearch,.resume,.side-prog,.to-top,.scrim,.site-foot{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .layout{display:block!important}main,.content{margin:0!important;max-width:none!important}
+  .lesson{break-inside:auto;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 18px!important}
+  .lesson h2{break-after:avoid}
+  pre,.codecard,.dgfig,.callout,.mist,table{break-inside:avoid}
+  pre,pre code{white-space:pre-wrap!important;word-break:break-word}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;animation:none!important}
+}
+
+/* ===== palette ===== */
+:root{
+ --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
+ --line:rgba(30,50,110,.14);--accent:#0a7cff;--accent2:#b026ff;--accent-soft:rgba(10,124,255,.10);
+ --code-bg:rgba(9,14,30,.92);--tip:rgba(0,200,160,.10);--glow:rgba(10,124,255,.25);
+ --easy:#00b386;--intermediate:#e39400;--hard:#ff3b6b;
+ --bg-grad:radial-gradient(1200px 700px at 10% -10%,rgba(10,124,255,.22),transparent 60%),
+           radial-gradient(900px 600px at 110% 10%,rgba(176,38,255,.18),transparent 60%),
+           radial-gradient(800px 600px at 50% 120%,rgba(0,220,200,.16),transparent 60%),linear-gradient(180deg,#f4f7ff,#e8edf8);
+ --grid:rgba(30,60,140,.06);--shine:rgba(255,255,255,.9);
+}
+[data-theme=dark]{
+ --bg:#05070f;--panel:rgba(18,24,44,.55);--panel-strong:rgba(20,28,52,.78);--ink:#e8f1ff;--muted:#8fa0c3;
+ --line:rgba(120,170,255,.16);--accent:#38e1ff;--accent2:#c15bff;--accent-soft:rgba(56,225,255,.10);
+ --code-bg:rgba(3,6,16,.85);--tip:rgba(0,255,200,.07);--glow:rgba(56,225,255,.35);
+ --easy:#19f5b0;--intermediate:#ffbe3b;--hard:#ff4d7e;
+ --bg-grad:radial-gradient(1100px 700px at 8% -10%,rgba(56,225,255,.16),transparent 60%),
+           radial-gradient(900px 650px at 105% 5%,rgba(193,91,255,.18),transparent 60%),
+           radial-gradient(900px 650px at 50% 115%,rgba(0,255,190,.10),transparent 60%),linear-gradient(180deg,#05070f,#070b18);
+ --grid:rgba(120,170,255,.05);--shine:rgba(255,255,255,.14);
+}
+
+/* ===== background: gradient + tech grid + drifting orbs ===== */
+html{background:var(--bg)}
+body{background:var(--bg-grad);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
+body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:60%;top:55%;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(-45vw,-30vh)}100%{transform:translate(-10vw,-60vh)}}
+
+/* ===== glass surfaces ===== */
+header,section.lesson,.card,.wrap>.how,nav,.runbox{
+ background:var(--panel);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid var(--line)}
+header{background:var(--panel-strong);border-width:0 0 1px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.8}
+header h1{font-weight:700;letter-spacing:.02em}header h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-width:0 1px 0 0}
+section.lesson{position:relative;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);overflow:hidden}
+section.lesson::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.55}
+section.lesson h2{font-size:23px;letter-spacing:.01em}
+.secno{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--accent);text-shadow:0 0 12px var(--glow)}
+.part-title{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.22em;color:var(--accent);border-bottom:1px solid var(--line)}
+.part-title::before{content:"// "}
+
+/* ===== nav ===== */
+nav .part{font-family:ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--accent);opacity:.85}
+nav a{border:1px solid transparent;transition:background .15s,border-color .15s}
+nav a:hover{background:var(--accent-soft);border-color:var(--line)}
+nav a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.filter{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(10px)}
+.filter:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 18px var(--glow)}
+
+/* ===== chips, buttons ===== */
+.tier{border:1px solid currentColor;background:transparent!important;font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 12px currentColor inset,0 0 10px rgba(0,0,0,.0)}
+.t-easy{color:var(--easy)}.t-intermediate{color:var(--intermediate)}.t-hard{color:var(--hard)}
+.tool,#totop{background:var(--panel);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.tool:hover,#totop:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+#prog{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--glow)}
+
+/* ===== code ===== */
+pre{background:var(--code-bg);border:1px solid rgba(120,170,255,.18);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
+pre .copy{background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3)}
+pre .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5)}
+.k{color:#ff79f2}.s{color:#7dffb3}.c{color:#6b7fa8}.n{color:#ffb86b}.f{color:#5fd4ff}.t{color:#ff6b9a}.a{color:#ffd866}
+p code,li code,td code,.runbox code{background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+
+/* ===== run box ===== */
+.runbox{border-radius:0 0 14px 14px;border-top:0;background:var(--panel-strong)}
+.runbox .tag{background:linear-gradient(90deg,var(--easy),var(--accent));color:#001018;box-shadow:0 0 12px var(--glow)}
+pre.out{background:rgba(0,8,6,.88);color:#9dffcf;border:1px solid rgba(25,245,176,.25);font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+pre.out .typed{color:#ffd866;text-shadow:0 0 8px rgba(255,216,102,.5)}
+iframe.preview{border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+
+/* ===== tables, callouts ===== */
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{background:linear-gradient(90deg,var(--accent-soft),transparent);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+tbody tr:hover td{background:var(--accent-soft)}
+blockquote{background:var(--tip);border-left:3px solid var(--easy);border-radius:0 12px 12px 0;box-shadow:inset 0 0 0 1px var(--line)}
+a{color:var(--accent)}
+
+/* ===== index ===== */
+.hero h1{font-size:40px;letter-spacing:-.01em}.hero h1 .grad{background:linear-gradient(90deg,var(--ink) 20%,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .6s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 24px var(--glow)}
+.card:hover::after{left:130%}
+.card h3{letter-spacing:.01em}
+h2.grp{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.wrap>.how{border-radius:18px}
+
+/* ===== typography & rhythm ===== */
+main{padding:30px 40px 90px}
+section.lesson{padding:30px 34px 22px;margin:0 0 30px}
+section.lesson h2{font-size:25px;line-height:1.3;margin:0 0 16px}
+section.lesson>p,section.lesson>ul,section.lesson>ol,section.lesson>blockquote,.example>p,.ex-row p{max-width:78ch}
+section.lesson p{margin:0 0 14px}
+section.lesson ul,section.lesson ol{padding-left:1.3em;margin:0 0 16px}
+section.lesson li{margin:5px 0}
+section.lesson h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:30px 0 12px}
+section.lesson h3::before{content:"";flex:none;width:4px;height:1.05em;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+strong{font-weight:650}
+table{margin:14px 0 20px}
+th,td{padding:9px 12px}
+
+/* ===== code card ===== */
+.codecard{margin:16px 0 22px;border-radius:14px;border:1px solid rgba(120,170,255,.2);overflow:hidden;
+ box-shadow:0 12px 34px rgba(0,0,0,.22);background:var(--panel-strong)}
+.codecard>pre{background:var(--code-bg)}
+.codecard>pre{margin:0;border:0;border-radius:0;box-shadow:none}
+.codecard.plain>pre{border-radius:14px}
+.cc-head{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;background:linear-gradient(90deg,rgba(56,225,255,.10),rgba(193,91,255,.08)),#0a1020;
+ border-bottom:1px solid rgba(120,170,255,.16);font:12px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace}
+.cc-lang{letter-spacing:.12em;text-transform:uppercase;color:#7fe9ff;font-weight:700}
+.cc-lang::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;box-shadow:0 0 8px currentColor;vertical-align:1px}
+.l-python{color:#ffd43b}.l-javascript{color:#f7df1e}.l-php{color:#a8a6ff}.l-java{color:#ff9e5e}.l-c,.l-cpp{color:#6fb6ff}
+.l-html{color:#ff7a59}.l-css{color:#5fa8ff}.l-sql{color:#3ee6c4}.l-bash{color:#9dffcf}.l-xml{color:#ffb86b}
+.cc-file{color:#b9c6e4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:1px 8px;border-radius:6px}
+.cc-sp{flex:1}
+.cc-head .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5);background:rgba(56,225,255,.2)}
+.cc-head .copy{position:static;opacity:1;cursor:pointer;background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3);font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.06em;padding:4px 10px;border-radius:7px}
+.codecard>.runbox{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel-strong)}
+.runbox{padding:14px 16px 12px;font-size:14.5px}
+.runbox .how{line-height:1.7}
+.out-label{margin:14px 0 6px;font-size:12.5px;letter-spacing:.04em}
+pre.out{border-radius:10px;margin:0 0 4px}
+details.outd{margin:12px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft)}
+details.outd>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;list-style:none}
+details.outd>summary::-webkit-details-marker{display:none}
+details.outd>summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--accent);transition:transform .15s}
+details.outd[open]>summary::before{transform:rotate(90deg)}
+details.outd>pre.out,details.outd>.out-label{margin:0 10px 10px}
+details.outd>.out-label{margin-top:4px}
+
+/* ===== browser frame preview ===== */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.bbar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(120,140,180,.18);font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{margin-left:10px;background:var(--panel);border:1px solid var(--line);padding:1px 12px;border-radius:6px}
+.browser iframe.preview{border:0;border-radius:0;box-shadow:none;display:block;height:260px}
+
+/* ===== worked example card ===== */
+.example{margin:26px 0 8px;padding:18px 20px 6px;border:1px solid var(--line);border-radius:16px;
+ background:linear-gradient(135deg,var(--accent-soft),transparent 55%)}
+.ex-kicker{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
+.example h3{margin:4px 0 14px!important;font-size:19px!important}
+.example h3::before{display:none}
+.ex-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline;margin:0 0 10px}
+.ex-row p{margin:0}
+.ex-k{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+
+/* ===== prev / next ===== */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 4px;padding-top:18px;border-top:1px dashed var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.pager a:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+.pager .nx{text-align:right}
+.pager small{font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.pager span{font-size:14.5px;font-weight:600}
+
+/* ===== callouts ===== */
+blockquote{padding:12px 16px 12px 44px;position:relative;margin:16px 0 18px}
+blockquote::before{content:"i";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+ font:700 12px ui-monospace,Consolas,monospace;color:#001a12;background:var(--easy);box-shadow:0 0 10px var(--easy)}
+
+@media (max-width:860px){main{padding:16px 12px 70px}section.lesson{padding:20px 16px 14px}section.lesson h2{font-size:21px}
+ .ex-row{grid-template-columns:1fr;gap:2px}.example{padding:14px 14px 4px}.pager{grid-template-columns:1fr}.pager .nx{text-align:left}
+ .cc-file{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ===== top nav ===== */
+:root{--hh:104px}
+header{flex-wrap:wrap;row-gap:0;padding-bottom:0;max-width:100vw;box-sizing:border-box}
+header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav{flex-basis:100%;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px 0 9px;margin-top:8px;border-top:1px solid var(--line)}
+.tn-row{min-width:0;max-width:100%;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:30px}
+.tn-row::-webkit-scrollbar{display:none}
+.tn-guide{flex:none;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1px solid var(--line);
+ background:var(--panel);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;position:relative;transition:border-color .15s,box-shadow .15s}
+.tn-guide .ic{font-size:14px}
+.tn-guide::after{content:"";width:6px;height:6px;border-radius:50%;margin-left:2px;background:currentColor;opacity:.9}
+.t-dot-easy::after{background:var(--easy);box-shadow:0 0 6px var(--easy)}.t-dot-intermediate::after{background:var(--intermediate);box-shadow:0 0 6px var(--intermediate)}.t-dot-hard::after{background:var(--hard);box-shadow:0 0 6px var(--hard)}
+.tn-guide:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow)}
+.tn-guide.cur{border-color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent);color:var(--accent);box-shadow:0 0 14px var(--glow) inset}
+.tn-label{flex:none;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.tn-chip{flex:none;padding:3px 11px;border-radius:8px;font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--muted);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.tn-chip:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+.tn-chip.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 10px var(--glow)}
+nav{top:var(--hh)!important;height:calc(100vh - var(--hh))!important}
+section.lesson,.part-title{scroll-margin-top:calc(var(--hh) + 14px)}
+header.idx{position:sticky;top:0;z-index:20}
+header.idx h1{font-size:18px;margin:0}
+
+/* ===== roadmap ===== */
+.rm-part{margin:22px 0 6px}
+.rm-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.rm-title{font-weight:700;font-size:16px}
+.rm-title::before{content:"";display:inline-block;width:4px;height:.95em;margin-right:9px;vertical-align:-1px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.rm-count{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted);letter-spacing:.06em}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.rm-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+ color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35;transition:border-color .15s,box-shadow .15s,transform .15s}
+.rm-item b{flex:none;font:700 13px ui-monospace,Consolas,monospace;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.rm-item:hover{border-color:var(--accent);box-shadow:0 0 14px var(--glow);transform:translateY(-1px)}
+.rm-cheat{display:flex;align-items:center;gap:10px;margin:22px 0 6px;padding:12px 14px;border:1px dashed var(--accent);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--accent-soft)}
+.rm-cheat span{font-size:18px;color:var(--accent)}
+.rm-cheat:hover{box-shadow:0 0 14px var(--glow)}
+.roadmap ol{display:none}
+
+@media (max-width:860px){.topnav{margin-top:6px;padding:6px 0 7px}.tn-label{display:none}nav{top:var(--hh)!important}}
+
+@media (prefers-reduced-motion:reduce){body::after{animation:none}.card,.card::after{transition:none}}
+@media (max-width:860px){nav{background:var(--panel-strong);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}}
+@media print{body{background:#fff}body::before,body::after{display:none}section.lesson,header{backdrop-filter:none;background:#fff}}
+
+/* ================= header bar ================= */
+:root{--menu-bg:rgba(250,252,255,.97)}[data-theme=dark]{--menu-bg:rgba(10,15,32,.96)}
+header.bar{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:8px 14px;position:sticky;top:0;z-index:30}
+header.bar .topnav{display:none}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:15px;padding:5px 8px;border-radius:10px}
+.brand span{font-size:18px}.brand b{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand:hover{background:var(--accent-soft)}
+.gs-wrap{position:relative;flex:none}
+.gs{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+ font:600 14.5px/1 inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.gs:hover,.gs[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.gs .ic{font-size:17px}.gs .tier{font-size:10.5px;padding:1px 7px}.gs .caret{color:var(--muted);font-size:12px}
+.gmenu{position:absolute;top:calc(100% + 8px);left:0;width:min(560px,92vw);max-height:min(72vh,660px);overflow:auto;display:none;z-index:40;
+ padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--menu-bg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gmenu.open{display:block}
+.gm-grp+.gm-grp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gm-h{display:flex;align-items:center;gap:10px;margin:2px 4px 8px;font-size:12.5px;color:var(--muted)}
+.gm-grp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gm-h{grid-column:1/-1}
+.gm-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;border:1px solid transparent;color:var(--ink);text-decoration:none}
+.gm-item .ic{font-size:20px;line-height:1.2}
+.gm-t{display:flex;flex-direction:column;gap:2px;min-width:0}.gm-t b{font-size:14.5px}.gm-t small{font-size:12px;color:var(--muted);line-height:1.35}
+.gm-item:hover{border-color:var(--line);background:var(--accent-soft)}
+.gm-item.cur{border-color:var(--accent);background:var(--accent-soft)}
+.tn-parts{flex:1;min-width:0;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);padding-left:8px}
+.tn-parts::-webkit-scrollbar{display:none}
+.sbtn{flex:none;display:flex;align-items:center;gap:2px;font-size:15px;padding:6px 11px;border-radius:10px}
+.sbtn-l{font-size:13.5px;font-weight:600}
+header.bar #menu{display:none;flex:none}
+html[data-side=hide] header.bar #menu{display:inline-block}
+
+/* ================= settings panel ================= */
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(2,6,18,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.settings{position:fixed;top:10px;right:10px;bottom:10px;width:min(360px,calc(100vw - 20px));z-index:50;overflow:auto;
+ padding:16px 18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--menu-bg);
+ backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 30px 80px rgba(0,0,0,.45);
+ transform:translateX(calc(100% + 30px));transition:transform .25s ease;visibility:hidden}
+.settings.open{transform:none;visibility:visible}
+.set-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}
+.set-row{padding:12px 0 6px;border-top:1px solid var(--line)}
+.set-head+.set-row{border-top:0}
+.set-l{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.seg button{flex:1;padding:7px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 13px inherit;cursor:pointer}
+.seg button:hover{background:var(--accent-soft)}
+.seg button.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 14px var(--glow)}
+.set-note{font-size:12.5px;color:var(--muted);margin:6px 2px 2px;line-height:1.45}
+.set-reset{margin-top:16px;width:100%;padding:9px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;font:600 13px inherit}
+.set-reset:hover{border-color:var(--accent)}
+
+/* ================= sidebar ================= */
+.layout>nav{padding:14px 12px 40px 14px}
+.side-card{display:flex;align-items:center;gap:10px;padding:10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px}
+.side-card .ic{font-size:24px}.side-card b{display:block;font-size:15px}.side-card small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:2px}
+.side-card .tier{font-size:10px;padding:0 6px}
+.side-x{margin-left:auto;padding:3px 9px;font-size:14px}
+.side-prog{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted)}
+.side-prog .bar{flex:1;height:5px;border-radius:4px;background:var(--line);overflow:hidden}
+.side-prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--easy),var(--accent));box-shadow:0 0 8px var(--glow);transition:width .3s}
+.side-prog button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;padding:0 2px}
+.side-prog button:hover{color:var(--accent)}
+.layout>nav .filter{width:100%;margin:0 0 8px}
+details.grp{margin:4px 0;border-radius:12px}
+details.grp>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 8px;border-radius:10px;
+ font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"▸";transition:transform .15s;color:var(--muted)}
+details.grp[open]>summary::before{transform:rotate(90deg)}
+details.grp>summary em{margin-left:auto;font-style:normal;color:var(--muted);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;letter-spacing:0}
+details.grp>summary:hover{background:var(--accent-soft)}
+.layout>nav details.grp a{display:flex;align-items:flex-start;gap:9px;padding:6px 8px 6px 10px;margin:1px 0;border-radius:9px;font-size:13.8px;line-height:1.35;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.layout>nav details.grp a b{flex:none;font:600 11px/1.6 ui-monospace,Consolas,monospace;color:var(--muted);min-width:20px}
+.layout>nav details.grp a span{flex:1}
+.layout>nav details.grp a .ck{flex:none;font-style:normal;font-size:11px;color:transparent;line-height:1.6}
+.layout>nav details.grp a.seen .ck{color:var(--easy)}
+.layout>nav details.grp a.seen b{color:var(--easy)}
+.layout>nav details.grp a:hover{background:var(--accent-soft)}
+.layout>nav details.grp a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.layout>nav details.grp a.cur b{color:var(--accent)}
+.layout>nav .hide{display:none!important}
+html[data-side=hide] .layout{grid-template-columns:1fr;max-width:1100px}
+html[data-side=hide] .layout>nav{display:none}
+
+/* ================= settings effects ================= */
+html[data-fs=s] main{zoom:.92}html[data-fs=l] main{zoom:1.1}html[data-fs=xl] main{zoom:1.22}
+html[data-cs=s] pre{font-size:12.5px}html[data-cs=m] pre{font-size:14px}html[data-cs=l] pre{font-size:16px}
+html[data-fx=off] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+html[data-fx=off] body::after,html[data-fx=off] body::before{display:none}
+html[data-fx=off][data-theme=dark]{--panel:#11172a;--panel-strong:#141b31}
+html[data-fx=off][data-theme=light]{--panel:#ffffff;--panel-strong:#ffffff}
+html[data-fx=off] .card::after{display:none}
+
+/* ================= index ================= */
+.wrap{max-width:1100px;margin:0 auto;padding:36px 20px 60px}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:760px}
+h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px}
+.card{display:block;padding:18px;color:var(--ink);text-decoration:none}
+.card .ic{font-size:28px}.card h3{margin:6px 0 4px;font-size:19px}
+.card p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.5}.meta{font-size:13px;color:var(--muted)}
+.wrap>.how{padding:18px 22px;margin-top:34px}.wrap>.how h3{margin:14px 0 8px}.wrap>.how li{margin:5px 0}
+
+/* ================= footer ================= */
+.site-foot{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);margin-top:10px}
+.site-foot b{color:var(--ink)}
+
+/* ================= mobile ================= */
+@media (max-width:860px){
+ header.bar{flex-wrap:wrap;gap:8px;padding:8px 10px}
+ header.bar #menu{display:inline-block}
+ .brand b,.sbtn-l{display:none}
+ .gs{max-width:56vw}.gs-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .gs-wrap{flex:1;min-width:0}.gs{width:100%}
+ .tn-parts{flex-basis:100%;order:5;padding-left:0}
+ .gmenu{position:fixed;left:8px;right:8px;width:auto;top:calc(var(--hh) + 4px)}
+ .gm-grp{grid-template-columns:1fr}
+ html[data-side=hide] .layout>nav.open{display:block}
+}
+</style></head>
+<body data-lang="typescript" data-page="typescript"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
+<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🔷</span><span class="gs-name">TypeScript</span><span class="tier t-intermediate">Intermediate</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item cur" href="typescript.en.html"><span class="ic">🔷</span><span class="gm-t"><b>TypeScript</b><small>JavaScript with types. Catches mistakes before the code even runs; used in almost every modern web and Node project.</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item" href="csharp.en.html"><span class="ic">🟪</span><span class="gm-t"><b>C#</b><small>Microsoft&#x27;s modern, strongly typed language. Used for Windows apps, Unity games, the web (ASP.NET) and enterprise systems.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
+<div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
+<div class="side-card"><span class="ic">🔷</span><div><b>TypeScript</b><small><span class="tier t-intermediate">Intermediate</span> 22 sections</small></div>
+<button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
+<div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
+<input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-node-tsc-at-tsconfig"><b>01</b><span>Setup: Node, tsc and tsconfig</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>5</em></summary><a href="#basic-types-at-type-annotations"><b>03</b><span>Basic types and type annotations</span><i class="ck">✓</i></a><a href="#arrays-tuples-at-objects"><b>04</b><span>Arrays, tuples and objects</span><i class="ck">✓</i></a><a href="#functions-na-may-types"><b>05</b><span>Typed functions</span><i class="ck">✓</i></a><a href="#union-types-at-narrowing"><b>06</b><span>Union types and narrowing</span><i class="ck">✓</i></a><a href="#interfaces-at-type-aliases"><b>07</b><span>Interfaces and type aliases</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>6</em></summary><a href="#classes"><b>08</b><span>Classes</span><i class="ck">✓</i></a><a href="#generics"><b>09</b><span>Generics</span><i class="ck">✓</i></a><a href="#enums-literal-types-at-as-const"><b>10</b><span>Enums, literal types and as const</span><i class="ck">✓</i></a><a href="#utility-types"><b>11</b><span>Utility types</span><i class="ck">✓</i></a><a href="#async-promises-at-types-ng-data-mula-sa-labas"><b>12</b><span>Async, Promises and typing outside data</span><i class="ck">✓</i></a><a href="#modules-at-project-setup"><b>13</b><span>Modules and project setup</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>5</em></summary><a href="#discriminated-unions-at-exhaustive-checks"><b>14</b><span>Discriminated unions and exhaustive checks</span><i class="ck">✓</i></a><a href="#advanced-types-keyof-mapped-at-conditional-types"><b>15</b><span>Advanced types: keyof, mapped and conditional types</span><i class="ck">✓</i></a><a href="#typescript-sa-browser-dom"><b>16</b><span>TypeScript in the browser (DOM)</span><i class="ck">✓</i></a><a href="#practice-project-typed-grade-book"><b>17</b><span>Practice project: a typed grade book</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>18</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#typescript-quick-reference"><b>19</b><span>TypeScript quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>20</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>21</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-node-tsc-at-tsconfig" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: Node, tsc and tsconfig</h2><p><strong>TypeScript</strong> is JavaScript with <strong>types</strong>. It doesn't run directly: <code>tsc</code> first compiles it into plain JavaScript. Learn the JavaScript basics (variables, functions, arrays, objects) before this.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">node --version                 # you need Node.js (LTS)
+npm install -g typescript      # once (needs internet)
+tsc --version
+
+mkdir ts-practice &amp;&amp; cd ts-practice
+tsc --init                     # creates tsconfig.json
+tsc app.ts                     # app.ts -&gt; app.js
+node app.js
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">const name: string = "Juan";
+const age: number = 19;
+console.log(`Hello, ${name}! Next year you'll be ${age + 1}.`);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">Hello, Juan! Next year you&#x27;ll be 20.</pre></details></div></div>
+<p><strong>What do types do?</strong> They catch mistakes while you're still typing:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">let total: number = 100;
+total = "one hundred";     // Error: total isn't a string
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code> and compile: <code>npx tsc app.ts --strict</code>. This code has a deliberate type error — this is the compiler's message (no need to run it).</div><details class="outd" open><summary>Output</summary><pre class="out">$ tsc app.ts
+app.ts(2,1): error TS2322: Type &#x27;string&#x27; is not assignable to type &#x27;number&#x27;.</pre></details></div></div>
+<h3>Important tsconfig.json settings</h3>
+<div class="codecard plain"><pre><code class="language-text">{
+  "compilerOptions": {
+    "target": "ES2022",      // which JS version to output
+    "module": "NodeNext",
+    "strict": true,          // ✅ always on: catches the most mistakes
+    "outDir": "dist",        // where the .js goes
+    "rootDir": "src"
+  }
+}
+</code></pre></div>
+<ul>
+<li>VS Code has TypeScript built in: mistakes get a red underline right away, and hovering shows the type.</li>
+<li>A quick way to run without compiling: <code>npx tsx app.ts</code>. On Node 22.6+, <code>node --experimental-strip-types app.ts</code>.</li>
+<li><strong>Types are erased</strong>: they're only checked at compile time. There's no type checking while the program runs.</li>
+</ul><div class="callout tip"><div class="co-h">💡 Tip</div><p>Always keep <code>"strict": true</code>. It feels like more errors at first, but almost all of them are real bugs caught early.</p></div><div class="pager"><span></span><a class="nx" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>Next →</small><span>2. How to think when coding (problem-solving)</span></a></div></section><section class="lesson" id="paano-mag-isip-kapag-nagco-code-problem-solving" data-part="part-start-here"><h2><span class="secno">2.</span>How to think when coding (problem-solving)</h2><p>Programming is <strong>not memorizing syntax</strong> — it's thinking in <em>steps</em>. You can always look up syntax in the cheat sheet. Use this workflow for <strong>every</strong> problem you solve:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What to do</th>
+<th>Ask yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Understand</td>
+<td>Read the problem twice. Write down the <strong>input</strong> and <strong>output</strong>.</td>
+<td>"What am I given? What must I produce?"</td>
+</tr>
+<tr>
+<td>2. Example by hand</td>
+<td>Make 2–3 sample inputs and solve them <strong>on paper</strong>.</td>
+<td>"If I were the computer, what would I do step by step?"</td>
+</tr>
+<tr>
+<td>3. Pseudocode</td>
+<td>Write the steps in plain words, not code yet.</td>
+<td>"Which steps repeat? What decisions are made?"</td>
+</tr>
+<tr>
+<td>4. Code bit by bit</td>
+<td>Code one step, <strong>run it</strong>, check it, then continue.</td>
+<td>"Does this small piece work yet?"</td>
+</tr>
+<tr>
+<td>5. Test</td>
+<td>Try normal, empty/zero, negative, and large inputs.</td>
+<td>"Where could this break?"</td>
+</tr>
+<tr>
+<td>6. Clean up</td>
+<td>Fix variable names, remove duplicate code.</td>
+<td>"Would someone else understand this?"</td>
+</tr>
+</tbody>
+</table>
+<h3>The 4 building blocks of every program</h3>
+<ol>
+<li><strong>Sequence</strong> — instructions one after another.</li>
+<li><strong>Selection</strong> — <code>if / else</code> (making decisions).</li>
+<li><strong>Repetition</strong> — <code>loop</code> (repeating).</li>
+<li><strong>Abstraction</strong> — <code>function</code> (giving a name to a group of steps).</li>
+</ol>
+<p>Almost every problem is just a combination of these. When you're stuck, ask: <em>"Where is the decision here? What repeats?"</em></p>
+<h3>Example: "Find the largest number in a list"</h3>
+<p><strong>Pseudocode:</strong></p>
+<div class="codecard plain"><pre><code class="language-text">max = first item
+for each item in the list:
+    if item &gt; max:
+        max = item
+return max
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is <b>pseudocode</b> — it isn't run. You write it on paper or in a comment to plan the steps before coding.</div></div></div>
+<p><strong>In TypeScript:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">const nums: number[] = [4, 9, 2, 7];
+let max = nums[0];
+for (const n of nums) {
+  if (n &gt; max) max = n;
+}
+console.log(max);   // 9
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">9</pre></details></div></div>
+<h3>Common patterns you'll use again and again</h3>
+<ul>
+<li><strong>Accumulator</strong> — <code>total = 0</code>, then in the loop <code>total = total + x</code> (sum, count, product).</li>
+<li><strong>Max/Min tracker</strong> — like the example above.</li>
+<li><strong>Counter / frequency map</strong> — count how many times each item appears.</li>
+<li><strong>Flag</strong> — <code>found = false</code>, set it to <code>true</code> when something is found.</li>
+<li><strong>Two pointers</strong> — one index at the start, one at the end, move them toward each other (e.g. palindrome check).</li>
+<li><strong>Divide the problem</strong> — split it into small functions.</li>
+</ul>
+<h3>When there's an error (debugging)</h3>
+<ol>
+<li><strong>Read the error message</strong> — it tells you the <em>line number</em> and the kind of error.</li>
+<li><strong>Print debugging</strong> — print values in the middle of the code to see where things differ from what you expect.</li>
+<li><strong>Rubber duck</strong> — explain the code line by line out loud. You'll often spot the mistake while explaining.</li>
+<li><strong>Shrink the problem</strong> — comment out parts until you find which line causes the problem.</li>
+<li>If you've been stuck for 30+ minutes, take a break. Seriously — it works.</li>
+</ol>
+<blockquote>
+<p><strong>Golden rule:</strong> code every day, even for 30 minutes. Consistency beats one long session per week.</p>
+</blockquote><div class="pager"><a class="pv" href="#setup-node-tsc-at-tsconfig"><small>← Previous</small><span>1. Setup: Node, tsc and tsconfig</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#basic-types-at-type-annotations"><b>03</b><span>Basic types and type annotations</span></a><a class="rm-item" href="#arrays-tuples-at-objects"><b>04</b><span>Arrays, tuples and objects</span></a><a class="rm-item" href="#functions-na-may-types"><b>05</b><span>Typed functions</span></a><a class="rm-item" href="#union-types-at-narrowing"><b>06</b><span>Union types and narrowing</span></a><a class="rm-item" href="#interfaces-at-type-aliases"><b>07</b><span>Interfaces and type aliases</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#classes"><b>08</b><span>Classes</span></a><a class="rm-item" href="#generics"><b>09</b><span>Generics</span></a><a class="rm-item" href="#enums-literal-types-at-as-const"><b>10</b><span>Enums, literal types and as const</span></a><a class="rm-item" href="#utility-types"><b>11</b><span>Utility types</span></a><a class="rm-item" href="#async-promises-at-types-ng-data-mula-sa-labas"><b>12</b><span>Async, Promises and typing outside data</span></a><a class="rm-item" href="#modules-at-project-setup"><b>13</b><span>Modules and project setup</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#discriminated-unions-at-exhaustive-checks"><b>14</b><span>Discriminated unions and exhaustive checks</span></a><a class="rm-item" href="#advanced-types-keyof-mapped-at-conditional-types"><b>15</b><span>Advanced types: keyof, mapped and conditional types</span></a><a class="rm-item" href="#typescript-sa-browser-dom"><b>16</b><span>TypeScript in the browser (DOM)</span></a><a class="rm-item" href="#practice-project-typed-grade-book"><b>17</b><span>Practice project: a typed grade book</span></a><a class="rm-item" href="#susunod-na-hakbang-project-ideas"><b>18</b><span>Next steps: project ideas</span></a></div></div><a class="rm-cheat" href="#typescript-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>← Previous</small><span>2. How to think when coding (problem-solving)</span></a><a class="nx" href="#basic-types-at-type-annotations"><small>Next →</small><span>3. Basic types and type annotations</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="basic-types-at-type-annotations" data-part="part-easy"><h2><span class="secno">3.</span>Basic types and type annotations</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">let course: string = "BSIT";
+let units: number = 21;
+let enrolled: boolean = true;
+let nothing: null = null;
+let notYet: undefined = undefined;
+
+// Type inference: no need to write it when it's obvious
+let year = 2;            // number
+const school = "TNHS";   // literal type "TNHS" (const, never changes)
+
+console.log(typeof course, typeof units, typeof enrolled);
+console.log(`${school}: ${course} year ${year}, ${units} units`);
+
+// any vs unknown
+let a: any = "hello";
+a = 5;                   // no checks — avoid it
+let u: unknown = JSON.parse('{"x": 1}');
+if (typeof u === "object" &amp;&amp; u !== null &amp;&amp; "x" in u) {
+  console.log("has x");  // you must check it before using it
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">string number boolean
+TNHS: BSIT year 2, 21 units
+has x</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string</code></td>
+<td><code>"Ana"</code>, <code>`Hi ${name}`</code></td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td><code>42</code>, <code>3.14</code> (one type for integers and decimals)</td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+<tr>
+<td><code>null</code>, <code>undefined</code></td>
+<td>no value</td>
+</tr>
+<tr>
+<td><code>any</code></td>
+<td>anything, <strong>no checks</strong> — avoid it</td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td>anything, but you <strong>must check it</strong> before use</td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td>the function returns nothing</td>
+</tr>
+<tr>
+<td><code>never</code></td>
+<td>never happens (e.g. a function that always throws)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Let TypeScript infer the types of local variables. Write types on <strong>function parameters</strong> and on public data.</li>
+<li><code>any</code> switches type checking off. If you don't know the type, use <code>unknown</code>.</li>
+</ul><div class="callout why"><div class="co-h">🧠 Why?</div><p>TypeScript's goal isn't to annotate every line. Let it infer inside functions, and write types only at the "edges": parameters, returns of exported functions, and outside data.</p></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#arrays-tuples-at-objects"><small>Next →</small><span>4. Arrays, tuples and objects</span></a></div></section><section class="lesson" id="arrays-tuples-at-objects" data-part="part-easy"><h2><span class="secno">4.</span>Arrays, tuples and objects</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">const scores: number[] = [90, 75, 88];
+const names: Array&lt;string&gt; = ["Ana", "Ben"];
+scores.push(95);
+console.log(scores, names.length);
+
+// Tuple: fixed length and a type for each position
+const point: [number, number] = [10, 20];
+const entry: [string, number] = ["Ana", 92];
+const [who, grade] = entry;
+console.log(point, who, grade);
+
+// Object type
+const student: { name: string; age: number; email?: string } = {
+  name: "Ana",
+  age: 19,                  // email is optional (?)
+};
+console.log(student.name, student.email ?? "no email");
+
+// readonly
+const days: readonly string[] = ["Mon", "Tue"];
+const origin = { x: 0, y: 0 } as const;   // everything readonly and literal
+console.log(days[0], origin.x);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">[ 90, 75, 88, 95 ] 2
+[ 10, 20 ] Ana 92
+Ana no email
+Mon 0</pre></details></div></div>
+<p>The compiler stops misuse:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">const nums: number[] = [1, 2, 3];
+nums.push("4");           // Error: "4" isn't a number
+
+const p: [number, number] = [1, 2];
+console.log(p[2]);        // Error: the tuple only has two items
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code> and compile: <code>npx tsc app.ts --strict</code>. This code has a deliberate type error — this is the compiler's message (no need to run it).</div><details class="outd" open><summary>Output</summary><pre class="out">$ tsc app.ts
+app.ts(2,11): error TS2345: Argument of type &#x27;string&#x27; is not assignable to parameter of type &#x27;number&#x27;.
+app.ts(5,15): error TS2493: Tuple type &#x27;[number, number]&#x27; of length &#x27;2&#x27; has no element at index &#x27;2&#x27;.</pre></details></div></div>
+<ul>
+<li><code>number[]</code> and <code>Array&lt;number&gt;</code> are the same. <code>number[]</code> is more common.</li>
+<li>A <code>?</code> on a property means it may be missing (<code>undefined</code>).</li>
+</ul><div class="pager"><a class="pv" href="#basic-types-at-type-annotations"><small>← Previous</small><span>3. Basic types and type annotations</span></a><a class="nx" href="#functions-na-may-types"><small>Next →</small><span>5. Typed functions</span></a></div></section><section class="lesson" id="functions-na-may-types" data-part="part-easy"><h2><span class="secno">5.</span>Typed functions</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">function add(a: number, b: number): number {
+  return a + b;
+}
+
+const greet = (name: string, greeting = "Hello"): string =&gt; `${greeting}, ${name}!`;
+
+function average(...values: number[]): number {     // rest parameter
+  return values.length ? values.reduce((s, v) =&gt; s + v, 0) / values.length : 0;
+}
+
+function log(message: string, level?: "info" | "warn"): void {   // optional
+  console.log(`[${level ?? "info"}] ${message}`);
+}
+
+// Function type
+type MathOp = (a: number, b: number) =&gt; number;
+const multiply: MathOp = (a, b) =&gt; a * b;            // a and b are already numbers
+
+function apply(x: number, f: (n: number) =&gt; number): number {
+  return f(x);
+}
+
+console.log(add(3, 4));
+console.log(greet("Ana"), greet("Ben", "Hi"));
+console.log(average(90, 85, 77).toFixed(2));
+log("Saved");
+log("Low stock", "warn");
+console.log(multiply(6, 7), apply(5, n =&gt; n * n));
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">7
+Hello, Ana! Hi, Ben!
+84.00
+[info] Saved
+[warn] Low stock
+42 25</pre></details></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">function add(a: number, b: number): number {
+  return a + b;
+}
+add("3", 4);          // Error: "3" is a string
+add(1);               // Error: an argument is missing
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code> and compile: <code>npx tsc app.ts --strict</code>. This code has a deliberate type error — this is the compiler's message (no need to run it).</div><details class="outd" open><summary>Output</summary><pre class="out">$ tsc app.ts
+app.ts(4,5): error TS2345: Argument of type &#x27;string&#x27; is not assignable to parameter of type &#x27;number&#x27;.
+app.ts(5,1): error TS2554: Expected 2 arguments, but got 1.</pre></details></div></div>
+<ul>
+<li>Always type the <strong>parameters</strong>. The return type is usually inferred, but it's good to write it on exported functions.</li>
+<li><code>(a: number) =&gt; number</code> is how you write a function's type.</li>
+</ul><div class="pager"><a class="pv" href="#arrays-tuples-at-objects"><small>← Previous</small><span>4. Arrays, tuples and objects</span></a><a class="nx" href="#union-types-at-narrowing"><small>Next →</small><span>6. Union types and narrowing</span></a></div></section><section class="lesson" id="union-types-at-narrowing" data-part="part-easy"><h2><span class="secno">6.</span>Union types and narrowing</h2><p>A <strong>union</strong> (<code>A | B</code>) is a value that can be one of several types. Before using it, you have to <strong>narrow</strong> it down to which one it really is.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">function formatId(id: string | number): string {
+  if (typeof id === "number") {
+    return id.toString().padStart(5, "0");   // here, id is a number
+  }
+  return id.toUpperCase();                    // here, it's a string
+}
+console.log(formatId(42), formatId("ab-7"));
+
+// Literal union: a limited set of choices
+type Status = "pending" | "paid" | "shipped";
+function label(s: Status): string {
+  switch (s) {
+    case "pending": return "⏳ Waiting";
+    case "paid":    return "💳 Paid";
+    case "shipped": return "📦 On the way";
+  }
+}
+console.log(label("paid"));
+
+// null checks
+function initials(name: string | null): string {
+  if (!name) return "?";
+  return name.split(" ").map(w =&gt; w[0]).join("");
+}
+console.log(initials("Juan Dela Cruz"), initials(null));
+
+// Array.isArray and "in"
+function count(x: string | string[]): number {
+  return Array.isArray(x) ? x.length : 1;
+}
+console.log(count("a"), count(["a", "b", "c"]));
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">00042 AB-7
+💳 Paid
+JDC ?
+1 3</pre></details></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">type Status = "pending" | "paid" | "shipped";
+const s: Status = "payed";            // Error: a typo, not one of the choices
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code> and compile: <code>npx tsc app.ts --strict</code>. This code has a deliberate type error — this is the compiler's message (no need to run it).</div><details class="outd" open><summary>Output</summary><pre class="out">$ tsc app.ts
+app.ts(2,7): error TS2322: Type &#x27;&quot;payed&quot;&#x27; is not assignable to type &#x27;Status&#x27;.</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Narrowing technique</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>typeof</code></td>
+<td><code>typeof x === "string"</code></td>
+</tr>
+<tr>
+<td>truthiness</td>
+<td><code>if (name) { ... }</code></td>
+</tr>
+<tr>
+<td><code>Array.isArray</code></td>
+<td><code>Array.isArray(x)</code></td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td><code>"email" in user</code></td>
+</tr>
+<tr>
+<td><code>instanceof</code></td>
+<td><code>err instanceof Error</code></td>
+</tr>
+<tr>
+<td>equality</td>
+<td><code>s === "paid"</code></td>
+</tr>
+</tbody>
+</table><figure class="dgfig"><svg class="dg" viewBox="0 0 560 220" role="img" aria-label="Type narrowing"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="200" y="15" width="160" height="40" rx="8" class="z2"/><text x="280" y="40" class="cd" text-anchor="middle" font-size="13">string | number</text><rect x="205" y="85" width="150" height="40" rx="20" class="z1"/><text x="280" y="110" class="cd" text-anchor="middle" font-size="11">typeof x === &quot;number&quot;</text><line x1="280" y1="57" x2="280" y2="83" class="ar a1" marker-end="url(#ah)"/><line x1="240" y1="127" x2="140" y2="165" class="ar a1" marker-end="url(#ah)"/><line x1="320" y1="127" x2="420" y2="165" class="ar a1" marker-end="url(#ah)"/><text x="170" y="140" class="mt" text-anchor="end" font-size="12">yes</text><text x="390" y="140" class="mt" text-anchor="start" font-size="12">no</text><rect x="60" y="167" width="160" height="40" rx="8" class="z4"/><text x="140" y="192" class="cd" text-anchor="middle" font-size="13">x: number</text><rect x="340" y="167" width="160" height="40" rx="8" class="z4"/><text x="420" y="192" class="cd" text-anchor="middle" font-size="13">x: string</text></svg><figcaption>After the check, TypeScript knows the exact type in each branch — so you can use <code>toFixed()</code> on one side and <code>toUpperCase()</code> on the other.</figcaption></figure><div class="callout tip"><div class="co-h">💡 Tip</div><p>When you see a red "possibly undefined", don't reach for <code>!</code> right away. First ask: what should happen when it's really missing? Then write that check.</p></div><div class="pager"><a class="pv" href="#functions-na-may-types"><small>← Previous</small><span>5. Typed functions</span></a><a class="nx" href="#interfaces-at-type-aliases"><small>Next →</small><span>7. Interfaces and type aliases</span></a></div></section><section class="lesson" id="interfaces-at-type-aliases" data-part="part-easy"><h2><span class="secno">7.</span>Interfaces and type aliases</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">interface Student {
+  id: number;
+  name: string;
+  course: string;
+  gpa?: number;                 // optional
+  readonly createdAt: string;   // can't be changed
+}
+
+type Course = { code: string; title: string; units: number };
+
+const ana: Student = { id: 1, name: "Ana", course: "BSIT", createdAt: "2026-06-15" };
+const it101: Course = { code: "IT101", title: "Intro to Computing", units: 3 };
+
+function describe(s: Student): string {
+  return `${s.name} (${s.course}) GPA: ${s.gpa ?? "n/a"}`;
+}
+console.log(describe(ana));
+console.log(`${it101.code}: ${it101.title}`);
+
+// extends: extending an interface
+interface Scholar extends Student {
+  scholarship: string;
+}
+const ben: Scholar = { id: 2, name: "Ben", course: "BSCS", gpa: 1.5, createdAt: "2026-06-15", scholarship: "DOST" };
+console.log(describe(ben), "-", ben.scholarship);
+
+// type alias for unions and intersections
+type Id = number | string;
+type WithTimestamps = { createdAt: string; updatedAt: string };
+type Post = { title: string } &amp; WithTimestamps;
+const p: Post = { title: "Hello", createdAt: "2026-12-01", updatedAt: "2026-12-02" };
+console.log(p.title, p.updatedAt);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">Ana (BSIT) GPA: n/a
+IT101: Intro to Computing
+Ben (BSCS) GPA: 1.5 - DOST
+Hello 2026-12-02</pre></details></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">interface Student { id: number; name: string; readonly createdAt: string }
+const s: Student = { id: 1, name: "Ana", createdAt: "2026-06-15" };
+s.createdAt = "2027-01-01";   // Error: readonly
+const t: Student = { id: 2, name: "Ben" };   // Error: createdAt is missing
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code> and compile: <code>npx tsc app.ts --strict</code>. This code has a deliberate type error — this is the compiler's message (no need to run it).</div><details class="outd" open><summary>Output</summary><pre class="out">$ tsc app.ts
+app.ts(3,3): error TS2540: Cannot assign to &#x27;createdAt&#x27; because it is a read-only property.
+app.ts(4,7): error TS2741: Property &#x27;createdAt&#x27; is missing in type &#x27;{ id: number; name: string; }&#x27; but required in type &#x27;Student&#x27;.</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>interface</code></td>
+<td>the shape of an object/class; can be <code>extends</code>ed</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>unions (<code>A | B</code>), intersections (<code>A &amp; B</code>), tuples, function types</td>
+</tr>
+</tbody>
+</table>
+<p>In everyday code they're almost the same. Pick one and be consistent.</p><div class="example"><div class="ex-kicker">Example program</div><h3>Cart total</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Create an <code>interface CartItem</code> (name, price, qty) and a function <code>total(items)</code> that returns the total including 12% VAT.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>items.reduce((sum, i) =&gt; sum + i.price * i.qty, 0)</code>, then <code>* 1.12</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">interface CartItem {
+  name: string;
+  price: number;
+  qty: number;
+}
+
+function total(items: CartItem[], vat = 0.12): number {
+  const subtotal = items.reduce((sum, i) =&gt; sum + i.price * i.qty, 0);
+  return Math.round(subtotal * (1 + vat) * 100) / 100;
+}
+
+const cart: CartItem[] = [
+  { name: "Notebook", price: 45, qty: 3 },
+  { name: "Ballpen", price: 12, qty: 5 },
+];
+console.log(`Total: ₱${total(cart).toFixed(2)}`);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">Total: ₱218.40</pre></details></div></div></div><div class="pager"><a class="pv" href="#union-types-at-narrowing"><small>← Previous</small><span>6. Union types and narrowing</span></a><a class="nx" href="#classes"><small>Next →</small><span>8. Classes</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="classes" data-part="part-intermediate"><h2><span class="secno">8.</span>Classes</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">class Account {
+  private balance = 0;                       // only inside the class
+  static count = 0;
+
+  constructor(public readonly owner: string, initial = 0) {   // parameter property
+    this.balance = initial;
+    Account.count++;
+  }
+
+  deposit(amount: number): this {
+    if (amount &lt;= 0) throw new Error("Amount must be positive");
+    this.balance += amount;
+    return this;                             // so calls can be chained
+  }
+
+  get current(): number {                    // getter
+    return this.balance;
+  }
+}
+
+class Savings extends Account {
+  constructor(owner: string, private rate: number) {
+    super(owner);
+  }
+  addInterest(): void {
+    this.deposit(this.current * this.rate);
+  }
+}
+
+const a = new Account("Ana", 500).deposit(250);
+const s = new Savings("Ben", 0.05);
+s.deposit(1000);
+s.addInterest();
+console.log(a.owner, a.current);
+console.log(s.owner, s.current);
+console.log("Accounts:", Account.count);
+
+// implements: follow an interface
+interface Shape { area(): number }
+class Circle implements Shape {
+  constructor(private r: number) {}
+  area() { return Math.PI * this.r ** 2; }
+}
+console.log(new Circle(2).area().toFixed(2));
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">Ana 750
+Ben 1050
+Accounts: 2
+12.57</pre></details></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">class Account {
+  private balance = 0;
+}
+const acc = new Account();
+console.log(acc.balance);     // Error: private
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code> and compile: <code>npx tsc app.ts --strict</code>. This code has a deliberate type error — this is the compiler's message (no need to run it).</div><details class="outd" open><summary>Output</summary><pre class="out">$ tsc app.ts
+app.ts(5,17): error TS2341: Property &#x27;balance&#x27; is private and only accessible within class &#x27;Account&#x27;.</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Modifier</th>
+<th>Visible in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code> (default)</td>
+<td>everywhere</td>
+</tr>
+<tr>
+<td><code>private</code></td>
+<td>inside the class only (compile-time)</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>the class and its subclasses</td>
+</tr>
+<tr>
+<td><code>readonly</code></td>
+<td>can only be set in the constructor</td>
+</tr>
+<tr>
+<td><code>#field</code></td>
+<td>truly private, even at runtime (a JavaScript feature)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Parameter properties</strong> (<code>constructor(public owner: string)</code>) are a short way to declare and assign a field at once.</li>
+</ul><div class="pager"><a class="pv" href="#interfaces-at-type-aliases"><small>← Previous</small><span>7. Interfaces and type aliases</span></a><a class="nx" href="#generics"><small>Next →</small><span>9. Generics</span></a></div></section><section class="lesson" id="generics" data-part="part-intermediate"><h2><span class="secno">9.</span>Generics</h2><p><strong>Generics</strong> are types with a parameter (<code>&lt;T&gt;</code>): one piece of code that works with many types, while staying type-safe.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">function first&lt;T&gt;(items: T[]): T | undefined {
+  return items[0];
+}
+const n = first([3, 1, 2]);          // number | undefined
+const s = first(["a", "b"]);         // string | undefined
+console.log(n, s);
+
+// Generic interface
+interface ApiResponse&lt;T&gt; {
+  ok: boolean;
+  data: T;
+  error?: string;
+}
+const res: ApiResponse&lt;{ id: number; name: string }[]&gt; = {
+  ok: true,
+  data: [{ id: 1, name: "Ana" }, { id: 2, name: "Ben" }],
+};
+console.log(res.data.map(u =&gt; u.name).join(", "));
+
+// Constraint: T must have a "length"
+function longest&lt;T extends { length: number }&gt;(a: T, b: T): T {
+  return a.length &gt;= b.length ? a : b;
+}
+console.log(longest("apple", "fig"), longest([1, 2], [1, 2, 3]));
+
+// Generic class
+class Stack&lt;T&gt; {
+  private items: T[] = [];
+  push(x: T) { this.items.push(x); }
+  pop(): T | undefined { return this.items.pop(); }
+  get size() { return this.items.length; }
+}
+const undo = new Stack&lt;string&gt;();
+undo.push("type A"); undo.push("type B");
+console.log(undo.pop(), undo.size);
+
+// keyof: a property name as a type
+function pluck&lt;T, K extends keyof T&gt;(objs: T[], key: K): T[K][] {
+  return objs.map(o =&gt; o[key]);
+}
+console.log(pluck([{ id: 1, name: "Ana" }, { id: 2, name: "Ben" }], "name"));
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">3 a
+Ana, Ben
+apple [ 1, 2, 3 ]
+type B 1
+[ &#x27;Ana&#x27;, &#x27;Ben&#x27; ]</pre></details></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">class Stack&lt;T&gt; { private items: T[] = []; push(x: T) { this.items.push(x); } }
+const nums = new Stack&lt;number&gt;();
+nums.push("3");        // Error: only numbers are accepted
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code> and compile: <code>npx tsc app.ts --strict</code>. This code has a deliberate type error — this is the compiler's message (no need to run it).</div><details class="outd" open><summary>Output</summary><pre class="out">$ tsc app.ts
+app.ts(3,11): error TS2345: Argument of type &#x27;string&#x27; is not assignable to parameter of type &#x27;number&#x27;.</pre></details></div></div>
+<ul>
+<li>When you see <code>Array&lt;T&gt;</code>, <code>Promise&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code> — those are generics.</li>
+<li>Usually you don't need to write <code>&lt;T&gt;</code> when calling; it's inferred from the arguments.</li>
+</ul><div class="callout tip"><div class="co-h">💡 Tip</div><p>Use short names (<code>T</code>, <code>K</code>, <code>V</code>) for simple generics, and descriptive ones (<code>TItem</code>, <code>TResponse</code>) when there are several or they're hard to follow.</p></div><div class="pager"><a class="pv" href="#classes"><small>← Previous</small><span>8. Classes</span></a><a class="nx" href="#enums-literal-types-at-as-const"><small>Next →</small><span>10. Enums, literal types and as const</span></a></div></section><section class="lesson" id="enums-literal-types-at-as-const" data-part="part-intermediate"><h2><span class="secno">10.</span>Enums, literal types and as const</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">// Enum
+enum Role { Student, Teacher, Admin }
+enum Color { Red = "RED", Green = "GREEN" }
+console.log(Role.Teacher, Role[2], Color.Green);
+
+// Often simpler: a literal union
+type Size = "S" | "M" | "L";
+const price: Record&lt;Size, number&gt; = { S: 79, M: 99, L: 119 };
+console.log(price.M);
+
+// as const: makes data readonly and literal
+const LEVELS = ["easy", "medium", "hard"] as const;
+type Level = typeof LEVELS[number];          // "easy" | "medium" | "hard"
+function points(l: Level): number {
+  return (LEVELS.indexOf(l) + 1) * 10;
+}
+console.log(points("hard"));
+for (const l of LEVELS) console.log(l, points(l));
+
+// satisfies: check the shape but keep the exact type
+const routes = {
+  home: "/",
+  about: "/about",
+} satisfies Record&lt;string, string&gt;;
+console.log(routes.about);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">1 Admin GREEN
+99
+30
+easy 10
+medium 20
+hard 30
+/about</pre></details></div></div>
+<ul>
+<li>For new code, many people prefer a <strong>literal union + <code>as const</code></strong> over <code>enum</code>: no extra JavaScript is generated, and it's simpler.</li>
+<li><code>Record&lt;K, V&gt;</code> is an object whose keys are <code>K</code> and whose values are <code>V</code>.</li>
+</ul><div class="pager"><a class="pv" href="#generics"><small>← Previous</small><span>9. Generics</span></a><a class="nx" href="#utility-types"><small>Next →</small><span>11. Utility types</span></a></div></section><section class="lesson" id="utility-types" data-part="part-intermediate"><h2><span class="secno">11.</span>Utility types</h2><p>TypeScript has built-in "type transformers". They save you from writing nearly identical interfaces over and over.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">interface User {
+  id: number;
+  name: string;
+  email: string;
+  password: string;
+}
+
+type UserUpdate = Partial&lt;User&gt;;                 // everything optional
+type PublicUser = Omit&lt;User, "password"&gt;;        // remove the password
+type Login = Pick&lt;User, "email" | "password"&gt;;   // only these
+type NewUser = Omit&lt;User, "id"&gt;;
+type FrozenUser = Readonly&lt;User&gt;;
+
+function update(u: User, changes: UserUpdate): User {
+  return { ...u, ...changes };
+}
+function toPublic({ password, ...rest }: User): PublicUser {
+  return rest;
+}
+
+const u: User = { id: 1, name: "Ana", email: "ana@school.edu.ph", password: "s3cret" };
+const u2 = update(u, { name: "Ana Santos" });
+console.log(toPublic(u2));
+
+const login: Login = { email: u.email, password: "s3cret" };
+console.log(Object.keys(login));
+
+// Record and ReturnType
+const stock: Record&lt;string, number&gt; = { pen: 12, notebook: 5 };
+function makeUser(name: string) { return { name, active: true }; }
+type MadeUser = ReturnType&lt;typeof makeUser&gt;;     // { name: string; active: boolean }
+const m: MadeUser = makeUser("Ben");
+console.log(stock.pen, m);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">{ id: 1, name: &#x27;Ana Santos&#x27;, email: &#x27;ana@school.edu.ph&#x27; }
+[ &#x27;email&#x27;, &#x27;password&#x27; ]
+12 { name: &#x27;Ben&#x27;, active: true }</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Utility</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Partial&lt;T&gt;</code></td>
+<td>every property optional</td>
+</tr>
+<tr>
+<td><code>Required&lt;T&gt;</code></td>
+<td>every property required</td>
+</tr>
+<tr>
+<td><code>Readonly&lt;T&gt;</code></td>
+<td>every property readonly</td>
+</tr>
+<tr>
+<td><code>Pick&lt;T, K&gt;</code></td>
+<td>only some properties</td>
+</tr>
+<tr>
+<td><code>Omit&lt;T, K&gt;</code></td>
+<td>everything except some</td>
+</tr>
+<tr>
+<td><code>Record&lt;K, V&gt;</code></td>
+<td>an object with keys <code>K</code> and values <code>V</code></td>
+</tr>
+<tr>
+<td><code>ReturnType&lt;F&gt;</code> / <code>Parameters&lt;F&gt;</code></td>
+<td>a function's return / parameter types</td>
+</tr>
+<tr>
+<td><code>NonNullable&lt;T&gt;</code></td>
+<td>removes <code>null</code> and <code>undefined</code></td>
+</tr>
+</tbody>
+</table><div class="pager"><a class="pv" href="#enums-literal-types-at-as-const"><small>← Previous</small><span>10. Enums, literal types and as const</span></a><a class="nx" href="#async-promises-at-types-ng-data-mula-sa-labas"><small>Next →</small><span>12. Async, Promises and typing outside data</span></a></div></section><section class="lesson" id="async-promises-at-types-ng-data-mula-sa-labas" data-part="part-intermediate"><h2><span class="secno">12.</span>Async, Promises and typing outside data</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">interface Todo { id: number; title: string; done: boolean }
+
+// Pretend API: returns a Promise&lt;Todo[]&gt;
+function fetchTodos(): Promise&lt;Todo[]&gt; {
+  return new Promise(resolve =&gt;
+    setTimeout(() =&gt; resolve([
+      { id: 1, title: "Review notes", done: true },
+      { id: 2, title: "Submit project", done: false },
+    ]), 100));
+}
+
+async function main(): Promise&lt;void&gt; {
+  const todos = await fetchTodos();               // Todo[]
+  const pending = todos.filter(t =&gt; !t.done);
+  console.log(`${pending.length} pending:`, pending.map(t =&gt; t.title));
+
+  try {
+    await Promise.reject(new Error("Network down"));
+  } catch (err: unknown) {                         // catch is always unknown
+    const msg = err instanceof Error ? err.message : String(err);
+    console.log("Failed:", msg);
+  }
+}
+main();
+
+// Outside data (JSON, APIs, forms): DON'T just trust it
+function isTodo(x: unknown): x is Todo {          // type guard
+  return typeof x === "object" &amp;&amp; x !== null &amp;&amp;
+    typeof (x as Todo).id === "number" &amp;&amp;
+    typeof (x as Todo).title === "string" &amp;&amp;
+    typeof (x as Todo).done === "boolean";
+}
+const raw: unknown = JSON.parse('[{"id":3,"title":"Buy load","done":false},{"id":"x"}]');
+const valid = Array.isArray(raw) ? raw.filter(isTodo) : [];
+console.log("valid:", valid.length);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">valid: 1
+1 pending: [ &#x27;Submit project&#x27; ]
+Failed: Network down</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
+<ul>
+<li>An <code>async</code> function always returns a <code>Promise&lt;T&gt;</code>.</li>
+<li><strong>Important:</strong> <code>as Todo[]</code> on the result of <code>fetch().json()</code> is just <em>your promise</em> to the compiler — nothing is actually checked. For a real app, validate with a type guard or a library like <strong>Zod</strong>.</li>
+</ul><div class="callout warn"><div class="co-h">⚠️ Watch out</div><p><code>const data = await res.json() as User[]</code> checks nothing. If the API changes, it breaks silently. Validate data at the boundary.</p></div><div class="pager"><a class="pv" href="#utility-types"><small>← Previous</small><span>11. Utility types</span></a><a class="nx" href="#modules-at-project-setup"><small>Next →</small><span>13. Modules and project setup</span></a></div></section><section class="lesson" id="modules-at-project-setup" data-part="part-intermediate"><h2><span class="secno">13.</span>Modules and project setup</h2><div class="codecard plain"><pre><code class="language-text">my-app/
+├── package.json
+├── tsconfig.json
+└── src/
+    ├── types.ts
+    ├── grades.ts
+    └── index.ts
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is a folder structure: create these folders and files in your project (in File Explorer, VS Code, or with <code>mkdir</code>/<code>touch</code>).</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">src/types.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">// src/types.ts
+export interface Grade { name: string; score: number }
+
+// src/grades.ts
+import type { Grade } from "./types.js";
+export function average(gs: Grade[]): number {
+  return gs.reduce((s, g) =&gt; s + g.score, 0) / gs.length;
+}
+export default function best(gs: Grade[]): Grade {
+  return gs.reduce((a, b) =&gt; (b.score &gt; a.score ? b : a));
+}
+
+// src/index.ts
+import best, { average } from "./grades.js";
+const gs = [{ name: "Ana", score: 92 }, { name: "Ben", score: 85 }];
+console.log(average(gs), best(gs).name);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This needs the code from the earlier example in this section. Put them in one <code>app.ts</code>, then <code>npx tsc app.ts</code> and <code>node app.js</code>.</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">npm init -y
+npm install --save-dev typescript tsx @types/node
+npx tsc --init
+npx tsx src/index.ts           # run while developing
+npx tsc                        # compile everything into dist/
+node dist/index.js
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
+<ul>
+<li><code>import type</code> — for types only; it's erased from the JavaScript.</li>
+<li>With <code>"module": "NodeNext"</code>, write <code>.js</code> in import paths even though the file is <code>.ts</code> (because <code>.js</code> is what runs).</li>
+<li><strong><code>@types/...</code></strong> — type definitions for JavaScript libraries (e.g. <code>@types/node</code>, <code>@types/express</code>). Many newer libraries ship their own types.</li>
+<li>Add to <code>package.json</code>: <code>"scripts": { "dev": "tsx watch src/index.ts", "build": "tsc", "start": "node dist/index.js" }</code>.</li>
+</ul><div class="pager"><a class="pv" href="#async-promises-at-types-ng-data-mula-sa-labas"><small>← Previous</small><span>12. Async, Promises and typing outside data</span></a><a class="nx" href="#discriminated-unions-at-exhaustive-checks"><small>Next →</small><span>14. Discriminated unions and exhaustive checks</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="discriminated-unions-at-exhaustive-checks" data-part="part-hard"><h2><span class="secno">14.</span>Discriminated unions and exhaustive checks</h2><p>One of TypeScript's most powerful patterns: a union of objects that share one "tag" property.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">type Shape =
+  | { kind: "circle"; radius: number }
+  | { kind: "rect"; width: number; height: number }
+  | { kind: "triangle"; base: number; height: number };
+
+function area(s: Shape): number {
+  switch (s.kind) {
+    case "circle":   return Math.PI * s.radius ** 2;   // TS knows it has a radius
+    case "rect":     return s.width * s.height;
+    case "triangle": return (s.base * s.height) / 2;
+    default: {
+      const never: never = s;      // if a case is forgotten, this line won't compile
+      return never;
+    }
+  }
+}
+
+const shapes: Shape[] = [
+  { kind: "circle", radius: 1 },
+  { kind: "rect", width: 2, height: 3 },
+  { kind: "triangle", base: 4, height: 5 },
+];
+for (const s of shapes) console.log(s.kind.padEnd(9), area(s).toFixed(2));
+
+// For the state of a request
+type Result&lt;T&gt; =
+  | { status: "loading" }
+  | { status: "ok"; data: T }
+  | { status: "error"; message: string };
+
+function render(r: Result&lt;string[]&gt;): string {
+  if (r.status === "loading") return "Loading…";
+  if (r.status === "error") return `Error: ${r.message}`;
+  return r.data.join(", ");
+}
+console.log(render({ status: "ok", data: ["Ana", "Ben"] }));
+console.log(render({ status: "error", message: "timeout" }));
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">circle    3.14
+rect      6.00
+triangle  10.00
+Ana, Ben
+Error: timeout</pre></details></div></div>
+<ul>
+<li><code>kind</code>/<code>status</code> is the <strong>discriminant</strong>: once you check it, TypeScript knows the whole shape.</li>
+<li><code>never</code> in <code>default</code> is an <strong>exhaustive check</strong>: if you add a new kind of <code>Shape</code> but forget to handle it, the compiler catches it.</li>
+<li>This beats many optional properties (<code>data?</code>, <code>error?</code>) that can contradict each other.</li>
+</ul><div class="pager"><a class="pv" href="#modules-at-project-setup"><small>← Previous</small><span>13. Modules and project setup</span></a><a class="nx" href="#advanced-types-keyof-mapped-at-conditional-types"><small>Next →</small><span>15. Advanced types: keyof, mapped and conditional types</span></a></div></section><section class="lesson" id="advanced-types-keyof-mapped-at-conditional-types" data-part="part-hard"><h2><span class="secno">15.</span>Advanced types: keyof, mapped and conditional types</h2><p>You don't need these every day, but you'll see them in libraries. It's good to be able to read them.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">interface Settings { theme: string; fontSize: number; sidebar: boolean }
+
+// keyof: a union of property names
+type SettingKey = keyof Settings;               // "theme" | "fontSize" | "sidebar"
+
+function setting&lt;K extends keyof Settings&gt;(s: Settings, key: K): Settings[K] {
+  return s[key];                                // the right return type for each key
+}
+const s: Settings = { theme: "dark", fontSize: 16, sidebar: true };
+const size = setting(s, "fontSize");            // number
+console.log(size + 2, setting(s, "theme"));
+
+// Mapped type: build a new type from every key
+type Flags&lt;T&gt; = { [K in keyof T]: boolean };
+const changed: Flags&lt;Settings&gt; = { theme: true, fontSize: false, sidebar: false };
+console.log(changed);
+
+type Getters&lt;T&gt; = { [K in keyof T as `get${Capitalize&lt;string &amp; K&gt;}`]: () =&gt; T[K] };
+const g: Getters&lt;Settings&gt; = { getTheme: () =&gt; "dark", getFontSize: () =&gt; 16, getSidebar: () =&gt; true };
+console.log(g.getTheme());
+
+// Conditional type
+type IsString&lt;T&gt; = T extends string ? "yes" : "no";
+const a: IsString&lt;"hi"&gt; = "yes";
+const b: IsString&lt;42&gt; = "no";
+console.log(a, b);
+
+// Template literal types
+type Event = `on${"Click" | "Hover"}`;          // "onClick" | "onHover"
+const e: Event = "onHover";
+console.log(e);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">18 dark
+{ theme: true, fontSize: false, sidebar: false }
+dark
+yes no
+onHover</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keyof T</code></td>
+<td>the property names of <code>T</code></td>
+</tr>
+<tr>
+<td><code>T[K]</code></td>
+<td>the type of property <code>K</code></td>
+</tr>
+<tr>
+<td><code>{ [K in keyof T]: X }</code></td>
+<td>a mapped type: every key → <code>X</code></td>
+</tr>
+<tr>
+<td><code>A extends B ? X : Y</code></td>
+<td>a conditional type</td>
+</tr>
+<tr>
+<td><code>`prefix${T}`</code></td>
+<td>a template literal type</td>
+</tr>
+<tr>
+<td><code>typeof value</code></td>
+<td>the type of a value</td>
+</tr>
+</tbody>
+</table><div class="pager"><a class="pv" href="#discriminated-unions-at-exhaustive-checks"><small>← Previous</small><span>14. Discriminated unions and exhaustive checks</span></a><a class="nx" href="#typescript-sa-browser-dom"><small>Next →</small><span>16. TypeScript in the browser (DOM)</span></a></div></section><section class="lesson" id="typescript-sa-browser-dom" data-part="part-hard"><h2><span class="secno">16.</span>TypeScript in the browser (DOM)</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">// querySelector may return null, so it has to be checked
+const input = document.querySelector&lt;HTMLInputElement&gt;("#name");
+const list = document.getElementById("list") as HTMLUListElement | null;
+const form = document.querySelector("form");
+
+form?.addEventListener("submit", (e: SubmitEvent) =&gt; {
+  e.preventDefault();
+  if (!input || !list) return;
+  const li = document.createElement("li");
+  li.textContent = input.value.trim();          // textContent: safe from XSS
+  list.append(li);
+  input.value = "";
+});
+
+document.addEventListener("keydown", (e: KeyboardEvent) =&gt; {
+  if (e.key === "Escape" &amp;&amp; input) input.value = "";
+});
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div></div></div>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-html">HTML</span><span class="cc-file">index.html</span><span class="cc-sp"></span></div><pre><code class="language-html">&lt;form&gt;
+  &lt;input id="name" placeholder="Name"&gt;
+  &lt;button&gt;Add&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul id="list"&gt;&lt;/ul&gt;
+&lt;script type="module" src="dist/app.js"&gt;&lt;/script&gt;
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>index.html</code> and double-click it to open it in a browser. (Or in VS Code: right-click → Open with Live Server.)</div><div class="out-label">Live preview (how it looks in a browser — you can click and type in it):</div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>index.html</span></div><iframe class="preview" sandbox="allow-scripts allow-forms allow-modals allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:12px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form&gt;
+  &lt;input id=&quot;name&quot; placeholder=&quot;Name&quot;&gt;
+  &lt;button&gt;Add&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+&lt;script type=&quot;module&quot; src=&quot;dist/app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></div></div>
+<ul>
+<li><code>querySelector&lt;HTMLInputElement&gt;(...)</code> says which element it is, so it has <code>.value</code>.</li>
+<li><code>?.</code> and <code>if (!x) return;</code> are how you deal with a possible <code>null</code>.</li>
+<li>For a real website, use <strong>Vite</strong>: <code>npm create vite@latest my-site -- --template vanilla-ts</code>, then <code>npm run dev</code>. It handles the compiling for you.</li>
+</ul><div class="pager"><a class="pv" href="#advanced-types-keyof-mapped-at-conditional-types"><small>← Previous</small><span>15. Advanced types: keyof, mapped and conditional types</span></a><a class="nx" href="#practice-project-typed-grade-book"><small>Next →</small><span>17. Practice project: a typed grade book</span></a></div></section><section class="lesson" id="practice-project-typed-grade-book" data-part="part-hard"><h2><span class="secno">17.</span>Practice project: a typed grade book</h2><p>Build a type-safe grade book: students, subjects, grades and a report — including validation of data from JSON.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>Define the types: <code>Student</code>, <code>GradeEntry</code>, and a <code>Remark</code> literal union.</li>
+<li>Write <code>parseEntries(raw: unknown)</code> that validates and returns only the correct entries.</li>
+<li>A generic <code>averageBy()</code>: group by any key.</li>
+<li><code>remark()</code> choosing exhaustively.</li>
+<li>Print the report and the number of rejected entries.</li>
+</ol>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-typescript">TypeScript</span><span class="cc-file">app.ts</span><span class="cc-sp"></span></div><pre><code class="language-typescript">type Remark = "Excellent" | "Passed" | "Failed";
+
+interface Student { id: number; name: string }
+interface GradeEntry { studentId: number; subject: string; score: number }
+
+const students: Student[] = [
+  { id: 1, name: "Ana" }, { id: 2, name: "Ben" }, { id: 3, name: "Cy" },
+];
+
+const rawJson = `[
+  {"studentId": 1, "subject": "Math", "score": 92},
+  {"studentId": 1, "subject": "Science", "score": 88},
+  {"studentId": 2, "subject": "Math", "score": 71},
+  {"studentId": 2, "subject": "Science", "score": "eighty"},
+  {"studentId": 3, "subject": "Math", "score": 79},
+  {"studentId": 9, "subject": "Math", "score": 100}
+]`;
+
+function isEntry(x: unknown): x is GradeEntry {
+  if (typeof x !== "object" || x === null) return false;
+  const e = x as Record&lt;string, unknown&gt;;
+  return typeof e.studentId === "number" &amp;&amp; typeof e.subject === "string" &amp;&amp;
+         typeof e.score === "number" &amp;&amp; e.score &gt;= 0 &amp;&amp; e.score &lt;= 100;
+}
+
+function parseEntries(raw: unknown): { valid: GradeEntry[]; rejected: number } {
+  if (!Array.isArray(raw)) return { valid: [], rejected: 0 };
+  const ids = new Set(students.map(s =&gt; s.id));
+  const valid = raw.filter(isEntry).filter(e =&gt; ids.has(e.studentId));
+  return { valid, rejected: raw.length - valid.length };
+}
+
+function averageBy&lt;T, K extends PropertyKey&gt;(items: T[], key: (x: T) =&gt; K, value: (x: T) =&gt; number): Map&lt;K, number&gt; {
+  const sums = new Map&lt;K, { total: number; n: number }&gt;();
+  for (const it of items) {
+    const k = key(it);
+    const cur = sums.get(k) ?? { total: 0, n: 0 };
+    sums.set(k, { total: cur.total + value(it), n: cur.n + 1 });
+  }
+  return new Map([...sums].map(([k, v]) =&gt; [k, v.total / v.n] as [K, number]));
+}
+
+function remark(avg: number): Remark {
+  if (avg &gt;= 90) return "Excellent";
+  if (avg &gt;= 75) return "Passed";
+  return "Failed";
+}
+
+const { valid, rejected } = parseEntries(JSON.parse(rawJson));
+const byStudent = averageBy(valid, e =&gt; e.studentId, e =&gt; e.score);
+const bySubject = averageBy(valid, e =&gt; e.subject, e =&gt; e.score);
+
+for (const s of students) {
+  const avg = byStudent.get(s.id);
+  console.log(s.name.padEnd(5), avg === undefined ? "no grades" : `${avg.toFixed(2)}  ${remark(avg)}`);
+}
+for (const [subject, avg] of bySubject) console.log(`${subject}: ${avg.toFixed(2)}`);
+console.log(`Rejected entries: ${rejected}`);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Save as <code>app.ts</code>, compile: <code>npx tsc app.ts --strict</code> → creates <code>app.js</code>, then <code>node app.js</code>. (Or in one step: <code>npx tsx app.ts</code>.)</div><details class="outd" open><summary>Output</summary><pre class="out">Ana   90.00  Excellent
+Ben   71.00  Failed
+Cy    79.00  Passed
+Math: 80.67
+Science: 88.00
+Rejected entries: 2</pre></details></div></div>
+<p><strong>Extra challenge:</strong> read the JSON from a file with <code>fs</code> (<code>npm i -D @types/node</code>), and replace <code>isEntry</code> with a <strong>Zod</strong> schema.</p><div class="pager"><a class="pv" href="#typescript-sa-browser-dom"><small>← Previous</small><span>16. TypeScript in the browser (DOM)</span></a><a class="nx" href="#susunod-na-hakbang-project-ideas"><small>Next →</small><span>18. Next steps: project ideas</span></a></div></section><section class="lesson" id="susunod-na-hakbang-project-ideas" data-part="part-hard"><h2><span class="secno">18.</span>Next steps: project ideas</h2><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Project</th>
+<th>You'll use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Easy</td>
+<td>Unit converter (CLI)</td>
+<td>typed functions, union types</td>
+</tr>
+<tr>
+<td>Easy</td>
+<td>A to-do list in the browser</td>
+<td>DOM types, interfaces, <code>localStorage</code></td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>An expense tracker with a JSON file</td>
+<td>Node + <code>@types/node</code>, type guards, generics</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>A quiz app with scoring</td>
+<td>discriminated unions, classes</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>A REST API with <strong>Express</strong> or <strong>Fastify</strong></td>
+<td>typed routes, Zod validation, a database</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>A web app with <strong>React + TypeScript</strong> (Vite)</td>
+<td>typed props, hooks, API calls</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>A full-stack <strong>Next.js</strong> app</td>
+<td>server and client code in one language</td>
+</tr>
+</tbody>
+</table>
+<h3>Where to go next</h3>
+<ul>
+<li><strong>React + TypeScript</strong> — <code>npm create vite@latest app -- --template react-ts</code>.</li>
+<li><strong>Zod</strong> — validating outside data, with types generated from the schema.</li>
+<li><strong>Vitest</strong> — testing: <code>npm i -D vitest</code>, then write <code>*.test.ts</code> files.</li>
+<li><strong>ESLint + typescript-eslint</strong> — more checks on code quality.</li>
+<li>Read the <strong>TypeScript Handbook</strong> (typescriptlang.org/docs) — you can download it for offline use in DevDocs.</li>
+</ul><div class="pager"><a class="pv" href="#practice-project-typed-grade-book"><small>← Previous</small><span>17. Practice project: a typed grade book</span></a><a class="nx" href="#typescript-quick-reference"><small>Next →</small><span>19. TypeScript quick reference</span></a></div></section><div class="part-title" id="part-cheat-sheet">Cheat Sheet</div><section class="lesson cheat" id="typescript-quick-reference" data-part="part-cheat-sheet"><h2><span class="secno">19.</span>TypeScript quick reference</h2><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>TypeScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A typed variable</td>
+<td><code>let n: number = 5;</code> <code>const s = "hi";</code></td>
+</tr>
+<tr>
+<td>Array / tuple</td>
+<td><code>number[]</code> · <code>[string, number]</code></td>
+</tr>
+<tr>
+<td>Object type</td>
+<td><code>{ name: string; age?: number }</code></td>
+</tr>
+<tr>
+<td>Interface</td>
+<td><code>interface User { id: number; name: string }</code></td>
+</tr>
+<tr>
+<td>Type alias</td>
+<td><code>type Id = string | number;</code></td>
+</tr>
+<tr>
+<td>Function</td>
+<td><code>function add(a: number, b: number): number</code></td>
+</tr>
+<tr>
+<td>Arrow function type</td>
+<td><code>(x: number) =&gt; string</code></td>
+</tr>
+<tr>
+<td>Union / narrowing</td>
+<td><code>if (typeof x === "string") { ... }</code></td>
+</tr>
+<tr>
+<td>Literal union</td>
+<td><code>type Size = "S" | "M" | "L";</code></td>
+</tr>
+<tr>
+<td>Generic</td>
+<td><code>function first&lt;T&gt;(xs: T[]): T | undefined</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>class A { constructor(private x: number) {} }</code></td>
+</tr>
+<tr>
+<td>Utility types</td>
+<td><code>Partial&lt;T&gt;</code> <code>Pick&lt;T, K&gt;</code> <code>Omit&lt;T, K&gt;</code> <code>Record&lt;K, V&gt;</code></td>
+</tr>
+<tr>
+<td>keyof / typeof</td>
+<td><code>keyof User</code> · <code>typeof config</code></td>
+</tr>
+<tr>
+<td>Type guard</td>
+<td><code>function isUser(x: unknown): x is User</code></td>
+</tr>
+<tr>
+<td>as const</td>
+<td><code>const xs = ["a", "b"] as const;</code></td>
+</tr>
+<tr>
+<td>Non-null</td>
+<td><code>el!.value</code> (avoid; <code>if (el)</code> is better)</td>
+</tr>
+<tr>
+<td>Async</td>
+<td><code>async function f(): Promise&lt;User[]&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">npm i -D typescript tsx @types/node    # in a project
+npx tsc --init                         # tsconfig.json
+npx tsc                                # compile
+npx tsc --noEmit                       # type-check only
+npx tsx file.ts                        # run right away
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>18. Next steps: project ideas</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>20. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">20.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span>Using <code>any</code> everywhere</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>No errors even though the code is wrong</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>any</code> switches type checking off. Use a proper type, or <code>unknown</code> and check it before use.</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span>A value that might be <code>null</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>Object is possibly &#x27;null&#x27;.</code> / <code>&#x27;x&#x27; is possibly &#x27;undefined&#x27;.</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Check it first: <code>if (!el) return;</code>, or use <code>?.</code> and <code>??</code>. Avoid <code>!</code> unless you&#x27;re truly sure.</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>The wrong argument type</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>Argument of type &#x27;string&#x27; is not assignable to parameter of type &#x27;number&#x27;.</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Convert it first (<code>Number(input.value)</code>), or fix the function&#x27;s type if the value is right.</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span>A property that isn&#x27;t in the type</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>Property &#x27;emial&#x27; does not exist on type &#x27;User&#x27;.</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Usually a typo — thanks, TypeScript. If you really need it, add it to the interface.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span>Using <code>as</code> to silence an error</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>Nag-crash pa rin habang tumatakbo / It still crashes at runtime</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div><code>as</code> is just a promise to the compiler; nothing is checked. Validate the data with a type guard or Zod.</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span>Expecting type checks at runtime</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The API accepts bad data despite the types</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Types are erased after compiling. Data from outside (APIs, forms, JSON) must be validated at runtime.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span>An import without <code>.js</code> under NodeNext</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>Relative import paths need explicit file extensions in ECMAScript imports...</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Write <code>import { x } from &quot;./utils.js&quot;;</code> even though the file is <code>.ts</code>.</div></div></div><div class="mist"><div class="mist-h"><b>8</b><span>No <code>@types</code> for a library</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>Could not find a declaration file for module &#x27;express&#x27;.</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Install the types: <code>npm i -D @types/express</code> (or <code>@types/node</code> for Node).</div></div></div></div><div class="pager"><a class="pv" href="#typescript-quick-reference"><small>← Previous</small><span>19. TypeScript quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>21. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">21.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>Type annotation</dt><dd>Writing a type: <code>let n: number</code>.</dd></div><div class="gl-row"><dt>Type inference</dt><dd>TypeScript figuring out the type from the value.</dd></div><div class="gl-row"><dt>tsc</dt><dd>The TypeScript compiler: <code>.ts</code> → <code>.js</code>.</dd></div><div class="gl-row"><dt>tsconfig.json</dt><dd>Compiler settings for a project.</dd></div><div class="gl-row"><dt>Interface / type alias</dt><dd>A name for the shape of data.</dd></div><div class="gl-row"><dt>Union type</dt><dd>One of several types: <code>string | number</code>.</dd></div><div class="gl-row"><dt>Narrowing</dt><dd>Shrinking a union with a check (<code>typeof</code>, <code>in</code>).</dd></div><div class="gl-row"><dt>Literal type</dt><dd>An exact value used as a type: <code>&quot;paid&quot;</code>.</dd></div><div class="gl-row"><dt>Generics</dt><dd>A type with a parameter: <code>Array&lt;T&gt;</code>.</dd></div><div class="gl-row"><dt>Type guard</dt><dd>A function that tells the type: <code>x is User</code>.</dd></div><div class="gl-row"><dt>Discriminated union</dt><dd>A union of objects sharing a tag (<code>kind</code>).</dd></div><div class="gl-row"><dt>Type erasure</dt><dd>Types disappear after compiling.</dd></div><div class="gl-row"><dt>Declaration file (<code>.d.ts</code>)</dt><dd>Types only, for a JavaScript library.</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>20. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+<aside class="settings" id="settings" aria-label="Settings">
+<div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
+<div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>
+<div class="set-row"><div class="set-l">Theme</div><div class="seg" data-k="theme" data-def="dark"><button type="button" data-v="dark">Dark</button><button type="button" data-v="light">Light</button><button type="button" data-v="auto">Auto</button></div></div>
+<div class="set-note">Auto = follows your computer's setting.</div>
+<div class="set-row"><div class="set-l">Text size</div><div class="seg" data-k="fs" data-def="m"><button type="button" data-v="s">A−</button><button type="button" data-v="m">A</button><button type="button" data-v="l">A+</button><button type="button" data-v="xl">A++</button></div></div>
+<div class="set-row"><div class="set-l">Code size</div><div class="seg" data-k="cs" data-def="m"><button type="button" data-v="s">S</button><button type="button" data-v="m">M</button><button type="button" data-v="l">L</button></div></div>
+<div class="set-row"><div class="set-l">Effects (glass and animation)</div><div class="seg" data-k="fx" data-def="on"><button type="button" data-v="on">On</button><button type="button" data-v="off">Off</button></div></div>
+<div class="set-note">Turn off if your computer feels slow.</div>
+<div class="set-row"><div class="set-l">Output boxes</div><div class="seg" data-k="out" data-def="auto"><button type="button" data-v="auto">Auto</button><button type="button" data-v="open">Always open</button><button type="button" data-v="folded">Always folded</button></div></div>
+<div class="set-row"><div class="set-l">Sidebar</div><div class="seg" data-k="side" data-def="show"><button type="button" data-v="show">Show</button><button type="button" data-v="hide">Hide</button></div></div>
+<button class="set-reset" id="sreset">Reset to defaults</button>
+<div class="set-note">Settings are saved in this browser and apply to every guide.</div>
+</aside><script>
+const KW={
+python:'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield print len range self',
+javascript:'async await break case catch class const continue default delete do else export extends finally for function if import in instanceof let new of return static super switch this throw try typeof var void while yield null undefined true false console document',
+php:'abstract and array as break case catch class const continue default do echo else elseif empty endforeach endif extends false final finally fn for foreach function if implements include interface isset match namespace new null or private protected public readonly require require_once return static switch throw true try unset use while print',
+java:'abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws try void while true false var record String System',
+c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
+cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
+typescript:'abstract any as async await boolean break case catch class const continue declare default do else enum export extends false finally for from function if implements import in infer instanceof interface keyof let namespace never new null number object of private protected public readonly return satisfies static string super switch this throw true try type typeof undefined unknown var void while console',
+csharp:'abstract as base bool break byte case catch char class const continue decimal default do double else enum event false finally float for foreach if in int interface internal is long namespace new null object out override params private protected public readonly record ref return sealed short static string struct switch this throw true try typeof using var virtual void while async await get set init var Console Math List Dictionary',
+bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
+sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hlMarkup(code){ // HTML
+  return code.replace(/(<!--[\s\S]*?-->)|(<\/?)([a-zA-Z0-9-]+)([^>]*)(>)|([^<]+)/g,(m,cm,o,tag,attrs,cl,txt)=>{
+    if(cm)return '<span class=c>'+esc(cm)+'</span>';
+    if(txt!==undefined)return esc(txt);
+    const a=attrs.replace(/([\w:@.-]+)(=)?("[^"]*"|'[^']*')?/g,(x,n,eq,v)=>'<span class=a>'+n+'</span>'+(eq||'')+(v?'<span class=s>'+esc(v)+'</span>':''));
+    return '&lt;'+(o.length>1?'/':'')+'<span class=t>'+tag+'</span>'+a+'&gt;';});
+}
+function hlCSS(code){
+  return code.replace(/(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|([a-z-]+)(\s*:)(?=[^{]*;)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms|fr|deg)?\b)|([^/"'a-z#\d]+|[\s\S])/gi,
+   (m,cm,str,prop,colon,num,other)=>cm?'<span class=c>'+esc(cm)+'</span>':str?'<span class=s>'+esc(str)+'</span>':prop?'<span class=f>'+prop+'</span>'+colon:num?'<span class=n>'+num+'</span>':esc(m));
+}
+function hl(code,lang){
+  if(lang==='html'||lang==='xml')return hlMarkup(code);
+  if(lang==='css')return hlCSS(code);
+  const ci=lang==='sql';
+  const kw=new Set((KW[lang]||KW.bash).split(' '));
+  const cm=lang==='python'||lang==='bash'?'#[^\\n]*':lang==='sql'?'--[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':lang==='php'?'\\/\\/[^\\n]*|#[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':'\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/';
+  const re=new RegExp('('+cm+')|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`[^`]*`)|(\\b\\d+(?:\\.\\d+)?\\b)|(\\$?[A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()|(\\$?[A-Za-z_][A-Za-z0-9_]*)','g');
+  let out='',last=0,m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));last=re.lastIndex;
+    if(m[1]){const pc=m.index>0?code[m.index-1]:'\n';
+      if(m[1][0]==='#'&&!/\s/.test(pc)){out+='#';re.lastIndex=m.index+1;} else out+='<span class=c>'+esc(m[1])+'</span>';}
+    else if(m[2])out+='<span class=s>'+esc(m[2])+'</span>';
+    else if(m[3])out+='<span class=n>'+m[3]+'</span>';
+    else{const w=m[4]||m[5];const isK=kw.has(ci?w.toLowerCase():w);
+      out+=isK?'<span class=k>'+w+'</span>':(m[4]?'<span class=f>'+w+'</span>':(w[0]==='$'&&lang==='php'?'<span class=a>'+w+'</span>':w));}
+  }
+  return out+esc(code.slice(last));
+}
+document.querySelectorAll('pre code').forEach(el=>{
+  const lang=(el.className.match(/language-(\w+)/)||[])[1]||document.body.dataset.lang;
+  if(lang!=='text')el.innerHTML=hl(el.textContent,lang);
+  const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=()=>{const t=el.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied!'},()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'});setTimeout(()=>b.textContent='Copy',1500)};
+  const sp=el.closest('.codecard')&&el.closest('.codecard').querySelector('.cc-sp');if(sp)sp.after(b);else el.parentNode.appendChild(b);
+});
+const KEY='offlinelearn:';
+const D=document.documentElement, PAGE=document.body.dataset.page||'index';
+function getS(){try{return JSON.parse(localStorage.getItem(KEY+'settings')||'{}')}catch(e){return {}}}
+function putS(s){try{localStorage.setItem(KEY+'settings',JSON.stringify(s))}catch(e){}}
+/* ---------- settings ---------- */
+function applyOutputs(mode){document.querySelectorAll('details.outd').forEach(d=>{
+  if(mode==='open')d.open=true;else if(mode==='folded')d.open=false;else d.open=!d.dataset.long;});}
+function applyS(){const s=getS();let t=s.theme||'dark';
+  if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  D.dataset.theme=t;D.dataset.fs=s.fs||'m';D.dataset.cs=s.cs||'m';D.dataset.fx=s.fx||'on';D.dataset.out=s.out||'auto';D.dataset.side=s.side||'show';
+  applyOutputs(s.out||'auto');
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.dataset.k;const v=(s[k]||b.parentNode.dataset.def);b.classList.toggle('on',b.dataset.v===v)});
+  setTimeout(setHH,0);}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentNode.dataset.k,v=b.dataset.v,s=getS();s[k]=v;putS(s);
+  if(k==='lang'&&v!==D.dataset.pl){location.href=D.dataset.alt+location.hash;return;}applyS();}));
+const sp=document.getElementById('settings'),sbtn=document.getElementById('sbtn'),scrim=document.getElementById('scrim');
+function openS(o){sp.classList.toggle('open',o);scrim.classList.toggle('on',o);sbtn.setAttribute('aria-expanded',o);if(o)sp.querySelector('button').focus();}
+sbtn.onclick=()=>openS(!sp.classList.contains('open'));
+scrim.onclick=()=>{openS(false);closeG();};
+document.getElementById('sclose').onclick=()=>openS(false);
+document.getElementById('sreset').onclick=()=>{const keep=getS().lang;putS(keep?{lang:keep}:{});applyS();};
+addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);closeG();}});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyS);
+/* ---------- guide switcher ---------- */
+const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
+function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
+gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
+document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.pc=1;d.open=true}}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pc]').forEach(d=>{d.open=false;delete d.dataset.pc}));
+/* ---------- header height ---------- */
+function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
+setHH();addEventListener('resize',setHH);
+/* ---------- guide page features ---------- */
+const nav=document.querySelector('.layout>nav');
+if(nav){
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const VK=KEY+'visited:'+PAGE;let seen={};try{seen=JSON.parse(localStorage.getItem(VK)||'{}')}catch(e){}
+  const total=document.querySelectorAll('section.lesson').length;
+  function prog(){const n=Object.keys(seen).length;const b=document.querySelector('.side-prog i');if(b)b.style.width=Math.min(100,100*n/total)+'%';
+    const t=document.querySelector('.side-prog span');if(t)t.textContent=t.dataset.tpl.replace('{n}',n).replace('{t}',total);
+    links.forEach(a=>a.classList.toggle('seen',!!seen[a.getAttribute('href').slice(1)]));}
+  prog();
+  const chips=[...document.querySelectorAll('.tn-chip')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;
+    links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+    const cur=nav.querySelector('a.cur');
+    if(cur){const g=cur.closest('details');if(g&&!g.open)g.open=true;const r=cur.offsetTop;if(r<nav.scrollTop+60||r>nav.scrollTop+nav.clientHeight-60)nav.scrollTop=r-140;}
+    const p=id==='roadmap'?'roadmap':e.target.dataset.part;
+    chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
+    const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
+    if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+    if(id!=='roadmap'){const h=e.target.querySelector('h2');try{localStorage.setItem(KEY+'recent',JSON.stringify({g:PAGE,id:id,t:h?h.textContent:''}))}catch(err){}}
+  })},{rootMargin:'-110px 0px -65% 0px'});
+  document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
+  document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};
+  /* search */
+  const fi=document.getElementById('filter');
+  fi.addEventListener('input',()=>{const q=fi.value.trim().toLowerCase();
+    nav.querySelectorAll('details.grp').forEach(g=>{let any=false;
+      g.querySelectorAll('a').forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));
+        const hit=!q||a.textContent.toLowerCase().includes(q)||(sec&&sec.textContent.toLowerCase().includes(q));a.classList.toggle('hide',!hit);any=any||hit;});
+      g.classList.toggle('hide',!any);if(q&&any)g.open=true;});});
+  /* sidebar toggle (mobile drawer / desktop collapse) */
+  const mb=document.getElementById('menu');
+  mb.onclick=()=>{if(innerWidth<=860)nav.classList.toggle('open');else{const s=getS();s.side=(s.side==='hide')?'show':'hide';putS(s);applyS();}};
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+  document.getElementById('sidehide').onclick=()=>{if(innerWidth<=860){nav.classList.remove('open');return;}const s=getS();s.side='hide';putS(s);applyS();};
+  /* progress bar + back to top */
+  const pb=document.getElementById('prog'),tt=document.getElementById('totop');
+  addEventListener('scroll',()=>{const h=document.documentElement;const r=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    pb.style.width=(r*100)+'%';tt.classList.toggle('on',h.scrollTop>800);},{passive:true});
+  tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+}
+applyS();
+</script><script>
+(function(){
+const EN=document.documentElement.lang==='en';const T=(a,b)=>EN?b:a;
+const K='offlinelearn:';const page=document.body.dataset.page;
+const load=k=>{try{return JSON.parse(localStorage.getItem(K+k)||'{}')}catch(e){return {}}};
+const save=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+/* ---------- playground ---------- */
+const NODE=/\brequire\(|^\s*import\s|process\.|\bfs\.|readline|module\.exports|export\s/m;
+document.querySelectorAll('.codecard').forEach((card,ci)=>{
+  const code=card.querySelector('pre code');if(!code)return;
+  const lang=(code.className.match(/language-(\w+)/)||[])[1];
+  const src=code.textContent;
+  if(!(lang==='html'||(lang==='javascript'&&!NODE.test(src))))return;
+  const head=card.querySelector('.cc-head');if(!head)return;
+  const btn=document.createElement('button');btn.className='copy pg-btn';btn.textContent=T('✏️ Subukan','✏️ Try it');
+  head.querySelector('.cc-sp').after(btn);
+  btn.onclick=()=>{
+    if(card.querySelector('.pg'))return card.querySelector('.pg textarea').focus();
+    const pre=card.querySelector('pre');const box=document.createElement('div');box.className='pg';
+    box.innerHTML='<textarea spellcheck="false" aria-label="'+T('I-edit ang code','Edit the code')+'"></textarea><div class="pg-bar"><button class="pg-run">▶ '+T('Patakbuhin','Run')+'</button><button class="pg-reset">↺ '+T('Ibalik','Reset')+'</button><button class="pg-close">✕ '+T('Isara','Close')+'</button><span class="pg-hint">Ctrl+Enter</span></div><div class="pg-out"></div>';
+    pre.after(box);pre.hidden=true;btn.hidden=true;
+    const ta=box.querySelector('textarea'),out=box.querySelector('.pg-out');ta.value=src;
+    const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(560,ta.scrollHeight+4)+'px'};fit();ta.addEventListener('input',fit);
+    ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end')}
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+    const id='pg'+ci+'_'+Math.random().toString(36).slice(2);
+    function run(){out.innerHTML='';
+      if(lang==='html'){const f=document.createElement('iframe');f.className='pg-frame';f.setAttribute('sandbox','allow-scripts allow-forms allow-modals');f.srcdoc=ta.value;out.append(f);return}
+      const log=document.createElement('pre');log.className='pg-log';out.append(log);
+      const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.style.display='none';
+      const runner='<script>const P=(t,a)=>parent.postMessage({id:"'+id+'",t:t,m:a.map(x=>{try{if(typeof x==="string")return x;if(x===undefined)return "undefined";if(typeof x==="function")return String(x);const s=JSON.stringify(x);return s.length>80?JSON.stringify(x,null,2):s.replace(/,(?=["\\[{\\d])/g,", ")}catch(e){return String(x)}}).join(" ")},"*");'
+        +'["log","info","warn","error","table"].forEach(k=>{console[k]=(...a)=>P(k,a)});'
+        +'onerror=(m,s,l)=>{P("error",[String(m)+(l?" (line "+l+")":"")]);return true};onunhandledrejection=e=>P("error",[String(e.reason)]);'
+        +'<\/script><script>'+ta.value.replace(/<\/script/gi,'<\\/script')+'\n;setTimeout(()=>P("done",[]),1500)<\/script>';
+      f.srcdoc=runner;out.append(f);
+      let any=false;
+      function on(e){if(!e.data||e.data.id!==id)return;
+        if(e.data.t==='done'){if(!any)log.textContent=T('(walang output)','(no output)');removeEventListener('message',on);return}
+        any=true;const line=document.createElement('div');if(e.data.t==='error'||e.data.t==='warn')line.className='pg-'+e.data.t;line.textContent=e.data.m;log.append(line)}
+      addEventListener('message',on);
+    }
+    box.querySelector('.pg-run').onclick=run;
+    box.querySelector('.pg-reset').onclick=()=>{ta.value=src;fit();out.innerHTML=''};
+    box.querySelector('.pg-close').onclick=()=>{box.remove();pre.hidden=false;btn.hidden=false};
+    ta.focus();run();
+  };
+});
+/* ---------- bookmarks & notes ---------- */
+if(!document.querySelector('section.lesson'))return;
+let bm=load('bm'),notes=load('notes');
+const navA=id=>document.querySelector('.layout>nav a[href="#'+id+'"]');
+document.querySelectorAll('section.lesson').forEach(sec=>{
+  const id=sec.id;if(id==='roadmap')return;const h=sec.querySelector('h2');if(!h)return;
+  const key=page+'#'+id,title=h.textContent.replace(/^\s*\d+\.\s*/,'');
+  const bar=document.createElement('div');bar.className='sec-tools';
+  bar.innerHTML='<button class="st-bm" aria-pressed="false"></button><button class="st-nt"></button>';
+  h.after(bar);
+  const bb=bar.querySelector('.st-bm'),nb=bar.querySelector('.st-nt');
+  function paint(){const on=!!bm[key];bb.textContent=(on?'★ ':'☆ ')+(on?T('Naka-bookmark','Bookmarked'):'Bookmark');bb.classList.toggle('on',on);bb.setAttribute('aria-pressed',on);
+    const has=notes[key]&&notes[key].text.trim();nb.textContent='📝 '+(has?T('May note','Has a note'):T('Note','Note'));nb.classList.toggle('on',!!has);
+    const a=navA(id);if(a){a.classList.toggle('bm',on);a.classList.toggle('nt',!!has)}}
+  bb.onclick=()=>{bm=load('bm');if(bm[key])delete bm[key];else bm[key]={g:page,id:id,t:title,at:Date.now()};save('bm',bm);paint()};
+  nb.onclick=()=>{let box=sec.querySelector('.st-note');if(box){box.remove();return}
+    box=document.createElement('div');box.className='st-note';
+    box.innerHTML='<textarea placeholder="'+T('Isulat ang sarili mong notes dito… (kusang nase-save sa browser na ito)','Write your own notes here… (saved automatically in this browser)')+'"></textarea><small></small>';
+    bar.after(box);const ta=box.querySelector('textarea'),st=box.querySelector('small');ta.value=(notes[key]||{}).text||'';ta.focus();
+    let tm;ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{notes=load('notes');
+      if(ta.value.trim())notes[key]={g:page,id:id,t:title,text:ta.value,at:Date.now()};else delete notes[key];
+      save('notes',notes);st.textContent=T('✓ Na-save','✓ Saved');paint()},400)})};
+  paint();
+});
+})();
+</script></body></html>
