@@ -22,6 +22,7 @@ The guides are arranged by difficulty, from the easiest language to learn to the
 | 🟨 **JavaScript** | 🟠 Intermediate | [English](https://space-boy09195.github.io/offline-programming-guides/javascript.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/javascript.html) |
 | 🐘 **PHP** | 🟠 Intermediate | [English](https://space-boy09195.github.io/offline-programming-guides/php.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/php.html) |
 | ☕ **Java** | 🟠 Intermediate | [English](https://space-boy09195.github.io/offline-programming-guides/java.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/java.html) |
+| 🟪 **C#** | 🟠 Intermediate | [English](https://space-boy09195.github.io/offline-programming-guides/csharp.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/csharp.html) |
 | 🐧 **Linux** | 🟠 Intermediate | [English](https://space-boy09195.github.io/offline-programming-guides/linux.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/linux.html) |
 | 🔧 **C** | 🔴 Advanced | [English](https://space-boy09195.github.io/offline-programming-guides/c.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/c.html) |
 | ⚙️ **C++** | 🔴 Advanced | [English](https://space-boy09195.github.io/offline-programming-guides/cpp.en.html) · [Taglish](https://space-boy09195.github.io/offline-programming-guides/cpp.html) |
@@ -35,6 +36,7 @@ The guides are arranged by difficulty, from the easiest language to learn to the
 - **Cheat Sheet** — a quick reference of the most commonly used syntax.
 - **Common Mistakes** — the errors beginners encounter most often, what they look like, and how to fix them.
 - **Glossary** — short definitions of the key terms used in each guide.
+- **Practice Projects** — a guided mini-project for each language, with steps and a complete solution.
 - **Settings** — options to change the language, color theme, and text size.
 
 ## Using the Guides Offline
@@ -49,7 +51,7 @@ No internet connection is required after downloading.
 
 Each language has its own branch containing only that guide. Select the branch from the branch menu (labeled `main` by default), then choose **Code → Download ZIP**.
 
-[HTML](https://github.com/space-boy09195/offline-programming-guides/tree/html) · [CSS](https://github.com/space-boy09195/offline-programming-guides/tree/css) · [Python](https://github.com/space-boy09195/offline-programming-guides/tree/python) · [SQL](https://github.com/space-boy09195/offline-programming-guides/tree/sql) · [Git & GitHub](https://github.com/space-boy09195/offline-programming-guides/tree/git) · [JavaScript](https://github.com/space-boy09195/offline-programming-guides/tree/javascript) · [PHP](https://github.com/space-boy09195/offline-programming-guides/tree/php) · [Java](https://github.com/space-boy09195/offline-programming-guides/tree/java) · [Linux](https://github.com/space-boy09195/offline-programming-guides/tree/linux) · [C](https://github.com/space-boy09195/offline-programming-guides/tree/c) · [C++](https://github.com/space-boy09195/offline-programming-guides/tree/cpp)
+[HTML](https://github.com/space-boy09195/offline-programming-guides/tree/html) · [CSS](https://github.com/space-boy09195/offline-programming-guides/tree/css) · [Python](https://github.com/space-boy09195/offline-programming-guides/tree/python) · [SQL](https://github.com/space-boy09195/offline-programming-guides/tree/sql) · [Git & GitHub](https://github.com/space-boy09195/offline-programming-guides/tree/git) · [JavaScript](https://github.com/space-boy09195/offline-programming-guides/tree/javascript) · [PHP](https://github.com/space-boy09195/offline-programming-guides/tree/php) · [Java](https://github.com/space-boy09195/offline-programming-guides/tree/java) · [C#](https://github.com/space-boy09195/offline-programming-guides/tree/csharp) · [Linux](https://github.com/space-boy09195/offline-programming-guides/tree/linux) · [C](https://github.com/space-boy09195/offline-programming-guides/tree/c) · [C++](https://github.com/space-boy09195/offline-programming-guides/tree/cpp)
 
 ## About
 

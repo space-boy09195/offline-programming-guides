@@ -1,10 +1,13 @@
 # Aggregates the new sections (NEW) and Tip/Watch-out boxes (TIPS) for every guide.
-import more_web, more_core, more_sys
+import more_web, more_core, more_sys, more2_a, more2_b
 
 NEW, TIPS = {}, {}
-for _m in (more_web, more_core, more_sys):
-    NEW.update(_m.NEW)
-    TIPS.update(_m.TIPS)
+for _m in (more_web, more_core, more_sys, more2_a, more2_b):
+    for f, items in _m.NEW.items():
+        NEW.setdefault(f, []).extend(items)
+    for f, d in _m.TIPS.items():
+        for title, tips in d.items():
+            TIPS.setdefault(f, {}).setdefault(title, []).extend(tips)
 
 CSS = """
 .callout{margin:14px 0;padding:10px 14px 4px;border:1px solid var(--line);border-left:4px solid var(--easy);border-radius:10px;background:var(--accent-soft)}

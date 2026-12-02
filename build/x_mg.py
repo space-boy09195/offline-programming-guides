@@ -583,3 +583,55 @@ CSS = """
 .gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
 @media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
 """
+
+
+MISTAKES["csharp"] = [
+("`int.Parse` sa input ng user", "`int.Parse` on user input",
+ "`Unhandled exception. System.FormatException: The input string 'abc' was not in a correct format.`",
+ "Gamitin ang `int.TryParse(text, out int n)` at i-check ang resulta bago gamitin ang `n`.",
+ "Use `int.TryParse(text, out int n)` and check the result before using `n`."),
+("Paggamit ng object na `null`", "Using an object that is `null`",
+ "`System.NullReferenceException: Object reference not set to an instance of an object.`",
+ "I-initialize bago gamitin (`= new List<string>()`), o gamitin ang `?.` at `??`: `name?.Length ?? 0`. I-on ang `<Nullable>enable</Nullable>` para babalaan ka ng compiler.",
+ "Initialize it before use (`= new List<string>()`), or use `?.` and `??`: `name?.Length ?? 0`. Turn on `<Nullable>enable</Nullable>` so the compiler warns you."),
+("Integer division", "Integer division",
+ "`7 / 2` ay `3` / `7 / 2` gives `3`",
+ "Gawing `double` ang isa: `7 / 2.0` o `(double)a / b`.",
+ "Make one side a `double`: `7 / 2.0` or `(double)a / b`."),
+("Index na lampas", "An index out of range",
+ "`System.IndexOutOfRangeException` (array) / `System.ArgumentOutOfRangeException` (List)",
+ "Ang huling index ay `Length - 1` (array) o `Count - 1` (List). Mas ligtas ang `foreach`.",
+ "The last index is `Length - 1` (array) or `Count - 1` (List). `foreach` is safer."),
+("Pagbabago ng collection habang nasa `foreach`", "Changing a collection inside `foreach`",
+ "`InvalidOperationException: Collection was modified; enumeration operation may not execute.`",
+ "Gumamit ng `list.RemoveAll(x => ...)`, ng `for` na paatras, o mag-loop sa kopya: `foreach (var x in list.ToList())`.",
+ "Use `list.RemoveAll(x => ...)`, a backwards `for`, or loop over a copy: `foreach (var x in list.ToList())`."),
+("Key na wala sa Dictionary", "A key missing from a Dictionary",
+ "`System.Collections.Generic.KeyNotFoundException: The given key 'x' was not present in the dictionary.`",
+ "Gamitin ang `TryGetValue` o `GetValueOrDefault`.",
+ "Use `TryGetValue` or `GetValueOrDefault`."),
+("`double` para sa pera", "`double` for money",
+ "`0.1 + 0.2` ay `0.30000000000000004` / `0.1 + 0.2` is `0.30000000000000004`",
+ "Gamitin ang `decimal` (`19.99m`) para sa pera.",
+ "Use `decimal` (`19.99m`) for money."),
+("`.Result` o `.Wait()` sa async", "`.Result` or `.Wait()` on async code",
+ "Nagha-hang ang app (deadlock), lalo na sa UI / The app hangs (deadlock), especially in UI apps",
+ "Gawing `async` ang method at gamitin ang `await` hanggang sa itaas.",
+ "Make the method `async` and use `await` all the way up."),
+]
+
+GLOSSARY["csharp"] = [
+(".NET", "Ang platform na nagpapatakbo ng C# code (runtime + libraries + tools).", "The platform that runs C# code (runtime + libraries + tools)."),
+("SDK / `dotnet` CLI", "Tools para gumawa, mag-build at mag-run ng projects.", "Tools to create, build and run projects."),
+("Namespace", "Grupo ng mga pangalan (`System.Text`); ina-access gamit ang `using`.", "A group of names (`System.Text`); accessed with `using`."),
+("Class / object", "Blueprint at ang bagay na ginawa mula rito gamit ang `new`.", "A blueprint and the thing made from it with `new`."),
+("Property", "Paraan ng paglabas ng data na may `get`/`set`.", "A way to expose data, with `get`/`set`."),
+("Value type / reference type", "`int`, `struct` = kinokopya ang value; `class` = kinokopya ang reference.", "`int`, `struct` = the value is copied; `class` = the reference is copied."),
+("Interface", "Kontrata ng methods na dapat i-implement.", "A contract of methods a class must implement."),
+("Generics", "Code na may type parameter: `List<T>`.", "Code with a type parameter: `List<T>`."),
+("LINQ", "Mga method para mag-query ng collections (`Where`, `Select`, `OrderBy`).", "Methods for querying collections (`Where`, `Select`, `OrderBy`)."),
+("Lambda", "Maikling function: `x => x * 2`.", "A short function: `x => x * 2`."),
+("Nullable", "Type na puwedeng `null`: `int?`, `string?`.", "A type that can be `null`: `int?`, `string?`."),
+("async / await / Task", "Paraan ng paghihintay sa mabagal na gawain nang hindi nagfi-freeze.", "A way to wait for slow work without freezing."),
+("NuGet", "Package manager ng .NET (`dotnet add package`).", ".NET's package manager (`dotnet add package`)."),
+]

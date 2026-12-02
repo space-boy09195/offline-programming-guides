@@ -45,7 +45,7 @@ def en_code(code):
 
 PAT_ANY = re.compile(r'<pre><code>(.*?)</code></pre>', re.S)
 DEFAULT_FILE = {"python": "example.py", "javascript": "app.js", "php": "index.php", "c": "main.c", "cpp": "main.cpp",
-                "java": "Main.java", "html": "index.html", "css": "style.css", "bash": "script.sh", "sql": "query.sql"}
+                "java": "Main.java", "csharp": "Program.cs", "html": "index.html", "css": "style.css", "bash": "script.sh", "sql": "query.sql"}
 
 def key(lang, code):
     return hashlib.sha1((lang + "\0" + code).encode()).hexdigest()[:16]
@@ -190,6 +190,14 @@ def how_to(lang, code, info, page):
             return "Test file ito: idagdag sa CMake project gaya ng ipinakita, tapos " + c("cmake --build build && ctest --test-dir build") + "."
         return base
 
+    if lang == "csharp":
+        proj = f"Gumawa ng console project: {c('dotnet new console -o MyApp')}, palitan ang laman ng {c('MyApp/Program.cs')} ng code na ito, tapos {c('cd MyApp')} at {c('dotnet run')}"
+        if st == "definitions":
+            return f"Class/method definition ito. Ilagay sa {c('Program.cs')} (sa ilalim ng mga statement) o sa sariling file gaya ng {c('Student.cs')} sa parehong project, tapos gamitin mula sa main code. Patakbuhin: {c('dotnet run')}."
+        if st == "fragment":
+            return f"Bahagi ito ng mas malaking program. Idagdag ito sa {c('Program.cs')} ng project mo kasama ang ibang code ng section na ito, tapos {c('dotnet run')}."
+        return proj + ". (O i-click ang ▶ Run sa Visual Studio / VS Code / Rider.)"
+
     if lang == "java":
         if st == "server_gui":
             return f"I-save bilang {c(f)}, tapos {c('java ' + f)}. May lalabas na window."
@@ -318,7 +326,7 @@ def add_runboxes(body_html, page):
         extra = output_html(lang, code, info) + preview_html(lang, en_code(code) if __import__("i18n").LANG == "en" else code)
         if __import__("i18n").LANG == "en":
             extra = extra.replace("(walang row)", "(no rows)").replace("... (may iba pang rows)", "... (more rows)")
-        names = {"python": "Python", "javascript": "JavaScript", "php": "PHP", "c": "C", "cpp": "C++", "java": "Java", "html": "HTML", "css": "CSS", "bash": "Terminal", "sql": "SQL", "text": "", "xml": "XML"}
+        names = {"python": "Python", "javascript": "JavaScript", "php": "PHP", "c": "C", "cpp": "C++", "java": "Java", "csharp": "C#", "html": "HTML", "css": "CSS", "bash": "Terminal", "sql": "SQL", "text": "", "xml": "XML"}
         label = names.get(lang, lang.upper())
         f = info.get("file") or ""
         if not f and lang not in ("bash", "text", "sql") and tip:

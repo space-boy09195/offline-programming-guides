@@ -84,6 +84,7 @@ php:'abstract and array as break case catch class const continue default do echo
 java:'abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws try void while true false var record String System',
 c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
 cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
+csharp:'abstract as base bool break byte case catch char class const continue decimal default do double else enum event false finally float for foreach if in int interface internal is long namespace new null object out override params private protected public readonly record ref return sealed short static string struct switch this throw true try typeof using var virtual void while async await get set init var Console Math List Dictionary',
 bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
 sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -466,7 +467,7 @@ def render_index(tracks):
         f.write(page)
 
 if __name__ == "__main__":
-    mods = ["c_html", "c_css", "c_python", "c_sql", "c_git", "c_javascript", "c_php", "c_java", "c_linux", "c_c", "c_cpp"]
+    mods = ["c_html", "c_css", "c_python", "c_sql", "c_git", "c_javascript", "c_php", "c_java", "c_csharp", "c_linux", "c_c", "c_cpp"]
     i18n.load()
     for x in mods:
         mm = importlib.import_module(x)

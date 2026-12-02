@@ -26,6 +26,9 @@ SAMPLE_FILES = {
 
 # ---------- stdin for interactive programs: (substring in code, stdin) ----------
 STDIN = [
+    # csharp
+    ('Console.Write("Pangalan: ");', "Juan\n19\n"),
+    ('Console.Write("Name: ");\nstring name = Console.ReadLine();', "Juan\n19\n"),
     # python
     ('name = input("Pangalan: ")', "Juan\n20\n15.50\n"),
     ('l = float(input("Length: "))', "5\n3.5\n"),
@@ -76,6 +79,7 @@ STDIN = [
 ]
 
 ARGS = [("import argparse", ["grades.csv", "--min", "80"]),
+        ("char op = argv[2][0];", ["12", "x", "5"]),
         ('usage: %s file', ["notes.txt"]),
         ("process.argv.slice(2)", ["add", "Bumili ng kape"])]
 
@@ -106,7 +110,7 @@ def stdin_for(code, en=False):
     return None
 
 INTERACTIVE = {"python": r"\binput\(", "c": r"(?<!f)scanf|fgets\([^)]*stdin", "cpp": r"\bcin\b",
-               "java": r"\bScanner\b", "javascript": r"readline", "php": r"STDIN"}
+               "java": r"\bScanner\b", "javascript": r"readline", "php": r"STDIN", "csharp": r"Console\.ReadLine|Console\.ReadKey"}
 NONDET = r"random|Random|rand\(|time\(|datetime|Date\.now|new Date\(\)|now\(|srand|mt19937|steady_clock|sleep|Thread|thread|async|uniqid|random_bytes"
 
 SERVER_OR_GUI = r"app\.run\(|createServer|\.listen\(|mainloop\(|JFrame|QApplication|RenderWindow|accept\(server|serve_forever|php -S|setInterval\(|rl\.question\(\"Name"
@@ -245,6 +249,33 @@ def run_c(code, d, stdin, cpp=False):
         return "compile", "", err
     return run(["./prog"] + ARGV, d, stdin)
 
+CS_PROJ = "/tmp/csrun"
+def _cs_setup():
+    if os.path.exists(os.path.join(CS_PROJ, "obj", "project.assets.json")):
+        return
+    os.makedirs(CS_PROJ, exist_ok=True)
+    open(os.path.join(CS_PROJ, "csrun.csproj"), "w").write(
+        '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>'
+        '<ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><NoWarn>CS8981;CS0168;CS0219;CS1998</NoWarn>'
+        '<InvariantGlobalization>true</InvariantGlobalization></PropertyGroup></Project>')
+    open(os.path.join(CS_PROJ, "Program.cs"), "w").write('Console.WriteLine("hi");')
+    os.makedirs("/tmp/emptysrc", exist_ok=True)
+    subprocess.run(["dotnet", "restore", "--source", "/tmp/emptysrc"], cwd=CS_PROJ, capture_output=True,
+                   env={**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1"})
+
+def run_cs(code, d, stdin):
+    _cs_setup()
+    for f in os.listdir(CS_PROJ):
+        if f.endswith(".cs"): os.remove(os.path.join(CS_PROJ, f))
+    open(os.path.join(CS_PROJ, "Program.cs"), "w").write(code)
+    env = {**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1"}
+    b = subprocess.run(["dotnet", "build", "--no-restore", "-nologo", "-v", "q", "-clp:NoSummary;ErrorsOnly"], cwd=CS_PROJ,
+                       capture_output=True, text=True, env=env, timeout=120)
+    if b.returncode != 0:
+        errs = "\n".join(l.split("Program.cs", 1)[-1].split(" [")[0] for l in (b.stdout + b.stderr).splitlines() if "error" in l)
+        return "compile", "", errs
+    return run(["dotnet", os.path.join(CS_PROJ, "bin", "Debug", "net8.0", "csrun.dll")] + ARGV, d, stdin)
+
 def run_java(code, d, stdin):
     m = re.search(r"public\s+(?:final\s+)?class\s+(\w+)", code)
     name = m.group(1) if m else "Main"
@@ -348,6 +379,8 @@ def execute(lang, code, stdin, companions):
             rc, out, err = run_php(code, d, stdin)
         elif lang == "java":
             rc, out, err = run_java(code, d, stdin)
+        elif lang == "csharp":
+            rc, out, err = run_cs(code, d, stdin)
         else:
             rc, out, err = run_c(code, d, stdin, cpp=(lang == "cpp"))
         junk = {"example.py", "_repl.py", "app.js", "app.mjs", "index.php", "main.c", "main.cpp", "prog", "Main.java", "__pycache__", ".pytest_cache"}
@@ -390,6 +423,15 @@ def main():
                     info["status"] = "server_gui"; continue
                 if lang == "sql":
                     st, payload, attempt = run_sql(code)
+                    if st != "ok" and "no such table" in str(payload):
+                        prev = [c for l, c in sec[:idx] if l == "sql"]
+                        if prev:
+                            pre = ";\n".join(p.rstrip().rstrip(";") for p in prev) + ";\n"
+                            st0, p0, _ = run_sql(pre)
+                            st2, p2, a2 = run_sql(pre + code)
+                            if st0 == "ok" and st2 == "ok":
+                                st, payload, attempt = st2, p2[len(p0):], a2
+                                info["prefix"] = True
                     if st == "ok":
                         info["status"] = "ok"
                         info["tables"] = [(sq.split("\n")[0][:80], table_text(c, r, more)) for sq, c, r, more in payload]
@@ -398,11 +440,11 @@ def main():
                         info["status"] = "mysql" if re.search(r"DELIMITER|AUTO_INCREMENT|CURDATE|DATE_SUB|INTERVAL|CREATE USER|GRANT|REVOKE|START TRANSACTION|CONCAT\(|EXPLAIN SELECT|YEAR\(", code) else "fragment"
                         info["error"] = payload
                     continue
-                if lang not in ("python", "javascript", "php", "c", "cpp", "java"):
+                if lang not in ("python", "javascript", "php", "c", "cpp", "java", "csharp"):
                     info["status"] = "static"; continue
                 if interactive and stdin is None:
                     info["status"] = "interactive_nostdin"; continue
-                if lang == "php" and re.search(r"\$_(GET|POST|SERVER|SESSION|FILES|COOKIE)|header\(|session_start|new PDO|\$pdo|<html|<!DOCTYPE|<form|<table|\{\{|@foreach|Route::|vendor/autoload|PHPMailer|setcookie|^\s*<(?!\?php)", code, re.M):
+                if lang == "php" and "<<<HTML" not in code and re.search(r"\$_(GET|POST|SERVER|SESSION|FILES|COOKIE)|header\(|session_start|new PDO|\$pdo|<html|<!DOCTYPE|<form|<table|\{\{|@foreach|Route::|vendor/autoload|PHPMailer|setcookie|^\s*<(?!\?php)", code, re.M):
                     info["status"] = "web"; continue
                 if lang == "javascript" and re.search(r"document\.|window\.|localStorage|useState", code):
                     info["status"] = "browser"; continue
@@ -436,6 +478,8 @@ def main():
                                 used=[n for n in SAMPLE_FILES if n in code], args=args_for(code, EN))
                 elif rc == 0:
                     info["status"] = "nooutput"
+                elif lang == "csharp" and "CS5001" in (err or ""):
+                    info["status"] = "definitions"
                 else:
                     info.update(status="fragment", error=(err or str(rc))[-300:])
     # pytest: run test files together with their module

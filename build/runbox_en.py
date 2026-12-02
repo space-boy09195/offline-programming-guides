@@ -106,6 +106,14 @@ def how_to_en(lang, code, info, page):
             return "This is a test file: add it to the CMake project as shown, then " + c("cmake --build build && ctest --test-dir build") + "."
         return f"Save as {c(src)}, compile: {c(cc + ' ' + src + extra + ' -o prog')}, then run: {c('./prog' + args)} (Windows: {c('prog.exe' + args)})."
 
+    if lang == "csharp":
+        proj = f"Create a console project: {c('dotnet new console -o MyApp')}, replace the contents of {c('MyApp/Program.cs')} with this code, then {c('cd MyApp')} and {c('dotnet run')}"
+        if st == "definitions":
+            return f"This is a class/method definition. Put it in {c('Program.cs')} (below the statements) or in its own file such as {c('Student.cs')} in the same project, then use it from your main code. Run: {c('dotnet run')}."
+        if st == "fragment":
+            return f"This is part of a bigger program. Add it to your project's {c('Program.cs')} together with the other code in this section, then {c('dotnet run')}."
+        return proj + ". (Or click ▶ Run in Visual Studio / VS Code / Rider.)"
+
     if lang == "java":
         if st == "server_gui":
             return f"Save as {c(f)}, then {c('java ' + f)}. A window will appear."

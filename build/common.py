@@ -1,6 +1,6 @@
 """Shared lessons used by every programming track."""
 
-TAGS = {"Python": "python", "JavaScript": "javascript", "C": "c", "C++": "cpp", "Java": "java", "PHP": "php"}
+TAGS = {"Python": "python", "JavaScript": "javascript", "C": "c", "C++": "cpp", "Java": "java", "PHP": "php", "C#": "csharp"}
 
 def logic_lesson(lang, example_code):
     return dict(title="Paano mag-isip kapag nagco-code (Problem-solving)", body=f"""

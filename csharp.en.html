@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en" data-pl="en" data-alt="csharp.html" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>C# Guide</title>
+<script>(function(){var s={};try{s=JSON.parse(localStorage.getItem('offlinelearn:settings')||'{}');
+var old=localStorage.getItem('offlinelearn:theme');if(old&&!s.theme){s.theme=old;localStorage.setItem('offlinelearn:settings',JSON.stringify(s));}}catch(e){}
+var d=document.documentElement;if(s.lang&&s.lang!==d.dataset.pl){location.replace(d.dataset.alt+location.hash);}
+var t=s.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+d.dataset.theme=t;d.dataset.fs=s.fs||'m';d.dataset.cs=s.cs||'m';d.dataset.fx=s.fx||'on';d.dataset.out=s.out||'auto';d.dataset.side=s.side||'show';})();</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d1f23;--muted:#5d6470;--line:#e3e1da;--accent:#2d6cdf;--accent-soft:#e6eefc;
+--code-bg:#1e2128;--code-ink:#e6e6e6;--easy:#2e8b57;--intermediate:#c7841f;--hard:#c0392b;--tip:#eaf6ee}
+[data-theme=dark]{--bg:#15171b;--panel:#1d2025;--ink:#e7e7e7;--muted:#9aa1ab;--line:#2c3038;--accent:#6ea0ff;--accent-soft:#22304a;--code-bg:#0f1115;--tip:#1b2a20}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px}
+header h1{font-size:18px;margin:0}header a.home{color:var(--muted);text-decoration:none;font-size:14px}
+.tier{font-size:12px;font-weight:600;color:#fff;padding:2px 10px;border-radius:20px}
+.t-easy{background:var(--easy)}.t-intermediate{background:var(--intermediate)}.t-hard{background:var(--hard)}
+.spacer{flex:1}.tool{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+.layout{display:grid;grid-template-columns:280px 1fr;max-width:1280px;margin:0 auto}
+nav{position:sticky;top:55px;align-self:start;height:calc(100vh - 55px);overflow:auto;padding:14px 10px 40px 16px;border-right:1px solid var(--line)}
+nav .part{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 8px 4px}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--accent-soft)}nav a.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:26px 36px 80px;min-width:0}
+.part-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.part-title:first-child{margin-top:0}
+section.lesson{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 22px;scroll-margin-top:70px}
+section.lesson h2{margin:0 0 10px;font-size:22px}section.lesson h3{margin:22px 0 8px;font-size:17px}
+p code,li code,td code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 6px;border-radius:4px;font-size:.92em}
+pre{position:relative;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:10px;overflow:auto;font:14px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace}
+pre .copy{position:absolute;top:6px;right:6px;background:#ffffff1a;color:#ddd;border:0;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;opacity:.7}
+pre .copy:hover{opacity:1}
+.k{color:#c792ea}.s{color:#c3e88d}.c{color:#7f8a99;font-style:italic}.n{color:#f78c6c}.f{color:#82aaff}.t{color:#f07178}.a{color:#ffcb6b}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--accent-soft)}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--easy);background:var(--tip);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}
+.cheat table td:first-child{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.roadmap ol{margin:6px 0}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:10}
+.filter{width:calc(100% - 8px);margin:2px 4px 6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+nav a.hide,nav .part.hide{display:none}
+#totop{position:fixed;right:18px;bottom:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#totop.on{opacity:1;pointer-events:auto}
+.secno{color:var(--muted);font-weight:500;margin-right:6px}
+.meta-line{color:var(--muted);font-size:14px;margin:-4px 0 16px}
+#menu{display:none}
+@media (max-width:860px){section.lesson table{display:block;overflow-x:auto}#menu{display:inline-block}.home .lbl{display:none}header{gap:8px;padding:8px 12px;z-index:20}header h1{font-size:16px}.layout{grid-template-columns:1fr}nav{display:none;position:fixed;top:48px;left:0;right:0;height:calc(100vh - 48px);overflow:auto;z-index:8;background:var(--panel);border-right:0}nav.open{display:block}main{padding:18px 14px}section.lesson{padding:16px}}
+@media print{header,nav,.copy{display:none}.layout{display:block}}
+
+.runbox{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;margin:-14px 0 16px;padding:12px 14px 10px;background:var(--bg);font-size:14.5px}
+.runbox .how{line-height:1.6}.runbox .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--easy);border-radius:6px;padding:1px 8px;margin-right:4px}
+.runbox code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.out-label{margin:10px 0 4px;font-weight:600;font-size:13.5px}
+pre.out{background:#0b0d10;color:#d7f7d7;margin:0 0 6px;padding:10px 14px;border-radius:8px;font-size:13.5px;white-space:pre;overflow:auto}
+pre.out .typed{color:#ffd866;font-weight:700}.out-label .typed{background:#0b0d10;color:#ffd866;padding:0 4px;border-radius:4px}
+.muted{color:var(--muted);font-weight:400}.small{font-size:13px}
+iframe.preview{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+.mists{display:grid;gap:12px;margin:14px 0}
+.mist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,transparent)}
+.mist-h{display:flex;gap:10px;align-items:baseline;font-weight:700;margin-bottom:8px}
+.mist-h b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent)}
+.mist-r{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.55}
+.mist-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.mist-k.see{color:#e5534b}.mist-k.fix{color:var(--easy)}
+.mist code,.gloss code{overflow-wrap:anywhere;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.gloss{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gl-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0}
+.gloss dt{font-weight:700}.gloss dd{margin:0;line-height:1.55}
+@media (max-width:600px){.mist-r,.gl-row{grid-template-columns:1fr;gap:2px}}
+
+.callout{margin:14px 0;padding:10px 14px 4px;border:1px solid var(--line);border-left:4px solid var(--easy);border-radius:10px;background:var(--accent-soft)}
+.callout.warn{border-left-color:#e5a50a;background:rgba(229,165,10,.08)}
+.callout.why{border-left-color:#8b5cf6;background:rgba(139,92,246,.08)}
+.callout .co-h{font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
+.callout p{margin:4px 0 8px}
+
+/* ===== palette ===== */
+:root{
+ --bg:#eef2fb;--panel:rgba(255,255,255,.55);--panel-strong:rgba(255,255,255,.72);--ink:#0f1628;--muted:#4f5b75;
+ --line:rgba(30,50,110,.14);--accent:#0a7cff;--accent2:#b026ff;--accent-soft:rgba(10,124,255,.10);
+ --code-bg:rgba(9,14,30,.92);--tip:rgba(0,200,160,.10);--glow:rgba(10,124,255,.25);
+ --easy:#00b386;--intermediate:#e39400;--hard:#ff3b6b;
+ --bg-grad:radial-gradient(1200px 700px at 10% -10%,rgba(10,124,255,.22),transparent 60%),
+           radial-gradient(900px 600px at 110% 10%,rgba(176,38,255,.18),transparent 60%),
+           radial-gradient(800px 600px at 50% 120%,rgba(0,220,200,.16),transparent 60%),linear-gradient(180deg,#f4f7ff,#e8edf8);
+ --grid:rgba(30,60,140,.06);--shine:rgba(255,255,255,.9);
+}
+[data-theme=dark]{
+ --bg:#05070f;--panel:rgba(18,24,44,.55);--panel-strong:rgba(20,28,52,.78);--ink:#e8f1ff;--muted:#8fa0c3;
+ --line:rgba(120,170,255,.16);--accent:#38e1ff;--accent2:#c15bff;--accent-soft:rgba(56,225,255,.10);
+ --code-bg:rgba(3,6,16,.85);--tip:rgba(0,255,200,.07);--glow:rgba(56,225,255,.35);
+ --easy:#19f5b0;--intermediate:#ffbe3b;--hard:#ff4d7e;
+ --bg-grad:radial-gradient(1100px 700px at 8% -10%,rgba(56,225,255,.16),transparent 60%),
+           radial-gradient(900px 650px at 105% 5%,rgba(193,91,255,.18),transparent 60%),
+           radial-gradient(900px 650px at 50% 115%,rgba(0,255,190,.10),transparent 60%),linear-gradient(180deg,#05070f,#070b18);
+ --grid:rgba(120,170,255,.05);--shine:rgba(255,255,255,.14);
+}
+
+/* ===== background: gradient + tech grid + drifting orbs ===== */
+html{background:var(--bg)}
+body{background:var(--bg-grad);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
+body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:60%;top:55%;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(-45vw,-30vh)}100%{transform:translate(-10vw,-60vh)}}
+
+/* ===== glass surfaces ===== */
+header,section.lesson,.card,.wrap>.how,nav,.runbox{
+ background:var(--panel);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid var(--line)}
+header{background:var(--panel-strong);border-width:0 0 1px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.8}
+header h1{font-weight:700;letter-spacing:.02em}header h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-width:0 1px 0 0}
+section.lesson{position:relative;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);overflow:hidden}
+section.lesson::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.55}
+section.lesson h2{font-size:23px;letter-spacing:.01em}
+.secno{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--accent);text-shadow:0 0 12px var(--glow)}
+.part-title{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.22em;color:var(--accent);border-bottom:1px solid var(--line)}
+.part-title::before{content:"// "}
+
+/* ===== nav ===== */
+nav .part{font-family:ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--accent);opacity:.85}
+nav a{border:1px solid transparent;transition:background .15s,border-color .15s}
+nav a:hover{background:var(--accent-soft);border-color:var(--line)}
+nav a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.filter{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(10px)}
+.filter:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 18px var(--glow)}
+
+/* ===== chips, buttons ===== */
+.tier{border:1px solid currentColor;background:transparent!important;font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 12px currentColor inset,0 0 10px rgba(0,0,0,.0)}
+.t-easy{color:var(--easy)}.t-intermediate{color:var(--intermediate)}.t-hard{color:var(--hard)}
+.tool,#totop{background:var(--panel);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.tool:hover,#totop:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+#prog{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--glow)}
+
+/* ===== code ===== */
+pre{background:var(--code-bg);border:1px solid rgba(120,170,255,.18);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
+pre .copy{background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3)}
+pre .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5)}
+.k{color:#ff79f2}.s{color:#7dffb3}.c{color:#6b7fa8}.n{color:#ffb86b}.f{color:#5fd4ff}.t{color:#ff6b9a}.a{color:#ffd866}
+p code,li code,td code,.runbox code{background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+
+/* ===== run box ===== */
+.runbox{border-radius:0 0 14px 14px;border-top:0;background:var(--panel-strong)}
+.runbox .tag{background:linear-gradient(90deg,var(--easy),var(--accent));color:#001018;box-shadow:0 0 12px var(--glow)}
+pre.out{background:rgba(0,8,6,.88);color:#9dffcf;border:1px solid rgba(25,245,176,.25);font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+pre.out .typed{color:#ffd866;text-shadow:0 0 8px rgba(255,216,102,.5)}
+iframe.preview{border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+
+/* ===== tables, callouts ===== */
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border:0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{background:linear-gradient(90deg,var(--accent-soft),transparent);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+tbody tr:hover td{background:var(--accent-soft)}
+blockquote{background:var(--tip);border-left:3px solid var(--easy);border-radius:0 12px 12px 0;box-shadow:inset 0 0 0 1px var(--line)}
+a{color:var(--accent)}
+
+/* ===== index ===== */
+.hero h1{font-size:40px;letter-spacing:-.01em}.hero h1 .grad{background:linear-gradient(90deg,var(--ink) 20%,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.10),inset 0 1px 0 var(--shine);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .6s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 24px var(--glow)}
+.card:hover::after{left:130%}
+.card h3{letter-spacing:.01em}
+h2.grp{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.wrap>.how{border-radius:18px}
+
+/* ===== typography & rhythm ===== */
+main{padding:30px 40px 90px}
+section.lesson{padding:30px 34px 22px;margin:0 0 30px}
+section.lesson h2{font-size:25px;line-height:1.3;margin:0 0 16px}
+section.lesson>p,section.lesson>ul,section.lesson>ol,section.lesson>blockquote,.example>p,.ex-row p{max-width:78ch}
+section.lesson p{margin:0 0 14px}
+section.lesson ul,section.lesson ol{padding-left:1.3em;margin:0 0 16px}
+section.lesson li{margin:5px 0}
+section.lesson h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:30px 0 12px}
+section.lesson h3::before{content:"";flex:none;width:4px;height:1.05em;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+strong{font-weight:650}
+table{margin:14px 0 20px}
+th,td{padding:9px 12px}
+
+/* ===== code card ===== */
+.codecard{margin:16px 0 22px;border-radius:14px;border:1px solid rgba(120,170,255,.2);overflow:hidden;
+ box-shadow:0 12px 34px rgba(0,0,0,.22);background:var(--panel-strong)}
+.codecard>pre{background:var(--code-bg)}
+.codecard>pre{margin:0;border:0;border-radius:0;box-shadow:none}
+.codecard.plain>pre{border-radius:14px}
+.cc-head{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;background:linear-gradient(90deg,rgba(56,225,255,.10),rgba(193,91,255,.08)),#0a1020;
+ border-bottom:1px solid rgba(120,170,255,.16);font:12px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace}
+.cc-lang{letter-spacing:.12em;text-transform:uppercase;color:#7fe9ff;font-weight:700}
+.cc-lang::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;box-shadow:0 0 8px currentColor;vertical-align:1px}
+.l-python{color:#ffd43b}.l-javascript{color:#f7df1e}.l-php{color:#a8a6ff}.l-java{color:#ff9e5e}.l-c,.l-cpp{color:#6fb6ff}
+.l-html{color:#ff7a59}.l-css{color:#5fa8ff}.l-sql{color:#3ee6c4}.l-bash{color:#9dffcf}.l-xml{color:#ffb86b}
+.cc-file{color:#b9c6e4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:1px 8px;border-radius:6px}
+.cc-sp{flex:1}
+.cc-head .copy:hover{box-shadow:0 0 12px rgba(56,225,255,.5);background:rgba(56,225,255,.2)}
+.cc-head .copy{position:static;opacity:1;cursor:pointer;background:rgba(56,225,255,.12);color:#bff4ff;border:1px solid rgba(56,225,255,.3);font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.06em;padding:4px 10px;border-radius:7px}
+.codecard>.runbox{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel-strong)}
+.runbox{padding:14px 16px 12px;font-size:14.5px}
+.runbox .how{line-height:1.7}
+.out-label{margin:14px 0 6px;font-size:12.5px;letter-spacing:.04em}
+pre.out{border-radius:10px;margin:0 0 4px}
+details.outd{margin:12px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft)}
+details.outd>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;list-style:none}
+details.outd>summary::-webkit-details-marker{display:none}
+details.outd>summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--accent);transition:transform .15s}
+details.outd[open]>summary::before{transform:rotate(90deg)}
+details.outd>pre.out,details.outd>.out-label{margin:0 10px 10px}
+details.outd>.out-label{margin-top:4px}
+
+/* ===== browser frame preview ===== */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.bbar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(120,140,180,.18);font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{margin-left:10px;background:var(--panel);border:1px solid var(--line);padding:1px 12px;border-radius:6px}
+.browser iframe.preview{border:0;border-radius:0;box-shadow:none;display:block;height:260px}
+
+/* ===== worked example card ===== */
+.example{margin:26px 0 8px;padding:18px 20px 6px;border:1px solid var(--line);border-radius:16px;
+ background:linear-gradient(135deg,var(--accent-soft),transparent 55%)}
+.ex-kicker{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
+.example h3{margin:4px 0 14px!important;font-size:19px!important}
+.example h3::before{display:none}
+.ex-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline;margin:0 0 10px}
+.ex-row p{margin:0}
+.ex-k{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+
+/* ===== prev / next ===== */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 4px;padding-top:18px;border-top:1px dashed var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.pager a:hover{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+.pager .nx{text-align:right}
+.pager small{font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.pager span{font-size:14.5px;font-weight:600}
+
+/* ===== callouts ===== */
+blockquote{padding:12px 16px 12px 44px;position:relative;margin:16px 0 18px}
+blockquote::before{content:"i";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+ font:700 12px ui-monospace,Consolas,monospace;color:#001a12;background:var(--easy);box-shadow:0 0 10px var(--easy)}
+
+@media (max-width:860px){main{padding:16px 12px 70px}section.lesson{padding:20px 16px 14px}section.lesson h2{font-size:21px}
+ .ex-row{grid-template-columns:1fr;gap:2px}.example{padding:14px 14px 4px}.pager{grid-template-columns:1fr}.pager .nx{text-align:left}
+ .cc-file{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ===== top nav ===== */
+:root{--hh:104px}
+header{flex-wrap:wrap;row-gap:0;padding-bottom:0;max-width:100vw;box-sizing:border-box}
+header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav{flex-basis:100%;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px 0 9px;margin-top:8px;border-top:1px solid var(--line)}
+.tn-row{min-width:0;max-width:100%;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:30px}
+.tn-row::-webkit-scrollbar{display:none}
+.tn-guide{flex:none;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1px solid var(--line);
+ background:var(--panel);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;position:relative;transition:border-color .15s,box-shadow .15s}
+.tn-guide .ic{font-size:14px}
+.tn-guide::after{content:"";width:6px;height:6px;border-radius:50%;margin-left:2px;background:currentColor;opacity:.9}
+.t-dot-easy::after{background:var(--easy);box-shadow:0 0 6px var(--easy)}.t-dot-intermediate::after{background:var(--intermediate);box-shadow:0 0 6px var(--intermediate)}.t-dot-hard::after{background:var(--hard);box-shadow:0 0 6px var(--hard)}
+.tn-guide:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow)}
+.tn-guide.cur{border-color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent);color:var(--accent);box-shadow:0 0 14px var(--glow) inset}
+.tn-label{flex:none;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.tn-chip{flex:none;padding:3px 11px;border-radius:8px;font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--muted);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.tn-chip:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+.tn-chip.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 10px var(--glow)}
+nav{top:var(--hh)!important;height:calc(100vh - var(--hh))!important}
+section.lesson,.part-title{scroll-margin-top:calc(var(--hh) + 14px)}
+header.idx{position:sticky;top:0;z-index:20}
+header.idx h1{font-size:18px;margin:0}
+
+/* ===== roadmap ===== */
+.rm-part{margin:22px 0 6px}
+.rm-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.rm-title{font-weight:700;font-size:16px}
+.rm-title::before{content:"";display:inline-block;width:4px;height:.95em;margin-right:9px;vertical-align:-1px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.rm-count{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted);letter-spacing:.06em}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.rm-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+ color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35;transition:border-color .15s,box-shadow .15s,transform .15s}
+.rm-item b{flex:none;font:700 13px ui-monospace,Consolas,monospace;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.rm-item:hover{border-color:var(--accent);box-shadow:0 0 14px var(--glow);transform:translateY(-1px)}
+.rm-cheat{display:flex;align-items:center;gap:10px;margin:22px 0 6px;padding:12px 14px;border:1px dashed var(--accent);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--accent-soft)}
+.rm-cheat span{font-size:18px;color:var(--accent)}
+.rm-cheat:hover{box-shadow:0 0 14px var(--glow)}
+.roadmap ol{display:none}
+
+@media (max-width:860px){.topnav{margin-top:6px;padding:6px 0 7px}.tn-label{display:none}nav{top:var(--hh)!important}}
+
+@media (prefers-reduced-motion:reduce){body::after{animation:none}.card,.card::after{transition:none}}
+@media (max-width:860px){nav{background:var(--panel-strong);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}}
+@media print{body{background:#fff}body::before,body::after{display:none}section.lesson,header{backdrop-filter:none;background:#fff}}
+
+/* ================= header bar ================= */
+:root{--menu-bg:rgba(250,252,255,.97)}[data-theme=dark]{--menu-bg:rgba(10,15,32,.96)}
+header.bar{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:8px 14px;position:sticky;top:0;z-index:30}
+header.bar .topnav{display:none}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:15px;padding:5px 8px;border-radius:10px}
+.brand span{font-size:18px}.brand b{background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand:hover{background:var(--accent-soft)}
+.gs-wrap{position:relative;flex:none}
+.gs{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+ font:600 14.5px/1 inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.gs:hover,.gs[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.gs .ic{font-size:17px}.gs .tier{font-size:10.5px;padding:1px 7px}.gs .caret{color:var(--muted);font-size:12px}
+.gmenu{position:absolute;top:calc(100% + 8px);left:0;width:min(560px,92vw);max-height:min(72vh,660px);overflow:auto;display:none;z-index:40;
+ padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--menu-bg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gmenu.open{display:block}
+.gm-grp+.gm-grp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gm-h{display:flex;align-items:center;gap:10px;margin:2px 4px 8px;font-size:12.5px;color:var(--muted)}
+.gm-grp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gm-h{grid-column:1/-1}
+.gm-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;border:1px solid transparent;color:var(--ink);text-decoration:none}
+.gm-item .ic{font-size:20px;line-height:1.2}
+.gm-t{display:flex;flex-direction:column;gap:2px;min-width:0}.gm-t b{font-size:14.5px}.gm-t small{font-size:12px;color:var(--muted);line-height:1.35}
+.gm-item:hover{border-color:var(--line);background:var(--accent-soft)}
+.gm-item.cur{border-color:var(--accent);background:var(--accent-soft)}
+.tn-parts{flex:1;min-width:0;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);padding-left:8px}
+.tn-parts::-webkit-scrollbar{display:none}
+.sbtn{flex:none;display:flex;align-items:center;gap:2px;font-size:15px;padding:6px 11px;border-radius:10px}
+.sbtn-l{font-size:13.5px;font-weight:600}
+header.bar #menu{display:none;flex:none}
+html[data-side=hide] header.bar #menu{display:inline-block}
+
+/* ================= settings panel ================= */
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(2,6,18,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.settings{position:fixed;top:10px;right:10px;bottom:10px;width:min(360px,calc(100vw - 20px));z-index:50;overflow:auto;
+ padding:16px 18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--menu-bg);
+ backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 30px 80px rgba(0,0,0,.45);
+ transform:translateX(calc(100% + 30px));transition:transform .25s ease;visibility:hidden}
+.settings.open{transform:none;visibility:visible}
+.set-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}
+.set-row{padding:12px 0 6px;border-top:1px solid var(--line)}
+.set-head+.set-row{border-top:0}
+.set-l{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.seg button{flex:1;padding:7px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 13px inherit;cursor:pointer}
+.seg button:hover{background:var(--accent-soft)}
+.seg button.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 14px var(--glow)}
+.set-note{font-size:12.5px;color:var(--muted);margin:6px 2px 2px;line-height:1.45}
+.set-reset{margin-top:16px;width:100%;padding:9px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;font:600 13px inherit}
+.set-reset:hover{border-color:var(--accent)}
+
+/* ================= sidebar ================= */
+.layout>nav{padding:14px 12px 40px 14px}
+.side-card{display:flex;align-items:center;gap:10px;padding:10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px}
+.side-card .ic{font-size:24px}.side-card b{display:block;font-size:15px}.side-card small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:2px}
+.side-card .tier{font-size:10px;padding:0 6px}
+.side-x{margin-left:auto;padding:3px 9px;font-size:14px}
+.side-prog{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted)}
+.side-prog .bar{flex:1;height:5px;border-radius:4px;background:var(--line);overflow:hidden}
+.side-prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--easy),var(--accent));box-shadow:0 0 8px var(--glow);transition:width .3s}
+.side-prog button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;padding:0 2px}
+.side-prog button:hover{color:var(--accent)}
+.layout>nav .filter{width:100%;margin:0 0 8px}
+details.grp{margin:4px 0;border-radius:12px}
+details.grp>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 8px;border-radius:10px;
+ font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"▸";transition:transform .15s;color:var(--muted)}
+details.grp[open]>summary::before{transform:rotate(90deg)}
+details.grp>summary em{margin-left:auto;font-style:normal;color:var(--muted);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;letter-spacing:0}
+details.grp>summary:hover{background:var(--accent-soft)}
+.layout>nav details.grp a{display:flex;align-items:flex-start;gap:9px;padding:6px 8px 6px 10px;margin:1px 0;border-radius:9px;font-size:13.8px;line-height:1.35;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.layout>nav details.grp a b{flex:none;font:600 11px/1.6 ui-monospace,Consolas,monospace;color:var(--muted);min-width:20px}
+.layout>nav details.grp a span{flex:1}
+.layout>nav details.grp a .ck{flex:none;font-style:normal;font-size:11px;color:transparent;line-height:1.6}
+.layout>nav details.grp a.seen .ck{color:var(--easy)}
+.layout>nav details.grp a.seen b{color:var(--easy)}
+.layout>nav details.grp a:hover{background:var(--accent-soft)}
+.layout>nav details.grp a.cur{background:linear-gradient(90deg,var(--accent-soft),transparent);border-color:var(--line);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.layout>nav details.grp a.cur b{color:var(--accent)}
+.layout>nav .hide{display:none!important}
+html[data-side=hide] .layout{grid-template-columns:1fr;max-width:1100px}
+html[data-side=hide] .layout>nav{display:none}
+
+/* ================= settings effects ================= */
+html[data-fs=s] main{zoom:.92}html[data-fs=l] main{zoom:1.1}html[data-fs=xl] main{zoom:1.22}
+html[data-cs=s] pre{font-size:12.5px}html[data-cs=m] pre{font-size:14px}html[data-cs=l] pre{font-size:16px}
+html[data-fx=off] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+html[data-fx=off] body::after,html[data-fx=off] body::before{display:none}
+html[data-fx=off][data-theme=dark]{--panel:#11172a;--panel-strong:#141b31}
+html[data-fx=off][data-theme=light]{--panel:#ffffff;--panel-strong:#ffffff}
+html[data-fx=off] .card::after{display:none}
+
+/* ================= index ================= */
+.wrap{max-width:1100px;margin:0 auto;padding:36px 20px 60px}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:760px}
+h2.grp{font-size:16px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px}
+.card{display:block;padding:18px;color:var(--ink);text-decoration:none}
+.card .ic{font-size:28px}.card h3{margin:6px 0 4px;font-size:19px}
+.card p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.5}.meta{font-size:13px;color:var(--muted)}
+.wrap>.how{padding:18px 22px;margin-top:34px}.wrap>.how h3{margin:14px 0 8px}.wrap>.how li{margin:5px 0}
+
+/* ================= footer ================= */
+.site-foot{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);margin-top:10px}
+.site-foot b{color:var(--ink)}
+
+/* ================= mobile ================= */
+@media (max-width:860px){
+ header.bar{flex-wrap:wrap;gap:8px;padding:8px 10px}
+ header.bar #menu{display:inline-block}
+ .brand b,.sbtn-l{display:none}
+ .gs{max-width:56vw}.gs-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .gs-wrap{flex:1;min-width:0}.gs{width:100%}
+ .tn-parts{flex-basis:100%;order:5;padding-left:0}
+ .gmenu{position:fixed;left:8px;right:8px;width:auto;top:calc(var(--hh) + 4px)}
+ .gm-grp{grid-template-columns:1fr}
+ html[data-side=hide] .layout>nav.open{display:block}
+}
+</style></head>
+<body data-lang="csharp" data-page="csharp"><header class="bar"><button class="tool" id="menu" aria-label="Topics" title="Topics">☰</button><a class="brand" href="index.en.html" title="All guides"><span>📚</span><b>Guides</b></a>
+<div class="gs-wrap"><button class="gs" id="gs" aria-haspopup="true" aria-expanded="false"><span class="ic">🟪</span><span class="gs-name">C#</span><span class="tier t-intermediate">Intermediate</span><span class="caret">▾</span></button><div class="gmenu" id="gmenu" role="menu"><div class="gm-grp"><div class="gm-h"><span class="tier t-easy">Easy</span><span>Easy to learn — a great place to start</span></div><a class="gm-item" href="html.en.html"><span class="ic">🧱</span><span class="gm-t"><b>HTML</b><small>The structure of every web page. Your first step into web development.</small></span></a><a class="gm-item" href="css.en.html"><span class="ic">🎨</span><span class="gm-t"><b>CSS</b><small>The look and layout of web pages: colors, fonts, spacing, Flexbox, Grid, responsive design.</small></span></a><a class="gm-item" href="python.en.html"><span class="ic">🐍</span><span class="gm-t"><b>Python</b><small>The most beginner-friendly language. A great first language for learning logic.</small></span></a><a class="gm-item" href="sql.en.html"><span class="ic">🗄️</span><span class="gm-t"><b>SQL</b><small>The language of databases: storing, searching, and connecting data.</small></span></a><a class="gm-item" href="git.en.html"><span class="ic">🌿</span><span class="gm-t"><b>Git &amp; GitHub</b><small>Version control: save your code&#x27;s history, go back to earlier versions, and collaborate with a group.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-intermediate">Intermediate</span><span>Needs a few basics first</span></div><a class="gm-item" href="javascript.en.html"><span class="ic">🟨</span><span class="gm-t"><b>JavaScript</b><small>The language of the web. Runs in the browser and on the server (Node.js).</small></span></a><a class="gm-item" href="php.en.html"><span class="ic">🐘</span><span class="gm-t"><b>PHP</b><small>Server-side language: forms, login, and web apps that connect to a database.</small></span></a><a class="gm-item" href="java.en.html"><span class="ic">☕</span><span class="gm-t"><b>Java</b><small>Strongly typed and OOP-focused. Used for Android, enterprise systems, and many school subjects.</small></span></a><a class="gm-item cur" href="csharp.en.html"><span class="ic">🟪</span><span class="gm-t"><b>C#</b><small>Microsoft&#x27;s modern, strongly typed language. Used for Windows apps, Unity games, the web (ASP.NET) and enterprise systems.</small></span></a><a class="gm-item" href="linux.en.html"><span class="ic">🐧</span><span class="gm-t"><b>Linux</b><small>Terminal commands → permissions and processes → Bash scripting, networking, sysadmin and security.</small></span></a></div><div class="gm-grp"><div class="gm-h"><span class="tier t-hard">Hard</span><span>Hardest — best after you know another language</span></div><a class="gm-item" href="c.en.html"><span class="ic">🔧</span><span class="gm-t"><b>C</b><small>Low-level: memory, pointers, and how the computer really works.</small></span></a><a class="gm-item" href="cpp.en.html"><span class="ic">⚙️</span><span class="gm-t"><b>C++</b><small>C with OOP, the STL and modern features. Used for games, competitive programming, and systems.</small></span></a></div></div></div>
+<div class="tn-parts" role="navigation"><a class="tn-chip" href="#roadmap" data-p="roadmap">Roadmap</a><a class="tn-chip" href="#part-start-here" data-p="part-start-here">Start</a><a class="tn-chip" href="#part-easy" data-p="part-easy">Basics</a><a class="tn-chip" href="#part-intermediate" data-p="part-intermediate">Deeper</a><a class="tn-chip" href="#part-hard" data-p="part-hard">Advanced</a><a class="tn-chip" href="#part-cheat-sheet" data-p="part-cheat-sheet">Cheat Sheet</a></div><button class="tool sbtn" id="sbtn" aria-expanded="false" aria-controls="settings" title="Settings">⚙<span class="sbtn-l"> Settings</span></button></header><div id="prog"></div><div class="layout"><nav aria-label="Topics">
+<div class="side-card"><span class="ic">🟪</span><div><b>C#</b><small><span class="tier t-intermediate">Intermediate</span> 24 sections</small></div>
+<button class="tool side-x" id="sidehide" title="Hide sidebar" aria-label="Hide sidebar">«</button></div>
+<div class="side-prog"><div class="bar"><i></i></div><span data-tpl="{n} / {t} read"></span><button id="preset" title="Reset progress">↺</button></div>
+<input class="filter" id="filter" placeholder="🔍 Search topics or words..." aria-label="Search">
+<details class="grp" open data-part="part-start-here"><summary><span>Getting started</span><em>2</em></summary><a href="#setup-net-sdk-at-pag-run"><b>01</b><span>Setup: the .NET SDK and running code</span><i class="ck">✓</i></a><a href="#paano-mag-isip-kapag-nagco-code-problem-solving"><b>02</b><span>How to think when coding (problem-solving)</span><i class="ck">✓</i></a><a href="#roadmap"><b>◆</b><span>Roadmap: how to study</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-easy"><summary><span>Part 1 · Basics</span><em>6</em></summary><a href="#variables-types-at-console"><b>03</b><span>Variables, types and the Console</span><i class="ck">✓</i></a><a href="#input-at-type-conversion"><b>04</b><span>Input and type conversion</span><i class="ck">✓</i></a><a href="#conditions-at-switch"><b>05</b><span>Conditions and switch</span><i class="ck">✓</i></a><a href="#loops"><b>06</b><span>Loops</span><i class="ck">✓</i></a><a href="#arrays-at-list"><b>07</b><span>Arrays and List</span><i class="ck">✓</i></a><a href="#methods"><b>08</b><span>Methods</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-intermediate"><summary><span>Part 2 · Going deeper</span><em>5</em></summary><a href="#classes-objects-at-properties"><b>09</b><span>Classes, objects and properties</span><i class="ck">✓</i></a><a href="#strings-nang-mas-malalim"><b>10</b><span>Strings in depth</span><i class="ck">✓</i></a><a href="#collections-list-dictionary-hashset-queue"><b>11</b><span>Collections: List, Dictionary, HashSet, Queue</span><i class="ck">✓</i></a><a href="#exceptions"><b>12</b><span>Exceptions</span><i class="ck">✓</i></a><a href="#files-text-csv-at-json"><b>13</b><span>Files: text, CSV and JSON</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-hard"><summary><span>Part 3 · Advanced</span><em>7</em></summary><a href="#inheritance-interfaces-at-polymorphism"><b>14</b><span>Inheritance, interfaces and polymorphism</span><i class="ck">✓</i></a><a href="#linq-pag-query-ng-data"><b>15</b><span>LINQ: querying data</span><i class="ck">✓</i></a><a href="#generics-records-at-enums"><b>16</b><span>Generics, records and enums</span><i class="ck">✓</i></a><a href="#async-at-await"><b>17</b><span>Async and await</span><i class="ck">✓</i></a><a href="#delegates-events-at-lambdas"><b>18</b><span>Delegates, events and lambdas</span><i class="ck">✓</i></a><a href="#practice-project-to-do-app-na-naka-save-sa-json"><b>19</b><span>Practice project: a to-do app saved to JSON</span><i class="ck">✓</i></a><a href="#susunod-na-hakbang-project-ideas"><b>20</b><span>Next steps: project ideas</span><i class="ck">✓</i></a></details><details class="grp" open data-part="part-cheat-sheet"><summary><span>Cheat Sheet</span><em>3</em></summary><a href="#c-quick-reference"><b>21</b><span>C# quick reference</span><i class="ck">✓</i></a><a href="#mga-karaniwang-pagkakamali"><b>22</b><span>Common mistakes</span><i class="ck">✓</i></a><a href="#glossary"><b>23</b><span>Glossary</span><i class="ck">✓</i></a></details></nav><main><div class="part-title" id="part-start-here">Getting started</div><section class="lesson" id="setup-net-sdk-at-pag-run" data-part="part-start-here"><h2><span class="secno">1.</span>Setup: the .NET SDK and running code</h2><p>Install the <strong>.NET SDK 8</strong> (or newer) from dotnet.microsoft.com. Editor: <strong>Visual Studio Community</strong> (Windows), <strong>VS Code + C# Dev Kit</strong>, or <strong>JetBrains Rider</strong>.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">dotnet --version              # check that it's installed
+dotnet new console -o HelloApp
+cd HelloApp
+dotnet run                    # compile + run
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div>
+<p>This is the <code>Program.cs</code> that <code>dotnet new console</code> creates:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">Console.WriteLine("Hello, World!");
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">Hello, World!</pre></details></div></div>
+<p>Since C# 9, you can write code directly in <code>Program.cs</code> (<strong>top-level statements</strong>). Here's the same program written the "old" way, which you'll still see in many tutorials and schools:</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">using System;
+
+namespace HelloApp
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Hello, World!");
+        }
+    }
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">Hello, World!</pre></details></div></div>
+<ul>
+<li>The result is the same. This guide uses the short form.</li>
+<li>C# is <strong>case-sensitive</strong>: <code>Console</code> ≠ <code>console</code>.</li>
+<li>Every statement ends with <code>;</code> and blocks go inside <code>{ }</code>.</li>
+<li><code>dotnet new console</code> needs internet the first time (for the templates). After that, <code>dotnet run</code> works offline.</li>
+</ul><div class="pager"><span></span><a class="nx" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>Next →</small><span>2. How to think when coding (problem-solving)</span></a></div></section><section class="lesson" id="paano-mag-isip-kapag-nagco-code-problem-solving" data-part="part-start-here"><h2><span class="secno">2.</span>How to think when coding (problem-solving)</h2><p>Programming is <strong>not memorizing syntax</strong> — it's thinking in <em>steps</em>. You can always look up syntax in the cheat sheet. Use this workflow for <strong>every</strong> problem you solve:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What to do</th>
+<th>Ask yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Understand</td>
+<td>Read the problem twice. Write down the <strong>input</strong> and <strong>output</strong>.</td>
+<td>"What am I given? What must I produce?"</td>
+</tr>
+<tr>
+<td>2. Example by hand</td>
+<td>Make 2–3 sample inputs and solve them <strong>on paper</strong>.</td>
+<td>"If I were the computer, what would I do step by step?"</td>
+</tr>
+<tr>
+<td>3. Pseudocode</td>
+<td>Write the steps in plain words, not code yet.</td>
+<td>"Which steps repeat? What decisions are made?"</td>
+</tr>
+<tr>
+<td>4. Code bit by bit</td>
+<td>Code one step, <strong>run it</strong>, check it, then continue.</td>
+<td>"Does this small piece work yet?"</td>
+</tr>
+<tr>
+<td>5. Test</td>
+<td>Try normal, empty/zero, negative, and large inputs.</td>
+<td>"Where could this break?"</td>
+</tr>
+<tr>
+<td>6. Clean up</td>
+<td>Fix variable names, remove duplicate code.</td>
+<td>"Would someone else understand this?"</td>
+</tr>
+</tbody>
+</table>
+<h3>The 4 building blocks of every program</h3>
+<ol>
+<li><strong>Sequence</strong> — instructions one after another.</li>
+<li><strong>Selection</strong> — <code>if / else</code> (making decisions).</li>
+<li><strong>Repetition</strong> — <code>loop</code> (repeating).</li>
+<li><strong>Abstraction</strong> — <code>function</code> (giving a name to a group of steps).</li>
+</ol>
+<p>Almost every problem is just a combination of these. When you're stuck, ask: <em>"Where is the decision here? What repeats?"</em></p>
+<h3>Example: "Find the largest number in a list"</h3>
+<p><strong>Pseudocode:</strong></p>
+<div class="codecard plain"><pre><code class="language-text">max = first item
+for each item in the list:
+    if item &gt; max:
+        max = item
+return max
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> This is <b>pseudocode</b> — it isn't run. You write it on paper or in a comment to plan the steps before coding.</div></div></div>
+<p><strong>In C#:</strong></p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">int[] nums = { 4, 9, 2, 7 };
+int max = nums[0];
+foreach (int n in nums)
+{
+    if (n &gt; max) max = n;
+}
+Console.WriteLine(max);   // 9
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">9</pre></details></div></div>
+<h3>Common patterns you'll use again and again</h3>
+<ul>
+<li><strong>Accumulator</strong> — <code>total = 0</code>, then in the loop <code>total = total + x</code> (sum, count, product).</li>
+<li><strong>Max/Min tracker</strong> — like the example above.</li>
+<li><strong>Counter / frequency map</strong> — count how many times each item appears.</li>
+<li><strong>Flag</strong> — <code>found = false</code>, set it to <code>true</code> when something is found.</li>
+<li><strong>Two pointers</strong> — one index at the start, one at the end, move them toward each other (e.g. palindrome check).</li>
+<li><strong>Divide the problem</strong> — split it into small functions.</li>
+</ul>
+<h3>When there's an error (debugging)</h3>
+<ol>
+<li><strong>Read the error message</strong> — it tells you the <em>line number</em> and the kind of error.</li>
+<li><strong>Print debugging</strong> — print values in the middle of the code to see where things differ from what you expect.</li>
+<li><strong>Rubber duck</strong> — explain the code line by line out loud. You'll often spot the mistake while explaining.</li>
+<li><strong>Shrink the problem</strong> — comment out parts until you find which line causes the problem.</li>
+<li>If you've been stuck for 30+ minutes, take a break. Seriously — it works.</li>
+</ol>
+<blockquote>
+<p><strong>Golden rule:</strong> code every day, even for 30 minutes. Consistency beats one long session per week.</p>
+</blockquote><div class="pager"><a class="pv" href="#setup-net-sdk-at-pag-run"><small>← Previous</small><span>1. Setup: the .NET SDK and running code</span></a><a class="nx" href="#roadmap"><small>Next →</small><span>Roadmap: how to study this guide</span></a></div></section><section class="lesson roadmap" id="roadmap" data-part="part-start-here"><h2>Roadmap: how to study this guide</h2><p>Read it <b>in order</b>. Each section builds on the previous one. Don't move on until you can type the current section's examples from memory and explain what every line does.</p><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 1 · Basics</span><span class="rm-count">6 sections</span></div><div class="rm-grid"><a class="rm-item" href="#variables-types-at-console"><b>03</b><span>Variables, types and the Console</span></a><a class="rm-item" href="#input-at-type-conversion"><b>04</b><span>Input and type conversion</span></a><a class="rm-item" href="#conditions-at-switch"><b>05</b><span>Conditions and switch</span></a><a class="rm-item" href="#loops"><b>06</b><span>Loops</span></a><a class="rm-item" href="#arrays-at-list"><b>07</b><span>Arrays and List</span></a><a class="rm-item" href="#methods"><b>08</b><span>Methods</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 2 · Going deeper</span><span class="rm-count">5 sections</span></div><div class="rm-grid"><a class="rm-item" href="#classes-objects-at-properties"><b>09</b><span>Classes, objects and properties</span></a><a class="rm-item" href="#strings-nang-mas-malalim"><b>10</b><span>Strings in depth</span></a><a class="rm-item" href="#collections-list-dictionary-hashset-queue"><b>11</b><span>Collections: List, Dictionary, HashSet, Queue</span></a><a class="rm-item" href="#exceptions"><b>12</b><span>Exceptions</span></a><a class="rm-item" href="#files-text-csv-at-json"><b>13</b><span>Files: text, CSV and JSON</span></a></div></div><div class="rm-part"><div class="rm-head"><span class="rm-title">Part 3 · Advanced</span><span class="rm-count">7 sections</span></div><div class="rm-grid"><a class="rm-item" href="#inheritance-interfaces-at-polymorphism"><b>14</b><span>Inheritance, interfaces and polymorphism</span></a><a class="rm-item" href="#linq-pag-query-ng-data"><b>15</b><span>LINQ: querying data</span></a><a class="rm-item" href="#generics-records-at-enums"><b>16</b><span>Generics, records and enums</span></a><a class="rm-item" href="#async-at-await"><b>17</b><span>Async and await</span></a><a class="rm-item" href="#delegates-events-at-lambdas"><b>18</b><span>Delegates, events and lambdas</span></a><a class="rm-item" href="#practice-project-to-do-app-na-naka-save-sa-json"><b>19</b><span>Practice project: a to-do app saved to JSON</span></a><a class="rm-item" href="#susunod-na-hakbang-project-ideas"><b>20</b><span>Next steps: project ideas</span></a></div></div><a class="rm-cheat" href="#c-quick-reference"><span>⌘</span> Forgot the syntax? Jump to the <b>Cheat Sheet</b> at the end →</a><div class="pager"><a class="pv" href="#paano-mag-isip-kapag-nagco-code-problem-solving"><small>← Previous</small><span>2. How to think when coding (problem-solving)</span></a><a class="nx" href="#variables-types-at-console"><small>Next →</small><span>3. Variables, types and the Console</span></a></div></section><div class="part-title" id="part-easy">Part 1 · Basics</div><section class="lesson" id="variables-types-at-console" data-part="part-easy"><h2><span class="secno">3.</span>Variables, types and the Console</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">string name = "Juan";
+int age = 19;
+double gpa = 1.75;
+decimal price = 49.99m;        // m = decimal (for money)
+bool enrolled = true;
+char grade = 'A';
+var course = "BSIT";           // var: the compiler infers the type (string)
+
+Console.WriteLine("Name: " + name);
+Console.WriteLine($"{name} is {age} years old, GPA {gpa}");   // string interpolation
+Console.WriteLine($"Price: ₱{price:N2}  |  Course: {course}");
+Console.WriteLine($"Next year: {age + 1}");
+
+const double PI = 3.14159;     // const: can't be changed
+Console.WriteLine($"PI = {PI:F2}");
+Console.WriteLine(int.MaxValue);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">Name: Juan
+Juan is 19 years old, GPA 1.75
+Price: ₱49.99  |  Course: BSIT
+Next year: 20
+PI = 3.14
+2147483647</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td><code>42</code></td>
+<td>whole numbers (±2.1 billion)</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td><code>5_000_000_000L</code></td>
+<td>big whole numbers</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td><code>3.14</code></td>
+<td>decimals (fast, tiny rounding errors)</td>
+</tr>
+<tr>
+<td><code>decimal</code></td>
+<td><code>19.99m</code></td>
+<td>money (exact)</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>true</code> / <code>false</code></td>
+<td>yes or no</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><code>'A'</code></td>
+<td>one character (single quotes)</td>
+</tr>
+<tr>
+<td><code>string</code></td>
+<td><code>"Hi"</code></td>
+<td>text (double quotes)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>Console.WriteLine</code> adds a newline at the end; <code>Console.Write</code> doesn't.</li>
+<li><code>$"..."</code> is the easiest way to format. Inside <code>{ }</code> you can put expressions and formats: <code>{price:N2}</code> (2 decimals, with commas), <code>{gpa:F1}</code> (1 decimal), <code>{n:N0}</code> (with commas). <code>{price:C}</code> formats currency based on the computer's region.</li>
+<li>C# is strongly typed: <code>int age = "19";</code> is a <strong>compile error</strong>.</li>
+</ul><div class="callout tip"><div class="co-h">💡 Tip</div><p>Use <code>var</code> when the type is obvious (<code>var list = new List&lt;string&gt;();</code>). Write the type out when it isn't (<code>decimal total = GetTotal();</code>).</p></div><div class="pager"><a class="pv" href="#roadmap"><small>← Previous</small><span>Roadmap: how to study this guide</span></a><a class="nx" href="#input-at-type-conversion"><small>Next →</small><span>4. Input and type conversion</span></a></div></section><section class="lesson" id="input-at-type-conversion" data-part="part-easy"><h2><span class="secno">4.</span>Input and type conversion</h2><p><code>Console.ReadLine()</code> always returns a <strong>string</strong>. You have to convert it when you need a number.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">Console.Write("Name: ");
+string name = Console.ReadLine();
+
+Console.Write("Age: ");
+string text = Console.ReadLine();
+
+if (int.TryParse(text, out int age))
+{
+    Console.WriteLine($"Hi {name}! Next year you'll be {age + 1}.");
+}
+else
+{
+    Console.WriteLine("That's not a number.");
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Terminal session <span class="muted">(<b class="typed">highlighted</b> text is what the user typed)</span></summary><pre class="out">Name: <b class="typed">Juan</b>
+Age: <b class="typed">19</b>
+Hi Juan! Next year you&#x27;ll be 20.</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When the input is wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int.Parse("12")</code></td>
+<td>throws a <code>FormatException</code> (crashes if not caught)</td>
+</tr>
+<tr>
+<td><code>int.TryParse(s, out int n)</code></td>
+<td>returns <code>false</code>, no crash ✅</td>
+</tr>
+<tr>
+<td><code>Convert.ToInt32(s)</code></td>
+<td>like <code>Parse</code>, but <code>null</code> → 0</td>
+</tr>
+<tr>
+<td><code>double.TryParse</code>, <code>decimal.TryParse</code></td>
+<td>the same, for decimals</td>
+</tr>
+</tbody>
+</table>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">int a = 7, b = 2;
+Console.WriteLine(a / b);          // 3   (int / int = int)
+Console.WriteLine((double)a / b);  // 3.5 (cast first)
+Console.WriteLine(a % b);          // 1   (remainder)
+Console.WriteLine(10.ToString() + "5");   // "105"
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">3
+3.5
+1
+105</pre></details></div></div>
+<ul>
+<li>Always use <code>TryParse</code> for user input — you never know what they'll type.</li>
+<li><code>(double)a</code> is a <strong>cast</strong>: it tells the compiler to treat the value as a double.</li>
+</ul><div class="callout warn"><div class="co-h">⚠️ Watch out</div><p><code>Console.ReadLine()</code> can return <code>null</code> (e.g. when Ctrl+Z/Ctrl+D is pressed). <code>TryParse</code> handles that safely — it just returns <code>false</code>.</p></div><div class="pager"><a class="pv" href="#variables-types-at-console"><small>← Previous</small><span>3. Variables, types and the Console</span></a><a class="nx" href="#conditions-at-switch"><small>Next →</small><span>5. Conditions and switch</span></a></div></section><section class="lesson" id="conditions-at-switch" data-part="part-easy"><h2><span class="secno">5.</span>Conditions and switch</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">int grade = 86;
+
+if (grade &gt;= 90)
+    Console.WriteLine("Excellent");
+else if (grade &gt;= 75)
+    Console.WriteLine("Passed");
+else
+    Console.WriteLine("Failed");
+
+bool hasId = true;
+int age = 17;
+if (age &gt;= 18 &amp;&amp; hasId) Console.WriteLine("Can enter");
+if (age &lt; 18 || !hasId) Console.WriteLine("Not allowed");
+
+string result = grade &gt;= 75 ? "PASS" : "FAIL";   // ternary
+Console.WriteLine(result);
+
+// switch expression (C# 8+): short and returns a value
+string remark = grade switch
+{
+    &gt;= 90 =&gt; "A",
+    &gt;= 80 =&gt; "B",
+    &gt;= 75 =&gt; "C",
+    _     =&gt; "F"            // _ = everything else (default)
+};
+Console.WriteLine(remark);
+
+// classic switch statement
+string day = "Sat";
+switch (day)
+{
+    case "Sat":
+    case "Sun":
+        Console.WriteLine("Weekend");
+        break;
+    default:
+        Console.WriteLine("Weekday");
+        break;
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">Passed
+Not allowed
+PASS
+B
+Weekend</pre></details></div></div>
+<ul>
+<li><code>==</code> compares, <code>=</code> assigns. In C#, <code>if (x = 5)</code> is a compile error — luckily.</li>
+<li><code>&amp;&amp;</code> and <code>||</code> <strong>short-circuit</strong>: once the answer is known, the right side isn't checked.</li>
+<li>In a classic <code>switch</code>, every <code>case</code> needs a <code>break</code> (or <code>return</code>) at the end.</li>
+</ul><div class="pager"><a class="pv" href="#input-at-type-conversion"><small>← Previous</small><span>4. Input and type conversion</span></a><a class="nx" href="#loops"><small>Next →</small><span>6. Loops</span></a></div></section><section class="lesson" id="loops" data-part="part-easy"><h2><span class="secno">6.</span>Loops</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">// for: when you know how many times
+for (int i = 1; i &lt;= 5; i++)
+    Console.Write(i + " ");
+Console.WriteLine();
+
+// while: as long as the condition is true
+int n = 10;
+while (n &gt; 0)
+{
+    Console.Write(n + " ");
+    n -= 3;
+}
+Console.WriteLine();
+
+// do-while: runs at least once
+int tries = 0;
+do { tries++; } while (tries &lt; 3);
+Console.WriteLine($"tries = {tries}");
+
+// foreach: every item in a collection
+string[] fruits = { "apple", "banana", "mango" };
+foreach (string f in fruits)
+    Console.WriteLine(f.ToUpper());
+
+// break and continue
+for (int i = 1; i &lt;= 10; i++)
+{
+    if (i % 2 == 0) continue;   // skip the even ones
+    if (i &gt; 7) break;           // stop here
+    Console.Write(i + " ");
+}
+Console.WriteLine();
+
+// accumulator
+int total = 0;
+for (int i = 1; i &lt;= 100; i++) total += i;
+Console.WriteLine($"1 + 2 + ... + 100 = {total}");
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">1 2 3 4 5 
+10 7 4 1 
+tries = 3
+APPLE
+BANANA
+MANGO
+1 3 5 7 
+1 + 2 + ... + 100 = 5050</pre></details></div></div>
+<ul>
+<li>You can't change a collection while looping over it with <code>foreach</code> (it throws). Use <code>for</code> or build a new list.</li>
+<li>Infinite loop? Make sure the variable in the condition changes. Press <code>Ctrl+C</code> to stop it.</li>
+</ul><div class="example"><div class="ex-kicker">Example program</div><h3>Multiplication table</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Print the multiplication table for 1 to 5, with aligned columns.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p>Two loops: the outer one for rows, the inner one for columns. Use <code>{x,4}</code> for a width of 4.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">for (int r = 1; r &lt;= 5; r++)
+{
+    for (int c = 1; c &lt;= 5; c++)
+        Console.Write($"{r * c,4}");
+    Console.WriteLine();
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">   1   2   3   4   5
+   2   4   6   8  10
+   3   6   9  12  15
+   4   8  12  16  20
+   5  10  15  20  25</pre></details></div></div></div><div class="pager"><a class="pv" href="#conditions-at-switch"><small>← Previous</small><span>5. Conditions and switch</span></a><a class="nx" href="#arrays-at-list"><small>Next →</small><span>7. Arrays and List</span></a></div></section><section class="lesson" id="arrays-at-list" data-part="part-easy"><h2><span class="secno">7.</span>Arrays and List</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">// Array: fixed size
+int[] scores = { 90, 75, 88, 62 };
+Console.WriteLine(scores[0]);          // 90 (indexes start at 0)
+Console.WriteLine(scores.Length);      // 4
+scores[3] = 70;
+Array.Sort(scores);
+Console.WriteLine(string.Join(", ", scores));
+
+string[] names = new string[3];        // [null, null, null]
+names[0] = "Ana";
+
+// List&lt;T&gt;: grows and shrinks
+var todo = new List&lt;string&gt; { "Review", "Code" };
+todo.Add("Sleep");
+todo.Insert(0, "Eat");
+todo.Remove("Code");
+Console.WriteLine($"{todo.Count} items: {string.Join(" | ", todo)}");
+Console.WriteLine(todo.Contains("Sleep"));
+Console.WriteLine(todo.IndexOf("Sleep"));
+
+// 2D array
+int[,] grid = { { 1, 2, 3 }, { 4, 5, 6 } };
+Console.WriteLine(grid[1, 2]);         // 6
+Console.WriteLine($"{grid.GetLength(0)} rows x {grid.GetLength(1)} cols");
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">90
+4
+70, 75, 88, 90
+3 items: Eat | Review | Sleep
+True
+2
+6
+2 rows x 3 cols</pre></details></div></div>
+<ul>
+<li>Use an <strong>array</strong> when the count won't change; use <strong><code>List&lt;T&gt;</code></strong> for almost everything else.</li>
+<li><code>List&lt;int&gt;</code> is a list of <code>int</code> only — <code>&lt;T&gt;</code> is the type of the contents (generics).</li>
+<li><code>scores[4]</code> on a 4-item array → <code>IndexOutOfRangeException</code>. The last index is <code>Length - 1</code> (or <code>scores[^1]</code>).</li>
+</ul><div class="pager"><a class="pv" href="#loops"><small>← Previous</small><span>6. Loops</span></a><a class="nx" href="#methods"><small>Next →</small><span>8. Methods</span></a></div></section><section class="lesson" id="methods" data-part="part-easy"><h2><span class="secno">8.</span>Methods</h2><p>A <strong>method</strong> is a named group of code you can call again.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">Console.WriteLine(Add(3, 4));
+Console.WriteLine(Average(new[] { 90.0, 85, 77 }));
+Greet("Ana");
+Greet("Ben", "Good morning");
+Console.WriteLine(Square(9));
+
+Swap(out int x, out int y);
+Console.WriteLine($"{x} {y}");
+
+int count = 5;
+Increment(ref count);
+Console.WriteLine(count);
+
+int Add(int a, int b)
+{
+    return a + b;
+}
+
+double Average(double[] values)
+{
+    double sum = 0;
+    foreach (double v in values) sum += v;
+    return values.Length == 0 ? 0 : sum / values.Length;
+}
+
+void Greet(string name, string greeting = "Hello")   // default parameter
+{
+    Console.WriteLine($"{greeting}, {name}!");
+}
+
+int Square(int n) =&gt; n * n;                           // expression-bodied
+
+void Swap(out int a, out int b) { a = 1; b = 2; }     // out: returns extra values
+void Increment(ref int n) { n++; }                    // ref: changes the original
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">7
+84
+Hello, Ana!
+Good morning, Ben!
+81
+1 2
+6</pre></details></div></div>
+<ul>
+<li><code>void</code> = returns nothing. If there's a type (<code>int</code>, <code>double</code>), you need a <code>return</code>.</li>
+<li>A <strong>parameter</strong> is in the definition (<code>int a</code>); an <strong>argument</strong> is the value you pass (<code>3</code>).</li>
+<li>The default is <strong>by value</strong>: the method gets a copy. Use <code>ref</code>/<code>out</code> when you need to change the original.</li>
+<li>In a class, methods are written inside it, usually with <code>static</code> or an access modifier (<code>public</code>, <code>private</code>).</li>
+</ul><div class="pager"><a class="pv" href="#arrays-at-list"><small>← Previous</small><span>7. Arrays and List</span></a><a class="nx" href="#classes-objects-at-properties"><small>Next →</small><span>9. Classes, objects and properties</span></a></div></section><div class="part-title" id="part-intermediate">Part 2 · Going deeper</div><section class="lesson" id="classes-objects-at-properties" data-part="part-intermediate"><h2><span class="secno">9.</span>Classes, objects and properties</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">var a = new Student("Ana", "BSIT");
+a.AddGrade(92); a.AddGrade(88);
+var b = new Student("Ben", "BSCS") { Year = 2 };     // object initializer
+b.AddGrade(70);
+
+Console.WriteLine(a);
+Console.WriteLine(b);
+Console.WriteLine($"Total students: {Student.Count}");
+
+class Student
+{
+    public static int Count = 0;                  // belongs to the class, not each object
+
+    private readonly List&lt;int&gt; grades = new();    // private: only inside the class
+
+    public string Name { get; }                   // read-only property
+    public string Course { get; set; }
+    public int Year { get; set; } = 1;            // with a default
+
+    public double Average =&gt; grades.Count == 0 ? 0 : grades.Average();   // computed property
+
+    public Student(string name, string course)    // constructor
+    {
+        Name = name;
+        Course = course;
+        Count++;
+    }
+
+    public void AddGrade(int g)
+    {
+        if (g &lt; 0 || g &gt; 100) throw new ArgumentOutOfRangeException(nameof(g));
+        grades.Add(g);
+    }
+
+    public override string ToString() =&gt; $"{Name} ({Course} {Year}) avg {Average:F1}";
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">Ana (BSIT 1) avg 90.0
+Ben (BSCS 2) avg 70.0
+Total students: 2</pre></details></div></div>
+<ul>
+<li>A <strong>class</strong> is a blueprint; an <strong>object</strong> is made from it with <code>new</code>.</li>
+<li>A <strong>property</strong> (<code>{ get; set; }</code>) is how C# exposes data. A <strong>field</strong> (<code>grades</code>) is usually <code>private</code>.</li>
+<li><code>ToString()</code> is what gets called when you print the object.</li>
+<li>In a top-level program, classes go <strong>below</strong> the statements (or in their own <code>.cs</code> file).</li>
+</ul><div class="callout tip"><div class="co-h">💡 Tip</div><p>Follow C# naming conventions: <code>PascalCase</code> for classes, methods and properties (<code>GetTotal</code>, <code>Name</code>); <code>camelCase</code> for locals and parameters (<code>total</code>, <code>name</code>); <code>_camelCase</code> for private fields.</p></div><div class="pager"><a class="pv" href="#methods"><small>← Previous</small><span>8. Methods</span></a><a class="nx" href="#strings-nang-mas-malalim"><small>Next →</small><span>10. Strings in depth</span></a></div></section><section class="lesson" id="strings-nang-mas-malalim" data-part="part-intermediate"><h2><span class="secno">10.</span>Strings in depth</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">string s = "  Hello, World  ";
+Console.WriteLine(s.Trim());
+Console.WriteLine(s.ToUpper().Trim());
+Console.WriteLine(s.Contains("World"));
+Console.WriteLine("report.pdf".EndsWith(".pdf"));
+Console.WriteLine("banana".IndexOf('n'));
+Console.WriteLine("banana".Replace("a", "o"));
+Console.WriteLine("JavaScript".Substring(4));       // Script
+Console.WriteLine("JavaScript"[..4]);               // Java (range)
+
+string csv = "Ana,BSIT,1.5";
+string[] parts = csv.Split(',');
+Console.WriteLine($"{parts[0]} / {parts[1]}");
+Console.WriteLine(string.Join(" - ", parts));
+
+Console.WriteLine("abc".Equals("ABC", StringComparison.OrdinalIgnoreCase));
+Console.WriteLine(string.IsNullOrWhiteSpace("   "));
+Console.WriteLine("7".PadLeft(3, '0'));             // 007
+
+string path = @"C:\Users\Juan\notes.txt";            // verbatim: no escapes
+string multi = """
+    Line 1
+    Line 2
+    """;                                           // raw string (C# 11)
+Console.WriteLine(path);
+Console.WriteLine(multi);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><div class="out-label">Contents of the sample file <code>notes.txt</code> that it reads:</div><pre class="out">Line 1
+Line 2</pre><details class="outd" data-long="1"><summary>Output <span class="muted">· 16 lines — click to open</span></summary><pre class="out">Hello, World
+HELLO, WORLD
+True
+True
+2
+bonono
+Script
+Java
+Ana / BSIT
+Ana - BSIT - 1.5
+True
+True
+007
+C:\Users\Juan\notes.txt
+Line 1
+Line 2</pre></details></div></div>
+<h3>StringBuilder: for many concatenations</h3>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">using System.Text;
+
+var sb = new StringBuilder();
+for (int i = 1; i &lt;= 5; i++)
+    sb.Append(i).Append(i &lt; 5 ? "," : "");
+Console.WriteLine(sb.ToString());
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">1,2,3,4,5</pre></details></div></div>
+<ul>
+<li><code>string</code> is <strong>immutable</strong>: every <code>+</code> creates a new string. In a loop with thousands of concatenations, use <code>StringBuilder</code>.</li>
+<li>For case-insensitive comparisons, use <code>StringComparison.OrdinalIgnoreCase</code> rather than <code>ToLower()</code> on both sides.</li>
+</ul><div class="pager"><a class="pv" href="#classes-objects-at-properties"><small>← Previous</small><span>9. Classes, objects and properties</span></a><a class="nx" href="#collections-list-dictionary-hashset-queue"><small>Next →</small><span>11. Collections: List, Dictionary, HashSet, Queue</span></a></div></section><section class="lesson" id="collections-list-dictionary-hashset-queue" data-part="part-intermediate"><h2><span class="secno">11.</span>Collections: List, Dictionary, HashSet, Queue</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">// Dictionary&lt;TKey, TValue&gt;: key -&gt; value
+var stock = new Dictionary&lt;string, int&gt;
+{
+    ["pen"] = 12,
+    ["notebook"] = 5
+};
+stock["eraser"] = 8;                 // add or replace
+stock["pen"] -= 2;
+
+foreach (var (item, qty) in stock)
+    Console.WriteLine($"{item,-10}{qty,3}");
+
+if (stock.TryGetValue("ruler", out int r)) Console.WriteLine(r);
+else Console.WriteLine("ruler: none");
+
+Console.WriteLine(stock.ContainsKey("pen"));
+stock.Remove("eraser");
+Console.WriteLine(stock.Count);
+
+// HashSet&lt;T&gt;: no duplicates, fast Contains
+var tags = new HashSet&lt;string&gt; { "csharp", "dotnet", "csharp" };
+tags.Add("unity");
+Console.WriteLine($"{tags.Count}: {string.Join(", ", tags)}");
+
+// Queue (FIFO) and Stack (LIFO)
+var line = new Queue&lt;string&gt;(new[] { "Ana", "Ben" });
+line.Enqueue("Cy");
+Console.WriteLine(line.Dequeue());   // Ana — first in, first out
+
+var undo = new Stack&lt;string&gt;();
+undo.Push("type A"); undo.Push("type B");
+Console.WriteLine(undo.Pop());       // type B — last in, first out
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">pen        10
+notebook    5
+eraser      8
+ruler: none
+True
+2
+3: csharp, dotnet, unity
+Ana
+type B</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An ordered list</td>
+<td><code>List&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>Look up by key</td>
+<td><code>Dictionary&lt;K,V&gt;</code></td>
+</tr>
+<tr>
+<td>Unique values</td>
+<td><code>HashSet&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>A line (first-in, first-out)</td>
+<td><code>Queue&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>Undo / go back (last-in, first-out)</td>
+<td><code>Stack&lt;T&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>stock["ruler"]</code> when there's no <code>"ruler"</code> throws a <code>KeyNotFoundException</code>. Use <code>TryGetValue</code> or <code>GetValueOrDefault</code>.</li>
+</ul><div class="example"><div class="ex-kicker">Example program</div><h3>Count words</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>Count how many times each word appears (case-insensitive) and print them from most to least.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>Dictionary&lt;string,int&gt;</code>; for each word, <code>counts[w] = counts.GetValueOrDefault(w) + 1</code>. To sort, <code>OrderByDescending</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">string text = "The cat and the dog and THE bird";
+var counts = new Dictionary&lt;string, int&gt;();
+foreach (string w in text.ToLower().Split(' '))
+    counts[w] = counts.GetValueOrDefault(w) + 1;
+
+foreach (var (word, n) in counts.OrderByDescending(p =&gt; p.Value))
+    Console.WriteLine($"{word,-6}{n}");
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">the   3
+and   2
+cat   1
+dog   1
+bird  1</pre></details></div></div></div><div class="pager"><a class="pv" href="#strings-nang-mas-malalim"><small>← Previous</small><span>10. Strings in depth</span></a><a class="nx" href="#exceptions"><small>Next →</small><span>12. Exceptions</span></a></div></section><section class="lesson" id="exceptions" data-part="part-intermediate"><h2><span class="secno">12.</span>Exceptions</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">int[] data = { 10, 0, 5 };
+
+foreach (string input in new[] { "2", "abc", "1", "9" })
+{
+    try
+    {
+        int i = int.Parse(input);
+        int result = 100 / data[i];
+        Console.WriteLine($"100 / data[{i}] = {result}");
+    }
+    catch (FormatException)
+    {
+        Console.WriteLine($"'{input}' is not a number");
+    }
+    catch (DivideByZeroException)
+    {
+        Console.WriteLine("Cannot divide by zero");
+    }
+    catch (IndexOutOfRangeException ex)
+    {
+        Console.WriteLine($"Bad index: {ex.Message}");
+    }
+    finally
+    {
+        Console.WriteLine("  (checked " + input + ")");
+    }
+}
+
+// Your own exception
+try
+{
+    Withdraw(500, 1000);
+}
+catch (InvalidOperationException ex)
+{
+    Console.WriteLine("Error: " + ex.Message);
+}
+
+void Withdraw(decimal balance, decimal amount)
+{
+    if (amount &gt; balance)
+        throw new InvalidOperationException($"Insufficient balance ({balance:N2})");
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">100 / data[2] = 20
+  (checked 2)
+&#x27;abc&#x27; is not a number
+  (checked abc)
+Cannot divide by zero
+  (checked 1)
+Bad index: Index was outside the bounds of the array.
+  (checked 9)
+Error: Insufficient balance (500.00)</pre></details></div></div>
+<ul>
+<li><strong><code>finally</code></strong> always runs — use it for cleanup (closing a file or connection).</li>
+<li>Catch <strong>specific</strong> exceptions first and the general one (<code>Exception</code>) last — or not at all.</li>
+<li>Don't use exceptions for normal flow. For example, use <code>TryParse</code> on input, not <code>try/catch</code> around <code>Parse</code>.</li>
+<li><code>throw;</code> (on its own) inside a <code>catch</code> rethrows without losing the stack trace.</li>
+</ul><div class="pager"><a class="pv" href="#collections-list-dictionary-hashset-queue"><small>← Previous</small><span>11. Collections: List, Dictionary, HashSet, Queue</span></a><a class="nx" href="#files-text-csv-at-json"><small>Next →</small><span>13. Files: text, CSV and JSON</span></a></div></section><section class="lesson" id="files-text-csv-at-json" data-part="part-intermediate"><h2><span class="secno">13.</span>Files: text, CSV and JSON</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">using System.Text.Json;
+
+// Text
+File.WriteAllText("notes.txt", "First line\n");
+File.AppendAllText("notes.txt", "Second line\n");
+Console.Write(File.ReadAllText("notes.txt"));
+
+foreach (string line in File.ReadLines("notes.txt"))
+    Console.WriteLine("&gt; " + line);
+
+Console.WriteLine(File.Exists("missing.txt"));
+
+// CSV (simple)
+var lines = File.ReadAllLines("grades.csv");
+foreach (string row in lines.Skip(1))            // skip the header
+{
+    var cols = row.Split(',');
+    Console.WriteLine($"{cols[0],-6} {cols[1],-5} {cols[2]}");
+}
+
+// JSON
+var todos = new List&lt;Todo&gt; { new("Review notes", false), new("Submit project", true) };
+string json = JsonSerializer.Serialize(todos, new JsonSerializerOptions { WriteIndented = true });
+File.WriteAllText("todos.json", json);
+
+var loaded = JsonSerializer.Deserialize&lt;List&lt;Todo&gt;&gt;(File.ReadAllText("todos.json"));
+Console.WriteLine($"{loaded.Count} todos; done: {loaded.Count(t =&gt; t.Done)}");
+
+record Todo(string Task, bool Done);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><div class="out-label">Contents of the sample file <code>grades.csv</code> that it reads:</div><pre class="out">name,course,grade
+Ana,BSIT,92
+Ben,BSCS,78
+Cy,BSIT,85
+Di,BSIS,95
+Eli,BSCS,70</pre><div class="out-label">Contents of the sample file <code>notes.txt</code> that it reads:</div><pre class="out">Line 1
+Line 2</pre><details class="outd" open><summary>Output</summary><pre class="out">First line
+Second line
+&gt; First line
+&gt; Second line
+False
+Ana    BSIT  92
+Ben    BSCS  78
+Cy     BSIT  85
+Di     BSIS  95
+Eli    BSCS  70
+2 todos; done: 1</pre></details><div class="out-label">It also created: <code>todos.json</code></div></div></div>
+<ul>
+<li><code>File.ReadAllText</code> / <code>ReadAllLines</code> — for small files. <code>File.ReadLines</code> — line by line, for big files.</li>
+<li>For more control, use <code>using var writer = new StreamWriter("out.txt");</code> — it closes automatically at the end of the block.</li>
+<li>A relative path is relative to the <strong>folder the program runs from</strong> (with <code>dotnet run</code>, the project folder).</li>
+<li>For real CSV (commas inside quotes), use a library such as CsvHelper.</li>
+</ul><div class="pager"><a class="pv" href="#exceptions"><small>← Previous</small><span>12. Exceptions</span></a><a class="nx" href="#inheritance-interfaces-at-polymorphism"><small>Next →</small><span>14. Inheritance, interfaces and polymorphism</span></a></div></section><div class="part-title" id="part-hard">Part 3 · Advanced</div><section class="lesson" id="inheritance-interfaces-at-polymorphism" data-part="part-hard"><h2><span class="secno">14.</span>Inheritance, interfaces and polymorphism</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">var shapes = new List&lt;Shape&gt; { new Circle(1), new Rectangle(2, 3), new Circle(2.5) };
+foreach (Shape s in shapes)
+    Console.WriteLine($"{s.Name,-10} area = {s.Area():F2}");   // polymorphism
+
+Console.WriteLine($"Total: {shapes.Sum(s =&gt; s.Area()):F2}");
+
+IPrintable p = new Rectangle(1, 1);
+p.Print();
+
+interface IPrintable                       // a contract: "I can print"
+{
+    void Print();
+}
+
+abstract class Shape                       // can't be created with new directly
+{
+    public abstract string Name { get; }
+    public abstract double Area();         // every child must implement it
+}
+
+class Circle : Shape
+{
+    private readonly double r;
+    public Circle(double r) =&gt; this.r = r;
+    public override string Name =&gt; "Circle";
+    public override double Area() =&gt; Math.PI * r * r;
+}
+
+class Rectangle : Shape, IPrintable        // one base class + any number of interfaces
+{
+    public double W { get; }
+    public double H { get; }
+    public Rectangle(double w, double h) { W = w; H = h; }
+    public override string Name =&gt; "Rectangle";
+    public override double Area() =&gt; W * H;
+    public void Print() =&gt; Console.WriteLine($"[{W} x {H}]");
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">Circle     area = 3.14
+Rectangle  area = 6.00
+Circle     area = 19.63
+Total: 28.78
+[1 x 1]</pre></details></div></div>
+<ul>
+<li><code>: Shape</code> = <strong>inheritance</strong> (only one base class). <code>: IPrintable</code> = <strong>interface</strong> (you can have many).</li>
+<li><code>abstract</code> = no body, must be <code>override</code>n. <code>virtual</code> = has a default, <strong>may</strong> be <code>override</code>n.</li>
+<li><strong>Polymorphism</strong>: one call (<code>s.Area()</code>), different behavior depending on the real type.</li>
+<li>When unsure, prefer <strong>interfaces</strong> and composition over long inheritance chains.</li>
+</ul><div class="pager"><a class="pv" href="#files-text-csv-at-json"><small>← Previous</small><span>13. Files: text, CSV and JSON</span></a><a class="nx" href="#linq-pag-query-ng-data"><small>Next →</small><span>15. LINQ: querying data</span></a></div></section><section class="lesson" id="linq-pag-query-ng-data" data-part="part-hard"><h2><span class="secno">15.</span>LINQ: querying data</h2><p><strong>LINQ</strong> is a way to filter, sort and group collections — like SQL, but inside C#.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">var students = new List&lt;Student&gt;
+{
+    new("Ana", "BSIT", 1.50), new("Ben", "BSCS", 2.25), new("Cy", "BSIT", 1.75),
+    new("Di", "BSCS", 1.25), new("Eli", "BSIT", 2.75)
+};
+
+var honors = students.Where(s =&gt; s.Gpa &lt;= 1.75)
+                     .OrderBy(s =&gt; s.Gpa)
+                     .Select(s =&gt; $"{s.Name} ({s.Gpa})");
+Console.WriteLine(string.Join(", ", honors));
+
+Console.WriteLine(students.Average(s =&gt; s.Gpa).ToString("F2"));
+Console.WriteLine(students.Count(s =&gt; s.Course == "BSIT"));
+Console.WriteLine(students.Any(s =&gt; s.Gpa &gt; 3.0));
+Console.WriteLine(students.First(s =&gt; s.Course == "BSCS").Name);
+Console.WriteLine(students.MinBy(s =&gt; s.Gpa).Name);
+
+foreach (var g in students.GroupBy(s =&gt; s.Course))
+    Console.WriteLine($"{g.Key}: {g.Count()} students, best {g.Min(s =&gt; s.Gpa)}");
+
+// query syntax (SQL-like)
+var names = from s in students
+            where s.Course == "BSIT"
+            orderby s.Name descending
+            select s.Name;
+Console.WriteLine(string.Join(" ", names));
+
+int[] nums = { 5, 3, 8, 1, 9, 2 };
+Console.WriteLine(string.Join(",", nums.Where(n =&gt; n % 2 == 1).Select(n =&gt; n * n)));
+Console.WriteLine(string.Join(",", nums.OrderDescending().Take(3)));
+
+record Student(string Name, string Course, double Gpa);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">Di (1.25), Ana (1.5), Cy (1.75)
+1.90
+3
+False
+Ben
+Di
+BSIT: 3 students, best 1.5
+BSCS: 2 students, best 1.25
+Eli Cy Ana
+25,9,1,81
+9,8,5</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>LINQ</th>
+<th>SQL equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Where</code></td>
+<td><code>WHERE</code></td>
+</tr>
+<tr>
+<td><code>Select</code></td>
+<td><code>SELECT</code> (reshaping)</td>
+</tr>
+<tr>
+<td><code>OrderBy</code> / <code>ThenBy</code></td>
+<td><code>ORDER BY</code></td>
+</tr>
+<tr>
+<td><code>GroupBy</code></td>
+<td><code>GROUP BY</code></td>
+</tr>
+<tr>
+<td><code>Count</code>, <code>Sum</code>, <code>Average</code>, <code>Min</code>, <code>Max</code></td>
+<td>aggregate functions</td>
+</tr>
+<tr>
+<td><code>Take</code> / <code>Skip</code></td>
+<td><code>LIMIT</code> / <code>OFFSET</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>LINQ is <strong>lazy</strong>: <code>Where</code>/<code>Select</code> don't run until you use the result. Call <code>.ToList()</code> when you want to "freeze" the answer.</li>
+<li><code>First</code> throws when nothing matches; <code>FirstOrDefault</code> returns <code>null</code>/the default.</li>
+</ul><div class="callout why"><div class="co-h">🧠 Why?</div><p>LINQ describes <strong>what</strong> you want (<code>Where</code>, <code>OrderBy</code>), not <strong>how</strong> (loops and temporary lists). That's why it's shorter and easier to read.</p></div><div class="example"><div class="ex-kicker">Example program</div><h3>Sales report</h3><div class="ex-row"><span class="ex-k">Goal</span><div><p>From a list of sales <code>(Item, Qty, Price)</code>, print the total revenue per item from highest to lowest.</p></div></div><div class="ex-row"><span class="ex-k">How to think</span><div><p><code>GroupBy(s =&gt; s.Item)</code>, then <code>Sum(s =&gt; s.Qty * s.Price)</code> per group, then <code>OrderByDescending</code>.</p></div></div><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">var sales = new[]
+{
+    new Sale("Pen", 10, 12m), new Sale("Notebook", 3, 45m),
+    new Sale("Pen", 5, 12m), new Sale("Folder", 8, 9.5m)
+};
+
+var report = sales.GroupBy(s =&gt; s.Item)
+                  .Select(g =&gt; new { Item = g.Key, Total = g.Sum(s =&gt; s.Qty * s.Price) })
+                  .OrderByDescending(x =&gt; x.Total);
+
+foreach (var r in report)
+    Console.WriteLine($"{r.Item,-10}{r.Total,10:N2}");
+
+record Sale(string Item, int Qty, decimal Price);
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">Pen           180.00
+Notebook      135.00
+Folder         76.00</pre></details></div></div></div><div class="pager"><a class="pv" href="#inheritance-interfaces-at-polymorphism"><small>← Previous</small><span>14. Inheritance, interfaces and polymorphism</span></a><a class="nx" href="#generics-records-at-enums"><small>Next →</small><span>16. Generics, records and enums</span></a></div></section><section class="lesson" id="generics-records-at-enums" data-part="part-hard"><h2><span class="secno">16.</span>Generics, records and enums</h2><div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">// A generic method and class: work with any type
+Console.WriteLine(Largest(new[] { 3, 9, 4 }));
+Console.WriteLine(Largest(new[] { "pear", "apple", "mango" }));
+
+var box = new Box&lt;string&gt;("gift");
+Console.WriteLine(box);
+
+// Record: a short class for data
+var p1 = new Point(1, 2);
+var p2 = p1 with { Y = 5 };          // a copy with a change
+Console.WriteLine(p1);
+Console.WriteLine(p2);
+Console.WriteLine(p1 == new Point(1, 2));    // true: the contents are compared
+
+// Enum: a fixed list of choices
+var s = OrderStatus.Paid;
+Console.WriteLine($"{s} = {(int)s}");
+foreach (var st in Enum.GetValues&lt;OrderStatus&gt;()) Console.Write(st + " ");
+Console.WriteLine();
+Console.WriteLine(Enum.Parse&lt;OrderStatus&gt;("Shipped"));
+
+// Nullable: a value type that can be empty
+int? score = null;
+Console.WriteLine(score ?? -1);
+Console.WriteLine(score.HasValue);
+
+T Largest&lt;T&gt;(T[] items) where T : IComparable&lt;T&gt;   // constraint
+{
+    T best = items[0];
+    foreach (T x in items)
+        if (x.CompareTo(best) &gt; 0) best = x;
+    return best;
+}
+
+class Box&lt;T&gt;
+{
+    public T Value { get; }
+    public Box(T value) =&gt; Value = value;
+    public override string ToString() =&gt; $"Box&lt;{typeof(T).Name}&gt;({Value})";
+}
+
+record Point(int X, int Y);
+enum OrderStatus { Pending, Paid, Shipped, Cancelled }
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">9
+pear
+Box&lt;String&gt;(gift)
+Point { X = 1, Y = 2 }
+Point { X = 1, Y = 5 }
+True
+Paid = 1
+Pending Paid Shipped Cancelled 
+Shipped
+-1
+False</pre></details></div></div>
+<ul>
+<li><strong>Generics</strong> (<code>&lt;T&gt;</code>): one piece of code for many types, still type-safe. That's why <code>List&lt;int&gt;</code> and <code>List&lt;string&gt;</code> exist.</li>
+<li><strong>record</strong>: automatically gets a constructor, properties, <code>Equals</code>, <code>ToString</code> and <code>with</code>. Great for data that doesn't change.</li>
+<li><strong>enum</strong>: avoids typos in strings like <code>"payed"</code>.</li>
+<li><strong><code>int?</code></strong> = an <code>int</code> that can be <code>null</code>. <code>??</code> supplies a default.</li>
+</ul><div class="pager"><a class="pv" href="#linq-pag-query-ng-data"><small>← Previous</small><span>15. LINQ: querying data</span></a><a class="nx" href="#async-at-await"><small>Next →</small><span>17. Async and await</span></a></div></section><section class="lesson" id="async-at-await" data-part="part-hard"><h2><span class="secno">17.</span>Async and await</h2><p>Slow work (downloading, reading a big file, a database) shouldn't "freeze" your program. That's what <strong><code>async</code>/<code>await</code></strong> is for.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">using System.Diagnostics;
+
+var sw = Stopwatch.StartNew();
+
+// One after another: ~1.5s
+string a = await Download("grades", 500);
+string b = await Download("schedule", 500);
+string c = await Download("announcements", 500);
+Console.WriteLine($"Sequential: {a}, {b}, {c}");
+
+// All at once: ~0.5s
+sw.Restart();
+var tasks = new[] { Download("grades", 500), Download("schedule", 500), Download("announcements", 500) };
+string[] all = await Task.WhenAll(tasks);
+Console.WriteLine($"Parallel: {string.Join(", ", all)}");
+Console.WriteLine(sw.ElapsedMilliseconds &lt; 1000 ? "faster!" : "slow");
+
+async Task&lt;string&gt; Download(string name, int ms)
+{
+    await Task.Delay(ms);            // pretend this is the network
+    return name + " ✓";
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">Sequential: grades ✓, schedule ✓, announcements ✓
+Parallel: grades ✓, schedule ✓, announcements ✓
+faster!</pre></details><div class="muted small">Your output may differ slightly (it uses randomness, the date/time, or threads).</div></div></div>
+<ul>
+<li>An <code>async</code> method returns a <code>Task</code> (no value) or a <code>Task&lt;T&gt;</code> (with a value).</li>
+<li><code>await</code> means "wait for this, but don't block the thread" — the app can do other things (e.g. keep the UI responsive).</li>
+<li><code>Task.WhenAll</code> runs independent tasks at the same time.</li>
+<li>Avoid <code>.Result</code> and <code>.Wait()</code> — they can deadlock. "Async all the way": if you call something async, make the caller async too.</li>
+<li>In a real app: <code>await httpClient.GetStringAsync(url)</code>, <code>await File.ReadAllTextAsync(path)</code>.</li>
+</ul><div class="pager"><a class="pv" href="#generics-records-at-enums"><small>← Previous</small><span>16. Generics, records and enums</span></a><a class="nx" href="#delegates-events-at-lambdas"><small>Next →</small><span>18. Delegates, events and lambdas</span></a></div></section><section class="lesson" id="delegates-events-at-lambdas" data-part="part-hard"><h2><span class="secno">18.</span>Delegates, events and lambdas</h2><p>A <strong>delegate</strong> is a variable that holds a <strong>method</strong>. Lambdas, LINQ and events (e.g. a button click in a UI) are built on it.</p>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">// Built-in delegate types: Func (returns a value) and Action (returns nothing)
+Func&lt;int, int, int&gt; add = (a, b) =&gt; a + b;
+Func&lt;double, double&gt; square = x =&gt; x * x;
+Action&lt;string&gt; shout = msg =&gt; Console.WriteLine(msg.ToUpper() + "!");
+Predicate&lt;int&gt; isEven = n =&gt; n % 2 == 0;
+
+Console.WriteLine(add(3, 4));
+Console.WriteLine(square(1.5));
+shout("hello");
+Console.WriteLine(isEven(10));
+
+// Passing a function to a function
+int Apply(int x, Func&lt;int, int&gt; f) =&gt; f(x);
+Console.WriteLine(Apply(5, n =&gt; n * 10));
+
+// Events: "notify everyone who's listening"
+var timer = new Countdown();
+timer.Tick += n =&gt; Console.WriteLine($"tick {n}");
+timer.Finished += () =&gt; Console.WriteLine("Done!");
+timer.Run(3);
+
+class Countdown
+{
+    public event Action&lt;int&gt; Tick;       // with a parameter
+    public event Action Finished;        // without a parameter
+
+    public void Run(int from)
+    {
+        for (int i = from; i &gt; 0; i--)
+            Tick?.Invoke(i);             // ?. = call only if someone is listening
+        Finished?.Invoke();
+    }
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" open><summary>Output</summary><pre class="out">7
+2.25
+HELLO!
+True
+50
+tick 3
+tick 2
+tick 1
+Done!</pre></details></div></div>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Action</code></td>
+<td>no input, no output</td>
+<td><code>() =&gt; Console.WriteLine("hi")</code></td>
+</tr>
+<tr>
+<td><code>Action&lt;T&gt;</code></td>
+<td>input, no output</td>
+<td><code>s =&gt; Console.WriteLine(s)</code></td>
+</tr>
+<tr>
+<td><code>Func&lt;T, TResult&gt;</code></td>
+<td>input and output</td>
+<td><code>x =&gt; x * 2</code></td>
+</tr>
+<tr>
+<td><code>Predicate&lt;T&gt;</code></td>
+<td>input → <code>bool</code></td>
+<td><code>n =&gt; n &gt; 0</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>+=</code> adds a "listener"; <code>-=</code> removes one. That's how <code>button.Click += ...</code> works in WinForms/WPF and how events work in Unity.</li>
+<li><code>event</code> protects the delegate: code outside the class can only <code>+=</code>/<code>-=</code>, not invoke or replace it.</li>
+</ul><div class="pager"><a class="pv" href="#async-at-await"><small>← Previous</small><span>17. Async and await</span></a><a class="nx" href="#practice-project-to-do-app-na-naka-save-sa-json"><small>Next →</small><span>19. Practice project: a to-do app saved to JSON</span></a></div></section><section class="lesson" id="practice-project-to-do-app-na-naka-save-sa-json" data-part="part-hard"><h2><span class="secno">19.</span>Practice project: a to-do app saved to JSON</h2><p>Build a command-based to-do app: add, complete, remove and list tasks — all saved to <code>todos.json</code>.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li><code>record TodoItem(int Id, string Title, bool Done, DateOnly? Due)</code>.</li>
+<li>A <code>TodoStore</code> class that reads/writes JSON (<code>System.Text.Json</code>).</li>
+<li>Methods: <code>Add</code>, <code>Complete</code>, <code>Remove</code>, <code>List</code> — returning a <code>bool</code> for success.</li>
+<li>A <code>Run(string command)</code> that parses commands like <code>add Review notes</code>.</li>
+<li>In a real app, the commands would come from <code>Console.ReadLine()</code> in a loop. Here a list of commands is used so you can see the result right away.</li>
+</ol>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-csharp">C#</span><span class="cc-file">Program.cs</span><span class="cc-sp"></span></div><pre><code class="language-csharp">using System.Text.Json;
+
+var store = new TodoStore("todos.json");
+store.Clear();
+string[] commands =
+{
+    "add Review notes for IT 413",
+    "add Submit project due:2026-12-05",
+    "add Buy load",
+    "done 1",
+    "remove 3",
+    "done 9",
+    "list"
+};
+foreach (string cmd in commands)
+{
+    Console.WriteLine($"&gt; {cmd}");
+    Console.WriteLine(store.Run(cmd));
+}
+
+record TodoItem(int Id, string Title, bool Done, DateOnly? Due);
+
+class TodoStore
+{
+    private readonly string path;
+    private List&lt;TodoItem&gt; items;
+
+    public TodoStore(string path)
+    {
+        this.path = path;
+        items = File.Exists(path)
+            ? JsonSerializer.Deserialize&lt;List&lt;TodoItem&gt;&gt;(File.ReadAllText(path)) ?? new()
+            : new();
+    }
+
+    public void Clear() { items.Clear(); Save(); }
+
+    private void Save() =&gt;
+        File.WriteAllText(path, JsonSerializer.Serialize(items, new JsonSerializerOptions { WriteIndented = true }));
+
+    public string Run(string command)
+    {
+        string[] parts = command.Split(' ', 2);
+        string verb = parts[0].ToLower();
+        string arg = parts.Length &gt; 1 ? parts[1] : "";
+        return verb switch
+        {
+            "add" =&gt; Add(arg),
+            "done" when int.TryParse(arg, out int id) =&gt; Complete(id) ? $"Completed #{id}" : $"No task #{id}",
+            "remove" when int.TryParse(arg, out int id) =&gt; Remove(id) ? $"Removed #{id}" : $"No task #{id}",
+            "list" =&gt; List(),
+            _ =&gt; "Unknown command"
+        };
+    }
+
+    private string Add(string text)
+    {
+        DateOnly? due = null;
+        int i = text.IndexOf(" due:");
+        if (i &gt;= 0 &amp;&amp; DateOnly.TryParse(text[(i + 5)..], out var d)) { due = d; text = text[..i]; }
+        int id = items.Count == 0 ? 1 : items.Max(t =&gt; t.Id) + 1;
+        items.Add(new TodoItem(id, text.Trim(), false, due));
+        Save();
+        return $"Added #{id}";
+    }
+
+    private bool Complete(int id)
+    {
+        int i = items.FindIndex(t =&gt; t.Id == id);
+        if (i &lt; 0) return false;
+        items[i] = items[i] with { Done = true };
+        Save();
+        return true;
+    }
+
+    private bool Remove(int id)
+    {
+        bool ok = items.RemoveAll(t =&gt; t.Id == id) &gt; 0;
+        if (ok) Save();
+        return ok;
+    }
+
+    private string List() =&gt; string.Join("\n", items.Select(t =&gt;
+        $"[{(t.Done ? "x" : " ")}] #{t.Id} {t.Title}{(t.Due is { } d ? $" (due {d:yyyy-MM-dd})" : "")}"));
+}
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Create a console project: <code>dotnet new console -o MyApp</code>, replace the contents of <code>MyApp/Program.cs</code> with this code, then <code>cd MyApp</code> and <code>dotnet run</code>. (Or click ▶ Run in Visual Studio / VS Code / Rider.)</div><details class="outd" data-long="1"><summary>Output <span class="muted">· 15 lines — click to open</span></summary><pre class="out">&gt; add Review notes for IT 413
+Added #1
+&gt; add Submit project due:2026-12-05
+Added #2
+&gt; add Buy load
+Added #3
+&gt; done 1
+Completed #1
+&gt; remove 3
+Removed #3
+&gt; done 9
+No task #9
+&gt; list
+[x] #1 Review notes for IT 413
+[ ] #2 Submit project (due 2026-12-05)</pre></details><div class="out-label">It also created: <code>todos.json</code></div></div></div>
+<p><strong>Extra challenge:</strong> replace the command list with <code>while ((line = Console.ReadLine()) != "quit")</code>, add <code>undo</code> using a <code>Stack</code>, and turn it into a Web API with an ASP.NET Core Minimal API.</p><div class="pager"><a class="pv" href="#delegates-events-at-lambdas"><small>← Previous</small><span>18. Delegates, events and lambdas</span></a><a class="nx" href="#susunod-na-hakbang-project-ideas"><small>Next →</small><span>20. Next steps: project ideas</span></a></div></section><section class="lesson" id="susunod-na-hakbang-project-ideas" data-part="part-hard"><h2><span class="secno">20.</span>Next steps: project ideas</h2><p>Pick one, finish it, then the next. You'll learn more from one finished project than from ten tutorials.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Project</th>
+<th>You'll use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Easy</td>
+<td>Grade calculator with average and remarks</td>
+<td>input, <code>TryParse</code>, conditions, loops</td>
+</tr>
+<tr>
+<td>Easy</td>
+<td>Number guessing game with a score</td>
+<td><code>Random</code>, <code>while</code>, methods</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>To-do list saved to JSON</td>
+<td><code>List&lt;T&gt;</code>, classes, <code>System.Text.Json</code>, files</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Inventory / POS with reports</td>
+<td><code>Dictionary</code>, LINQ, records, CSV</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Library system (borrow/return)</td>
+<td>classes, interfaces, exceptions</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>Web API (ASP.NET Core Minimal API)</td>
+<td><code>app.MapGet(...)</code>, JSON, dependency injection</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>Desktop app (WinForms or WPF)</td>
+<td>events, UI, data binding</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>A 2D game in <strong>Unity</strong></td>
+<td><code>MonoBehaviour</code>, <code>Update()</code>, physics</td>
+</tr>
+</tbody>
+</table>
+<h3>Where to go next</h3>
+<ul>
+<li><strong>ASP.NET Core</strong> — web apps and APIs: <code>dotnet new webapi</code>.</li>
+<li><strong>Entity Framework Core</strong> — databases using C# classes instead of raw SQL.</li>
+<li><strong>Unity</strong> — game development; C# is its scripting language.</li>
+<li><strong>xUnit</strong> — testing: <code>dotnet new xunit</code>.</li>
+<li><strong>.NET MAUI</strong> — one codebase for Android, iOS, Windows and macOS.</li>
+</ul><div class="pager"><a class="pv" href="#practice-project-to-do-app-na-naka-save-sa-json"><small>← Previous</small><span>19. Practice project: a to-do app saved to JSON</span></a><a class="nx" href="#c-quick-reference"><small>Next →</small><span>21. C# quick reference</span></a></div></section><div class="part-title" id="part-cheat-sheet">Cheat Sheet</div><section class="lesson cheat" id="c-quick-reference" data-part="part-cheat-sheet"><h2><span class="secno">21.</span>C# quick reference</h2><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>C#</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Print</td>
+<td><code>Console.WriteLine($"Hi {name}");</code></td>
+</tr>
+<tr>
+<td>Input</td>
+<td><code>string s = Console.ReadLine();</code></td>
+</tr>
+<tr>
+<td>String → int</td>
+<td><code>int.TryParse(s, out int n)</code></td>
+</tr>
+<tr>
+<td>Variable</td>
+<td><code>int x = 5;</code> <code>var y = 2.5;</code> <code>const int MAX = 10;</code></td>
+</tr>
+<tr>
+<td>If</td>
+<td><code>if (a &gt; b) { } else if (...) { } else { }</code></td>
+</tr>
+<tr>
+<td>Ternary</td>
+<td><code>var r = ok ? "yes" : "no";</code></td>
+</tr>
+<tr>
+<td>Switch expression</td>
+<td><code>x switch { 1 =&gt; "one", _ =&gt; "other" }</code></td>
+</tr>
+<tr>
+<td>For / foreach</td>
+<td><code>for (int i = 0; i &lt; n; i++)</code> · <code>foreach (var x in list)</code></td>
+</tr>
+<tr>
+<td>Array</td>
+<td><code>int[] a = { 1, 2, 3 };</code> <code>a.Length</code></td>
+</tr>
+<tr>
+<td>List</td>
+<td><code>var l = new List&lt;int&gt;();</code> <code>l.Add(1);</code> <code>l.Count</code></td>
+</tr>
+<tr>
+<td>Dictionary</td>
+<td><code>var d = new Dictionary&lt;string,int&gt;();</code> <code>d["a"] = 1;</code></td>
+</tr>
+<tr>
+<td>Method</td>
+<td><code>int Add(int a, int b) =&gt; a + b;</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>class Dog { public string Name { get; set; } }</code></td>
+</tr>
+<tr>
+<td>Record</td>
+<td><code>record Point(int X, int Y);</code></td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td><code>class Cat : Animal, IPet { public override ... }</code></td>
+</tr>
+<tr>
+<td>Exception</td>
+<td><code>try { } catch (FormatException e) { } finally { }</code></td>
+</tr>
+<tr>
+<td>LINQ</td>
+<td><code>list.Where(x =&gt; x &gt; 2).OrderBy(x =&gt; x).ToList()</code></td>
+</tr>
+<tr>
+<td>File</td>
+<td><code>File.ReadAllLines("a.txt")</code> · <code>File.WriteAllText("a.txt", s)</code></td>
+</tr>
+<tr>
+<td>Async</td>
+<td><code>async Task&lt;int&gt; F() { await Task.Delay(100); return 1; }</code></td>
+</tr>
+<tr>
+<td>Null-safe</td>
+<td><code>obj?.Name ?? "none"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="codecard"><div class="cc-head"><span class="cc-lang l-bash">Terminal</span><span class="cc-sp"></span></div><pre><code class="language-bash">dotnet new console -o App     # new project
+dotnet run                    # compile + run
+dotnet build                  # compile only
+dotnet add package Name       # add a library (NuGet)
+dotnet test                   # run the tests
+</code></pre><div class="runbox"><div class="how"><span class="tag">▶ How to run</span> Type it in a terminal (Command Prompt/PowerShell on Windows, Terminal on Linux/Mac). Anything after <code>#</code> is just an explanation — don't type it.</div></div></div><div class="pager"><a class="pv" href="#susunod-na-hakbang-project-ideas"><small>← Previous</small><span>20. Next steps: project ideas</span></a><a class="nx" href="#mga-karaniwang-pagkakamali"><small>Next →</small><span>22. Common mistakes</span></a></div></section><section class="lesson" id="mga-karaniwang-pagkakamali" data-part="part-cheat-sheet"><h2><span class="secno">22.</span>Common mistakes</h2><p>The mistakes beginners hit most often in this language, what they look like, and how to fix them. When you get stuck, look here first — then read the error message from top to bottom.</p>
+
+<div class="mists"><div class="mist"><div class="mist-h"><b>1</b><span><code>int.Parse</code> on user input</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>Unhandled exception. System.FormatException: The input string &#x27;abc&#x27; was not in a correct format.</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>int.TryParse(text, out int n)</code> and check the result before using <code>n</code>.</div></div></div><div class="mist"><div class="mist-h"><b>2</b><span>Using an object that is <code>null</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>System.NullReferenceException: Object reference not set to an instance of an object.</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Initialize it before use (<code>= new List&lt;string&gt;()</code>), or use <code>?.</code> and <code>??</code>: <code>name?.Length ?? 0</code>. Turn on <code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code> so the compiler warns you.</div></div></div><div class="mist"><div class="mist-h"><b>3</b><span>Integer division</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>7 / 2</code> gives <code>3</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Make one side a <code>double</code>: <code>7 / 2.0</code> or <code>(double)a / b</code>.</div></div></div><div class="mist"><div class="mist-h"><b>4</b><span>An index out of range</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>System.IndexOutOfRangeException</code> (array) / <code>System.ArgumentOutOfRangeException</code> (List)</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>The last index is <code>Length - 1</code> (array) or <code>Count - 1</code> (List). <code>foreach</code> is safer.</div></div></div><div class="mist"><div class="mist-h"><b>5</b><span>Changing a collection inside <code>foreach</code></span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>InvalidOperationException: Collection was modified; enumeration operation may not execute.</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>list.RemoveAll(x =&gt; ...)</code>, a backwards <code>for</code>, or loop over a copy: <code>foreach (var x in list.ToList())</code>.</div></div></div><div class="mist"><div class="mist-h"><b>6</b><span>A key missing from a Dictionary</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>System.Collections.Generic.KeyNotFoundException: The given key &#x27;x&#x27; was not present in the dictionary.</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>TryGetValue</code> or <code>GetValueOrDefault</code>.</div></div></div><div class="mist"><div class="mist-h"><b>7</b><span><code>double</code> for money</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div><code>0.1 + 0.2</code> is <code>0.30000000000000004</code></div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Use <code>decimal</code> (<code>19.99m</code>) for money.</div></div></div><div class="mist"><div class="mist-h"><b>8</b><span><code>.Result</code> or <code>.Wait()</code> on async code</span></div><div class="mist-r"><span class="mist-k see">What you'll see</span><div>The app hangs (deadlock), especially in UI apps</div></div><div class="mist-r"><span class="mist-k fix">Fix</span><div>Make the method <code>async</code> and use <code>await</code> all the way up.</div></div></div></div><div class="pager"><a class="pv" href="#c-quick-reference"><small>← Previous</small><span>21. C# quick reference</span></a><a class="nx" href="#glossary"><small>Next →</small><span>23. Glossary</span></a></div></section><section class="lesson" id="glossary" data-part="part-cheat-sheet"><h2><span class="secno">23.</span>Glossary</h2><p>Short meanings of the words used throughout this guide.</p>
+
+<dl class="gloss"><div class="gl-row"><dt>.NET</dt><dd>The platform that runs C# code (runtime + libraries + tools).</dd></div><div class="gl-row"><dt>SDK / <code>dotnet</code> CLI</dt><dd>Tools to create, build and run projects.</dd></div><div class="gl-row"><dt>Namespace</dt><dd>A group of names (<code>System.Text</code>); accessed with <code>using</code>.</dd></div><div class="gl-row"><dt>Class / object</dt><dd>A blueprint and the thing made from it with <code>new</code>.</dd></div><div class="gl-row"><dt>Property</dt><dd>A way to expose data, with <code>get</code>/<code>set</code>.</dd></div><div class="gl-row"><dt>Value type / reference type</dt><dd><code>int</code>, <code>struct</code> = the value is copied; <code>class</code> = the reference is copied.</dd></div><div class="gl-row"><dt>Interface</dt><dd>A contract of methods a class must implement.</dd></div><div class="gl-row"><dt>Generics</dt><dd>Code with a type parameter: <code>List&lt;T&gt;</code>.</dd></div><div class="gl-row"><dt>LINQ</dt><dd>Methods for querying collections (<code>Where</code>, <code>Select</code>, <code>OrderBy</code>).</dd></div><div class="gl-row"><dt>Lambda</dt><dd>A short function: <code>x =&gt; x * 2</code>.</dd></div><div class="gl-row"><dt>Nullable</dt><dd>A type that can be <code>null</code>: <code>int?</code>, <code>string?</code>.</dd></div><div class="gl-row"><dt>async / await / Task</dt><dd>A way to wait for slow work without freezing.</dd></div><div class="gl-row"><dt>NuGet</dt><dd>.NET&#x27;s package manager (<code>dotnet add package</code>).</dd></div></dl><div class="pager"><a class="pv" href="#mga-karaniwang-pagkakamali"><small>← Previous</small><span>22. Common mistakes</span></a><span></span></div></section></main></div><button id="totop" title="Back to top" aria-label="Back to top">↑</button><footer class="site-foot">Created by <b>R. Nabong</b> to make learning the basics of programming easier.</footer><div class="scrim" id="scrim"></div>
+<aside class="settings" id="settings" aria-label="Settings">
+<div class="set-head"><b>⚙ Settings</b><button class="tool" id="sclose" aria-label="Close">✕</button></div>
+<div class="set-row"><div class="set-l">Language / Wika</div><div class="seg" data-k="lang" data-def="tl"><button type="button" data-v="tl">Taglish</button><button type="button" data-v="en">English</button></div></div>
+<div class="set-row"><div class="set-l">Theme</div><div class="seg" data-k="theme" data-def="dark"><button type="button" data-v="dark">Dark</button><button type="button" data-v="light">Light</button><button type="button" data-v="auto">Auto</button></div></div>
+<div class="set-note">Auto = follows your computer's setting.</div>
+<div class="set-row"><div class="set-l">Text size</div><div class="seg" data-k="fs" data-def="m"><button type="button" data-v="s">A−</button><button type="button" data-v="m">A</button><button type="button" data-v="l">A+</button><button type="button" data-v="xl">A++</button></div></div>
+<div class="set-row"><div class="set-l">Code size</div><div class="seg" data-k="cs" data-def="m"><button type="button" data-v="s">S</button><button type="button" data-v="m">M</button><button type="button" data-v="l">L</button></div></div>
+<div class="set-row"><div class="set-l">Effects (glass and animation)</div><div class="seg" data-k="fx" data-def="on"><button type="button" data-v="on">On</button><button type="button" data-v="off">Off</button></div></div>
+<div class="set-note">Turn off if your computer feels slow.</div>
+<div class="set-row"><div class="set-l">Output boxes</div><div class="seg" data-k="out" data-def="auto"><button type="button" data-v="auto">Auto</button><button type="button" data-v="open">Always open</button><button type="button" data-v="folded">Always folded</button></div></div>
+<div class="set-row"><div class="set-l">Sidebar</div><div class="seg" data-k="side" data-def="show"><button type="button" data-v="show">Show</button><button type="button" data-v="hide">Hide</button></div></div>
+<button class="set-reset" id="sreset">Reset to defaults</button>
+<div class="set-note">Settings are saved in this browser and apply to every guide.</div>
+</aside><script>
+const KW={
+python:'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield print len range self',
+javascript:'async await break case catch class const continue default delete do else export extends finally for function if import in instanceof let new of return static super switch this throw try typeof var void while yield null undefined true false console document',
+php:'abstract and array as break case catch class const continue default do echo else elseif empty endforeach endif extends false final finally fn for foreach function if implements include interface isset match namespace new null or private protected public readonly require require_once return static switch throw true try unset use while print',
+java:'abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch this throw throws try void while true false var record String System',
+c:'auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while NULL include define printf scanf malloc free',
+cpp:'auto bool break case catch char class const constexpr continue default delete do double else enum explicit for friend if include inline int long namespace new nullptr operator private protected public return short sizeof static struct switch template this throw true false try typedef typename using virtual void while std cout cin endl string vector map unique_ptr shared_ptr override',
+csharp:'abstract as base bool break byte case catch char class const continue decimal default do double else enum event false finally float for foreach if in int interface internal is long namespace new null object out override params private protected public readonly record ref return sealed short static string struct switch this throw true try typeof using var virtual void while async await get set init var Console Math List Dictionary',
+bash:'if then else elif fi for in do done while until case esac function return local export echo read exit sudo cd ls grep cat chmod chown',
+sql:'select from where and or not insert into values update set delete create table drop alter add primary key foreign references join inner left right on group by order having limit offset as distinct count sum avg min max null is in like between desc asc index view unique default auto_increment int integer varchar text date datetime decimal begin commit rollback transaction case when then else end exists union check constraint cascade'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hlMarkup(code){ // HTML
+  return code.replace(/(<!--[\s\S]*?-->)|(<\/?)([a-zA-Z0-9-]+)([^>]*)(>)|([^<]+)/g,(m,cm,o,tag,attrs,cl,txt)=>{
+    if(cm)return '<span class=c>'+esc(cm)+'</span>';
+    if(txt!==undefined)return esc(txt);
+    const a=attrs.replace(/([\w:@.-]+)(=)?("[^"]*"|'[^']*')?/g,(x,n,eq,v)=>'<span class=a>'+n+'</span>'+(eq||'')+(v?'<span class=s>'+esc(v)+'</span>':''));
+    return '&lt;'+(o.length>1?'/':'')+'<span class=t>'+tag+'</span>'+a+'&gt;';});
+}
+function hlCSS(code){
+  return code.replace(/(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|([a-z-]+)(\s*:)(?=[^{]*;)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms|fr|deg)?\b)|([^/"'a-z#\d]+|[\s\S])/gi,
+   (m,cm,str,prop,colon,num,other)=>cm?'<span class=c>'+esc(cm)+'</span>':str?'<span class=s>'+esc(str)+'</span>':prop?'<span class=f>'+prop+'</span>'+colon:num?'<span class=n>'+num+'</span>':esc(m));
+}
+function hl(code,lang){
+  if(lang==='html'||lang==='xml')return hlMarkup(code);
+  if(lang==='css')return hlCSS(code);
+  const ci=lang==='sql';
+  const kw=new Set((KW[lang]||KW.bash).split(' '));
+  const cm=lang==='python'||lang==='bash'?'#[^\\n]*':lang==='sql'?'--[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':lang==='php'?'\\/\\/[^\\n]*|#[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/':'\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/';
+  const re=new RegExp('('+cm+')|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`[^`]*`)|(\\b\\d+(?:\\.\\d+)?\\b)|(\\$?[A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()|(\\$?[A-Za-z_][A-Za-z0-9_]*)','g');
+  let out='',last=0,m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));last=re.lastIndex;
+    if(m[1]){const pc=m.index>0?code[m.index-1]:'\n';
+      if(m[1][0]==='#'&&!/\s/.test(pc)){out+='#';re.lastIndex=m.index+1;} else out+='<span class=c>'+esc(m[1])+'</span>';}
+    else if(m[2])out+='<span class=s>'+esc(m[2])+'</span>';
+    else if(m[3])out+='<span class=n>'+m[3]+'</span>';
+    else{const w=m[4]||m[5];const isK=kw.has(ci?w.toLowerCase():w);
+      out+=isK?'<span class=k>'+w+'</span>':(m[4]?'<span class=f>'+w+'</span>':(w[0]==='$'&&lang==='php'?'<span class=a>'+w+'</span>':w));}
+  }
+  return out+esc(code.slice(last));
+}
+document.querySelectorAll('pre code').forEach(el=>{
+  const lang=(el.className.match(/language-(\w+)/)||[])[1]||document.body.dataset.lang;
+  if(lang!=='text')el.innerHTML=hl(el.textContent,lang);
+  const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=()=>{const t=el.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied!'},()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'});setTimeout(()=>b.textContent='Copy',1500)};
+  const sp=el.closest('.codecard')&&el.closest('.codecard').querySelector('.cc-sp');if(sp)sp.after(b);else el.parentNode.appendChild(b);
+});
+const KEY='offlinelearn:';
+const D=document.documentElement, PAGE=document.body.dataset.page||'index';
+function getS(){try{return JSON.parse(localStorage.getItem(KEY+'settings')||'{}')}catch(e){return {}}}
+function putS(s){try{localStorage.setItem(KEY+'settings',JSON.stringify(s))}catch(e){}}
+/* ---------- settings ---------- */
+function applyOutputs(mode){document.querySelectorAll('details.outd').forEach(d=>{
+  if(mode==='open')d.open=true;else if(mode==='folded')d.open=false;else d.open=!d.dataset.long;});}
+function applyS(){const s=getS();let t=s.theme||'dark';
+  if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  D.dataset.theme=t;D.dataset.fs=s.fs||'m';D.dataset.cs=s.cs||'m';D.dataset.fx=s.fx||'on';D.dataset.out=s.out||'auto';D.dataset.side=s.side||'show';
+  applyOutputs(s.out||'auto');
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.dataset.k;const v=(s[k]||b.parentNode.dataset.def);b.classList.toggle('on',b.dataset.v===v)});
+  setTimeout(setHH,0);}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentNode.dataset.k,v=b.dataset.v,s=getS();s[k]=v;putS(s);
+  if(k==='lang'&&v!==D.dataset.pl){location.href=D.dataset.alt+location.hash;return;}applyS();}));
+const sp=document.getElementById('settings'),sbtn=document.getElementById('sbtn'),scrim=document.getElementById('scrim');
+function openS(o){sp.classList.toggle('open',o);scrim.classList.toggle('on',o);sbtn.setAttribute('aria-expanded',o);if(o)sp.querySelector('button').focus();}
+sbtn.onclick=()=>openS(!sp.classList.contains('open'));
+scrim.onclick=()=>{openS(false);closeG();};
+document.getElementById('sclose').onclick=()=>openS(false);
+document.getElementById('sreset').onclick=()=>{const keep=getS().lang;putS(keep?{lang:keep}:{});applyS();};
+addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);closeG();}});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyS);
+/* ---------- guide switcher ---------- */
+const gs=document.getElementById('gs'),gm=document.getElementById('gmenu');
+function closeG(){gm.classList.remove('open');gs.setAttribute('aria-expanded',false);}
+gs.onclick=e=>{e.stopPropagation();const o=!gm.classList.contains('open');gm.classList.toggle('open',o);gs.setAttribute('aria-expanded',o);};
+document.addEventListener('click',e=>{if(!e.target.closest('.gs-wrap'))closeG();});
+/* ---------- header height ---------- */
+function setHH(){D.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
+setHH();addEventListener('resize',setHH);
+/* ---------- guide page features ---------- */
+const nav=document.querySelector('.layout>nav');
+if(nav){
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const VK=KEY+'visited:'+PAGE;let seen={};try{seen=JSON.parse(localStorage.getItem(VK)||'{}')}catch(e){}
+  const total=document.querySelectorAll('section.lesson').length;
+  function prog(){const n=Object.keys(seen).length;const b=document.querySelector('.side-prog i');if(b)b.style.width=Math.min(100,100*n/total)+'%';
+    const t=document.querySelector('.side-prog span');if(t)t.textContent=t.dataset.tpl.replace('{n}',n).replace('{t}',total);
+    links.forEach(a=>a.classList.toggle('seen',!!seen[a.getAttribute('href').slice(1)]));}
+  prog();
+  const chips=[...document.querySelectorAll('.tn-chip')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;
+    links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+    const cur=nav.querySelector('a.cur');
+    if(cur){const g=cur.closest('details');if(g&&!g.open)g.open=true;const r=cur.offsetTop;if(r<nav.scrollTop+60||r>nav.scrollTop+nav.clientHeight-60)nav.scrollTop=r-140;}
+    const p=id==='roadmap'?'roadmap':e.target.dataset.part;
+    chips.forEach(c=>c.classList.toggle('on',c.dataset.p===p));
+    const on=document.querySelector('.tn-chip.on');if(on){const r=on.parentNode;r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
+    if(!seen[id]){seen[id]=1;try{localStorage.setItem(VK,JSON.stringify(seen))}catch(err){}prog();}
+  })},{rootMargin:'-110px 0px -65% 0px'});
+  document.querySelectorAll('section.lesson').forEach(s=>io.observe(s));
+  document.getElementById('preset').onclick=()=>{seen={};try{localStorage.removeItem(VK)}catch(e){}prog();};
+  /* search */
+  const fi=document.getElementById('filter');
+  fi.addEventListener('input',()=>{const q=fi.value.trim().toLowerCase();
+    nav.querySelectorAll('details.grp').forEach(g=>{let any=false;
+      g.querySelectorAll('a').forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));
+        const hit=!q||a.textContent.toLowerCase().includes(q)||(sec&&sec.textContent.toLowerCase().includes(q));a.classList.toggle('hide',!hit);any=any||hit;});
+      g.classList.toggle('hide',!any);if(q&&any)g.open=true;});});
+  /* sidebar toggle (mobile drawer / desktop collapse) */
+  const mb=document.getElementById('menu');
+  mb.onclick=()=>{if(innerWidth<=860)nav.classList.toggle('open');else{const s=getS();s.side=(s.side==='hide')?'show':'hide';putS(s);applyS();}};
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+  document.getElementById('sidehide').onclick=()=>{if(innerWidth<=860){nav.classList.remove('open');return;}const s=getS();s.side='hide';putS(s);applyS();};
+  /* progress bar + back to top */
+  const pb=document.getElementById('prog'),tt=document.getElementById('totop');
+  addEventListener('scroll',()=>{const h=document.documentElement;const r=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    pb.style.width=(r*100)+'%';tt.classList.toggle('on',h.scrollTop>800);},{passive:true});
+  tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+}
+applyS();
+</script></body></html>
