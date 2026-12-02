@@ -43,6 +43,8 @@ Strongly typed and OOP-focused. Used for Android, enterprise systems, and many s
 - Lambdas, Comparator and Streams
 - Algorithms and data structures
 - Concurrency basics
+- Optional and avoiding null
+- Practice project: a bank account system
 
 **Part 4 · Real-world tools**
 - Databases with JDBC
